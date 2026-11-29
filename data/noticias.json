@@ -2,12 +2,30 @@
   "itens": [
     {
       "data_iso": "2026-11-27",
+      "titulo": "Pensões (incluindo bónus) e subsídios: Saiba quando recebe em dezembro",
+      "fonte_nome": "Notícias ao Minuto",
+      "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOS0JMek00dWlmd2lEcmxFLUZQaHFTVWdBcG1rdUVqNEhQbnNvN3pIY3hqQnRDYkdCMGNjcTA0QmtVU251TXI0MmNYcjFCOHhFa0RRLVVpeXhGNFJ1Y0tUVmxVU0NMaFF2MjlyRG5NZXBYMlVwNXdGYlVqOWQ4c1BCdDE0ZmdGd1ZQWW9ZaS1IVFpXMkctU1g4U1hMRTdRMXJiZGJWR0c0cXlGTm5qNWl0bF9QQXdaVFls?oc=5",
+      "resumo": "Pensões (incluindo bónus) e subsídios: Saiba quando recebe em dezembro Notícias ao Minuto",
+      "categoria": "apoios",
+      "cluster_id": null
+    },
+    {
+      "data_iso": "2026-11-27",
       "titulo": "IFRRU 2030 reforça apoio ao arrendamento",
       "fonte_nome": "CASA SAPO",
       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOc3N6d2xhMFdSVUpyazQ1b2VPcUZPZXAwNnE4OWhVRXhwTnMtN2RYS09zVWZwaHJUNzlySmZ6Y083aGt1Q3pSbGFDTGR5UEhXM2JvY0RfTHk3U29SU2tMaVppRTV5dnZaY2VYa1ZCcktxakloZHl1V0JkRFYtM0ZpYmZ2RjJvQ0U?oc=5",
       "resumo": "IFRRU 2030 reforça apoio ao arrendamento CASA SAPO",
       "categoria": "habitacao",
       "cluster_id": "habitacao"
+    },
+    {
+      "data_iso": "2026-11-26",
+      "titulo": "Habitação em 2027: o que muda (ou não) para senhorios e proprietários",
+      "fonte_nome": "Idealista",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPbUp6TlJTNVFwUWM0Q2MxQzFsMHlISzR3WmpPSW41ZGx2RHJocWVjc0xxdXJ4RnZoR2VVRTg1Y2NfbUlvT2R4NlRJckFJWUN3c1BsdmgzUHRfQlBHUVVGWlpraGJMcUZyalo0NzY3TmY2ZllfTVBXeGtqd2VQY09naVlWS3hBWUpEazBKYjJ4WjdfSHYtc2kxcHlhSzB5NlQxdVhMZ1N4Q1JraW5UaTMzTUE2ZVlwY1VSd3hJR0lrVERkMHBocGhScHVfTTJTZEpo?oc=5",
+      "resumo": "Habitação em 2027: o que muda (ou não) para senhorios e proprietários Idealista",
+      "categoria": "habitacao",
+      "cluster_id": null
     },
     {
       "data_iso": "2026-11-25",
