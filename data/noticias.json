@@ -1,6 +1,24 @@
 {
   "itens": [
     {
+      "data_iso": "2026-11-30",
+      "titulo": "Subsídio de desemprego máximo sobe para 1.388 euros no próximo ano",
+      "fonte_nome": "ECO",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQN2JWamJEcDhKNDI2WGxpcE9vTlNPYk1UZWpkNW1kcFY5b1duWkl2MzlIc2MxcDA0UVgyMlB0UjdQM0tKMnZDZDNyYXZ0bVRmQXBxSlF4dVJUcTVOZ2MwMGRhTW9iS0dHRkRRc1FtY1g0b0djRGFOOFJMd3hWYmJYUUUyUGlCdDgzYmRBVGpSVE9GY25JZS0zX0JacElINHc?oc=5",
+      "resumo": "Subsídio de desemprego máximo sobe para 1.388 euros no próximo ano ECO",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-11-30",
+      "titulo": "Indexante dos Apoios Sociais sobe para 555,39 euros em 2027",
+      "fonte_nome": "CNN Portugal",
+      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQRlhTeExOVTlsdGpzZkNKZm90ajdZdVZ1QmMyWGhYcGx2Q1AxdmRvZVVDMU9wc29OVEd6RlZicnhhY1hIV2VMUThVbEV1cDg3Z0gxUlN1V0NqeEp6aXhLSzFFLUhhZnlOVVNmUGVVZWVBakhjc292ZnFpdy1kUnAzRUJtc2huVWg4WG1zeEhLWG9hVWJ1NmIzQmdZUWU1SS0ycDVzUmdvSk9xZ0ZBSFFVUHhOM0dEbGVRQzBpT093VzU3NTVwRURQUFRHRHA3XzEybHJBMi1MMHYzNEVIaWFfMmxkRDdaUk5peGVJeHJvV0tlamM3TXUxQg?oc=5",
+      "resumo": "Indexante dos Apoios Sociais sobe para 555,39 euros em 2027 CNN Portugal",
+      "categoria": "apoios",
+      "cluster_id": null
+    },
+    {
       "data_iso": "2026-11-27",
       "titulo": "Pensões (incluindo bónus) e subsídios: Saiba quando recebe em dezembro",
       "fonte_nome": "Notícias ao Minuto",

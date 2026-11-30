@@ -1,72 +1,5 @@
 [
   {
-    "data": "2026-11-15",
-    "saude_feeds": {
-      "abono_familia": "OK",
-      "subsidio_desemprego": "OK",
-      "rsi": "OK",
-      "psu_pensoes": "OK",
-      "acao_social_escolar": "OK",
-      "cuidador_informal": "OK",
-      "porta65_arrendamento": "OK",
-      "irs_fiscalidade": "OK",
-      "ias_valor_referencia": "OK",
-      "calendario_pagamentos_seg_social": "OK",
-      "habitacao_arrendamento": "OK",
-      "salario_minimo": "OK",
-      "csi_idosos": "OK"
-    },
-    "candidatos_por_feed": {
-      "abono_familia": 15,
-      "subsidio_desemprego": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 10,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "fora_da_janela_por_feed": {
-      "abono_familia": 14,
-      "subsidio_desemprego": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 10,
-      "calendario_pagamentos_seg_social": 14,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "candidatos": [
-      {
-        "titulo": "Segurança Social altera data de pagamentos dos subsídios em dezembro - Magazine.HD",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-11-11",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-11-11"
-      },
-      {
-        "titulo": "Abono de família sobe 2,2% com retroativos a janeiro - RTP",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-11-09",
-        "score": 1,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-11-09"
-      }
-    ],
-    "vencedores": []
-  },
-  {
     "data": "2026-11-16",
     "saude_feeds": {
       "abono_familia": "OK",
@@ -1488,6 +1421,148 @@
         "titulo": "Habitação em 2027: o que muda (ou não) para senhorios e proprietários - Idealista",
         "feed_nome": "habitacao_arrendamento",
         "score": 1
+      }
+    ]
+  },
+  {
+    "data": "2026-11-30",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "OK",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 11,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 14,
+      "rsi": 15,
+      "psu_pensoes": 14,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 10,
+      "calendario_pagamentos_seg_social": 11,
+      "habitacao_arrendamento": 13,
+      "salario_minimo": 14,
+      "csi_idosos": 15
+    },
+    "candidatos": [
+      {
+        "titulo": "Prestação social única: 13 apoios sociais mudam a 31 de dezembro - DECO PROteste",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-11-25",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-06-25"
+      },
+      {
+        "titulo": "Pensões e subsídios da Segurança Social: Veja as datas de pagamento em dezembro de 2026 - SAPO",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-11-23",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-08-28"
+      },
+      {
+        "titulo": "Pensões e subsídios da Segurança Social: Veja as datas de pagamento em dezembro de 2026 - ODigital.pt",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-11-23",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-08-28"
+      },
+      {
+        "titulo": "Pensões (incluindo bónus) e subsídios: Saiba quando recebe em dezembro - Notícias ao Minuto",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-11-27",
+        "score": 3,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-11-27"
+      },
+      {
+        "titulo": "Reformados recebem pensões e subsídios de Natal mais cedo em dezembro - SIC Notícias",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-11-23",
+        "score": 3,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-11-23"
+      },
+      {
+        "titulo": "Subsídio de desemprego máximo sobe para 1.388 euros no próximo ano - ECO",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2026-11-30",
+        "score": 2,
+        "decisao": "vencedor",
+        "motivo": "score=2, categoria=emprego"
+      },
+      {
+        "titulo": "Indexante dos Apoios Sociais sobe para 555,39 euros em 2027 - CNN Portugal",
+        "feed_nome": "ias_valor_referencia",
+        "data_iso": "2026-11-30",
+        "score": 2,
+        "decisao": "vencedor",
+        "motivo": "score=2, categoria=apoios"
+      },
+      {
+        "titulo": "IFRRU 2030 reforça apoio ao arrendamento - CASA SAPO",
+        "feed_nome": "habitacao_arrendamento",
+        "data_iso": "2026-11-27",
+        "score": 2,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-11-27"
+      },
+      {
+        "titulo": "Habitação em 2027: novidades do OE para senhorios e proprietários - Idealista",
+        "feed_nome": "habitacao_arrendamento",
+        "data_iso": "2026-11-26",
+        "score": 1,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-11-26"
+      },
+      {
+        "titulo": "“O salário mínimo nacional subiu, nestes dois anos, 150 euros”, como referiu Paulo Rangel? Falso - Público",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-11-25",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'emprego' já tem vencedor hoje"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Subsídio de desemprego máximo sobe para 1.388 euros no próximo ano - ECO",
+        "feed_nome": "subsidio_desemprego",
+        "score": 2
+      },
+      {
+        "titulo": "Indexante dos Apoios Sociais sobe para 555,39 euros em 2027 - CNN Portugal",
+        "feed_nome": "ias_valor_referencia",
+        "score": 2
       }
     ]
   }
