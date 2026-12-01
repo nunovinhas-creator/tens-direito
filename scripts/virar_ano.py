@@ -94,7 +94,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "amim-beneficios-fiscais.html": ("A", "deduções de IRS do OE 2027"),
     "imt-jovem.html": ("A", "limiares do IMT de 2027 (OE 2027)"),
     "simulador-imt-jovem.html": ("A", "limiares do IMT de 2027 (OE 2027)"),
-    "tarifa-social-energia.html": ("A", "desconto da luz de 2027 (ERSE)"),
+    "tarifa-social-energia.html": ("B", "desconto da luz de 2027 já publicado (Despacho n.º 12419/2026, 33,8%) — o corpo e o cartão de p/habitacao.html passam «em 2026» → «em 2027» à mão a 1/1"),
     "simulador-abono.html": ("A", "parâmetros do abono 2027"),
     "simulador-csi.html": ("A", "parâmetros do CSI 2027"),
     "simulador-subsidio-desemprego.html": ("A", "parâmetros IAS 2027"),
