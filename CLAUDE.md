@@ -827,6 +827,7 @@ tens-direito/
 │   ├── adicionar_og_image.py ← bootstrap: insere o bloco og:image em páginas novas (idempotente)
 │   ├── gerar_og_images.py    ← gera assets/img/og/<slug>.jpg por página (Chromium real, manifest, idempotente)
 │   ├── adicionar_article_jsonld.py ← insere JSON-LD Article (author/publisher/datas) nas páginas de conteúdo com FAQPage (idempotente)
+│   ├── virar_ano.py          ← viragem de ano dos metadados (relatório + troca por grupo, ver "CANÁRIO DE ANOS EM METADADOS")
 │   ├── verificar_datas.py    ← Camada 1: deteção de datas/valores expirados
 │   ├── classificar_datas.py  ← Camada 2: classifica cada correspondência (EstadoData)
 │   ├── decisao_datas.py      ← Camada 3: estado → acção (AUTO_UPDATE_HABILITADO=False)
@@ -1248,6 +1249,22 @@ braço "já resolvida" falhar; (b) um contexto adulterado faz o braço
 desactualizado_em_title_ou_description[abono-de-familia.html]` falha com
 mensagem clara (`assert [2025] == []`, ano sem excepção registada);
 revertido e confirmado a passar de novo.
+
+### Viragem de ano — `scripts/virar_ano.py` (2026-12-01)
+
+A 1 de janeiro este teste falha em todas as páginas com o ano anterior no
+title/description — e, como corre no Step 4c, **pára o pipeline diário**.
+`scripts/virar_ano.py --para <ano>` faz o relatório (só leitura) e classifica
+cada ocorrência (`solto`, `citacao`, `data`, `ano_letivo`); `--grupo A|B
+--write` troca só as `solto`, só em title/description/og/twitter/`headline`/H1,
+nunca no corpo. Cada página com o ano corrente no title/description tem de
+ter grupo decidido em `GRUPOS` (A: depende de diploma do ano novo — IAS,
+portarias, OE; B: só o ano corrente; C: excepção deliberada, acrescentada a
+1/1; M: revisão manual) — `tests/test_virar_ano.py` falha se faltar. Plano
+B aprovado pelo Nuno (2026-12-01): sem a Portaria do IAS a 1/1, as páginas
+do grupo A entram temporariamente em `EXCECOES_ANOS_HISTORICOS` («valores
+de <ano> em vigor até à Portaria do IAS»), nunca com valores do ano novo.
+Depois de `--write`: `gerar_og_images.py --write` e a suite.
 
 ### Execução diária — `pipeline-diario.yml`
 
