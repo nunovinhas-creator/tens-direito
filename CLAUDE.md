@@ -828,6 +828,7 @@ tens-direito/
 │   ├── gerar_og_images.py    ← gera assets/img/og/<slug>.jpg por página (Chromium real, manifest, idempotente)
 │   ├── adicionar_article_jsonld.py ← insere JSON-LD Article (author/publisher/datas) nas páginas de conteúdo com FAQPage (idempotente)
 │   ├── virar_ano.py          ← viragem de ano dos metadados (relatório + troca por grupo, ver "CANÁRIO DE ANOS EM METADADOS")
+│   ├── projetar_ias.py       ← lista os valores ligados ao IAS e projecta-os para o IAS novo (só leitura)
 │   ├── verificar_datas.py    ← Camada 1: deteção de datas/valores expirados
 │   ├── classificar_datas.py  ← Camada 2: classifica cada correspondência (EstadoData)
 │   ├── decisao_datas.py      ← Camada 3: estado → acção (AUTO_UPDATE_HABILITADO=False)
@@ -1265,6 +1266,17 @@ B aprovado pelo Nuno (2026-12-01): sem a Portaria do IAS a 1/1, as páginas
 do grupo A entram temporariamente em `EXCECOES_ANOS_HISTORICOS` («valores
 de <ano> em vigor até à Portaria do IAS»), nunca com valores do ano novo.
 Depois de `--write`: `gerar_og_images.py --write` e a suite.
+
+**Valores que dependem do IAS — `scripts/projetar_ias.py`** (2026-12-02): com
+a portaria do IAS publicada, `python scripts/projetar_ias.py --ias-novo <valor>`
+lista os valores em € das páginas e de `dados/parametros/*.yaml` que são
+`m × IAS` actual (multiplicadores redondos, mensais ou ×14) e o valor
+equivalente com o IAS novo, com as páginas onde aparecem. Só leitura, nunca
+escreve. É uma lista para conferir, não para aplicar às cegas: há valores
+ligados ao IAS de um ano concreto que não mudam (ex.: suplemento extraordinário
+das pensões de 2026 em `decimo-quarto-mes-pensoes.html`, cenários da Garantia
+para a Infância por ano de rendimentos). Antes de correr, actualizar
+`IAS_ACTUAL` para o IAS que as páginas ainda mostram.
 
 ### Execução diária — `pipeline-diario.yml`
 
