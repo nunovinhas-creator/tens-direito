@@ -197,6 +197,14 @@ _FONTE_CONFIGS: dict[str, FonteConfig] = {
         min_chars_uteis=1500,
         ancora_conteudo=('"indexante dos apoios sociais"',),
     ),
+    # dre_smn (2026-12-02): decreto-lei anual que actualiza a retribuição
+    # mínima mensal garantida (salário mínimo). Mesmo mecanismo e mesmo
+    # ponto de partida de min_chars_uteis do dre_ias.
+    "dre_smn": FonteConfig(
+        nome="DRE — Pesquisa Decreto-Lei do salário mínimo",
+        min_chars_uteis=1500,
+        ancora_conteudo=('"retribuição mínima mensal garantida"',),
+    ),
     # Sentinela irmão do dre_psu, criado a 2026-08-16 (Fase 2, Commit
     # 5/5 — fecho do sentinela dre_psu original): vigia as Portarias de
     # regulamentação do Decreto-Lei n.º 166/2026 (a PSU) que o próprio
@@ -322,6 +330,8 @@ _PERFIL_POR_SLUG: dict[str, PerfilBrowser] = {
     # real no backend da Segurança Social noutro domínio; nunca
     # acrescentar esse componente a uma fonte nova sem prova própria).
     "dre_ias": PerfilBrowser(stealth=False, headers_custom=False),
+    # dre_smn: mesmo site e mesmo mecanismo do dre_ias — herda o perfil.
+    "dre_smn": PerfilBrowser(stealth=False, headers_custom=False),
     # dre_psu_regulamentacao: mesmo site, mesma precaução — sem prova
     # própria de que extra_http_headers/stealth funcionam contra este
     # backend, herda a calibração já provada para dre_psu/dre_ias.
@@ -620,6 +630,34 @@ FONTES_PLAYWRIGHT = [
             # dias). Só conta como "nova" uma Portaria datada a partir da
             # activação desta watchlist.
             "desde": "2026-07-28",
+        },
+    },
+    {
+        "slug": "dre_smn",
+        # Sentinela de SINAL (2026-12-02) — vigiar o decreto-lei anual que
+        # actualiza a retribuição mínima mensal garantida (salário
+        # mínimo). Nunca extrai nem escreve nenhum valor: só avisa para
+        # revisão MANUAL de salario-minimo-2027.html e das constantes
+        # SMN_* de tests/test_valores_ancora.py.
+        "url": "https://diariodarepublica.pt/dr/home",
+        "nota": "DRE — vigiar novo Decreto-Lei do salário mínimo (revisão MANUAL)",
+        "pesquisa_interactiva": {
+            "campo": "input[type='search']",
+            "termo": '"retribuição mínima mensal garantida"',
+        },
+        "seletores": {
+            "titulo": "h1",
+            "paragrafos": "span[data-expression]",
+            "listas": "a[href*='/dr/detalhe/']",
+        },
+        "detectar_decreto_lei": {
+            "chave_aviso": "dre_smn_decreto_detectado",
+            "mensagem_log": "%s: Novo DECRETO-LEI do salário mínimo detectado em DRE — "
+                             "rever valores MANUALMENTE!\n%s",
+            # Corte de recência obrigatório: há um decreto-lei do salário
+            # mínimo todos os anos (o de 2026 é o DL 139/2025, de
+            # 2025-12-29). Só conta um datado a partir da activação.
+            "desde": "2026-12-02",
         },
     },
     {

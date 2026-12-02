@@ -3894,7 +3894,7 @@ um texto inventado pela automação, nunca publicado sozinho.
    alteração real** a um apoio coberto pelo site. "Dirigido" = reconhece
    um **acto legal concreto** (Decreto-Lei ou Portaria publicados em
    dre.pt, por pesquisa de frase exacta) — nunca uma mudança de hash
-   genérica. Os 6 sentinelas dirigidos hoje activos:
+   genérica. Os 7 sentinelas dirigidos hoje activos:
 
    | Sentinela | O que reconhece |
    |---|---|
@@ -3904,6 +3904,7 @@ um texto inventado pela automação, nunca publicado sozinho.
    | `dre_habitacao_garantia` | Decreto-Lei que cita o DL n.º 44/2024 (Garantia Pública) |
    | `dre_habitacao_garantia_portaria` | Portaria que altera o protocolo da Garantia Pública (DL n.º 44/2024) |
    | `dre_ias` | Portaria do IAS |
+   | `dre_smn` | Decreto-Lei do salário mínimo (retribuição mínima mensal garantida) |
 
    O disparo do sentinela **nunca chega sozinho** — é só o início da
    verificação humana já exigida pela Issue automática (ver "CLASSIFICADOR
@@ -4018,7 +4019,8 @@ Issue própria no Step 8 — `dre_psu_decreto_detectado`,
 `dre_psu_regulamentacao_portaria_detectada`,
 `dre_habitacao_paer_decreto_detectado`,
 `dre_habitacao_garantia_decreto_detectado`,
-`dre_habitacao_garantia_portaria_detectada`, `dre_ias_portaria_detectada`),
+`dre_habitacao_garantia_portaria_detectada`, `dre_ias_portaria_detectada`,
+`dre_smn_decreto_detectado`),
 `scripts/preparar_canal.py::obter_deteccao_sentinela()` prepara logo um
 rascunho — sem esperar que uma sessão editorial preencha 1a primeiro.
 Nunca confunde-se com 1a: nasce `confirmado: false`, com `sentinela`

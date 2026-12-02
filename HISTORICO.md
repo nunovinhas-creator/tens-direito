@@ -8176,6 +8176,9 @@ A corrida de `calendario-mensal.yml` de 25/11 (run 45652303029) ficou em `precis
 
 *Última revisão: 2026-12-02 — duas páginas novas para o pico de janeiro: `ias-2027.html` (IAS previsto 555,39 €, +3,4%, contas da Lusa com dados do INE de 30/11/2026) e `salario-minimo-2027.html` (970 € previstos no acordo de concertação social e no relatório do OE 2027; 920 € em 2026 pelo DL 139/2025). Valores de 2027 em GRAU 2, marcados «previsto» e com ESPERA-LEGAL até à portaria do IAS e ao decreto-lei do salário mínimo. Cluster Trabalho e Rendimento, cartões no pillar, sitemap, pesquisa, og images, cartão da Lei n.º 53-B/2006 em `fontes.html`, testes-âncora (`IAS_2027_PREVISTO`, `SMN_2027_PREVISTO` em `tests/test_valores_ancora.py`) e baselines de marcadores (só a data da citação da Portaria n.º 480-A/2025/1). No dia da portaria/decreto-lei: confirmar valores, retirar «previsto» e os marcadores ESPERA-LEGAL.*
 
+
+*Última revisão: 2026-12-02 — rotina de vigilância para a portaria do IAS e o decreto-lei do salário mínimo de 2027. Novo sentinela `dre_smn` (pesquisa de frase exacta «retribuição mínima mensal garantida» no DRE, só Decreto-Lei, corte de recência 2026-12-02 — o DL 139/2025 de 2026 nunca dispara), registado em `SLUGS_MONITORIZADOS`, `SENTINELAS_DIRIGIDOS` (7.º sentinela dirigido) e na lista de fontes do pipeline, com Issue própria atribuída ao Nuno e checklist (salario-minimo-2027.html, `SMN_2027_PREVISTO`, fontes.html, o-que-muda-em-2027.html, piso do subsídio de doença). A Issue do `dre_ias` passou a ser atribuída ao Nuno e a listar `ias-2027.html` e `projetar_ias.py`. Testes em `tests/test_dre_smn_watchlist.py`. Nunca calibrado contra o DRE real nesta sessão (rede bloqueada): a 1.ª corrida do pipeline confirma `min_chars_uteis` e a âncora.*
+
 ---
 
 *Última revisão automática: 2026-12-02*

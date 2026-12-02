@@ -160,6 +160,7 @@ SENTINELAS_DIRIGIDOS = {
     "dre_habitacao_garantia_portaria_detectada": (
         "Portaria que altera o protocolo da Garantia Pública no crédito habitação"
     ),
+    "dre_smn_decreto_detectado": "Decreto-Lei do salário mínimo",
 }
 
 

@@ -178,6 +178,7 @@ jobs:
               'dre_ias': 'https://diariodarepublica.pt/dr/home',
               'dre_psu_regulamentacao': 'https://diariodarepublica.pt/dr/home',
               'dre_habitacao_garantia_portaria': 'https://diariodarepublica.pt/dr/home',
+              'dre_smn': 'https://diariodarepublica.pt/dr/home',
             };
 
             const mudancas = [];
@@ -1608,6 +1609,7 @@ jobs:
                     owner: context.repo.owner,
                     repo: context.repo.repo,
                     title: `💶 Nova Portaria do IAS detectada em DRE`,
+                    assignees: ['nunovinhas-creator'],
                     body: [
                       `## 💶 Nova Portaria do IAS (Indexante dos Apoios Sociais) detectada automaticamente em dre.pt`,
                       ``,
@@ -1630,7 +1632,7 @@ jobs:
                       `5. Depois de editar os YAML: correr \`python scripts/gerar_parametros_json.py\` e \`python scripts/gerar_base_dados.py\``,
                       `6. \`simulador-ase.html\`/\`acao-social-escolar.html\` — escalões derivados do IAS (50%/100%), ainda não migrados para o padrão YAML (ver CLAUDE.md \"DADOS ABERTOS\", commit 3 bloqueado à espera do despacho anual da DGEstE)`,
                       `7. \`tests/test_valores_ancora.py\` — o novo valor do IAS tem de substituir a constante \`IAS_2026 = 537.13\` (e o nome da constante, se o ano mudar) — este canário cobre \"537,13€\" em vários \`<title>\`/meta description; falha sozinho enquanto não for actualizado`,
-                      `8. Actualizar a data de verificação em todas as páginas tocadas`,
+                      `8. Actualizar a data de verificação em todas as páginas tocadas — e \`ias-2027.html\`: confirmar o valor previsto (constante \`IAS_2027_PREVISTO\` em tests/test_valores_ancora.py), retirar «previsto» e o marcador ESPERA-LEGAL; \`python scripts/projetar_ias.py --ias-novo <valor>\` lista os outros valores ligados ao IAS`,
                       `9. Se confirmada uma alteração real a um apoio coberto pelo site: acrescenta uma entrada a \`data/canal_pendente.json\` no mesmo commit da correcção (título + resumo pronto a copiar + páginas tocadas) — o pipeline prepara sozinho o rascunho no dia seguinte (Issue \`canal-rascunho\`); a decisão de publicar continua sempre manual — ver CLAUDE.md → \"CANAL DE WHATSAPP — GATILHO EDITORIAL DE PUBLICAÇÃO\"`,
                       `10. Fechar esta issue após actualização completa`,
                       ``,
@@ -1641,6 +1643,59 @@ jobs:
                     labels: ['verificar', 'fonte-alterada'],
                   });
                   console.log('Issue Portaria do IAS criada.');
+                }
+              }
+
+              // Issue específica: novo Decreto-Lei do salário mínimo
+              // detectado em DRE (sentinela de SINAL dre_smn, 2026-12-02 —
+              // mesmo cuidado dos blocos acima, só linhas de hoje). Nunca
+              // altera nenhum valor — só avisa para revisão MANUAL.
+              const linha_smn = avisos_hoje.find(l => l.includes('dre_smn_decreto_detectado'));
+              if (linha_smn) {
+                const existing_smn = await github.rest.issues.listForRepo({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  state: 'open',
+                  labels: 'verificar',
+                });
+                const duplicate_smn = existing_smn.data.find(i => i.title.includes('salário mínimo') && i.title.includes('DRE'));
+                if (!duplicate_smn) {
+                  const match_smn = linha_smn.match(/dre_smn_decreto_detectado:(.*)$/);
+                  const excertos_smn = match_smn ? match_smn[1].trim() : '(ver data/scraped/dre_smn_latest.json)';
+                  await github.rest.issues.create({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    title: `💼 Novo Decreto-Lei do salário mínimo detectado em DRE`,
+                    assignees: ['nunovinhas-creator'],
+                    body: [
+                      `@nunovinhas-creator — saiu um decreto-lei que fala da retribuição mínima mensal garantida.`,
+                      ``,
+                      `## 💼 Novo Decreto-Lei do salário mínimo detectado automaticamente em dre.pt`,
+                      ``,
+                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Fonte monitorizada:** https://diariodarepublica.pt (pesquisa de frase exacta: \"retribuição mínima mensal garantida\")`,
+                      ``,
+                      `### Excertos detectados`,
+                      `\`\`\``,
+                      excertos_smn,
+                      `\`\`\``,
+                      ``,
+                      `### Este sinal NUNCA extrai nem altera nenhum valor — é só um aviso`,
+                      `Confirmar em https://dre.pt o número e a data do decreto-lei, o novo valor e a data de efeitos antes de tocar em qualquer ficheiro.`,
+                      ``,
+                      `### A rever MANUALMENTE (por ordem)`,
+                      `1. \`salario-minimo-2027.html\` — valor, líquido (−11%), valor anual (×14), retirar «previsto» e o marcador ESPERA-LEGAL, citar o decreto-lei pelo número`,
+                      `2. \`tests/test_valores_ancora.py\` — constante \`SMN_2027_PREVISTO\``,
+                      `3. \`fontes.html\` — cartão do novo decreto-lei`,
+                      `4. \`o-que-muda-em-2027.html\` — passar o salário mínimo para «Já decidido»`,
+                      `5. \`dados/parametros/subsidio-doenca.yaml\` — o piso diário está ligado ao salário mínimo (RMMG); confirmar se muda`,
+                      `6. Actualizar a data de verificação em todas as páginas tocadas e correr \`python scripts/sincronizar_sitemap_lastmod.py --write\``,
+                      `7. Se confirmada a alteração: entrada em \`data/canal_pendente.json\` no mesmo commit (ver CLAUDE.md → \"CANAL DE WHATSAPP\")`,
+                      `8. Fechar esta issue após actualização completa`,
+                    ].join('\n'),
+                    labels: ['verificar', 'fonte-alterada'],
+                  });
+                  console.log('Issue decreto-lei do salário mínimo criada.');
                 }
               }
 
