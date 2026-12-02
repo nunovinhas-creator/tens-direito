@@ -121,6 +121,8 @@ DATAS_PUBLICACAO = {
     "bonificacao-deficiencia-abono.html": "2026-11-14",
     "complemento-dependencia.html": "2026-11-14",
     "subsidio-natal.html": "2026-11-14",
+    "ias-2027.html": "2026-12-02",
+    "salario-minimo-2027.html": "2026-12-02",
     "decimo-quarto-mes-pensoes.html": "2026-11-14",
     "invalidez-relativa-ou-absoluta.html": "2026-09-05",
     "pensao-e-trabalho.html": "2026-09-05",

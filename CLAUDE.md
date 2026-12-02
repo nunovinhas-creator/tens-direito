@@ -679,6 +679,8 @@ para esses três casos.
 | `complemento-dependencia.html` | Complemento por dependência 2026: quem tem direito e quanto recebe | 22 nov. 2026 |
 | `subsidio-natal.html` | Subsídio de Natal 2026: quando é pago no privado e na função pública | 22 nov. 2026 |
 | `decimo-quarto-mes-pensoes.html` | 14.º mês das pensões 2026: quando é pago e diferença para o subsídio de Natal | 22 nov. 2026 |
+| `ias-2027.html` | IAS 2027: valor previsto de 555,39 € e o que sobe com ele | 2 dez. 2026 |
+| `salario-minimo-2027.html` | Salário mínimo 2027: 970 € brutos e quanto fica líquido | 2 dez. 2026 |
 | `noticias.html` | Notícias | jun. 2026 |
 | `sobre.html` | Sobre o Tens Direito | jun. 2026 |
 | `fontes.html` | Fontes Oficiais | jun. 2026 |

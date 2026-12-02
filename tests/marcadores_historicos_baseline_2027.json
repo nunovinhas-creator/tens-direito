@@ -2160,6 +2160,38 @@
     "ordinal": 1
   },
   {
+    "pagina": "ias-2027.html",
+    "marcador": "portaria",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2025",
+    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "ias-2027.html",
+    "marcador": "portaria",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2025",
+    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "ias-2027.html",
+    "marcador": "portaria",
+    "tipo": "prazo_outono",
+    "correspondencia": "30 de dezembro de 2025",
+    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "ias-2027.html",
+    "marcador": "portaria",
+    "tipo": "prazo_outono",
+    "correspondencia": "30 de dezembro de 2025",
+    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
+    "ordinal": 2
+  },
+  {
     "pagina": "imt-jovem.html",
     "marcador": "informa[çc][ãa]o\\s+vinculativa",
     "tipo": "data_mes_ano",

@@ -2154,3 +2154,57 @@ def test_irs_jovem_corpo_limite_e_exemplo_acima_do_limite():
     # Exemplo 2: 40.000 € no 1.º ano — isento o limite, tributado o resto.
     assert "40.000 €" in html
     assert _fmt_eur(round(40000 - limite, 2)) in html
+
+
+# ── IAS 2027 e salário mínimo 2027 (2026-12-02) ──
+# Valores PREVISTOS (contas da Lusa com dados do INE de 30/11/2026; acordo de
+# concertação social e relatório do OE 2027). No dia da portaria do IAS e do
+# decreto-lei do salário mínimo: confirmar estes valores, retirar «previsto» e
+# os avisos ESPERA-LEGAL das duas páginas.
+IAS_2027_PREVISTO = 555.39
+SMN_2026 = 920.0
+SMN_2027_PREVISTO = 970.0
+
+
+def test_ias_2027_title_e_description_batem_com_os_valores():
+    assert _valores_eur(_title("ias-2027.html")) == [IAS_2027_PREVISTO]
+    assert _valores_eur(_meta_description("ias-2027.html")) == [IAS_2026, IAS_2027_PREVISTO]
+    assert _percentagens(_meta_description("ias-2027.html")) == [3.4]
+    assert round((IAS_2027_PREVISTO / IAS_2026 - 1) * 100, 1) == 3.4
+    assert _meta_og("ias-2027.html", "og:title") == _title("ias-2027.html")
+    assert _meta_og("ias-2027.html", "og:description") == _meta_description("ias-2027.html")
+
+
+def test_ias_2027_tabela_de_multiplos_bate_com_o_ias():
+    html = _ler("ias-2027.html")
+    for mult in (2.5, 2, 60, 240):
+        for ias in (IAS_2026, IAS_2027_PREVISTO):
+            from decimal import ROUND_HALF_UP, Decimal
+            d = (Decimal(str(mult)) * Decimal(str(ias))).quantize(Decimal("0.01"), ROUND_HALF_UP)
+            valor = f"{d:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+            assert valor in html, f"{mult} × {ias} = {valor} em falta"
+
+
+def test_ias_2027_continua_marcado_como_previsto_ate_a_portaria():
+    html = _ler("ias-2027.html")
+    assert "555,39 €</strong> (previsto)" in html
+    assert "Portaria ainda por publicar" in html
+
+
+def _valores_eur_inteiros(texto: str) -> list:
+    return [
+        float(b.replace(".", "").replace(",", "."))
+        for b in re.findall(r"(\d{1,3}(?:\.\d{3})*(?:,\d{2})?)\s?€", texto)
+    ]
+
+
+def test_salario_minimo_2027_title_description_e_corpo():
+    assert _valores_eur_inteiros(_title("salario-minimo-2027.html")) == [SMN_2027_PREVISTO]
+    assert _valores_eur_inteiros(_meta_description("salario-minimo-2027.html")) == [SMN_2026, SMN_2027_PREVISTO]
+    assert _meta_og("salario-minimo-2027.html", "og:title") == _title("salario-minimo-2027.html")
+    assert _meta_og("salario-minimo-2027.html", "og:description") == _meta_description("salario-minimo-2027.html")
+    html = _ler("salario-minimo-2027.html")
+    liquido = f"{SMN_2027_PREVISTO * 0.89:.2f}".replace(".", ",")
+    assert liquido in html
+    assert f"{SMN_2027_PREVISTO * 14:,.0f}".replace(",", ".") + " €" in html
+    assert "970 €</strong> (previsto)" in html

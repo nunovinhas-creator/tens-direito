@@ -58,6 +58,8 @@ PAGINAS_ALVO = [
     "bonificacao-deficiencia-abono.html",
     "complemento-dependencia.html",
     "subsidio-natal.html",
+    "ias-2027.html",
+    "salario-minimo-2027.html",
     "decimo-quarto-mes-pensoes.html",
 ]
 
@@ -90,6 +92,8 @@ MARCADOR_FAQ_POR_PAGINA = {
     "bonificacao-deficiencia-abono.html": "Dúvidas frequentes",
     "complemento-dependencia.html": "Dúvidas frequentes",
     "subsidio-natal.html": "Dúvidas frequentes",
+    "ias-2027.html": "Dúvidas frequentes",
+    "salario-minimo-2027.html": "Dúvidas frequentes",
     "decimo-quarto-mes-pensoes.html": "Dúvidas frequentes",
 }
 

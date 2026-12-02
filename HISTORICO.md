@@ -8173,6 +8173,9 @@ metadados e espera legal. Testes novos: `tests/test_noticias_por_ano.py`.
 
 A corrida de `calendario-mensal.yml` de 25/11 (run 45652303029) ficou em `precisa_manual` e o push falhou com `commit_refs_rules`. Causa dos dados: em dezembro o 2.º pagamento e o cuidador informal são pagos a 21, fora do intervalo `(24, 31)` de `DIAS_PLAUSIVEIS`, e a validação recusou o mês. `DIAS_PLAUSIVEIS` passou a `(20, 31)` nessas duas prestações. Dezembro foi acrescentado a `data/calendario_pagamentos.json` com as datas lidas na página pública da Segurança Social (dias 3, 7, 16, 21 e 23); o método foi copiado do padrão dos outros meses (transferência bancária e vale de correio), porque a lista de datas recebida não o indicava. Página, barra da homepage, `data/calendario_barra.json` e `calendario/*.ics` regenerados por `atualizar_calendario.py`. Testes do calendário e da barra do topo a passar.
 
+
+*Última revisão: 2026-12-02 — duas páginas novas para o pico de janeiro: `ias-2027.html` (IAS previsto 555,39 €, +3,4%, contas da Lusa com dados do INE de 30/11/2026) e `salario-minimo-2027.html` (970 € previstos no acordo de concertação social e no relatório do OE 2027; 920 € em 2026 pelo DL 139/2025). Valores de 2027 em GRAU 2, marcados «previsto» e com ESPERA-LEGAL até à portaria do IAS e ao decreto-lei do salário mínimo. Cluster Trabalho e Rendimento, cartões no pillar, sitemap, pesquisa, og images, cartão da Lei n.º 53-B/2006 em `fontes.html`, testes-âncora (`IAS_2027_PREVISTO`, `SMN_2027_PREVISTO` em `tests/test_valores_ancora.py`) e baselines de marcadores (só a data da citação da Portaria n.º 480-A/2025/1). No dia da portaria/decreto-lei: confirmar valores, retirar «previsto» e os marcadores ESPERA-LEGAL.*
+
 ---
 
 *Última revisão automática: 2026-12-02*

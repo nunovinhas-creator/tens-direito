@@ -85,6 +85,8 @@
         {"slug": "baixa-medica-subsidio-doenca.html", "titulo": "Baixa médica e subsídio de doença", "tipo": "artigo", "destaque": false, "simulador": "simulador-subsidio-doenca.html"},
         {"slug": "irs-jovem.html", "titulo": "IRS Jovem", "tipo": "artigo", "destaque": false},
         {"slug": "subsidio-natal.html", "titulo": "Subsídio de Natal", "tipo": "artigo", "destaque": false},
+        {"slug": "salario-minimo-2027.html", "titulo": "Salário mínimo 2027", "tipo": "artigo", "destaque": false},
+        {"slug": "ias-2027.html", "titulo": "IAS 2027 — Indexante dos Apoios Sociais", "tipo": "artigo", "destaque": false},
         {"slug": "simulador-subsidio-doenca.html", "titulo": "Simulador de Subsídio de Doença", "tipo": "ferramenta", "destaque": false},
         {"slug": "simulador-rsi.html", "titulo": "Simulador do RSI", "tipo": "ferramenta", "destaque": false},
         {"slug": "simulador-subsidio-desemprego.html", "titulo": "Simulador do Subsídio de Desemprego", "tipo": "ferramenta", "destaque": false}

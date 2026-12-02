@@ -106,6 +106,8 @@ FORA_DO_SIMULADOR_UNIVERSAL: dict[str, tuple[str, str, str | None]] = {
     "abono-pre-natal.html": ("por_implementar", _POR_IMPLEMENTAR, None),
     "bonificacao-deficiencia-abono.html": ("por_implementar", _POR_IMPLEMENTAR, None),
     "complemento-dependencia.html": ("por_implementar", _POR_IMPLEMENTAR, None),
+    "ias-2027.html": ("processo", "valor de referência para calcular apoios, não é um apoio com pedido nem condições de acesso", None),
+    "salario-minimo-2027.html": ("processo", "direito laboral de remuneração, não é um apoio com pedido nem condições de acesso", None),
     "subsidio-natal.html": ("processo", "direito laboral de pagamento, não é um apoio com pedido nem condições de acesso", None),
     "decimo-quarto-mes-pensoes.html": ("processo", "calendário de pagamentos de pensões, não é um apoio com pedido", None),
     "garantia-publica-credito-habitacao.html": ("por_implementar", _POR_IMPLEMENTAR, None),
