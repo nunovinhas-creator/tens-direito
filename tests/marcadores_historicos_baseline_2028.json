@@ -2272,6 +2272,14 @@
     "ordinal": 1
   },
   {
+    "pagina": "o-que-muda-em-2027.html",
+    "marcador": "celebrados?\\s+at[ée]\\b",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Pela lei em vigor, a garantia do Estado só cobre contratos de crédito celebrados até 31 de dezembro de 2026.",
+    "ordinal": 1
+  },
+  {
     "pagina": "p/apoios-escolares.html",
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "ano_letivo",
