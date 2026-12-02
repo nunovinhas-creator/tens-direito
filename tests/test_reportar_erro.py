@@ -55,7 +55,7 @@ def test_sobre_sem_js_tem_frase_coerente():
     assert "a carregar contacto" not in html
     assert "<noscript>" not in html
     assert html.count(
-        '<span class="email-ofuscado" data-user="contacto" data-dominio="tensdireito.com">'
-        "contacto (arroba) tensdireito (ponto) com</span>"
+        '<span class="email-ofuscado" data-user="tensdireito" data-dominio="protonmail.com">'
+        "tensdireito (arroba) protonmail (ponto) com</span>"
     ) == 2
     assert 'id="contacto"' in html

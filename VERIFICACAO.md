@@ -28,5 +28,5 @@ Formato:
 
 ## Política pública de correcções
 Cada página tem no rodapé: "Encontraste um erro?
-Avisa-nos em contacto@tensdireito.com — corrigimos em 24h."
+Avisa-nos em tensdireito@protonmail.com — corrigimos em 24h."
 Esta política é o nosso maior activo de credibilidade.

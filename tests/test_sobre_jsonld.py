@@ -97,9 +97,10 @@ def test_sobre_tem_marcador_contacto_email_preenchido_e_activo():
     assert "<!-- CONTACTO-EMAIL:FIM -->" in html
     # o endereço nunca é literal — nem em texto, nem dentro do comentário
     assert "contacto@tensdireito.com" not in html
+    assert "tensdireito@protonmail.com" not in html
     # activo: montado por JS a partir de data-user/data-dominio, sem "@" no fonte
-    assert 'data-user="contacto"' in html
-    assert 'data-dominio="tensdireito.com"' in html
+    assert 'data-user="tensdireito"' in html
+    assert 'data-dominio="protonmail.com"' in html
     assert "mailto:" in html  # só dentro do <script>, concatenado em runtime
 
 
@@ -111,6 +112,7 @@ _IDS_PUBLICAS = [str(p.relative_to(RAIZ)) for p in PAGINAS_PUBLICAS]
 def test_nenhuma_pagina_publica_tem_email_literal_ou_menciona_github(caminho):
     html = caminho.read_text(encoding="utf-8")
     assert "contacto@tensdireito.com" not in html
+    assert "tensdireito@protonmail.com" not in html
     assert "github" not in html.lower()
 
 

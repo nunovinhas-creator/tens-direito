@@ -1039,7 +1039,7 @@ Se não houver URL confirmado: escrever "consulta nos serviços da escola/agrupa
 - Não apagar `CNAME` nem `.nojekyll`
 - Não publicar sem fonte datada
 - Não dar veredictos pessoais ("tu tens direito a X")
-- Contacto oficial = **contacto@tensdireito.com** (forwarding ImprovMX → caixa pessoal, activo desde 2026-07-03), sempre ofuscado via JavaScript (`.email-ofuscado`, `sobre.html`), nunca literal em HTML público
+- Contacto oficial = **tensdireito@protonmail.com** (desde 2026-12-02; substituiu contacto@tensdireito.com, reencaminhamento ImprovMX que deixou de funcionar), sempre ofuscado via JavaScript (`.email-ofuscado`, `sobre.html`), nunca literal em HTML público
 - Não usar subpaths de portais sem confirmar que devolvem 200
 - **Páginas públicas nunca mencionam GitHub, repositório, código aberto, IA/inteligência artificial ou automação de redação** (decisão do Nuno, 2026-07-03) — vocabulário público é "a redação", "monitorização diária", "verificação contra fontes oficiais"; menções a GitHub/infra continuam permitidas em `scripts/`, workflows, `CLAUDE.md` e docs internos
 - Texto público nunca fala do processo interno de verificação — sessão de trabalho («nesta sessão», «na sessão seguinte»), «triangulação», «acesso/pedidos automatizados», bloqueio de acesso a sites ou códigos HTTP («bloqueado nesta verificação», «devolve 403») — diz o grau de confirmação: «confirmado em várias fontes secundárias independentes, não no texto oficial do Diário da República» (ou «do Banco de Portugal»). «Iniciar sessão» e «bloqueado» fora de acesso a sites continuam permitidos. Guarda: `tests/test_texto_publico_sem_processo_interno.py` (corpo, atributos, meta, JSON-LD, comentários HTML e código dos `<script>` — tudo o que o servidor entrega; os comentários entraram com o #332)
@@ -1837,25 +1837,25 @@ JSON real, nunca uma cópia.
 
 ### Marcador `CONTACTO-EMAIL` — preenchido e activo
 
-O email oficial **contacto@tensdireito.com** (forwarding ImprovMX →
-caixa pessoal, testado e activo desde 2026-07-03) é o único canal de
+O email oficial **tensdireito@protonmail.com** (desde 2026-12-02; antes contacto@tensdireito.com, reencaminhamento
+ImprovMX que deixou de funcionar) é o único canal de
 contacto do site. Nunca aparece literal no HTML fonte de nenhuma
 página pública — `sobre.html` tem `<span class="email-ofuscado"
-data-user="contacto" data-dominio="tensdireito.com">`, preenchido em
+data-user="tensdireito" data-dominio="protonmail.com">`, preenchido em
 runtime por um `<script>` inline no fim do `<body>` (concatena
 `data-user + '@' + data-dominio`, monta o `mailto:` e o texto visível,
 substitui o `<span>` por um `<a>` real), com fallback `<noscript>`
-("contacto (arroba) tensdireito (ponto) com"). Sem dependências
+("tensdireito (arroba) protonmail (ponto) com"). Sem dependências
 externas. O marcador `<!-- CONTACTO-EMAIL:INICIO/FIM -->` mantém-se
 nos blocos "Correcções"/"Contacto" como âncora documental — nunca com
 o endereço literal dentro do comentário (um comentário HTML continua a
 ser texto simples no fonte, por isso quebraria a mesma regra).
-Sem JavaScript, o `<span>` mostra "contacto (arroba) tensdireito (ponto)
+Sem JavaScript, o `<span>` mostra "tensdireito (arroba) protonmail (ponto)
 com" dentro da própria frase (sem `<noscript>` à parte nem "a carregar…").
 Qualquer outra página que precise de referenciar contacto liga para
 `/sobre.html#contacto` — nunca duplica o email nem o script de
 desofuscação. `tests/test_sobre_jsonld.py` confirma: literal
-`contacto@tensdireito.com` ausente de todo o HTML público, `mailto:`
+`tensdireito@protonmail.com` (e o antigo `contacto@tensdireito.com`) ausente de todo o HTML público, `mailto:`
 presente só dentro do `<script>` de desofuscação, marcador presente.
 
 ### Footer — "An NV Labs project" passa a link
