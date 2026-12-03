@@ -1,6 +1,24 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-02",
+      "titulo": "Raimundo desafia defensores da pátria a aprovarem aumento do salário mínimo",
+      "fonte_nome": "SÁBADO",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSlJ4Ym9od2pxNXY3QTBfOFdvRzlBeTJDQ3hjRFFYSE56elk0bmhWZHpJa29pd01OTXNFSDJ1Ri1HcllCdjBxQjdISVZKYTFoWG9wbFRRLXdFemp1SElXTDJYeEtTVFNJWkdMZkc5NDZ4WUdyVDZCa2kxcDBYenNZQjNPb1JieFZEWDhNN2cyTGtrNUI3UUNUWUJyc2o1YzZsNjk1WENBWkp5YnJuTGJj0gGvAUFVX3lxTE1KUnhib2h3anE1djdBMF84V29HOUF5MkNDeGNEUVhITnp6WTRuaFZkeklrb2l3TU5Nc0VIMnVGLUdyWUJ2MHFCN0hJVkphMWhYb3BsVFEtd0V6anVISVdMMlh4S1NUU0laR0xmRzk0NnhZR3JUNkJraTFwMFh6c1lCM09vUmJ4VkRYOE03ZzJMa2s1QjdRQ1RZQnJzajVjNmw2OTVYQ0FaSnlicm5MYmM?oc=5",
+      "resumo": "Raimundo desafia defensores da pátria a aprovarem aumento do salário mínimo SÁBADO",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-12-02",
+      "titulo": "Datas de Pagamento das Prestações Sociais – 1ª Quinzena de Dezembro de 2026",
+      "fonte_nome": "Economia e Finanças",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVExGV3Qybzh0clhHeWxYMWpOckdVMDRsaHV2Q3QzT2UwOXNlMFNNdC1rRXdaOUtsZ3djcmlqV2VncWhDdXVyOWtDN0RCYXNpWDU2WE9CNFppTzBtWS1WLXR3Z1hFTmM2QVVPQXN6cGhPR0w0MWpCemc3WmFOWmlHdUlfX291cm9uWWM3X2FWdHczX25fRVE4VnYwTmpibk5vbEhSTTZNV3VXeHVI?oc=5",
+      "resumo": "Datas de Pagamento das Prestações Sociais – 1ª Quinzena de Dezembro de 2026 Economia e Finanças",
+      "categoria": "fiscal",
+      "cluster_id": null
+    },
+    {
       "data_iso": "2026-11-30",
       "titulo": "Subsídio de desemprego máximo sobe para 1.388 euros no próximo ano",
       "fonte_nome": "ECO",
@@ -17,6 +35,15 @@
       "resumo": "Indexante dos Apoios Sociais sobe para 555,39 euros em 2027 CNN Portugal",
       "categoria": "apoios",
       "cluster_id": null
+    },
+    {
+      "data_iso": "2026-11-30",
+      "titulo": "IAS sobe para 555,39 euros em 2027: o que muda no subsídio de desemprego, no abono e no IRS",
+      "fonte_nome": "Contas Poupança",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQekhIVFowRGZfTFlLV0s4QUlaOG9HRXp1bGlLMXNGUmxBR296N2EyRmhqeWx6OVJPUHdfeHBKNTFFLWJfVnJCVXRydVZMelZjUkl2NDJXbVd2c3A0eE5nVVM4RWlMcFAtclMwcEdTNmt2bnJvNnBqXy1SajJFLURSYXZia1phNTAzUEhRUG81bGFvb2lfTWVTQjlTMkNtYzAxZTUxcWNLSTIwRHBlX29HX0VJeXY2ZzV3dTVOLUplLTZGQlZEdFJuMEpLbnc1emwwNHZldjZHa0VvamY5ejNZSkU3NW1hdw?oc=5",
+      "resumo": "IAS sobe para 555,39 euros em 2027: o que muda no subsídio de desemprego, no abono e no IRS Contas Poupança",
+      "categoria": "apoios",
+      "cluster_id": "familia"
     },
     {
       "data_iso": "2026-11-30",

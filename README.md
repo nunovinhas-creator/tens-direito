@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **02 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **03 de dezembro de 2026**.
 
 ### Páginas publicadas
 
@@ -59,6 +59,7 @@ Actualizado automaticamente a partir do repositório em **02 de dezembro de 2026
 | [`fontes.html`](fontes.html) | Fontes Oficiais — Tens Direito |
 | [`garantia-para-a-infancia.html`](garantia-para-a-infancia.html) | Garantia para a Infância 2026: 127,33€/mês, sem pedido |
 | [`garantia-publica-credito-habitacao.html`](garantia-publica-credito-habitacao.html) | Garantia Pública 2026: crédito habitação jovem até 100% |
+| [`ias-2027.html`](ias-2027.html) | IAS 2027: valor previsto de 555,39 € e o que sobe com ele |
 | [`iban-seguranca-social.html`](iban-seguranca-social.html) | Como alterar o IBAN na Segurança Social |
 | [`idade-normal.html`](idade-normal.html) | Idade Normal de Reforma: porque sobe todos os anos |
 | [`idade-pessoal.html`](idade-pessoal.html) | Idade Pessoal de Reforma: carreira longa reduz a idade |
@@ -100,6 +101,7 @@ Actualizado automaticamente a partir do repositório em **02 de dezembro de 2026
 | [`registo-criminal-online.html`](registo-criminal-online.html) | Certificado do Registo Criminal Online 2026: preço, prazo e como pedir |
 | [`renovar-cartao-cidadao.html`](renovar-cartao-cidadao.html) | Renovar o Cartão de Cidadão 2026: desde 16,20 € e prazos |
 | [`rsi.html`](rsi.html) | RSI 2026: quem tem direito, valor e como pedir o Rendimento Social de Inserção |
+| [`salario-minimo-2027.html`](salario-minimo-2027.html) | Salário mínimo 2027: 970 € brutos e quanto fica líquido |
 | [`senha-seguranca-social-direta.html`](senha-seguranca-social-direta.html) | Como pedir (e recuperar) a senha da Segurança Social Direta |
 | [`simulador-abono.html`](simulador-abono.html) | Simulador de Abono de Família 2026 |
 | [`simulador-ase.html`](simulador-ase.html) | Simulador de Ação Social Escolar (ASE) 2026/2027 |
@@ -325,6 +327,7 @@ tens-direito/
 │   ├── orquestrador_datas.py
 │   ├── prazos.py
 │   ├── preparar_canal.py
+│   ├── projetar_ias.py
 │   ├── registar_observacao.py
 │   ├── run_shadow_daily.py
 │   ├── scraper_calendario.py
@@ -461,6 +464,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 02 de dezembro de 2026 às 01:25 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 03 de dezembro de 2026 às 06:35 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->
