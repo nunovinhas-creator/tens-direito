@@ -1,8 +1,8 @@
 {
   "fonte": "dre_psu_regulamentacao",
   "fonte_url": "https://diariodarepublica.pt/dr/pesquisa",
-  "data_extracao": "2026-11-19T15:26:22.055624+00:00",
-  "sha256_conteudo": "5d1a631eeb6fefc964ebcaf04c48e6395810cd95fcec51eb51c9f69e0b98bc72",
+  "data_extracao": "2026-12-04T14:43:26.984794+00:00",
+  "sha256_conteudo": "1c3698e43f2e4257f41bfcea964da1f5b9c94d11cda06408101a5e96a5d85c2e",
   "estado": "OK",
   "valores_extraidos": {
     "titulo": "Resultados de pesquisa: \"prestação social única\"",
@@ -19,8 +19,9 @@
       "Trabalho, Solidariedade e Segurança Social - Direção-Geral da Solidariedade e Segurança Social",
       "Despacho n.º 7619/2025 - Diário da República n.º 128/2025, Série II de 2025-07-07",
       "Trabalho, Solidariedade e Segurança Social - Gabinete da Ministra do Trabalho, Solidariedade e Segurança Social",
-      "Regulamento n.º 1499/2026 - Diário da República n.º 211/2026, Série II de 2026-10-30",
-      "Regulamento n.º 1301/2026 - Diário da República n.º 197/2026, Série II de 2026-10-12"
+      "Deliberação n.º 1377/2026 - Diário da República n.º 234/2026, Série II de 2026-12-03",
+      "Trabalho, Solidariedade e Segurança Social - Instituto da Segurança Social, IP",
+      "Regulamento n.º 1499/2026 - Diário da República n.º 211/2026, Série II de 2026-10-30"
     ],
     "itens_lista": [
       "Lei n.º 36/2026 - Diário da República n.º 143/2026, Série I de 2026-07-27",
@@ -31,6 +32,7 @@
       "Despacho n.º 9782/2026 - Diário da República n.º 149/2026, Série II de 2026-08-04",
       "Despacho n.º 9777/2026 - Diário da República n.º 149/2026, Série II de 2026-08-04",
       "Despacho n.º 7619/2025 - Diário da República n.º 128/2025, Série II de 2025-07-07",
+      "Deliberação n.º 1377/2026 - Diário da República n.º 234/2026, Série II de 2026-12-03",
       "Regulamento n.º 1499/2026 - Diário da República n.º 211/2026, Série II de 2026-10-30",
       "Regulamento n.º 1301/2026 - Diário da República n.º 197/2026, Série II de 2026-10-12"
     ]
