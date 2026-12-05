@@ -8183,4 +8183,4 @@ A corrida de `calendario-mensal.yml` de 25/11 (run 45652303029) ficou em `precis
 
 ---
 
-*Última revisão automática: 2026-12-04*
+*Última revisão automática: 2026-12-05*
