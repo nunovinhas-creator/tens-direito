@@ -42,7 +42,9 @@ from sincronizar_clusters import CLUSTERS_JSON, carregar_clusters, encontrar_pag
 from sincronizar_nav import (  # noqa: E402
     URL_DADOS_BARRA,
     barra_estatica,
+    GRUPO_SEM_CLUSTER,
     bootstrap_barra,
+    grupo_conteudo,
     render_barra_topo,
     sincronizar_conteudo,
 )
@@ -77,7 +79,9 @@ def test_exactamente_um_bloco_igual_ao_gerado(caminho):
     html = caminho.read_text(encoding="utf-8")
     assert html.count("<!-- BARRA-TOPO:INICIO -->") == 1
     assert html.count("<!-- BARRA-TOPO:FIM -->") == 1
-    assert _bloco(html) == "  " + render_barra_topo(barra_estatica(_rel(caminho))), (
+    clusters = carregar_clusters(CLUSTERS_JSON)
+    esperado = render_barra_topo(barra_estatica(_rel(caminho)), grupo_conteudo(_rel(caminho), clusters))
+    assert _bloco(html) == "  " + esperado, (
         f"{_rel(caminho)}: barra diferente da gerada — correr python scripts/sincronizar_nav.py"
     )
 
@@ -549,3 +553,23 @@ def test_gerador_de_documentos_sem_fetch_nem_evento(browser, servidor):
     assert not any(URL_DADOS_BARRA in u or "hoje-lisboa" in u for u in pedidos), pedidos
     assert _eventos_barra(page) == []
     page.context.close()
+
+
+# ── Grupo de conteúdo do GA4 (cluster da página) ──────────────────────────
+
+
+def test_grupo_conteudo_membro_pillar_e_sem_cluster():
+    clusters = carregar_clusters(CLUSTERS_JSON)
+    for c in clusters:
+        for pag in c.paginas:
+            assert grupo_conteudo(pag.slug, clusters) == c.id
+        if c.pillar:
+            assert grupo_conteudo(c.pillar.lstrip("/"), clusters) == c.id
+    assert grupo_conteudo("sobre.html", clusters) == GRUPO_SEM_CLUSTER
+    assert grupo_conteudo("documentos/reclamacao-decisao-seguranca-social.html", clusters) == GRUPO_SEM_CLUSTER
+
+
+def test_consentimento_envia_grupo_de_conteudo_no_config():
+    js = (RAIZ / "assets" / "js" / "consentimento.js").read_text(encoding="utf-8")
+    assert "data-grupo-conteudo" in js
+    assert "content_group: grupo" in js

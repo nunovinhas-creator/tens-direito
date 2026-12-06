@@ -185,7 +185,21 @@ def render_nav(clusters: List[Cluster]) -> str:
   </div>"""
 
 
-def render_barra_topo(estatica: bool = False) -> str:
+GRUPO_SEM_CLUSTER = "sem-cluster"
+
+
+def grupo_conteudo(caminho_relativo: str, clusters: List[Cluster]) -> str:
+    """Grupo de conteúdo do GA4 (content_group) de uma página: o id do
+    cluster de data/clusters.json a que pertence (como página ou pillar),
+    ou GRUPO_SEM_CLUSTER. Vai na barra do topo, onde o consentimento.js o
+    lê para o `config` do GA4 — nunca leva dados da pessoa."""
+    for c in clusters:
+        if c.pillar == "/" + caminho_relativo or any(p.slug == caminho_relativo for p in c.paginas):
+            return c.id
+    return GRUPO_SEM_CLUSTER
+
+
+def render_barra_topo(estatica: bool = False, grupo: str = GRUPO_SEM_CLUSTER) -> str:
     """Barra do topo. Sem JS (e no modo estático) só se vê a mensagem do
     WhatsApp; a do calendário e o botão de pausa nascem `hidden` e só o
     nav.js os mostra, quando há um pagamento a partir de hoje (Lisboa) no
@@ -198,14 +212,14 @@ def render_barra_topo(estatica: bool = False) -> str:
     )
     if estatica:
         return (
-            '<div class="barra-topo-regiao" role="region" aria-label="Avisos de pagamento" data-barra-modo="estatico">\n'
+            f'<div class="barra-topo-regiao" role="region" aria-label="Avisos de pagamento" data-grupo-conteudo="{grupo}" data-barra-modo="estatico">\n'
             '    <div class="barra-topo-mensagens">\n'
             f'{whatsapp}\n'
             '    </div>\n'
             '  </div>'
         )
     return (
-        f'<div class="barra-topo-regiao" role="region" aria-label="Avisos de pagamento" data-barra-dados="{URL_DADOS_BARRA}">\n'
+        f'<div class="barra-topo-regiao" role="region" aria-label="Avisos de pagamento" data-grupo-conteudo="{grupo}" data-barra-dados="{URL_DADOS_BARRA}">\n'
         '    <div class="barra-topo-mensagens" aria-live="off">\n'
         f'      <a class="barra-topo-msg" data-destino="calendario" href="{URL_CALENDARIO}" hidden>\n'
         '        <span class="barra-topo-texto"><span class="barra-topo-longo">📅 Calendário de pagamentos da Segurança Social</span>'
@@ -305,7 +319,7 @@ def sincronizar_conteudo(conteudo_original: str, nome: str, clusters: List[Clust
     if conteudo is None:
         return None, motivo_barra
     estatica = barra_estatica(nome)
-    novo = _substituir_bloco(conteudo, MARCADOR_BARRA, "  " + render_barra_topo(estatica))
+    novo = _substituir_bloco(conteudo, MARCADOR_BARRA, "  " + render_barra_topo(estatica, grupo_conteudo(nome, clusters)))
     if novo is None:
         return None, "marcador BARRA-TOPO em falta após bootstrap — não deveria acontecer"
     return _garantir_referencias_head(novo, hoje_lisboa=not estatica), motivo_bootstrap

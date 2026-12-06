@@ -61,7 +61,15 @@
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
     document.head.appendChild(s);
     window.gtag('js', new Date());
-    window.gtag('config', GA4_ID);
+    // Grupo de conteúdo = cluster da página (data/clusters.json), posto na
+    // barra do topo por scripts/sincronizar_nav.py. Nunca dados da pessoa.
+    var regiao = document.querySelector('[data-grupo-conteudo]');
+    var grupo = regiao && regiao.getAttribute('data-grupo-conteudo');
+    if (grupo) {
+      window.gtag('config', GA4_ID, { content_group: grupo });
+    } else {
+      window.gtag('config', GA4_ID);
+    }
   }
 
   function concederConsentimento() {

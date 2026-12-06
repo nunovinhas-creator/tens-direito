@@ -8186,3 +8186,15 @@ A corrida de `calendario-mensal.yml` de 25/11 (run 45652303029) ficou em `precis
 ---
 
 *Última revisão automática: 2026-12-05*
+
+
+---
+
+Última revisão: 2026-12-06 — plano de conteúdos, pontos imediatos:
+calendário de pagamentos passa a ligar ao subsídio de Natal e ao 14.º mês
+(texto estático fora das zonas CAL:*); 5 páginas (pensão de sobrevivência,
+bonificação por deficiência, abono pré-natal, Garantia para a Infância,
+complemento por dependência) ganham ligação ao calendário no corpo; GA4
+passa a receber `content_group` = cluster da página (barra do topo +
+consentimento.js). Subsídio por morte fica sem ligação (pagamento único) e
+creche gratuita também (não é paga pela Segurança Social).

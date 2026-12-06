@@ -2621,6 +2621,16 @@ simulador, nunca um valor introduzido).
 | `calendario_subscrito` | `calendario-pagamentos-seguranca-social.html` (zona `CAL:SUBSCREVER`, gerada), clique no 📅 de uma linha da lista «Quando recebo?» | `destino` (`apple`/`google`, conforme o aparelho) | Nunca a prestação escolhida — diria que apoio a pessoa recebe. |
 | `barra_topo_clique` | `assets/js/nav.js`, clique numa das duas mensagens da barra do topo (todas as páginas menos o gerador de documentos) | `destino` (`calendario`/`whatsapp`, do `data-destino` do próprio link) | Substituiu o `cal_home_clique` da barra antiga da homepage (2026-11-13) — a série desse evento acaba aí. GA4 usa `sendBeacon` por omissão, por isso o evento sobrevive à navegação. Nunca no gerador de documentos (barra estática). |
 
+**Grupo de conteúdo por cluster** (2026-12-06): o `config` do GA4 leva
+`content_group` = id do cluster da página em `data/clusters.json` (página ou
+pillar), ou `sem-cluster`. `scripts/sincronizar_nav.py` (`grupo_conteudo()`)
+escreve-o na barra do topo (`data-grupo-conteudo`) e o `consentimento.js`
+lê-o daí — nunca dados da pessoa, nenhum pedido de rede a mais (vale também
+no gerador de documentos). Página que muda de cluster: correr
+`sincronizar_nav.py`; `tests/test_barra_topo.py` falha se a barra divergir.
+No GA4: Relatórios → Envolvimento → Páginas e ecrãs, dimensão «Grupo de
+conteúdo».
+
 **`documento_gerado` — deliberadamente NÃO implementado**: o gerador de
 documentos tem a invariante dura, documentada e testada, de **zero pedidos
 de rede depois do load**
