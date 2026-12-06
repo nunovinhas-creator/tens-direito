@@ -128,6 +128,7 @@ DATAS_PUBLICACAO = {
     "ias-2027.html": "2026-12-02",
     "salario-minimo-2027.html": "2026-12-02",
     "decimo-quarto-mes-pensoes.html": "2026-11-14",
+    "aumento-pensoes-2027.html": "2026-12-06",
     "invalidez-relativa-ou-absoluta.html": "2026-09-05",
     "pensao-e-trabalho.html": "2026-09-05",
     "quando-a-invalidez-vira-velhice.html": "2026-09-05",

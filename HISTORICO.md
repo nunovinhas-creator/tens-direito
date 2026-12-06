@@ -8228,6 +8228,14 @@ Ligada a partir da bolsa de estudo e do pillar Apoios Escolares.
 cujos valores dependem do IAS, a ligar a `ias-2027.html` (antes só 3
 páginas lhe ligavam). Sem factos novos.
 
+Última revisão: 2026-12-06 — nova página `aumento-pensoes-2027.html`
+(cluster reformas). Percentagens previstas (3,4% / 2,89% / 2,64%) de
+cálculos da Lusa com dados do INE de 30/11/2026, confirmadas em várias
+fontes secundárias (GRAU 2); suplemento extraordinário de 2027 pelas
+votações do OE 2027 na especialidade. Rever a 14/12 (inflação definitiva)
+e com a portaria das pensões (fim de dezembro). Ligada a partir do pillar
+Reformas, de `o-que-muda-em-2027.html` e de `ias-2027.html`.
+
 ---
 
 *Última revisão automática: 2026-12-06*
