@@ -8210,6 +8210,10 @@ Social Direta do guia não usado (não conferido no portal, ver
 `tests/test_caminhos_ssd.py`). Ligada a partir do calendário de pagamentos
 (FAQ) e do pillar Como Pedir.
 
+Última revisão: 2026-12-06 — `o-que-muda-em-2027.html` passa a ligar a
+`ias-2027.html` e `salario-minimo-2027.html` (só havia ligação no sentido
+inverso). Sem factos novos.
+
 ---
 
 *Última revisão automática: 2026-12-06*
