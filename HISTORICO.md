@@ -8198,3 +8198,7 @@ complemento por dependência) ganham ligação ao calendário no corpo; GA4
 passa a receber `content_group` = cluster da página (barra do topo +
 consentimento.js). Subsídio por morte fica sem ligação (pagamento único) e
 creche gratuita também (não é paga pela Segurança Social).
+
+---
+
+*Última revisão automática: 2026-12-06*

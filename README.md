@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **05 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **06 de dezembro de 2026**.
 
 ### Páginas publicadas
 
@@ -31,7 +31,9 @@ Actualizado automaticamente a partir do repositório em **05 de dezembro de 2026
 | [`assistencia-familia-filhos.html`](assistencia-familia-filhos.html) | Faltas para Assistência a Filhos e Família 2026: Dias, Subsídio e Como Pedir |
 | [`baixa-medica-subsidio-doenca.html`](baixa-medica-subsidio-doenca.html) | Baixa médica 2026: percentagens, prazos e autodeclaração |
 | [`bolsa-de-estudo-ensino-superior.html`](bolsa-de-estudo-ensino-superior.html) | Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito e como candidatar |
+| [`bolsa-de-merito-ensino-superior.html`](bolsa-de-merito-ensino-superior.html) | Bolsa de mérito no ensino superior 2026: o que mudou e quem a atribui |
 | [`bolsa-de-merito.html`](bolsa-de-merito.html) | Bolsa de mérito 2026/2027: 1.342,83 €, requisitos e prazo |
+| [`bolsas-secundario-ao-superior.html`](bolsas-secundario-ao-superior.html) | Do secundário ao superior 2026/2027: bolsa de mérito, de estudo e de incentivo |
 | [`bonificacao-deficiencia-abono.html`](bonificacao-deficiencia-abono.html) | Bonificação por deficiência do abono de família 2026: valores e como pedir |
 | [`caixa-geral-aposentacoes.html`](caixa-geral-aposentacoes.html) | Caixa Geral de Aposentações: quem está abrangido e como funciona |
 | [`calendario-escolar-apoios.html`](calendario-escolar-apoios.html) | Calendário de Apoios Escolares 2026/2027: todos os prazos |
@@ -464,6 +466,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 05 de dezembro de 2026 às 15:33 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 06 de dezembro de 2026 às 15:23 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->

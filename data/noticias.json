@@ -37,6 +37,24 @@
       "cluster_id": null
     },
     {
+      "data_iso": "2026-12-01",
+      "titulo": "Recebe subsídios ou pensões? Confira as datas de pagamento de dezembro",
+      "fonte_nome": "Notícias ao Minuto",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPNExCbXg1TXF0NHRPa0hwRFY1VGR5bl9BSDRicFExLTBOa3A4Z2s3R0JaT21ic0x0NnFyNUk4OTNNS0dKRFJBY0hvYmV3SEhWLVdYWjBSc3BhdWtOcURUS3czcW9qS1pqOUlyRnUxMjhWbzVfcUpxeWp4a0ptT3E1RDRQSFJ0U2ZDd3l4MEY3b0VLeE5KazNxMkJMMUlDYUo2cFh5UDhrRDBEV1pxZy1lYUZxbkVLT3hOM1Nj?oc=5",
+      "resumo": "Recebe subsídios ou pensões? Confira as datas de pagamento de dezembro Notícias ao Minuto",
+      "categoria": "apoios",
+      "cluster_id": null
+    },
+    {
+      "data_iso": "2026-11-30",
+      "titulo": "Subsídio de desemprego. Valor máximo nos 1.388 euros em 2027",
+      "fonte_nome": "Observador",
+      "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPLVBYR0dMR3NsRG9MTklfOWRJSThMdVNCdUp5d1NwdVpkcGR3c0ZjbmU2aGpIZy1jb29NLWRyNU9WanIwVDFBSzdZaVRyZWpYWlpUNE4tS2RvaHNzc29MeGtNRXY3VHhJUGdScS1jdGx0RDYyU0JELUtsTnNWcVNuZXhVcURqdVJ3WjZJdnd3N1BleXBDUnBhS19sQXFGSU40WlJTSzJtSmducWxKNUJXMWREMWFrQks1TnlESGNNckZELXA0aGVPWmhxYmkyaVVqWVM4cEVKcUc4ZzRKT0lHcTNnVFFQUzRNOGw1ZnJpMW4?oc=5",
+      "resumo": "Subsídio de desemprego. Valor máximo nos 1.388 euros em 2027 Observador",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
       "data_iso": "2026-11-30",
       "titulo": "Subsídio de desemprego máximo sobe para 1.388 euros no próximo ano",
       "fonte_nome": "ECO",
