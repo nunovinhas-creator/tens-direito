@@ -8223,6 +8223,11 @@ Despacho n.º 7253/2024 (art. 20.º-D, não bolseiros), Despacho n.º
 deslocação de 40 €/mês, art. 20.º-C — cartão novo em `fontes.html`).
 Ligada a partir da bolsa de estudo e do pillar Apoios Escolares.
 
+Última revisão: 2026-12-06 — caixa «IAS de 2027» (bloco
+`<!-- IAS-2027:INICIO/FIM -->`, estilo `.ver-2027`) no topo de 8 guias
+cujos valores dependem do IAS, a ligar a `ias-2027.html` (antes só 3
+páginas lhe ligavam). Sem factos novos.
+
 ---
 
 *Última revisão automática: 2026-12-06*
