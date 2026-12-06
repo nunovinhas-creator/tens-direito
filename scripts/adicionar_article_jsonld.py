@@ -121,6 +121,8 @@ DATAS_PUBLICACAO = {
     "bonificacao-deficiencia-abono.html": "2026-11-14",
     "complemento-dependencia.html": "2026-11-14",
     "subsidio-natal.html": "2026-11-14",
+    "bolsa-de-merito-ensino-superior.html": "2026-12-06",
+    "bolsas-secundario-ao-superior.html": "2026-12-06",
     "ias-2027.html": "2026-12-02",
     "salario-minimo-2027.html": "2026-12-02",
     "decimo-quarto-mes-pensoes.html": "2026-11-14",

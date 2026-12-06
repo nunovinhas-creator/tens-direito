@@ -70,6 +70,9 @@ FORA_DO_SIMULADOR_UNIVERSAL: dict[str, tuple[str, str, str | None]] = {
     "marcar-atendimento-seguranca-social.html": ("processo", _COMO_PEDIR, None),
     "prova-escolar.html": ("processo", "prova anual para manter o abono, não é um apoio", None),
     "calendario-escolar-apoios.html": ("processo", "calendário de prazos de vários apoios", None),
+    "bolsa-de-merito-ensino-superior.html": (
+        "processo", "sem condições nacionais desde 2026 — cada instituição tem regulamento próprio", None),
+    "bolsas-secundario-ao-superior.html": ("processo", "comparação entre bolsas de várias fases, não é um apoio", None),
     "amim.html": ("processo", "atestado que prova a incapacidade, não é um apoio", None),
     # ── reforma ──
     "idade-normal.html": ("reforma", _REFORMA, None),
