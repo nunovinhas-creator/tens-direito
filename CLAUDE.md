@@ -625,6 +625,7 @@ para esses três casos.
 | `p/como-pedir.html` | Como Pedir — Documentos, Senhas e Certidões (pillar) | 17 jul. 2026 |
 | `senha-seguranca-social-direta.html` | Como pedir (e recuperar) a senha da Segurança Social Direta | 17 jul. 2026 |
 | `iban-seguranca-social.html` | Como alterar o IBAN na Segurança Social | 17 jul. 2026 |
+| `pagamento-nao-recebido.html` | Pagamento da Segurança Social não chegou: o que fazer | 6 dez. 2026 |
 | `chave-movel-digital.html` | Como ativar a Chave Móvel Digital | 17 jul. 2026 |
 | `alterar-morada.html` | Como alterar a morada no Cartão de Cidadão | 18 jul. 2026 |
 | `renovar-cartao-cidadao.html` | Renovar o Cartão de Cidadão 2026: desde 16,20 € e prazos | 18 jul. 2026 |

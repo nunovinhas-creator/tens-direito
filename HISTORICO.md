@@ -8199,6 +8199,17 @@ passa a receber `content_group` = cluster da página (barra do topo +
 consentimento.js). Subsídio por morte fica sem ligação (pagamento único) e
 creche gratuita também (não é paga pela Segurança Social).
 
+Última revisão: 2026-12-06 — nova página `pagamento-nao-recebido.html`
+(«Pagamento da Segurança Social não chegou: o que fazer», cluster
+como-pedir). Factos do Guia Prático «Pagamentos não Recebidos» do ISS (P02,
+v1.06, 29/11/2024), lido por inteiro: prazo de 5 anos a contar do mês da
+ordem de pagamento, Mod. MG-2/MG-14/PA-25, situações (vale postal, IBAN,
+conta inativa, dívidas), documentos e dados da reclamação; morada de quem
+tem Cartão de Cidadão só muda pelo cartão. Caminho de menu da Segurança
+Social Direta do guia não usado (não conferido no portal, ver
+`tests/test_caminhos_ssd.py`). Ligada a partir do calendário de pagamentos
+(FAQ) e do pillar Como Pedir.
+
 ---
 
 *Última revisão automática: 2026-12-06*

@@ -5,6 +5,10 @@
   "iban-seguranca-social.html": [
     {"url": "https://www.seg-social.pt", "descricao": "Segurança Social Direta — registo e alteração de IBAN"}
   ],
+  "pagamento-nao-recebido.html": [
+    {"url": "https://www.seg-social.pt", "descricao": "Segurança Social — Guia Prático «Pagamentos não Recebidos» e Linha Segurança Social"},
+    {"url": "https://www.gov.pt", "descricao": "gov.pt — atendimento nos serviços da Segurança Social"}
+  ],
   "chave-movel-digital.html": [
     {"url": "https://www.autenticacao.gov.pt", "descricao": "Autenticação Gov — Chave Móvel Digital"},
     {"url": "https://www.gov.pt", "descricao": "gov.pt — serviço \"Ativar a Chave Móvel Digital\""}

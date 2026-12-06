@@ -389,6 +389,11 @@
     "pagina": "pagamento-apos-deferimento.html",
     "titulo": "Pedido deferido: quando cai o primeiro pagamento da Segurança Social"
   },
+  "pagamento-nao-recebido": {
+    "chip": "Como Pedir",
+    "pagina": "pagamento-nao-recebido.html",
+    "titulo": "Pagamento da Segurança Social não chegou: o que fazer"
+  },
   "passe-sub23": {
     "chip": "Apoios Escolares",
     "pagina": "passe-sub23.html",

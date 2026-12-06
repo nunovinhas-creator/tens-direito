@@ -98,6 +98,7 @@ DATAS_PUBLICACAO = {
     "declaracao-situacao-contributiva.html": "2026-07-14",
     "senha-seguranca-social-direta.html": "2026-07-17",
     "iban-seguranca-social.html": "2026-07-17",
+    "pagamento-nao-recebido.html": "2026-12-06",
     "chave-movel-digital.html": "2026-07-17",
     "alterar-morada.html": "2026-07-18",
     "renovar-cartao-cidadao.html": "2026-07-18",

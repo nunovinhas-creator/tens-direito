@@ -59,6 +59,7 @@ FORA_DO_SIMULADOR_UNIVERSAL: dict[str, tuple[str, str, str | None]] = {
     # ── processo ──
     "senha-seguranca-social-direta.html": ("processo", _COMO_PEDIR, None),
     "iban-seguranca-social.html": ("processo", _COMO_PEDIR, None),
+    "pagamento-nao-recebido.html": ("processo", _COMO_PEDIR, None),
     "chave-movel-digital.html": ("processo", _COMO_PEDIR, None),
     "como-pedir-niss.html": ("processo", _COMO_PEDIR, None),
     "declaracao-situacao-contributiva.html": ("processo", _COMO_PEDIR, None),
