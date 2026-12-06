@@ -98,6 +98,8 @@ FORA_DO_SIMULADOR_UNIVERSAL: dict[str, tuple[str, str, str | None]] = {
     "manuais-escolares-mega.html": ("por_implementar", _POR_IMPLEMENTAR, None),
     "passe-sub23.html": ("por_implementar", _POR_IMPLEMENTAR, None),
     "bolsa-de-estudo-ensino-superior.html": ("por_implementar", _POR_IMPLEMENTAR, None),
+    "complemento-alojamento-estudantes-deslocados.html": (
+        "complementar", "complemento da bolsa de estudo", "bolsa-de-estudo-ensino-superior.html"),
     "garantia-para-a-infancia.html": ("por_implementar", _POR_IMPLEMENTAR, None),
     "subsidio-parental.html": ("por_implementar", _POR_IMPLEMENTAR, None),
     "assistencia-familia-filhos.html": ("por_implementar", _POR_IMPLEMENTAR, None),

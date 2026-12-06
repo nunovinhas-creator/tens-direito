@@ -126,6 +126,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "noticias-2026.html": ("C", "arquivo das notícias de 2026 — o ano é o assunto da página"),
     "acao-social-escolar.html": ("C", "ano lectivo 2026/2027 em curso até ao verão"),
     "bolsa-de-estudo-ensino-superior.html": ("C", "ano lectivo 2026/2027 em curso"),
+    "complemento-alojamento-estudantes-deslocados.html": ("C", "ano lectivo 2026/2027 em curso"),
     "bolsa-de-merito.html": ("C", "ano lectivo 2026/2027 em curso (title com € — IAS)"),
     "bolsa-de-merito-ensino-superior.html": ("C", "o ano da mudança (2026) é o assunto da página"),
     "bolsas-secundario-ao-superior.html": ("C", "ano lectivo 2026/2027 em curso"),

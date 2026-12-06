@@ -8214,6 +8214,15 @@ Social Direta do guia não usado (não conferido no portal, ver
 `ias-2027.html` e `salario-minimo-2027.html` (só havia ligação no sentido
 inverso). Sem factos novos.
 
+Última revisão: 2026-12-06 — nova página
+`complemento-alojamento-estudantes-deslocados.html` (cluster
+apoios-escolares). Factos lidos por inteiro: Portaria n.º 331-B/2026/1
+(art. 2.º; regulamento anexo, arts. 2.º, 11.º, 14.º e anexo II),
+Despacho n.º 7253/2024 (art. 20.º-D, não bolseiros), Despacho n.º
+7994/2026 (só muda o art. 28.º) e Despacho n.º 9425/2024 (apoio à
+deslocação de 40 €/mês, art. 20.º-C — cartão novo em `fontes.html`).
+Ligada a partir da bolsa de estudo e do pillar Apoios Escolares.
+
 ---
 
 *Última revisão automática: 2026-12-06*

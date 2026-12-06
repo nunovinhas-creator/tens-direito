@@ -683,6 +683,7 @@ para esses três casos.
 | `ias-2027.html` | IAS 2027: valor previsto de 555,39 € e o que sobe com ele | 2 dez. 2026 |
 | `salario-minimo-2027.html` | Salário mínimo 2027: 970 € brutos e quanto fica líquido | 2 dez. 2026 |
 | `bolsa-de-merito-ensino-superior.html` | Bolsa de mérito no ensino superior 2026: o que mudou e quem a atribui | 6 dez. 2026 |
+| `complemento-alojamento-estudantes-deslocados.html` | Complemento de alojamento para estudantes deslocados 2026/2027 | 6 dez. 2026 |
 | `bolsas-secundario-ao-superior.html` | Do secundário ao superior 2026/2027: bolsa de mérito, de estudo e de incentivo | 6 dez. 2026 |
 | `noticias.html` | Notícias | jun. 2026 |
 | `sobre.html` | Sobre o Tens Direito | jun. 2026 |
