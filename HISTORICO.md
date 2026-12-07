@@ -8242,6 +8242,11 @@ a filhos, abono); resposta rápida do subsídio de Natal passa a incluir os
 pensionistas. IndexNow: ficheiro-chave na raiz, `scripts/enviar_indexnow.py` e
 workflow `indexnow.yml` (recomendação do Bing Webmaster Tools).
 
+Última revisão: 2026-12-07 — titles ≤70 e descriptions 25–160 em todas as
+páginas indexáveis (69 páginas, dois lotes; erros do Bing Webmaster Tools).
+Novo `tests/test_metadados_tamanho.py` trava o limite. Revistos os contextos
+de `EXCECOES_ANOS_HISTORICOS` afectados e removidas 3 entradas órfãs.
+
 ---
 
 *Última revisão automática: 2026-12-06*

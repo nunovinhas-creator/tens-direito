@@ -17,7 +17,7 @@
   "acao-social-escolar": {
     "chip": "Apoios Escolares",
     "pagina": "acao-social-escolar.html",
-    "titulo": "Ação Social Escolar 2026/2027: quem tem direito, como candidatar e prazos"
+    "titulo": "Ação Social Escolar 2026/2027: quem tem direito e como pedir"
   },
   "acessibilidade": {
     "chip": null,
@@ -62,7 +62,7 @@
   "bolsa-de-estudo-ensino-superior": {
     "chip": "Apoios Escolares",
     "pagina": "bolsa-de-estudo-ensino-superior.html",
-    "titulo": "Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito e como candidatar"
+    "titulo": "Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito"
   },
   "bolsa-de-merito": {
     "chip": "Apoios Escolares",
@@ -77,7 +77,7 @@
   "bolsas-secundario-ao-superior": {
     "chip": "Apoios Escolares",
     "pagina": "bolsas-secundario-ao-superior.html",
-    "titulo": "Do secundário ao superior 2026/2027: bolsa de mérito, de estudo e de incentivo"
+    "titulo": "Secundário ao superior 2026/2027: bolsas de mérito, estudo e incentivo"
   },
   "bonificacao-deficiencia-abono": {
     "chip": "Família e Crianças",
@@ -122,7 +122,7 @@
   "certidao-situacao-tributaria": {
     "chip": "Como Pedir",
     "pagina": "certidao-situacao-tributaria.html",
-    "titulo": "Certidão de Situação Tributária 2026: a certidão de não dívida às Finanças"
+    "titulo": "Certidão de Situação Tributária 2026 (não dívida às Finanças)"
   },
   "chave-movel-digital": {
     "chip": "Como Pedir",
@@ -212,7 +212,7 @@
   "documentos-carta-acompanhamento-divida-prestacoes": {
     "chip": "Gerador de documentos",
     "pagina": "documentos/carta-acompanhamento-divida-prestacoes.html",
-    "titulo": "Carta de acompanhamento — pagamento de dívida à Segurança Social em prestações"
+    "titulo": "Carta de acompanhamento: dívida à Segurança Social em prestações"
   },
   "documentos-carta-acompanhamento-reavaliacao-abono": {
     "chip": "Gerador de documentos",
@@ -232,7 +232,7 @@
   "documentos-pedido-acesso-documentos-administrativos": {
     "chip": "Gerador de documentos",
     "pagina": "documentos/pedido-acesso-documentos-administrativos.html",
-    "titulo": "Modelo de pedido de acesso ao processo / documentos administrativos (grátis)"
+    "titulo": "Pedido de acesso ao processo e a documentos administrativos (modelo)"
   },
   "documentos-pedido-declaracao-comprovativo-prestacoes": {
     "chip": "Gerador de documentos",
@@ -337,7 +337,7 @@
   "marcar-atendimento-seguranca-social": {
     "chip": "Como Pedir",
     "pagina": "marcar-atendimento-seguranca-social.html",
-    "titulo": "Marcar Atendimento na Segurança Social 2026: SIGA, telefone e presencial"
+    "titulo": "Marcar atendimento na Segurança Social 2026: SIGA, telefone, balcão"
   },
   "noticias": {
     "chip": null,
@@ -382,7 +382,7 @@
   "p-idosos-incapacidade-cuidadores": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "p/idosos-incapacidade-cuidadores.html",
-    "titulo": "Apoios para Idosos, Incapacidade e Cuidadores em Portugal 2026 — Guia Completo"
+    "titulo": "Apoios para Idosos, Incapacidade e Cuidadores 2026: guia completo"
   },
   "p-reformas": {
     "chip": "Reformas e Pensões",
@@ -467,7 +467,7 @@
   "psu-lista-13-apoios": {
     "chip": "Prestação Social Única",
     "pagina": "psu-lista-13-apoios.html",
-    "titulo": "As 13 prestações que a PSU substitui (lista completa, DL 166/2026)"
+    "titulo": "As 13 prestações que a PSU substitui: lista completa 2026"
   },
   "psu-quando-entra-em-vigor": {
     "chip": "Prestação Social Única",
@@ -477,7 +477,7 @@
   "psu-quem-tem-direito": {
     "chip": "Prestação Social Única",
     "pagina": "psu-quem-tem-direito.html",
-    "titulo": "Quem tem direito à PSU — condições de acesso do decreto-lei"
+    "titulo": "Quem tem direito à PSU 2026: condições de acesso (DL 166/2026)"
   },
   "psu-trabalho-social": {
     "chip": "Prestação Social Única",

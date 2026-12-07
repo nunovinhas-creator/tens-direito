@@ -132,7 +132,7 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
     # nunca deixar caducar.
     ("p/reformas.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("As regras do regime geral (DL 187/2007), sempre em vigor — sem valores que",),
+        ('As regras do regime geral (DL 187/2007).',),
     ),
     ("idade-normal.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
@@ -148,25 +148,25 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
     ),
     ("como-e-calculada.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("o factor entra (art. 26.º, DL 187/2007).",),
+        ('escalões em múltiplos do IAS (DL 187/2007).',),
     ),
     ("que-anos-contam.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("33.º pela data de inscrição (DL 187/2007).",),
+        ('mais altas (arts. 32.º e 33.º, DL 187/2007).',),
     ),
     ("mais-cedo-ou-mais-tarde.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("longas não têm corte nenhum (DL 187/2007).",),
+        ('muito longas não têm corte (DL 187/2007).',),
     ),
     # Anel 3, parte A (2026-09-05) — mesmas 3 novas páginas do cluster,
     # mesmo motivo das 7 anteriores.
     ("invalidez-relativa-ou-absoluta.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("avaliada (arts. 13.º a 17.º, DL 187/2007).",),
+        ('permanente e como é avaliada (DL 187/2007).',),
     ),
     ("pensao-e-trabalho.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("trabalhar (arts. 58.º a 62.º, DL 187/2007).",),
+        ('absoluta não permite trabalhar (DL 187/2007).',),
     ),
     ("quando-a-invalidez-vira-velhice.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
@@ -175,33 +175,26 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
     # Anel 3, parte C (2026-09-06) — "Lei n.º 7/2001" citada na meta
     # description (diploma que rege a prova da união de facto), não uma
     # data de vigência.
-    ("pensao-sobrevivencia-uniao-de-facto.html", 2001): (
-        "Lei n.º 7/2001 — número do diploma, não uma data de vigência",
-        ("Impedimentos e como requerer (Lei n.º 7/2001, Decreto Regulamentar n.º 1/94).",),
-    ),
     # Anel 4 — regimes complementares (2026-09-07, reescrita estrutural).
     ("caixa-geral-aposentacoes.html", 2005): (
         "Lei n.º 60/2005 — número do diploma, não uma data de vigência",
-        ("2006 e, antes dela, 1993 (Lei n.º 60/2005).",),
+        ('fronteiras: 2006 e 1993 (Lei n.º 60/2005).',),
     ),
     ("caixa-geral-aposentacoes.html", 2006): (
         "1 de janeiro de 2006 — data histórica fixa do fecho da CGA a novas inscrições, nunca se repete nem muda",
-        (
-            "novas inscrições em 1 de janeiro de 2006. Quem já era subscritor mantém regras",
-            "regras próprias, com duas fronteiras — 2006 e, antes dela, 1993 (Lei n.º 60/2005",
-        ),
+        ('novas inscrições a 1 de janeiro de 2006. Quem já era subscritor mantém regras', 'regras próprias, com duas fronteiras: 2006 e 1993 (Lei n.º 60/2005).',),
     ),
     ("caixa-geral-aposentacoes.html", 1993): (
         "1 de setembro de 1993 — data histórica fixa da segunda fronteira interna da CGA (art. 5.º, Lei n.º 60/2005), nunca se repete nem muda",
-        ("duas fronteiras — 2006 e, antes dela, 1993 (Lei n.º 60/2005).",),
+        ('próprias, com duas fronteiras: 2006 e 1993 (Lei n.º 60/2005).',),
     ),
     ("carreiras-contributivas-estrangeiro.html", 2004): (
         "Regulamento (CE) n.º 883/2004 — ano do regulamento, não uma data de vigência",
-        ("totalizam os períodos (Regulamento 883/2004), como se calcula a pensão pro rata",),
+        ('somam os períodos (Regulamento 883/2004) e se calcula a pensão pro rata.',),
     ),
     ("reforma-reino-unido-brexit.html", 2020): (
         "31 de dezembro de 2020 — data histórica fixa do fim do período de transição do Brexit, nunca se repete nem muda",
-        ("fim do período de transição (31/12/2020) mantém-se coberto pelo Regulamento",),
+        ('dos lados no fim da transição (31/12/2020) mantém o Regulamento europeu. Os',),
     ),
 }
 
