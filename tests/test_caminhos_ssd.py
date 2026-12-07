@@ -50,7 +50,7 @@ SEP = r"\s*(?:→|>)\s*"
 SEGMENTO = r"[^→>.,;()\[\]]+"
 CAMINHO = re.compile(rf"{SEGMENTO}(?:{SEP}{SEGMENTO})+")
 FIM_DE_BLOCO = re.compile(
-    r"</(?:li|p|div|td|th|h[1-6]|dt|dd|summary|pre|section|header|footer|main)>",
+    r"</(?:title|li|p|div|td|th|h[1-6]|dt|dd|summary|pre|section|header|footer|main)>",
     re.I,
 )
 

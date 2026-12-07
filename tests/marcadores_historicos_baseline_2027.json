@@ -388,23 +388,23 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
+    "frase": "A CGA fechou a novas inscrições a 1 de janeiro de 2006. Quem já era subscritor mantém regras próprias, com duas fronteiras: 2006 e 1993 (Lei n.º 60/2005).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
+    "frase": "A CGA fechou a novas inscrições a 1 de janeiro de 2006. Quem já era subscritor mantém regras próprias, com duas fronteiras: 2006 e 1993 (Lei n.º 60/2005).",
+    "ordinal": 2
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
     "frase": "A CGA fechou a novas inscrições em 1 de janeiro de 2006 (Lei n.º 60/2005) — quem começou a trabalhar na função pública depois disso está sempre na Segurança Social.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "caixa-geral-aposentacoes.html",
-    "marcador": "DATAS_PERMANENTES",
-    "tipo": "data_mes_ano",
-    "correspondencia": "janeiro de 2006",
-    "frase": "A CGA fechou a novas inscrições em 1 de janeiro de 2006. Quem já era subscritor mantém regras próprias, com duas fronteiras — 2006 e, antes dela, 1993 (Lei n.º 60/2005).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "caixa-geral-aposentacoes.html",
-    "marcador": "DATAS_PERMANENTES",
-    "tipo": "data_mes_ano",
-    "correspondencia": "janeiro de 2006",
-    "frase": "Duas fronteiras internas decidem a fórmula de cada carreira — 1 de setembro de 1993 e 1 de janeiro de 2006 (arts. 2.º, 5.º e 9.º da Lei n.º 60/2005).",
     "ordinal": 1
   },
   {
@@ -492,14 +492,6 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
     "correspondencia": "setembro de 1993",
-    "frase": "Duas fronteiras internas decidem a fórmula de cada carreira — 1 de setembro de 1993 e 1 de janeiro de 2006 (arts. 2.º, 5.º e 9.º da Lei n.º 60/2005).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "caixa-geral-aposentacoes.html",
-    "marcador": "DATAS_PERMANENTES",
-    "tipo": "data_mes_ano",
-    "correspondencia": "setembro de 1993",
     "frase": "Inscritos A PARTIR de 1 de setembro de 1993",
     "ordinal": 1
   },
@@ -574,14 +566,6 @@
     "correspondencia": "1 de setembro de 1993",
     "frase": "Depende de uma segunda fronteira, anterior à de 2006 — 1 de setembro de 1993 (art. 5.º).",
     "ordinal": 2
-  },
-  {
-    "pagina": "caixa-geral-aposentacoes.html",
-    "marcador": "DATAS_PERMANENTES",
-    "tipo": "prazo_outono",
-    "correspondencia": "1 de setembro de 1993",
-    "frase": "Duas fronteiras internas decidem a fórmula de cada carreira — 1 de setembro de 1993 e 1 de janeiro de 2006 (arts. 2.º, 5.º e 9.º da Lei n.º 60/2005).",
-    "ordinal": 1
   },
   {
     "pagina": "caixa-geral-aposentacoes.html",
@@ -916,7 +900,7 @@
     "marcador": "novas\\s+inscri[çc][õo]es",
     "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
-    "frase": "A CGA fechou a novas inscrições em 1 de janeiro de 2006 (Lei n.º 60/2005) — quem começou a trabalhar na função pública depois disso está sempre na Segurança Social.",
+    "frase": "A CGA fechou a novas inscrições a 1 de janeiro de 2006. Quem já era subscritor mantém regras próprias, com duas fronteiras: 2006 e 1993 (Lei n.º 60/2005).",
     "ordinal": 1
   },
   {
@@ -924,7 +908,15 @@
     "marcador": "novas\\s+inscri[çc][õo]es",
     "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
-    "frase": "A CGA fechou a novas inscrições em 1 de janeiro de 2006. Quem já era subscritor mantém regras próprias, com duas fronteiras — 2006 e, antes dela, 1993 (Lei n.º 60/2005).",
+    "frase": "A CGA fechou a novas inscrições a 1 de janeiro de 2006. Quem já era subscritor mantém regras próprias, com duas fronteiras: 2006 e 1993 (Lei n.º 60/2005).",
+    "ordinal": 2
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "novas\\s+inscri[çc][õo]es",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
+    "frase": "A CGA fechou a novas inscrições em 1 de janeiro de 2006 (Lei n.º 60/2005) — quem começou a trabalhar na função pública depois disso está sempre na Segurança Social.",
     "ordinal": 1
   },
   {
@@ -1108,14 +1100,6 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Como pedir a Prestação Social Única: requerimento na Segurança Social Direta, decisão em 30 dias (20 dias vítimas de violência doméstica), artigo 31.º do Decreto-Lei n.º 166/2026. Em vigor desde 14/08/2026.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
     "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 30 de agosto de 2026 pela redação do Tens Direito",
     "ordinal": 1
   },
@@ -1150,14 +1134,6 @@
     "correspondencia": "agosto de 2026",
     "frase": "O Decreto-Lei n.º 166/2026 está em vigor desde 14 de agosto de 2026 e o requerimento já pode ser apresentado (artigo 31.º/1).",
     "ordinal": 2
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "Como pedir a Prestação Social Única: requerimento na Segurança Social Direta, decisão em 30 dias (20 dias vítimas de violência doméstica), artigo 31.º do Decreto-Lei n.º 166/2026. Em vigor desde 14/08/2026.",
-    "ordinal": 1
   },
   {
     "pagina": "como-pedir-psu.html",
@@ -2492,14 +2468,6 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "PSU 2026: Decreto-Lei n.º 166/2026 em vigor desde 14/08/2026. Unifica RSI, subsídio social de desemprego e outros 11 apoios. Pagamento efectivo a partir de 31/12/2026.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
     "frase": "📌 Regime em vigor desde 14/08/2026 O Decreto-Lei n.º 166/2026 já está em vigor e já podes candidatar-te.",
     "ordinal": 1
   },
@@ -2533,14 +2501,6 @@
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
     "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
-    "ordinal": 1
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "PSU 2026: Decreto-Lei n.º 166/2026 em vigor desde 14/08/2026. Unifica RSI, subsídio social de desemprego e outros 11 apoios. Pagamento efectivo a partir de 31/12/2026.",
     "ordinal": 1
   },
   {
@@ -2708,7 +2668,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I) · Assembleia da República — parlamento.pt · Aprovado em CM 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 13 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026, em vigor desde 14/08/2026. Produção de efeitos e pagamento a partir de 31/12/2026 (art. 63.º).",
     "ordinal": 1
   },
   {
@@ -2716,7 +2676,15 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Timeline da PSU 2026: Decreto-Lei n.º 166/2026 publicado a 13/08/2026, em vigor desde 14/08/2026. Produção de efeitos e pagamento efectivo: 31/12/2026 (art. 63.º). Todos os marcos legislativos verificados.",
+    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026, em vigor desde 14/08/2026. Produção de efeitos e pagamento a partir de 31/12/2026 (art. 63.º).",
+    "ordinal": 2
+  },
+  {
+    "pagina": "psu-quando-entra-em-vigor.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_numerica",
+    "correspondencia": "13/08/2026",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I) · Assembleia da República — parlamento.pt · Aprovado em CM 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 13 de agosto de 2026 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2788,14 +2756,6 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Condições de acesso à PSU fixadas pelo Decreto-Lei n.º 166/2026: 18+ anos, residência em Portugal, limite de património 60 × IAS (32.227,80 €), adultos equivalentes (1/0,7/0,5). Em vigor desde 14/08/2026.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-quem-tem-direito.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
     "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15 de setembro de 2026 pela redação do Tens Direito",
     "ordinal": 1
   },
@@ -2837,14 +2797,6 @@
     "tipo": "data_mes_ano",
     "correspondencia": "agosto de 2026",
     "frase": "As condições de acesso aqui descritas baseiam-se no Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I), em vigor desde 14 de agosto de 2026, e na Portaria n.º 394/2026/1, de 27 de agosto (Diário da República n.º 166/2026, Série I).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-quem-tem-direito.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "Condições de acesso à PSU fixadas pelo Decreto-Lei n.º 166/2026: 18+ anos, residência em Portugal, limite de património 60 × IAS (32.227,80 €), adultos equivalentes (1/0,7/0,5). Em vigor desde 14/08/2026.",
     "ordinal": 1
   },
   {
@@ -3197,14 +3149,6 @@
     "tipo": "data_mes_ano",
     "correspondencia": "dezembro de 2020",
     "frase": "📅 Critério pontual: estar sujeito à legislação de um dos lados exactamente a 31 de dezembro de 2020, fim do período de transição (art. 30.º, Acordo de Saída).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "reforma-reino-unido-brexit.html",
-    "marcador": "per[íi]odo\\s+de\\s+transi[çc][ãa]o",
-    "tipo": "data_numerica",
-    "correspondencia": "31/12/2020",
-    "frase": "Quem já estava sujeito à legislação de um dos lados no fim do período de transição (31/12/2020) mantém-se coberto pelo Regulamento europeu. Os restantes casos seguem o Protocolo do Acordo de Comércio e Cooperação.",
     "ordinal": 1
   },
   {
@@ -3557,14 +3501,6 @@
     "tipo": "prazo_outono",
     "correspondencia": "31 de dezembro de 2026",
     "frase": "O resultado é sempre uma simulação — o artigo 63.º fixa 31 de dezembro de 2026 como a data de produção de efeitos do decreto-lei; confirma na Segurança Social Direta se, no teu caso, o pagamento já está em curso.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos\\s+a\\s+31/12/2026\\s+\\(art(?:igo|\\.)\\s*63\\.º\\)",
-    "tipo": "data_numerica",
-    "correspondencia": "31/12/2026",
-    "frase": "Simulador da Prestação Social Única com os valores reais do Decreto-Lei n.º 166/2026: Valor de Referência, adultos equivalentes, Componente de Incentivo ao Trabalho, teto e mínimo. Produção de efeitos a 31/12/2026 (artigo 63.º).",
     "ordinal": 1
   },
   {
