@@ -14,27 +14,28 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **06 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **07 de dezembro de 2026**.
 
 ### Páginas publicadas
 
 | Ficheiro | Título |
 |---|---|
-| [`abono-de-familia.html`](abono-de-familia.html) | Abono de Família 2026: até 190,98 €, escalões e como pedir |
+| [`abono-de-familia.html`](abono-de-familia.html) | Abono de Família 2026: até 190,98 €, escalões e simulador |
 | [`abono-pre-natal.html`](abono-pre-natal.html) | Abono pré-natal 2026: quem tem direito, quanto recebe e como pedir |
-| [`acao-social-escolar.html`](acao-social-escolar.html) | Ação Social Escolar 2026/2027: quem tem direito, como candidatar e prazos |
+| [`acao-social-escolar.html`](acao-social-escolar.html) | Ação Social Escolar 2026/2027: quem tem direito e como pedir |
 | [`acessibilidade.html`](acessibilidade.html) | Acessibilidade — Tens Direito |
 | [`alterar-morada.html`](alterar-morada.html) | Alterar morada no Cartão de Cidadão: online, grátis e prazos |
 | [`amim-beneficios-fiscais.html`](amim-beneficios-fiscais.html) | Benefícios Fiscais do AMIM 2026: IRS, ISV e IUC | Tens Direito |
 | [`amim.html`](amim.html) | Atestado multiusos (AMIM) 2026: novas regras e como pedir |
 | [`apoio-extraordinario-renda.html`](apoio-extraordinario-renda.html) | Apoio Extraordinário à Renda 2026: o que aconteceu e alternativas |
-| [`assistencia-familia-filhos.html`](assistencia-familia-filhos.html) | Faltas para Assistência a Filhos e Família 2026: Dias, Subsídio e Como Pedir |
+| [`assistencia-familia-filhos.html`](assistencia-familia-filhos.html) | Baixa por assistência a filhos 2026: dias, subsídio e como pedir |
+| [`aumento-pensoes-2027.html`](aumento-pensoes-2027.html) | Aumento das pensões em 2027: quanto sobe a tua pensão em janeiro |
 | [`baixa-medica-subsidio-doenca.html`](baixa-medica-subsidio-doenca.html) | Baixa médica 2026: percentagens, prazos e autodeclaração |
-| [`bolsa-de-estudo-ensino-superior.html`](bolsa-de-estudo-ensino-superior.html) | Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito e como candidatar |
+| [`bolsa-de-estudo-ensino-superior.html`](bolsa-de-estudo-ensino-superior.html) | Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito |
 | [`bolsa-de-merito-ensino-superior.html`](bolsa-de-merito-ensino-superior.html) | Bolsa de mérito no ensino superior 2026: o que mudou e quem a atribui |
 | [`bolsa-de-merito.html`](bolsa-de-merito.html) | Bolsa de mérito 2026/2027: 1.342,83 €, requisitos e prazo |
-| [`bolsas-secundario-ao-superior.html`](bolsas-secundario-ao-superior.html) | Do secundário ao superior 2026/2027: bolsa de mérito, de estudo e de incentivo |
-| [`bonificacao-deficiencia-abono.html`](bonificacao-deficiencia-abono.html) | Bonificação por deficiência do abono de família 2026: valores e como pedir |
+| [`bolsas-secundario-ao-superior.html`](bolsas-secundario-ao-superior.html) | Secundário ao superior 2026/2027: bolsas de mérito, estudo e incentivo |
+| [`bonificacao-deficiencia-abono.html`](bonificacao-deficiencia-abono.html) | Bonificação por deficiência do abono 2026: valores e como pedir |
 | [`caixa-geral-aposentacoes.html`](caixa-geral-aposentacoes.html) | Caixa Geral de Aposentações: quem está abrangido e como funciona |
 | [`calendario-escolar-apoios.html`](calendario-escolar-apoios.html) | Calendário de Apoios Escolares 2026/2027: todos os prazos |
 | [`calendario-pagamentos-psu.html`](calendario-pagamentos-psu.html) | Duração e pagamento da PSU 2026: 12 meses renováveis (DL 166/2026) |
@@ -42,18 +43,19 @@ Actualizado automaticamente a partir do repositório em **06 de dezembro de 2026
 | [`carreiras-contributivas-estrangeiro.html`](carreiras-contributivas-estrangeiro.html) | Carreira Contributiva no Estrangeiro: totalização de períodos na UE |
 | [`carreiras-muito-longas.html`](carreiras-muito-longas.html) | Carreiras Muito Longas: reforma aos 60 anos sem cortes |
 | [`cartao-europeu-estacionamento.html`](cartao-europeu-estacionamento.html) | Cartão Europeu de Estacionamento 2026: Quem Tem Direito | Tens Direito |
-| [`certidao-situacao-tributaria.html`](certidao-situacao-tributaria.html) | Certidão de Situação Tributária 2026: a certidão de não dívida às Finanças |
+| [`certidao-situacao-tributaria.html`](certidao-situacao-tributaria.html) | Certidão de Situação Tributária 2026 (não dívida às Finanças) |
 | [`chave-movel-digital.html`](chave-movel-digital.html) | Ativar a Chave Móvel Digital: 5 formas, com ou sem leitor |
 | [`comecar-aqui.html`](comecar-aqui.html) | Começa aqui — Tens Direito |
 | [`como-e-calculada.html`](como-e-calculada.html) | Como é Calculada a Pensão: as três peças da fórmula |
 | [`como-pedir-niss.html`](como-pedir-niss.html) | Pedir NISS online em 2026: formulário, documentos e levantamento |
 | [`como-pedir-psu.html`](como-pedir-psu.html) | Como pedir a PSU 2026: requerimento, prazos e documentos (DL 166/2026) |
+| [`complemento-alojamento-estudantes-deslocados.html`](complemento-alojamento-estudantes-deslocados.html) | Complemento de alojamento para estudantes deslocados 2026/2027 |
 | [`complemento-dependencia.html`](complemento-dependencia.html) | Complemento por dependência 2026: quem tem direito e quanto recebe |
-| [`complemento-solidario-idosos.html`](complemento-solidario-idosos.html) | Complemento Solidário para Idosos 2026: quem tem direito, valor e como pedir o CSI |
+| [`complemento-solidario-idosos.html`](complemento-solidario-idosos.html) | Complemento Solidário para Idosos (CSI) 2026: valor e como pedir |
 | [`creche-gratuita.html`](creche-gratuita.html) | Creche gratuita 2026: quem tem direito e o que está incluído |
-| [`cuidador-informal.html`](cuidador-informal.html) | Estatuto do Cuidador Informal 2026: subsídio, quem tem direito e como pedir |
+| [`cuidador-informal.html`](cuidador-informal.html) | Cuidador Informal 2026: subsídio, quem tem direito e como pedir |
 | [`dados.html`](dados.html) | Dados Abertos — Tens Direito |
-| [`decimo-quarto-mes-pensoes.html`](decimo-quarto-mes-pensoes.html) | 14.º mês das pensões 2026: quando é pago e diferença para o subsídio de Natal |
+| [`decimo-quarto-mes-pensoes.html`](decimo-quarto-mes-pensoes.html) | 14.º mês das pensões 2026: quando é pago e diferença do Natal |
 | [`declaracao-situacao-contributiva.html`](declaracao-situacao-contributiva.html) | Declaração de situação contributiva: certidão de não dívida 2026 |
 | [`deducao-rendas-irs.html`](deducao-rendas-irs.html) | Dedução de rendas no IRS 2026: até 900 € por ano |
 | [`documentos.html`](documentos.html) | Gerador de Documentos — minutas grátis para a Segurança Social |
@@ -72,13 +74,14 @@ Actualizado automaticamente a partir do repositório em **06 de dezembro de 2026
 | [`mais-cedo-ou-mais-tarde.html`](mais-cedo-ou-mais-tarde.html) | Reformar Mais Cedo ou Mais Tarde: o corte e a bonificação |
 | [`majoracao-subsidio-desemprego.html`](majoracao-subsidio-desemprego.html) | Majoração de 10% do subsídio de desemprego 2026 |
 | [`manuais-escolares-mega.html`](manuais-escolares-mega.html) | Manuais escolares MEGA 2026/2027: como levantar os vales |
-| [`marcar-atendimento-seguranca-social.html`](marcar-atendimento-seguranca-social.html) | Marcar Atendimento na Segurança Social 2026: SIGA, telefone e presencial |
+| [`marcar-atendimento-seguranca-social.html`](marcar-atendimento-seguranca-social.html) | Marcar atendimento na Segurança Social 2026: SIGA, telefone, balcão |
 | [`noticias-2026.html`](noticias-2026.html) | Notícias de 2026 — Tens Direito |
 | [`noticias.html`](noticias.html) | Atualidades — Tens Direito |
 | [`numero-utente-sns.html`](numero-utente-sns.html) | Número de utente do SNS: como pedir em 2026 |
 | [`o-que-muda-em-2027.html`](o-que-muda-em-2027.html) | O que muda em 2027: apoios sociais, pensões e salário mínimo |
 | [`outras-antecipacoes.html`](outras-antecipacoes.html) | Outras Antecipações da Reforma: desemprego, deficiência e mais |
 | [`pagamento-apos-deferimento.html`](pagamento-apos-deferimento.html) | Pedido deferido: quando cai o primeiro pagamento da Segurança Social |
+| [`pagamento-nao-recebido.html`](pagamento-nao-recebido.html) | Pagamento da Segurança Social não chegou: o que fazer |
 | [`passe-sub23.html`](passe-sub23.html) | Passe sub-23 gratuito 2026: dos 4 aos 23 (ou 25) anos |
 | [`pensao-de-sobrevivencia.html`](pensao-de-sobrevivencia.html) | Pensão de Sobrevivência: quem tem direito e como se calcula |
 | [`pensao-e-trabalho.html`](pensao-e-trabalho.html) | Pensão e Trabalho: o que podes (e não podes) acumular |
@@ -86,14 +89,14 @@ Actualizado automaticamente a partir do repositório em **06 de dezembro de 2026
 | [`pensao-sobrevivencia-uniao-de-facto.html`](pensao-sobrevivencia-uniao-de-facto.html) | União de Facto e Pensão de Sobrevivência: como comprovar |
 | [`pensao-unificada.html`](pensao-unificada.html) | Pensão Unificada: CGA e Segurança Social numa só pensão |
 | [`porta-65.html`](porta-65.html) | Porta 65 Jovem 2026: sem prazo, candidaturas todo o ano |
-| [`prestacao-social-para-a-inclusao.html`](prestacao-social-para-a-inclusao.html) | PSI 2026: valor 333,64€, quem tem direito e como pedir |
-| [`prestacao-social-unica.html`](prestacao-social-unica.html) | Prestação Social Única (PSU) 2026: valores reais, os 13 apoios e como funciona |
+| [`prestacao-social-para-a-inclusao.html`](prestacao-social-para-a-inclusao.html) | PSI 2026: valor de 333,64 €, retroativos e quem tem direito |
+| [`prestacao-social-unica.html`](prestacao-social-unica.html) | Prestação Social Única (PSU) 2026: valores, os 13 apoios e regras |
 | [`primeiro-direito.html`](primeiro-direito.html) | 1.º Direito 2026: apoio a quem vive em habitação indigna |
 | [`privacidade.html`](privacidade.html) | Política de Privacidade — Tens Direito |
 | [`prova-escolar.html`](prova-escolar.html) | Prova Escolar: é em julho — quem tem de fazer e como regularizar |
-| [`psu-lista-13-apoios.html`](psu-lista-13-apoios.html) | As 13 prestações que a PSU substitui (lista completa 2026, DL 166/2026) |
+| [`psu-lista-13-apoios.html`](psu-lista-13-apoios.html) | As 13 prestações que a PSU substitui: lista completa 2026 |
 | [`psu-quando-entra-em-vigor.html`](psu-quando-entra-em-vigor.html) | PSU 2026: decreto-lei publicado — timeline completa até 31/12/2026 |
-| [`psu-quem-tem-direito.html`](psu-quem-tem-direito.html) | Quem tem direito à PSU 2026 — condições de acesso do Decreto-Lei n.º 166/2026 |
+| [`psu-quem-tem-direito.html`](psu-quem-tem-direito.html) | Quem tem direito à PSU 2026: condições de acesso (DL 166/2026) |
 | [`psu-trabalho-social.html`](psu-trabalho-social.html) | Trabalho social na PSU 2026: obrigatório, com excepções (DL 166/2026) |
 | [`psu-vs-abono-familia.html`](psu-vs-abono-familia.html) | PSU 2026 e Abono de Família: são apoios diferentes — não se confundem |
 | [`quando-a-invalidez-vira-velhice.html`](quando-a-invalidez-vira-velhice.html) | Quando a Invalidez Vira Velhice: a conversão automática |
@@ -102,9 +105,9 @@ Actualizado automaticamente a partir do repositório em **06 de dezembro de 2026
 | [`reforma-reino-unido-brexit.html`](reforma-reino-unido-brexit.html) | Reforma e o Reino Unido: o Protocolo pós-Brexit |
 | [`registo-criminal-online.html`](registo-criminal-online.html) | Certificado do Registo Criminal Online 2026: preço, prazo e como pedir |
 | [`renovar-cartao-cidadao.html`](renovar-cartao-cidadao.html) | Renovar o Cartão de Cidadão 2026: desde 16,20 € e prazos |
-| [`rsi.html`](rsi.html) | RSI 2026: quem tem direito, valor e como pedir o Rendimento Social de Inserção |
+| [`rsi.html`](rsi.html) | Rendimento Social de Inserção (RSI) 2026: valor e como pedir |
 | [`salario-minimo-2027.html`](salario-minimo-2027.html) | Salário mínimo 2027: 970 € brutos e quanto fica líquido |
-| [`senha-seguranca-social-direta.html`](senha-seguranca-social-direta.html) | Como pedir (e recuperar) a senha da Segurança Social Direta |
+| [`senha-seguranca-social-direta.html`](senha-seguranca-social-direta.html) | Segurança Social Direta: entrar com senha, pedir ou recuperar |
 | [`simulador-abono.html`](simulador-abono.html) | Simulador de Abono de Família 2026 |
 | [`simulador-ase.html`](simulador-ase.html) | Simulador de Ação Social Escolar (ASE) 2026/2027 |
 | [`simulador-condicoes-reforma.html`](simulador-condicoes-reforma.html) | Simulador de Condições de Acesso à Reforma |
@@ -118,7 +121,7 @@ Actualizado automaticamente a partir do repositório em **06 de dezembro de 2026
 | [`simuladores.html`](simuladores.html) | Simuladores e Calculadoras — Tens Direito |
 | [`sobre.html`](sobre.html) | Sobre — Tens Direito |
 | [`subsidio-desemprego.html`](subsidio-desemprego.html) | Subsídio de desemprego 2026: valor, duração e como pedir |
-| [`subsidio-natal.html`](subsidio-natal.html) | Subsídio de Natal 2026: quando é pago no privado e na função pública |
+| [`subsidio-natal.html`](subsidio-natal.html) | Quando é pago o subsídio de Natal 2026: reformados e trabalhadores |
 | [`subsidio-parental.html`](subsidio-parental.html) | Licença parental 2026: dias, valores e como pedir o subsídio parental |
 | [`subsidio-por-morte.html`](subsidio-por-morte.html) | Subsídio por Morte: quem recebe, quanto e como pedir |
 | [`tarifa-social-energia.html`](tarifa-social-energia.html) | Tarifa Social de Energia 2026: luz e gás, quem tem direito |
@@ -272,6 +275,7 @@ tens-direito/
 │   └── workflows/
 │       ├── calendario-mensal.yml
 │       ├── canario-urls.yml
+│       ├── indexnow.yml
 │       ├── integridade.yml
 │       ├── limpar-branches.yml
 │       ├── pipeline-diario.yml
@@ -308,6 +312,7 @@ tens-direito/
 │   ├── classificador_resposta.py
 │   ├── classificar_datas.py
 │   ├── decisao_datas.py
+│   ├── enviar_indexnow.py
 │   ├── extrair_valores.py
 │   ├── feriados.py
 │   ├── gerar_base_dados.py
@@ -400,6 +405,7 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 |---|---|---|
 | `calendario-mensal.yml` | — | calendario-mensal |
 | `canario-urls.yml` | — | canario-urls |
+| `indexnow.yml` | — | indexnow |
 | `integridade.yml` | — | integridade |
 | `limpar-branches.yml` | — | limpar-branches |
 | `pipeline-diario.yml` | `0 6 * * *` (diário 06:00 UTC) | Pipeline único: scrape + detectar mudanças + notícias + validar + README + push |
@@ -466,6 +472,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 06 de dezembro de 2026 às 15:23 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 07 de dezembro de 2026 às 18:46 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->
