@@ -429,6 +429,15 @@ def test_psi_meta_description_bate_com_o_corpo_do_artigo():
     assert 60.0 in _percentagens(desc), desc
 
 
+def test_assistencia_filhos_meta_description_bate_com_o_corpo_do_artigo():
+    # Subsídio para assistência a filho: 100% da remuneração de referência
+    # líquida — valor legal citado na description desde 2026-12-07 (GSC).
+    html = _ler("assistencia-familia-filhos.html")
+    desc = _meta_description("assistencia-familia-filhos.html")
+    assert _percentagens(desc) == [100.0], desc
+    assert "100% da remuneração de referência líquida" in html, "percentagem do subsídio não encontrada no corpo"
+
+
 def test_amim_meta_description_bate_com_o_limiar_do_artigo():
     html = _ler("amim.html")
     desc = _meta_description("amim.html")

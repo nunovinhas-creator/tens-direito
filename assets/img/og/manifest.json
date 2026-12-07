@@ -7,7 +7,7 @@
   "abono-de-familia": {
     "chip": "Família e Crianças",
     "pagina": "abono-de-familia.html",
-    "titulo": "Abono de família 2026: escalões, valores e como pedir"
+    "titulo": "Abono de Família 2026: até 190,98 €, escalões e simulador"
   },
   "abono-pre-natal": {
     "chip": "Família e Crianças",
@@ -47,7 +47,7 @@
   "assistencia-familia-filhos": {
     "chip": "Família e Crianças",
     "pagina": "assistencia-familia-filhos.html",
-    "titulo": "Faltas para Assistência a Filhos e Família 2026: Dias, Subsídio e Como Pedir"
+    "titulo": "Baixa por assistência a filhos 2026: dias, subsídio e como pedir"
   },
   "aumento-pensoes-2027": {
     "chip": "Reformas e Pensões",
@@ -442,7 +442,7 @@
   "prestacao-social-para-a-inclusao": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "prestacao-social-para-a-inclusao.html",
-    "titulo": "Prestação Social para a Inclusão (PSI) 2026: valor e quem tem direito"
+    "titulo": "PSI 2026: valor de 333,64 €, retroativos e quem tem direito"
   },
   "prestacao-social-unica": {
     "chip": "Prestação Social Única",
@@ -532,7 +532,7 @@
   "senha-seguranca-social-direta": {
     "chip": "Como Pedir",
     "pagina": "senha-seguranca-social-direta.html",
-    "titulo": "Como pedir (e recuperar) a senha da Segurança Social Direta"
+    "titulo": "Segurança Social Direta: entrar com senha, pedir ou recuperar"
   },
   "simulador-abono": {
     "chip": "Família e Crianças",
@@ -602,7 +602,7 @@
   "subsidio-natal": {
     "chip": "Trabalho e Rendimento",
     "pagina": "subsidio-natal.html",
-    "titulo": "Subsídio de Natal 2026: quando é pago no privado e na função pública"
+    "titulo": "Quando é pago o subsídio de Natal 2026: reformados e trabalhadores"
   },
   "subsidio-parental": {
     "chip": "Família e Crianças",
