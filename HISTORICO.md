@@ -8236,6 +8236,12 @@ votações do OE 2027 na especialidade. Rever a 14/12 (inflação definitiva)
 e com a portaria das pensões (fim de dezembro). Ligada a partir do pillar
 Reformas, de `o-que-muda-em-2027.html` e de `ias-2027.html`.
 
+Última revisão: 2026-12-07 — titles/descriptions de 5 páginas alinhados com as
+pesquisas da Search Console (subsídio de Natal, senha da SSD, PSI, assistência
+a filhos, abono); resposta rápida do subsídio de Natal passa a incluir os
+pensionistas. IndexNow: ficheiro-chave na raiz, `scripts/enviar_indexnow.py` e
+workflow `indexnow.yml` (recomendação do Bing Webmaster Tools).
+
 ---
 
 *Última revisão automática: 2026-12-06*

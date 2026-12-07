@@ -1,0 +1,48 @@
+name: IndexNow
+
+# Avisa o IndexNow (Bing, Yandex, Seznam…) das páginas HTML publicadas que
+# um push a main alterou — ver scripts/enviar_indexnow.py. Só lê o
+# repositório e faz um pedido HTTP externo: nunca faz push nem mexe em Issues.
+#
+# Os pushes do pipeline-diario/shadow-daily/calendario-mensal (GITHUB_TOKEN)
+# não disparam este workflow — protecção anti-recursão do Actions. Cobre os
+# pushes de sessão manual, que são os que mudam conteúdo de páginas.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'URLs completos separados por espaços (vazio = HTML do último commit)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      # O pedido ao IndexNow faz o Bing visitar a página: esperar que o
+      # deploy do Pages publique a versão nova (tipicamente segundos).
+      - name: Esperar pelo deploy
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Enviar ao IndexNow
+        env:
+          URLS: ${{ github.event.inputs.urls }}
+        run: |
+          if [ -n "$URLS" ]; then
+            # shellcheck disable=SC2086
+            python scripts/enviar_indexnow.py --urls $URLS
+          else
+            python scripts/enviar_indexnow.py --commit "$GITHUB_SHA"
+          fi
