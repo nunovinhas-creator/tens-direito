@@ -82,7 +82,7 @@
   "bonificacao-deficiencia-abono": {
     "chip": "Família e Crianças",
     "pagina": "bonificacao-deficiencia-abono.html",
-    "titulo": "Bonificação por deficiência do abono de família 2026: valores e como pedir"
+    "titulo": "Bonificação por deficiência do abono 2026: valores e como pedir"
   },
   "caixa-geral-aposentacoes": {
     "chip": "Reformas e Pensões",
@@ -162,7 +162,7 @@
   "complemento-solidario-idosos": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "complemento-solidario-idosos.html",
-    "titulo": "Complemento Solidário para Idosos 2026: quem tem direito, valor e como pedir o CSI"
+    "titulo": "Complemento Solidário para Idosos (CSI) 2026: valor e como pedir"
   },
   "creche-gratuita": {
     "chip": "Família e Crianças",
@@ -172,7 +172,7 @@
   "cuidador-informal": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "cuidador-informal.html",
-    "titulo": "Estatuto do Cuidador Informal 2026: subsídio, quem tem direito e como pedir"
+    "titulo": "Cuidador Informal 2026: subsídio, quem tem direito e como pedir"
   },
   "dados": {
     "chip": null,
@@ -182,7 +182,7 @@
   "decimo-quarto-mes-pensoes": {
     "chip": "Reformas e Pensões",
     "pagina": "decimo-quarto-mes-pensoes.html",
-    "titulo": "14.º mês das pensões 2026: quando é pago e diferença para o subsídio de Natal"
+    "titulo": "14.º mês das pensões 2026: quando é pago e diferença do Natal"
   },
   "declaracao-situacao-contributiva": {
     "chip": "Como Pedir",
@@ -447,7 +447,7 @@
   "prestacao-social-unica": {
     "chip": "Prestação Social Única",
     "pagina": "prestacao-social-unica.html",
-    "titulo": "Prestação Social Única (PSU) 2026: valores reais, os 13 apoios e como funciona"
+    "titulo": "Prestação Social Única (PSU) 2026: valores, os 13 apoios e regras"
   },
   "primeiro-direito": {
     "chip": "Habitação",
@@ -522,7 +522,7 @@
   "rsi": {
     "chip": "Trabalho e Rendimento",
     "pagina": "rsi.html",
-    "titulo": "RSI 2026: quem tem direito, valor e como pedir o Rendimento Social de Inserção"
+    "titulo": "Rendimento Social de Inserção (RSI) 2026: valor e como pedir"
   },
   "salario-minimo-2027": {
     "chip": "Trabalho e Rendimento",

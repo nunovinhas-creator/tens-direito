@@ -120,14 +120,6 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
         "PAER fechado a novos candidatos desde 15/03/2023 — facto histórico permanente, o apoio não voltou a abrir",
         ("fechado a novos candidatos desde 15-03-2023 e o Governo anunciou a sua revogação",),
     ),
-    ("complemento-solidario-idosos.html", 2024): (
-        "Regra de rendimentos dos filhos deixou de contar desde 2024 — facto histórico permanente",
-        ("podem receber até 670€/mês. Desde 2024, os rendimentos dos filhos deixaram",),
-    ),
-    ("cuidador-informal.html", 2025): (
-        "Decreto-Lei n.º 138/2025 — número do diploma, não uma data de vigência",
-        ("Social. Verificado com base no DL 138/2025.",),
-    ),
     ("documentos/pedido-acesso-documentos-administrativos.html", 2016): (
         "Lei n.º 26/2016 (LADA) — número do diploma, não uma data de vigência",
         ("administrativos, ao abrigo da Lei n.º 26/2016 (LADA). Tudo no teu browser.",),
@@ -144,7 +136,7 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
     ),
     ("idade-normal.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("esperança média de vida (art. 20.º, DL 187/2007). A idade do teu ano é fixada por",),
+        ("esperança média de vida (art. 20.º, DL 187/2007). A idade de cada ano é fixada por",),
     ),
     ("idade-pessoal.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
@@ -178,7 +170,7 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
     ),
     ("quando-a-invalidez-vira-velhice.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("o que se mantém (art. 52.º, DL 187/2007).",),
+        ("que muda e o que se mantém (DL 187/2007).",),
     ),
     # Anel 3, parte C (2026-09-06) — "Lei n.º 7/2001" citada na meta
     # description (diploma que rege a prova da união de facto), não uma
