@@ -8249,4 +8249,4 @@ de `EXCECOES_ANOS_HISTORICOS` afectados e removidas 3 entradas órfãs.
 
 ---
 
-*Última revisão automática: 2026-12-07*
+*Última revisão automática: 2026-12-08*
