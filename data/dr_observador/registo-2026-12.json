@@ -1,0 +1,47 @@
+[
+ {
+  "data": "2026-12-08",
+  "serie_I": {
+   "actos": 0,
+   "diarios": [],
+   "lista": []
+  },
+  "serie_II": {
+   "actos": 0,
+   "diarios": [],
+   "sha256_ids": ""
+  },
+  "correspondencias": []
+ },
+ {
+  "data": "2026-12-09",
+  "serie_I": {
+   "actos": 2,
+   "diarios": [
+    "Diário da República n.º 237/2026, de 9 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 222/2026",
+     "sumario": "Estabelece o recurso obrigatório ao leilão eletrónico no âmbito da venda judicial, regulando ainda as hipóteses em que é admissível o recurso a outras modalidades de venda.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/222-2026-1202922852"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 238/2026",
+     "sumario": "Altera a Resolução do Conselho de Ministros n.º 32/2021 , de 24 de março, que autoriza a Universidade de Coimbra a reprogramar a despesa prevista no contrato de empreitada da obra pública de construção das instalações do MIA Portugal ― Centro de Excelência em Investigação do Envelhecimento.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/238-2026-1202922853"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 308,
+   "diarios": [
+    "Diário da República n.º 237/2026, Série II de 2026-12-09"
+   ],
+   "sha256_ids": "e09f2881fa6ffe63bb82967d33722d8d3ddc54c72f27a9674ce01b3384f5cc97"
+  },
+  "correspondencias": []
+ }
+]

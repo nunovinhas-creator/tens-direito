@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **08 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **09 de dezembro de 2026**.
 
 ### Páginas publicadas
 
@@ -331,6 +331,7 @@ tens-direito/
 │   ├── limpar_css_morto_nav.py
 │   ├── migrar_consentimento.py
 │   ├── migrar_noticias.py
+│   ├── observador_dr.py
 │   ├── orquestrador_datas.py
 │   ├── prazos.py
 │   ├── preparar_canal.py
@@ -472,6 +473,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 08 de dezembro de 2026 às 17:57 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 09 de dezembro de 2026 às 14:12 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->

@@ -8264,4 +8264,4 @@ transitória dos subdomínios de justica.gov.pt.
 
 ---
 
-*Última revisão automática: 2026-12-08*
+*Última revisão automática: 2026-12-09*
