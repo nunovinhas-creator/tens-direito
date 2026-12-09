@@ -29,11 +29,6 @@
     "estado": "OK",
     "ultima_ok": "2026-12-09"
   },
-  "dre_smn": {
-    "dias_consecutivos_bloqueado": 0,
-    "estado": "OK",
-    "ultima_ok": "2026-12-09"
-  },
   "iefp_desemprego": {
     "dias_consecutivos_bloqueado": 0,
     "estado": "OK",

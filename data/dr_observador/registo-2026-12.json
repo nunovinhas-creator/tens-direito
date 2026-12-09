@@ -36,11 +36,11 @@
    ]
   },
   "serie_II": {
-   "actos": 308,
+   "actos": 360,
    "diarios": [
     "Diário da República n.º 237/2026, Série II de 2026-12-09"
    ],
-   "sha256_ids": "e09f2881fa6ffe63bb82967d33722d8d3ddc54c72f27a9674ce01b3384f5cc97"
+   "sha256_ids": "74c7005dc9534c9a22f07b56d57947f2a4ce89e33f8d04d9c3a448ebf96f2081"
   },
   "correspondencias": []
  }

@@ -60,8 +60,8 @@
     "ultima_ok": "2026-12-09"
   },
   "subsidio_desemprego": {
-    "dias_consecutivos_morto": 1,
-    "estado": "MORTO",
-    "ultima_ok": "2026-12-08"
+    "dias_consecutivos_morto": 0,
+    "estado": "OK",
+    "ultima_ok": "2026-12-09"
   }
 }
