@@ -149,15 +149,15 @@ def test_avisos_de_hoje_ficheiro_inexistente_devolve_lista_vazia(tmp_path):
     assert avisos_de_hoje(tmp_path / "nao_existe.log", "2026-08-31") == []
 
 
-def test_obter_deteccao_sentinela_reconhece_as_7_chaves_dirigidas():
-    # As 7 chaves têm de bater exactamente com as que
+def test_obter_deteccao_sentinela_reconhece_as_6_chaves_dirigidas():
+    # As 6 chaves têm de bater exactamente com as que
     # scripts/scraper_playwright.py escreve (_registar_aviso) — nunca um
     # nome inventado que nunca dispararia na prática. A 6.ª
     # (dre_habitacao_garantia_portaria_detectada) foi acrescentada
     # 2026-09-15 — sentinela irmão de dre_habitacao_garantia, ver
-    # CLAUDE.md "CLUSTER HABITAÇÃO" → "Watchlist automática DRE". A 7.ª
-    # (dre_smn_decreto_detectado, 2026-12-02) é o decreto-lei do salário
-    # mínimo.
+    # CLAUDE.md "CLUSTER HABITAÇÃO" → "Watchlist automática DRE".
+    # dre_smn_decreto_detectado saiu a 2026-12-09 com a sentinela dre_smn
+    # (cega; coberta pelo Observador do DR).
     assert set(SENTINELAS_DIRIGIDOS) == {
         "dre_psu_decreto_detectado",
         "dre_psu_regulamentacao_portaria_detectada",
@@ -165,7 +165,6 @@ def test_obter_deteccao_sentinela_reconhece_as_7_chaves_dirigidas():
         "dre_habitacao_garantia_decreto_detectado",
         "dre_habitacao_garantia_portaria_detectada",
         "dre_ias_portaria_detectada",
-        "dre_smn_decreto_detectado",
     }
 
 

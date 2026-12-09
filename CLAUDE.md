@@ -3911,7 +3911,8 @@ um texto inventado pela automação, nunca publicado sozinho.
    alteração real** a um apoio coberto pelo site. "Dirigido" = reconhece
    um **acto legal concreto** (Decreto-Lei ou Portaria publicados em
    dre.pt, por pesquisa de frase exacta) — nunca uma mudança de hash
-   genérica. Os 7 sentinelas dirigidos hoje activos:
+   genérica. Os sentinelas dirigidos hoje activos (a lista que manda é
+   `SENTINELAS_DIRIGIDOS` em `scripts/preparar_canal.py`):
 
    | Sentinela | O que reconhece |
    |---|---|
@@ -3921,7 +3922,10 @@ um texto inventado pela automação, nunca publicado sozinho.
    | `dre_habitacao_garantia` | Decreto-Lei que cita o DL n.º 44/2024 (Garantia Pública) |
    | `dre_habitacao_garantia_portaria` | Portaria que altera o protocolo da Garantia Pública (DL n.º 44/2024) |
    | `dre_ias` | Portaria do IAS |
-   | `dre_smn` | Decreto-Lei do salário mínimo (retribuição mínima mensal garantida) |
+
+   O decreto-lei do salário mínimo já não tem sentinela (`dre_smn`, retirada
+   a 2026-12-09 por estar cega): é vigiado só pelo Observador do DR, cujas
+   Issues `📜 DR — …` não alimentam o gatilho 1b deste canal.
 
    O disparo do sentinela **nunca chega sozinho** — é só o início da
    verificação humana já exigida pela Issue automática (ver "CLASSIFICADOR
@@ -4036,8 +4040,7 @@ Issue própria no Step 8 — `dre_psu_decreto_detectado`,
 `dre_psu_regulamentacao_portaria_detectada`,
 `dre_habitacao_paer_decreto_detectado`,
 `dre_habitacao_garantia_decreto_detectado`,
-`dre_habitacao_garantia_portaria_detectada`, `dre_ias_portaria_detectada`,
-`dre_smn_decreto_detectado`),
+`dre_habitacao_garantia_portaria_detectada`, `dre_ias_portaria_detectada`),
 `scripts/preparar_canal.py::obter_deteccao_sentinela()` prepara logo um
 rascunho — sem esperar que uma sessão editorial preencha 1a primeiro.
 Nunca confunde-se com 1a: nasce `confirmado: false`, com `sentinela`
@@ -4167,8 +4170,11 @@ nunca escreve valores nem páginas.
 recebem 8 a 14 resultados ordenados por relevância, não por data.
 `dre_smn` não via nada depois de 2021 (nem o DL do salário mínimo de 2026,
 DL 139/2025); `dre_ias` só via a Portaria do IAS de 2026 por acaso. E
-muita coisa pendente não tinha sentinela nenhuma. As sentinelas continuam
-a correr em paralelo até o observador provar que chega.
+muita coisa pendente não tinha sentinela nenhuma. `dre_smn` foi retirada a
+2026-12-09; as outras 6 continuam em paralelo até o observador apanhar em
+produção os actos do fim de 2026 (IAS, pensões, salário mínimo) — retirada
+prevista no fim de janeiro de 2027, depois de passar o gatilho 1b do canal
+de WhatsApp para o observador (ver ROADMAP.md).
 
 **Como lê** (confirmado num runner, diagnóstico de 2026-12-09 em branch
 própria): o diariodarepublica.pt é uma SPA OutSystems. A página inicial

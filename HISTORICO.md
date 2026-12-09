@@ -8262,6 +8262,12 @@ Informal, Lei 36/2026, DL 166/2026, Portaria 394/2026/1). O canário
 `canario-urls` (#413) fechou-se sozinho na corrida manual de hoje — falha
 transitória dos subdomínios de justica.gov.pt.
 
+Última revisão: 2026-12-09 — sentinela `dre_smn` retirada (cega: a pesquisa
+devolvia 8 resultados por relevância, o mais recente de 2021). O DL do
+salário mínimo passa a ser vigiado só pelo Observador do DR (regra
+`salario-minimo-2027`, com a lista de revisão que a issue da sentinela
+trazia). As outras 6 sentinelas ficam até ao fim de janeiro de 2027.
+
 ---
 
 *Última revisão automática: 2026-12-09*

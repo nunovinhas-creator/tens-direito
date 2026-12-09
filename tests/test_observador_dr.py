@@ -132,6 +132,8 @@ ACTOS_QUE_TEM_DE_APANHAR = [
     (acto("Portaria n.º 480-D/2025/1", "Procede à atualização do valor de referência do complemento solidário "
           "para idosos e do montante do complemento solidário para idosos que se encontra a ser atribuído."),
      "tema-idosos-incapacidade"),
+    (acto("Decreto-Lei n.º 139/2025", "Atualiza o valor da retribuição mínima mensal garantida para 2026."),
+     "salario-minimo-2027"),
     (acto("Lei n.º 36/2026", "Autoriza o Governo a criar a prestação social única no âmbito do subsistema de "
           "solidariedade da segurança social."), "psu-regulamentacao"),
     (acto("Decreto-Lei n.º 166/2026", "No uso da autorização legislativa concedida pela Lei n.º 36/2026, de 27 de "
@@ -219,6 +221,19 @@ def test_regra_invalida_e_recusada(tmp_path):
                                              "paginas": ["a.html"]}] * 2}), encoding="utf-8")
     with pytest.raises(ValueError, match="repetido"):
         o.carregar_regras(p)
+
+
+def test_sentinela_dre_smn_retirada_e_coberta_pelo_observador():
+    """dre_smn saiu (cega: 8 resultados por relevância, o mais recente de
+    2021). O decreto-lei do salário mínimo fica só com o observador — esta
+    regra não pode desaparecer sem outra cobertura."""
+    import gerir_estado_fontes
+    fontes = (RAIZ / "scripts" / "scraper_playwright.py").read_text(encoding="utf-8")
+    assert '"slug": "dre_smn"' not in fontes and '"dre_smn": FonteConfig' not in fontes
+    assert "dre_smn" not in gerir_estado_fontes.SLUGS_MONITORIZADOS
+    assert "dre_smn" not in WORKFLOW.read_text(encoding="utf-8")
+    regra = next(r for r in o.carregar_regras().regras if r.id == "salario-minimo-2027")
+    assert regra.tipo == "pendente" and "salario-minimo-2027.html" in regra.paginas
 
 
 # ─── Janela, estado e registo ─────────────────────────────────────────────

@@ -102,8 +102,16 @@ Garantia Pública, regulamentação da PSU, PSI, acção social no ensino
 superior, PAER, licença parental, Fundo de Emergência para a Habitação,
 tarifa social) mais uma rede por tema. Quando sai, chega uma Issue
 `📜 DR — …` (ver CLAUDE.md → "OBSERVADOR DO DIÁRIO DA REPÚBLICA"). Ao
-fechar um pendente, retirar a regra. **Por decidir**: retirar as
-sentinelas `dre_*` depois de algumas semanas do observador sem falhas.
+fechar um pendente, retirar a regra.
+
+**Fim de janeiro de 2027 — retirar as 6 sentinelas `dre_*` restantes**
+(decisão do Nuno, 2026-12-09; `dre_smn` já saiu nesse dia, estava cega).
+Condição: o observador abriu em produção as Issues da Portaria do IAS, da
+portaria das pensões e do DL do salário mínimo de 2027, sem falhas de
+leitura. Antes de retirar: passar o gatilho 1b do canal de WhatsApp
+(`preparar_canal.py`, `SENTINELAS_DIRIGIDOS`) para os pendentes do
+observador, e decidir o que fazer a `dados/observacoes/dre_*.json` e ao
+estado das fontes. Tudo numa só alteração, com os testes ajustados.
 
 ### Canal de WhatsApp — critério editorial de publicação
 

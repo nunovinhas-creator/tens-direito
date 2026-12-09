@@ -57,9 +57,7 @@ SLUGS_MONITORIZADOS = (
     # que o próprio dre_habitacao_garantia (só Decreto-Lei) não cobre.
     # Mesma máquina de estados.
     "dre_habitacao_garantia_portaria",
-    # Sentinela do decreto-lei do salário mínimo (2026-12-02) — mesma
-    # máquina de estados.
-    "dre_smn",
+    # dre_smn retirado a 2026-12-09 (cego; coberto pelo Observador do DR).
 )
 
 

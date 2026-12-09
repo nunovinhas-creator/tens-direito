@@ -110,7 +110,9 @@ regras:
     tipos_acto: ["Decreto-Lei"]
     termos: ["retribuição mínima mensal garantida", "salário mínimo"]
     paginas: [salario-minimo-2027.html, o-que-muda-em-2027.html, baixa-medica-subsidio-doenca.html]
-    nota: "Rever as constantes SMN_* de tests/test_valores_ancora.py."
+    # Único vigia deste decreto-lei desde 2026-12-09 (sentinela dre_smn
+    # retirada: estava cega). Lista de revisão herdada da issue da sentinela.
+    nota: "Confirmar número, valor e data de efeitos. Rever: salario-minimo-2027.html (valor, líquido −11%, ×14, retirar «previsto» e ESPERA-LEGAL); SMN_2027_PREVISTO em tests/test_valores_ancora.py; cartão em fontes.html; o-que-muda-em-2027.html; piso RMMG em dados/parametros/subsidio-doenca.yaml; sincronizar_sitemap_lastmod.py; entrada em data/canal_pendente.json se confirmado."
 
   - id: pensoes-2027
     tipo: pendente
