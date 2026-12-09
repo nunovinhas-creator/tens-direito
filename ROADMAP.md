@@ -94,6 +94,17 @@ fact-check feito ainda):
 
 ## 🔔 À ESPERA DE UM SINAL
 
+### Observador do Diário da República — lista de pendentes
+
+`data/vigilancia_dr.yaml` é a lista do que o site espera ver publicado no DR
+(Portaria do IAS e das pensões de 2027, DL do salário mínimo, OE 2027,
+Garantia Pública, regulamentação da PSU, PSI, acção social no ensino
+superior, PAER, licença parental, Fundo de Emergência para a Habitação,
+tarifa social) mais uma rede por tema. Quando sai, chega uma Issue
+`📜 DR — …` (ver CLAUDE.md → "OBSERVADOR DO DIÁRIO DA REPÚBLICA"). Ao
+fechar um pendente, retirar a regra. **Por decidir**: retirar as
+sentinelas `dre_*` depois de algumas semanas do observador sem falhas.
+
 ### Canal de WhatsApp — critério editorial de publicação
 
 Ver CLAUDE.md → **"CANAL DE WHATSAPP — GATILHO EDITORIAL DE PUBLICAÇÃO"**

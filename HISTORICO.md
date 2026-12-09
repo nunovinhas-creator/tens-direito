@@ -8247,6 +8247,21 @@ páginas indexáveis (69 páginas, dois lotes; erros do Bing Webmaster Tools).
 Novo `tests/test_metadados_tamanho.py` trava o limite. Revistos os contextos
 de `EXCECOES_ANOS_HISTORICOS` afectados e removidas 3 entradas órfãs.
 
+Última revisão: 2026-12-09 — Observador do Diário da República
+(`scripts/observador_dr.py`, `data/vigilancia_dr.yaml`,
+`scripts/issue_observador_dr.js`): lê todos os dias o sumário completo da
+1.ª e da 2.ª Série (suplementos incluídos) e abre uma Issue com os actos
+que tocam páginas do site. Motivo: `dre_smn` não via nada depois de 2021
+(pesquisa por relevância, 8 resultados) e muitos pendentes não tinham
+sentinela. Diagnósticos num runner na branch `diagnostico-dr-sumario`
+(pedidos `screenservices` repetidos com outra data; RSS e files.dre.pt
+inacessíveis dos runners). Corrida real sobre 14 dias (~3.900 actos):
+zero falhas, 9 correspondências, todas relevantes (Portaria do IAS de 2026,
+pensões, CSI, DL 139/2025, idade normal de 2027, Estatuto do Cuidador
+Informal, Lei 36/2026, DL 166/2026, Portaria 394/2026/1). O canário
+`canario-urls` (#413) fechou-se sozinho na corrida manual de hoje — falha
+transitória dos subdomínios de justica.gov.pt.
+
 ---
 
 *Última revisão automática: 2026-12-08*

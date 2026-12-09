@@ -29,6 +29,7 @@ O pipeline automático (`pipeline-diario.yml`) só pode escrever em:
 - `dados/parametros.json` — consolidado dos parâmetros legais (Fase 2 de "DADOS ABERTOS"), gerado por `scripts/gerar_parametros_json.py` a partir de `dados/parametros/*.yaml` (esses YAML continuam curados manualmente, nunca escritos pelo pipeline)
 - `dados/tensdireito.db` — base SQLite pública (Fase 3 de "DADOS ABERTOS"), gerada por `scripts/gerar_base_dados.py`
 - `data/canal_pendente.json` — fila de rascunhos por entregar ao canal de WhatsApp (gatilho de alteração legal); o pipeline só CONSOME (remove a entrada mais antiga entregue) — quem a preenche é sempre uma sessão editorial manual, nunca o pipeline (ver secção "CANAL DE WHATSAPP")
+- `data/dr_observador/` — estado e registo mensal do Observador do Diário da República, escritos por `scripts/observador_dr.py` (ver secção "OBSERVADOR DO DIÁRIO DA REPÚBLICA")
 - `data/canal_estado.json` — estado do mecanismo do canal (último rascunho entregue, último mês do calendário publicado, dias de pagamento já avisados na véspera), escrito por `scripts/preparar_canal.py` (ver secção "CANAL DE WHATSAPP")
 
 **TODOS os outros HTML são manuais e protegidos.**
@@ -4150,6 +4151,80 @@ nunca bloqueiam as seguintes, silêncio quando não há nada). Nenhuma
 chamada de rede — os testes correm inteiramente em `tmp_path`, `main()`
 aceita `raiz`/`hoje`/`saida` explícitos (mesmo padrão de
 `gerir_estado_fontes.main()`), sem monkeypatch de constantes de módulo.
+
+---
+
+## OBSERVADOR DO DIÁRIO DA REPÚBLICA (2026-12-09)
+
+Vigia **tudo** o que sai no DR, não só os actos que uma sentinela já
+procurava. `scripts/observador_dr.py` (passo "Observador do Diário da
+República" do `pipeline-diario.yml`, logo a seguir ao estado das fontes) lê
+o sumário completo da 1.ª e da 2.ª Série de cada dia, suplementos
+incluídos, e compara cada acto com `data/vigilancia_dr.yaml`. Só avisa —
+nunca escreve valores nem páginas.
+
+**Porque existe**: as sentinelas `dre_*` pesquisam uma frase exacta e
+recebem 8 a 14 resultados ordenados por relevância, não por data.
+`dre_smn` não via nada depois de 2021 (nem o DL do salário mínimo de 2026,
+DL 139/2025); `dre_ias` só via a Portaria do IAS de 2026 por acaso. E
+muita coisa pendente não tinha sentinela nenhuma. As sentinelas continuam
+a correr em paralelo até o observador provar que chega.
+
+**Como lê** (confirmado num runner, diagnóstico de 2026-12-09 em branch
+própria): o diariodarepublica.pt é uma SPA OutSystems. A página inicial
+faz pedidos POST a `screenservices` com a data em `DataSelecionada`; o
+script abre a página num Chromium real, captura os pedidos da própria
+página (com o `x-csrftoken` da sessão) e repete-os com outras datas:
+`WB_Serie1_List` dá os actos da 1.ª Série do dia;
+`WB_Serie2_List/DataActionObterDiarioDoDiaSerie2` dá os diários da 2.ª
+Série; o sumário de cada diário da 2.ª Série vem do pedido da página do
+diário (`Conteudo_Det_Diario/DataActionGetDadosAndApplicationSettings`)
+repetido com `MaxRecords` 5000 — o diário inteiro numa resposta. O RSS
+(`dre.pt/rss/...`) e `files.dre.pt` não respondem a partir dos runners
+(redireccionam para a página de erro). 14 dias leem-se em cerca de 1 min.
+
+**Nunca um erro como dia vazio** (`FalhaLeitura`): resposta fora do
+formato, diário de outra data, diário da 1.ª Série sem actos, `Count` do
+servidor diferente dos actos recebidos, `ErrorMessage` do servidor. Dia
+sem diário (fim de semana, feriado) só quando o servidor respondeu no
+formato certo com a lista vazia.
+
+**Janela**: desde o dia seguinte à última data lida por inteiro até hoje
+(Lisboa), no máximo `JANELA_MAX_DIAS` (10); relê sempre o dia anterior (um
+suplemento pode sair depois da corrida). Um dia falhado nunca é saltado —
+`ultima_data_completa` só avança por dias contíguos lidos. Um acto já
+reportado (`reportados`, id do DR, guardado 45 dias) não volta a sair.
+
+**`data/vigilancia_dr.yaml`** (curado à mão): `regras` com `tipo`
+`pendente` (acto concreto que o site espera — 🎯 no topo da Issue) ou
+`tema` (rede larga, um tema por grupo de `data/clusters.json` — teste
+exige que cada pillar tenha um tema); `termos` (basta um, sem acentos nem
+maiúsculas, fronteira de palavra à esquerda), `todos`, `excluir`,
+`tipos_acto`, `series`, `paginas` (têm de existir), `nota`. `ruido_serie2`
+corta da 2.ª Série os tipos (anúncios, contratos…), os emitentes
+autárquicos (regulamentos municipais não mudam regras nacionais) e os
+sumários de actos de pessoal (designações, mobilidades, concursos…).
+Medido em 14 dias reais (~3.900 actos): 9 correspondências, todas
+relevantes. Pendente cumprido → retirar a regra; falso alarme recorrente →
+afinar `excluir`/`ruido_serie2` (e acrescentar o caso a
+`ACTOS_QUE_NAO_PODE_APANHAR` nos testes).
+
+**Escreve** `data/dr_observador/estado.json` (estado, falhas
+consecutivas, reportados) e `data/dr_observador/registo-AAAA-MM.json` (por
+dia: 1.ª Série inteira, 2.ª Série só por contagem e hash dos ids,
+correspondências) — commitados pelo push diário. `/tmp/dr_correspondencias.json`
+é efémero.
+
+**Issues** (`scripts/issue_observador_dr.js`, passo "Issues do Observador
+do DR", depois do push; atribuídas ao Nuno com @menção): `📜 DR — N actos
+a verificar (data)`, uma por dia (2.ª corrida no mesmo dia comenta);
+`⚠️ Observador do DR sem leitura` (`fonte-bloqueada`) ao 3.º dia seguido
+sem leitura, fechada sozinha ao recuperar; `⚠️ Observador do DR não
+correu` quando o passo falha (`continue-on-error` — um erro do script não
+pára o pipeline, mas nunca passa em silêncio). Testes:
+`tests/test_observador_dr.py` (respostas com a forma real, caminhos de
+falha, lista real contra actos reais) e `tests/test_observador_dr_issue.py`
+(o JS real em Node com GitHub falso).
 
 ---
 

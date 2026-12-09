@@ -1,0 +1,270 @@
+# Lista de vigilância do Observador do Diário da República
+# (scripts/observador_dr.py). Curada à mão — nunca escrita pelo pipeline.
+#
+# Cada acto da 1.ª e da 2.ª Série é comparado com estas regras pelo título
+# e pelo sumário (sem acentos, sem maiúsculas; fronteira de palavra só à
+# esquerda: "pensão" apanha "pensões" não, mas "pens" apanharia tudo —
+# escolher termos inteiros).
+#
+#   tipo: pendente  — um acto concreto que o site está à espera de ver
+#                     publicado (aparece no topo da Issue, marcado 🎯)
+#   tipo: tema      — rede larga por tema do site, para não deixar passar
+#                     o que ninguém estava à espera
+#   termos          — basta um
+#   todos           — têm de aparecer todos (opcional)
+#   excluir         — nenhum pode aparecer (opcional)
+#   tipos_acto      — só estes tipos (começo do tipo, ex. "Portaria") (opcional)
+#   series          — ["I"], ["II"] ou ambas (omissão)
+#   paginas         — páginas a rever se o acto confirmar a mudança
+#
+# Quando um pendente sair e as páginas forem corrigidas, retirar a regra
+# (ou passá-la a tema). Testes: tests/test_observador_dr.py.
+
+ruido_serie2:
+  # Tipos de acto da 2.ª Série que nunca mudam um direito do leitor.
+  tipos:
+    - "Anúncio de procedimento"
+    - "Anúncio"
+    - "Contrato"
+    - "Acórdão"
+    - "Sentença"
+    - "Edital"
+    - "Listagem"
+  # Autarquias: regulamentos municipais (bolsas, creches, apoios locais) não
+  # mudam as regras nacionais que o site explica. Medido em 12 dias reais
+  # (2026-12-09): eram a maior parte das correspondências da 2.ª Série.
+  emissor_comeca_por:
+    - "Município"
+    - "Municipio"
+    - "Câmara Municipal"
+    - "Freguesia"
+    - "União das Freguesias"
+    - "União de Freguesias"
+    - "Junta de Freguesia"
+    - "Assembleia Municipal"
+    - "Serviços Municipalizados"
+    - "Comunidade Intermunicipal"
+    - "Área Metropolitana"
+  # Começos de sumário de actos de pessoal e de gestão interna.
+  sumario_comeca_por:
+    - "Designa"
+    - "Designação"
+    - "Nomeia"
+    - "Nomeação"
+    - "Exonera"
+    - "Exoneração"
+    - "Cessação"
+    - "Cessa"
+    - "Delega"
+    - "Delegação"
+    - "Subdelega"
+    - "Subdelegação"
+    - "Procedimento concursal"
+    - "Abertura de procedimento"
+    - "Aviso de abertura"
+    - "Lista unitária"
+    - "Lista de ordenação"
+    - "Homologação"
+    - "Homologa"
+    - "Consolidação da mobilidade"
+    - "Consolidação definitiva"
+    - "Mobilidade"
+    - "Autoriza a mobilidade"
+    - "Conclusão do período experimental"
+    - "Conclusão com sucesso do período experimental"
+    - "Celebração de contrato"
+    - "Contrato de trabalho"
+    - "Licença sem remuneração"
+    - "Louvor"
+    - "Concede o estatuto de igualdade"
+    - "Renovação da comissão de serviço"
+    - "Comissão de serviço"
+    - "Regresso"
+    - "Aposentação de"
+    - "Lista de aposentados"
+    - "Reconhecimento de interesse público"
+    - "Declara a utilidade pública"
+    - "Autoriza a realização da despesa"
+    - "Autoriza a despesa"
+    - "Fixação do valor"
+    - "Constituição de júri"
+    - "Composição do júri"
+
+regras:
+
+  # ── Pendentes: actos que o site espera ────────────────────────────────
+
+  - id: ias-2027
+    tipo: pendente
+    titulo: Portaria do IAS de 2027
+    tipos_acto: ["Portaria"]
+    termos: ["indexante dos apoios sociais"]
+    paginas: [ias-2027.html, o-que-muda-em-2027.html, subsidio-desemprego.html, cuidador-informal.html,
+              bolsa-de-merito.html, abono-de-familia.html, rsi.html, complemento-solidario-idosos.html,
+              irs-jovem.html, primeiro-direito.html]
+    nota: "Correr scripts/projetar_ias.py --ias-novo <valor> e rever tests/test_valores_ancora.py (IAS_2026)."
+
+  - id: salario-minimo-2027
+    tipo: pendente
+    titulo: Decreto-lei do salário mínimo de 2027
+    tipos_acto: ["Decreto-Lei"]
+    termos: ["retribuição mínima mensal garantida", "salário mínimo"]
+    paginas: [salario-minimo-2027.html, o-que-muda-em-2027.html, baixa-medica-subsidio-doenca.html]
+    nota: "Rever as constantes SMN_* de tests/test_valores_ancora.py."
+
+  - id: pensoes-2027
+    tipo: pendente
+    titulo: Portaria de actualização das pensões
+    tipos_acto: ["Portaria"]
+    termos: ["atualização anual das pensões", "atualização das pensões", "actualização das pensões",
+             "pensões e de outras prestações", "pensões e outras prestações"]
+    excluir: ["acidentes de trabalho"]
+    paginas: [aumento-pensoes-2027.html, o-que-muda-em-2027.html, decimo-quarto-mes-pensoes.html, p/reformas.html]
+
+  - id: oe-2027
+    tipo: pendente
+    titulo: Lei do Orçamento do Estado para 2027
+    tipos_acto: ["Lei"]
+    termos: ["orçamento do estado para 2027"]
+    paginas: [o-que-muda-em-2027.html, irs-jovem.html, imt-jovem.html, simulador-imt-jovem.html,
+              deducao-rendas-irs.html, garantia-publica-credito-habitacao.html]
+
+  - id: garantia-publica
+    tipo: pendente
+    titulo: Prorrogação ou alteração da Garantia Pública (DL 44/2024)
+    termos: ["garantia pessoal do estado", "decreto-lei n.o 44/2024", "portaria n.o 236-a/2024"]
+    # Garantias do Estado a regiões autónomas e empresas públicas usam a
+    # mesma expressão legal (caso real: Despacho n.º 15529-CX/2025).
+    excluir: ["região autónoma", "refinanciamento", "empréstimo obrigacionista"]
+    paginas: [garantia-publica-credito-habitacao.html, fontes.html, p/habitacao.html]
+    nota: "Ver CLAUDE.md → CLUSTER HABITAÇÃO (esqueleto de redacção sem prorrogação)."
+
+  - id: psu-regulamentacao
+    tipo: pendente
+    titulo: Portaria de regulamentação da PSU (art. 17.º; arts. 32.º/59.º)
+    termos: ["prestação social única", "decreto-lei n.o 166/2026"]
+    paginas: [prestacao-social-unica.html, psu-quando-entra-em-vigor.html, como-pedir-psu.html,
+              simulador-psu.html, calendario-pagamentos-psu.html]
+    nota: "Art. 17.º → preencher art17_* em dados/parametros/psu.yaml (ver CLAUDE.md → IMPACTO DA PSU)."
+
+  - id: psi
+    tipo: pendente
+    titulo: Portaria anual e majoração da PSI
+    termos: ["prestação social para a inclusão"]
+    paginas: [prestacao-social-para-a-inclusao.html, amim.html]
+
+  - id: acao-social-ensino-superior
+    tipo: pendente
+    titulo: Novo regime de acção social no ensino superior
+    termos: ["ação social no ensino superior", "ação social escolar no ensino superior",
+             "bolsas de estudo", "bolsa de estudo", "estudantes deslocados", "complemento de alojamento"]
+    paginas: [bolsa-de-estudo-ensino-superior.html, complemento-alojamento-estudantes-deslocados.html,
+              bolsas-secundario-ao-superior.html, bolsa-de-merito-ensino-superior.html]
+
+  - id: paer-revogacao
+    tipo: pendente
+    titulo: Revogação do Apoio Extraordinário à Renda / produto único do arrendamento
+    termos: ["apoio extraordinário à renda", "decreto-lei n.o 20-b/2023", "porta 65", "arrendar para subarrendar"]
+    paginas: [apoio-extraordinario-renda.html, porta-65.html, p/habitacao.html]
+
+  - id: licenca-parental
+    tipo: pendente
+    titulo: Lei da licença parental (Projeto de Lei n.º 176/XVII)
+    tipos_acto: ["Lei", "Decreto-Lei"]
+    termos: ["licença parental", "parentalidade"]
+    paginas: [subsidio-parental.html, assistencia-familia-filhos.html]
+    nota: "Mudar data-estado-legislativo do .aviso-lei para publicado (issue #331)."
+
+  - id: fundo-emergencia-habitacao
+    tipo: pendente
+    titulo: Fundo de Emergência para a Habitação
+    termos: ["fundo de emergência para a habitação"]
+    paginas: [primeiro-direito.html, p/habitacao.html]
+
+  - id: tarifa-social-energia
+    tipo: pendente
+    titulo: Descontos da tarifa social de energia
+    termos: ["tarifa social"]
+    excluir: ["repartição do financiamento"]
+    paginas: [tarifa-social-energia.html, p/habitacao.html]
+    nota: "Valores em dados/parametros/energia.yaml."
+
+  # ── Temas: rede larga por grupo do site ───────────────────────────────
+
+  - id: tema-familia
+    tipo: tema
+    titulo: Família e crianças
+    termos: ["abono de família", "abono pré-natal", "prestações familiares", "prestações por encargos familiares",
+             "garantia para a infância", "creche", "subsídio parental", "subsídio social parental",
+             "assistência a filho", "bonificação por deficiência", "proteção na parentalidade"]
+    paginas: [p/familia.html]
+
+  - id: tema-idosos-incapacidade
+    tipo: tema
+    titulo: Idosos, incapacidade e cuidadores
+    termos: ["complemento solidário para idosos", "cuidador informal", "cuidadores informais",
+             "atestado médico de incapacidade", "incapacidade multiuso", "complemento por dependência",
+             "cartão de estacionamento", "pessoas com deficiência", "pessoa com deficiência",
+             "juntas médicas de avaliação de incapacidade"]
+    paginas: [p/idosos-incapacidade-cuidadores.html]
+
+  - id: tema-trabalho-rendimento
+    tipo: tema
+    titulo: Trabalho e rendimento
+    termos: ["subsídio de desemprego", "proteção no desemprego", "proteção social na eventualidade de desemprego",
+             "rendimento social de inserção", "subsídio de doença", "proteção na doença",
+             "certificado de incapacidade temporária", "autodeclaração de doença",
+             "retribuição mínima mensal garantida", "indexante dos apoios sociais", "irs jovem",
+             "subsídio de natal", "código dos regimes contributivos", "trabalhadores independentes"]
+    paginas: [p/trabalho-rendimento.html]
+
+  - id: tema-reformas
+    tipo: tema
+    titulo: Reformas e pensões
+    termos: ["pensão de velhice", "pensões de velhice", "pensão de invalidez", "pensões de invalidez",
+             "pensão de sobrevivência", "pensões de sobrevivência", "idade normal de acesso",
+             "fator de sustentabilidade", "caixa geral de aposentações", "estatuto da aposentação",
+             "subsídio por morte", "pensão unificada", "carreiras contributivas muito longas",
+             "regime geral de segurança social", "complemento extraordinário de pensão",
+             "suplemento extraordinário"]
+    excluir: ["lista de aposentados"]
+    paginas: [p/reformas.html]
+
+  - id: tema-habitacao
+    tipo: tema
+    titulo: Habitação
+    termos: ["arrendamento urbano", "contratos de arrendamento", "apoio à renda", "apoio ao arrendamento",
+             "renda acessível", "arrendamento acessível", "habitação própria e permanente",
+             "imposto municipal sobre as transmissões", "1.o direito", "primeiro direito",
+             "crédito à habitação", "dedução das rendas", "dedução de rendas", "instituto da habitação"]
+    paginas: [p/habitacao.html]
+
+  - id: tema-escolar
+    tipo: tema
+    titulo: Apoios escolares e ensino superior
+    termos: ["ação social escolar", "auxílios económicos", "manuais escolares", "bolsa de mérito",
+             "bolsas de mérito", "prova escolar", "calendário escolar", "passe sub-23", "passe sub23",
+             "acesso ao ensino superior", "propinas", "regulamento de atribuição de bolsas"]
+    paginas: [p/apoios-escolares.html, calendario-escolar-apoios.html]
+
+  - id: tema-psu
+    tipo: tema
+    titulo: Prestação Social Única
+    termos: ["prestação social única"]
+    paginas: [prestacao-social-unica.html]
+
+  - id: tema-como-pedir
+    tipo: tema
+    titulo: Documentos e serviços (Como Pedir)
+    termos: ["cartão de cidadão", "chave móvel digital", "registo criminal", "número de identificação de segurança social",
+             "segurança social direta", "número de utente", "certidão de não dívida",
+             "situação contributiva", "situação tributária"]
+    paginas: [p/como-pedir.html]
+
+  - id: tema-seguranca-social
+    tipo: tema
+    titulo: Segurança Social (regime geral e prestações)
+    termos: ["prestações sociais", "prestações de segurança social", "sistema de segurança social",
+             "lei de bases da segurança social", "prestações do sistema", "regime não contributivo",
+             "condição de recursos", "calendário de pagamento"]
+    paginas: [calendario-pagamentos-seguranca-social.html, fontes.html]
