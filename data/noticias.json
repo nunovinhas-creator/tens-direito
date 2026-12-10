@@ -1,6 +1,24 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-10",
+      "titulo": "RSI perdeu 60% dos beneficiários em 15 anos",
+      "fonte_nome": "CNN Portugal",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPZzNoRU1aeE94MHNna1BLNURBV29seVRCMS1XRjNLX0VMNjYwX2l4VHh0Vlhyc0FJY1hlenE0ZDgwQVVrVVZldWJTX1ZsVV9mUkNZQl9wYnc5dkR6VjlDVVJXajB2aF9XWDdwODlmNmdQZUh5QVZRcWY3VUIyajM1U200UDhMUktJbC0tdE1uSWZwSl9SSnNPWkJCN2FEaTY4OGEwSWpQTzBUdmdvTEYtaG5TaTlkOWY3VjZFTmRpbDU0YXFDaEhBWkQwZEd6aHNqMVJJb3VpZ0ZQay1Jdzh5ZDUwcHhBZw?oc=5",
+      "resumo": "RSI perdeu 60% dos beneficiários em 15 anos CNN Portugal",
+      "categoria": "apoios",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-12-10",
+      "titulo": "Livraria Lello vai pagar em Portugal o salário mínimo praticado em Espanha",
+      "fonte_nome": "Imagens de Marca",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQbHQzTTgzaVpVMTVMNzRFMFhJeHdUM1Y4LXJ0SExha1J0YlRXaF96VFZmY0l0UlB0eVQzbXloYXBCTllmWjBsSFVEdmhCRVg2WElvTXJFend6cVI4c252WEI2TmdCVWQzVmQ0Mjdib3k0QWJRSmpFQVBkU3k2dGtNLXdEZXJzbVZsdHZwLWJ4aUNjNDVxU281eGRlSlYteG1tSXJoZ21Ga0Z5am5rbGZtUmFB?oc=5",
+      "resumo": "Livraria Lello vai pagar em Portugal o salário mínimo praticado em Espanha Imagens de Marca",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
       "data_iso": "2026-12-09",
       "titulo": "Complemento solidário para idosos atinge número recorde de beneficiários",
       "fonte_nome": "Now Canal",

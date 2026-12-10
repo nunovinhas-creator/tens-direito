@@ -8270,4 +8270,4 @@ trazia). As outras 6 sentinelas ficam até ao fim de janeiro de 2027.
 
 ---
 
-*Última revisão automática: 2026-12-09*
+*Última revisão automática: 2026-12-10*

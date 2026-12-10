@@ -16,9 +16,10 @@
  {
   "data": "2026-12-09",
   "serie_I": {
-   "actos": 2,
+   "actos": 3,
    "diarios": [
-    "Diário da República n.º 237/2026, de 9 de dezembro de 2026"
+    "Diário da República n.º 237/2026, de 9 de dezembro de 2026",
+    "Suplemento do Diário da República n.º 237/2026"
    ],
    "lista": [
     {
@@ -32,6 +33,12 @@
      "titulo": "Resolução do Conselho de Ministros n.º 238/2026",
      "sumario": "Altera a Resolução do Conselho de Ministros n.º 32/2021 , de 24 de março, que autoriza a Universidade de Coimbra a reprogramar a despesa prevista no contrato de empreitada da obra pública de construção das instalações do MIA Portugal ― Centro de Excelência em Investigação do Envelhecimento.",
      "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/238-2026-1202922853"
+    },
+    {
+     "tipo": "Declaração de Retificação",
+     "titulo": "Declaração de Retificação n.º 43-A/2026/1",
+     "sumario": "Retifica o Decreto-Lei n.º 222/2026 , de 9 de dezembro, que estabelece o recurso obrigatório ao leilão eletrónico no âmbito da venda judicial, regulando ainda as hipóteses em que é admissível o recurso a outras modalidades de venda.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/43-a-2026-1203684892"
     }
    ]
   },
@@ -41,6 +48,105 @@
     "Diário da República n.º 237/2026, Série II de 2026-12-09"
    ],
    "sha256_ids": "74c7005dc9534c9a22f07b56d57947f2a4ce89e33f8d04d9c3a448ebf96f2081"
+  },
+  "correspondencias": []
+ },
+ {
+  "data": "2026-12-10",
+  "serie_I": {
+   "actos": 13,
+   "diarios": [
+    "Diário da República n.º 238/2026, de 10 de dezembro de 2026",
+    "Suplemento do Diário da República n.º 238/2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 295/2026",
+     "sumario": "Recomenda ao Governo que assegure a independência editorial, a autonomia institucional e a transparência financeira da Lusa ― Agência de Notícias de Portugal, S. A.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/295-2026-1203684878"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 296/2026",
+     "sumario": "Recomenda ao Governo o reforço da fiscalização e da prevenção sísmica na construção e reabilitação urbana.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/296-2026-1203684879"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 297/2026",
+     "sumario": "Recomenda ao Governo o reforço dos padrões técnicos e de segurança e uma supervisão independente dos funiculares e dos carros elétricos sobre carris.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/297-2026-1203684880"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 298/2026",
+     "sumario": "Recomenda ao Governo a prorrogação dos apoios destinados à manutenção do emprego e à recuperação das empresas afetadas pela tempestade Kristin.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/298-2026-1203684881"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 299/2026",
+     "sumario": "Recomenda ao Governo o acompanhamento simultâneo dos filhos com doença oncológica por ambos os progenitores.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/299-2026-1203684882"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 300/2026",
+     "sumario": "Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito relativa às decisões, contratações e responsabilidades na conceção e execução da classificação digital dos exames nacionais de 2025/2026.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/300-2026-1203684883"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 223/2026",
+     "sumario": "Assegura a execução e garante o cumprimento, na ordem jurídica interna, das obrigações decorrentes do Regulamento (UE) 2023/1805 , relativo à utilização de combustíveis renováveis e hipocarbónicos no transporte marítimo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/223-2026-1203684884"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 224/2026",
+     "sumario": "No uso da autorização concedida pela Lei n.º 54/2026 , de 19 de agosto, altera o Decreto-Lei n.º 10/2004 , de 9 de janeiro, que estabelece o regime aplicável às contraordenações aeronáuticas civis.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/224-2026-1203684885"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 225/2026",
+     "sumario": "Estabelece o regime jurídico aplicável aos terminais rodoviários de transporte público de passageiros.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/225-2026-1203684886"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 226/2026",
+     "sumario": "Aprova o regime jurídico do ensino português no estrangeiro.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/226-2026-1203684887"
+    },
+    {
+     "tipo": "Declaração de Retificação",
+     "titulo": "Declaração de Retificação n.º 44/2026/1",
+     "sumario": "Retifica a Resolução do Conselho de Ministros n.º 224/2026 , de 18 de novembro, publicada no Diário da República, 1.ª série, n.º 224, de 18 de novembro de 2026.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/44-2026-1203684888"
+    },
+    {
+     "tipo": "Resolução da Assembleia Legislativa da Região Autónoma da Madeira",
+     "titulo": "Resolução da Assembleia Legislativa da Região Autónoma da Madeira n.º 31/2026/M",
+     "sumario": "Aprova o Orçamento da Assembleia Legislativa da Região Autónoma da Madeira para o ano de 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-legislativa-regiao-autonoma-madeira/31-2026-1203684889"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 226-A/2026",
+     "sumario": "Prevê o cofinanciamento europeu do Sistema de Apoio à Reposição das Capacidades Produtivas e da Competitividade e altera as condições de financiamento do Portugal 2030 e o regime de compensação de dívidas decorrentes de apoios do Plano de Recuperação e Resiliência.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/226-a-2026-1203683810"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 272,
+   "diarios": [
+    "Diário da República n.º 238/2026, Suplemento, Série II de 2026-12-10",
+    "Diário da República n.º 238/2026, Série II de 2026-12-10"
+   ],
+   "sha256_ids": "028e241d1be6a0e0dce01d12cf9d6f4a60154c77e4b1d90fbb881df644b83409"
   },
   "correspondencias": []
  }
