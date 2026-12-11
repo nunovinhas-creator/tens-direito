@@ -1,7 +1,9 @@
 {
- "ultima_data_completa": "2026-12-10",
+ "ultima_data_completa": "2026-12-11",
  "falhas_consecutivas": 0,
- "ultimo_ok": "2026-12-10T22:16:01+00:00",
- "reportados": {},
+ "ultimo_ok": "2026-12-11T23:15:28+00:00",
+ "reportados": {
+  "1203683869": "2026-12-11"
+ },
  "estado": "OK"
 }

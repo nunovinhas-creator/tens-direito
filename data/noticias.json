@@ -1,6 +1,15 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-11",
+      "titulo": "Subsídio de desemprego: uma conquista do 25 de Abril",
+      "fonte_nome": "Correio do Minho",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNbDc1MmltR0hrRS1HM0d0NHJOQVl4QndxTk9WNm1qSkl3NVJObDRJYkpxdWRhSS1EdFVCa3MxQ05Gajg5YnRtN21jUUVHUmNFRXVKTHQzMThaU2U3c1dNLXNmdk9Bd0hqc1VOVW1jOGFrM2tnM21pNURidHZwMVQzaWlGTkJzYW9UQUJpVTkwdGJlSTNzRm13?oc=5",
+      "resumo": "Subsídio de desemprego: uma conquista do 25 de Abril Correio do Minho",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
       "data_iso": "2026-12-10",
       "titulo": "RSI perdeu 60% dos beneficiários em 15 anos",
       "fonte_nome": "CNN Portugal",
@@ -35,6 +44,15 @@
       "resumo": "Pensões chegam mais cedo este mês. Reformados recebem pagamento já esta segunda-feira Jornal SOL",
       "categoria": "apoios",
       "cluster_id": "reformas"
+    },
+    {
+      "data_iso": "2026-12-05",
+      "titulo": "Novo apoio da Segurança Social sobe para 277 euros e chega a milhares de portugueses",
+      "fonte_nome": "4gnews",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNWm00M05XRHRUNG1rc045Q3ljbTZfUng5cHNQYy1KWGI0WHl2ekZPT2Z0Vi1lMzJVcjVTZHVKME1YUHpsSGVad0lpZkFtWFZNR2Zid2ZzMWU3cTVQSHkzSjVmc3Q0dXhUQ1Vmazg5UUp0YzR3aXpXUDhtdFBBSWRlZ2l6UTctdXRSZjlCNEVSSjdtYjcyQ0Q2dzlwLVNkZ3oxenVoRFhn?oc=5",
+      "resumo": "Novo apoio da Segurança Social sobe para 277 euros e chega a milhares de portugueses 4gnews",
+      "categoria": "apoios",
+      "cluster_id": null
     },
     {
       "data_iso": "2026-12-03",

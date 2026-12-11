@@ -1,126 +1,5 @@
 [
   {
-    "data": "2026-11-26",
-    "saude_feeds": {
-      "abono_familia": "OK",
-      "subsidio_desemprego": "OK",
-      "rsi": "OK",
-      "psu_pensoes": "OK",
-      "acao_social_escolar": "OK",
-      "cuidador_informal": "OK",
-      "porta65_arrendamento": "OK",
-      "irs_fiscalidade": "OK",
-      "ias_valor_referencia": "OK",
-      "calendario_pagamentos_seg_social": "OK",
-      "habitacao_arrendamento": "OK",
-      "salario_minimo": "OK",
-      "csi_idosos": "OK"
-    },
-    "candidatos_por_feed": {
-      "abono_familia": 15,
-      "subsidio_desemprego": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "fora_da_janela_por_feed": {
-      "abono_familia": 15,
-      "subsidio_desemprego": 15,
-      "rsi": 15,
-      "psu_pensoes": 14,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 14,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 14,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 12,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 13,
-      "csi_idosos": 15
-    },
-    "candidatos": [
-      {
-        "titulo": "Pensões e subsídios da Segurança Social: Veja as datas de pagamento em dezembro de 2026 - SAPO",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-11-23",
-        "score": 4,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-08-28"
-      },
-      {
-        "titulo": "Reformados recebem pensões e subsídios de Natal mais cedo em dezembro - SIC Notícias",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-11-23",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-11-23"
-      },
-      {
-        "titulo": "Datas de Pagamento das Prestações Sociais – Dezembro 2026 - Economia e Finanças",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-11-22",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-11-22"
-      },
-      {
-        "titulo": "Datas de Pagamento das Prestações Sociais – Dezembro 2026 - Economia e Finanças",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-11-22",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-11-22"
-      },
-      {
-        "titulo": "Ganhos nas apostas online passam a contar para o IRS - CNN Portugal",
-        "feed_nome": "irs_fiscalidade",
-        "data_iso": "2026-11-19",
-        "score": 1,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-11-19"
-      },
-      {
-        "titulo": "“O salário mínimo nacional subiu, nestes dois anos, 150 euros”, como referiu Paulo Rangel? Falso - Público",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-11-25",
-        "score": 1,
-        "decisao": "vencedor",
-        "motivo": "score=1, categoria=emprego"
-      },
-      {
-        "titulo": "Paulo Rangel: \"O salário mínimo nacional cresceu, nestes dois anos, 150 euros\" - Polígrafo",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-11-25",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Comemoração do Dia Mundial do Cuidador Informal - Portal Institucional - CM Évora",
-        "feed_nome": "cuidador_informal",
-        "data_iso": "2026-11-19",
-        "score": 0,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      }
-    ],
-    "vencedores": [
-      {
-        "titulo": "“O salário mínimo nacional subiu, nestes dois anos, 150 euros”, como referiu Paulo Rangel? Falso - Público",
-        "feed_nome": "salario_minimo",
-        "score": 1
-      }
-    ]
-  },
-  {
     "data": "2026-11-27",
     "saude_feeds": {
       "abono_familia": "OK",
@@ -2454,6 +2333,180 @@
         "titulo": "Livraria Lello vai pagar em Portugal o salário mínimo praticado em Espanha - Imagens de Marca",
         "feed_nome": "salario_minimo",
         "score": 1
+      }
+    ]
+  },
+  {
+    "data": "2026-12-11",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "OK",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "abono_familia": 13,
+      "subsidio_desemprego": 14,
+      "rsi": 14,
+      "psu_pensoes": 13,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 12,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 14,
+      "csi_idosos": 11
+    },
+    "candidatos": [
+      {
+        "titulo": "Prestação Social Única: o novo apoio que junta 13 subsídios num só - Leak.pt",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-06",
+        "score": 5,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-09-09"
+      },
+      {
+        "titulo": "Pensões e subsídios da Segurança Social: Veja as datas de pagamento em dezembro de 2026 - ODigital.pt",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-12-07",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-08-28"
+      },
+      {
+        "titulo": "Subsídio de desemprego: uma conquista do 25 de Abril - Correio do Minho",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2026-12-11",
+        "score": 2,
+        "decisao": "vencedor",
+        "motivo": "score=2, categoria=emprego"
+      },
+      {
+        "titulo": "Novo apoio da Segurança Social sobe para 277 euros e chega a milhares de portugueses - 4gnews",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-05",
+        "score": 2,
+        "decisao": "vencedor",
+        "motivo": "score=2, categoria=apoios"
+      },
+      {
+        "titulo": "Jovens internados em centros educativos mantêm direito ao abono de família? - SIC Notícias",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-08",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Jovens internados em centros educativos mantêm direito ao abono de família? - SIC Notícias",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-07",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "RSI perdeu 60% dos beneficiários em 15 anos - CNN Portugal",
+        "feed_nome": "rsi",
+        "data_iso": "2026-12-09",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Pagamentos Segurança Social Dezembro: Datas e Calendário - CA Notícias",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-12-10",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Pensões chegam mais cedo este mês. Reformados recebem pagamento já esta segunda-feira - Jornal SOL",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-12-07",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Complemento solidário para idosos atinge número recorde de beneficiários - Now Canal",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-09",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Suplemento extraordinário de pensões começa a ser pago esta segunda-feira - XXV Governo Constitucional",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-07",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "\"É claro que André Ventura se espalhou ao comprido no número de pessoas que recebem o Complemento Solidário para Idosos\" - CNN Portugal",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-09",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Complemento solidário para idosos - Correio da Manhã",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-09",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Salário mínimo vai subir em Portugal: veja o que muda para brasileiros que querem pedir visto - DN Brasil",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-05",
+        "score": -1,
+        "decisao": "rejeitado_score",
+        "motivo": "score <= 0"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Subsídio de desemprego: uma conquista do 25 de Abril - Correio do Minho",
+        "feed_nome": "subsidio_desemprego",
+        "score": 2
+      },
+      {
+        "titulo": "Novo apoio da Segurança Social sobe para 277 euros e chega a milhares de portugueses - 4gnews",
+        "feed_nome": "psu_pensoes",
+        "score": 2
       }
     ]
   }
