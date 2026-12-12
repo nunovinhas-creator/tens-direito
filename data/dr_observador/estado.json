@@ -1,9 +1,18 @@
 {
  "ultima_data_completa": "2026-12-11",
- "falhas_consecutivas": 0,
+ "falhas_consecutivas": 1,
  "ultimo_ok": "2026-12-11T23:15:28+00:00",
  "reportados": {
   "1203683869": "2026-12-11"
  },
- "estado": "OK"
+ "estado": "BLOQUEADO",
+ "ultima_falha": {
+  "em": "2026-12-12T21:53:49+00:00",
+  "datas": [
+   "2026-12-11"
+  ],
+  "motivos": [
+   "2026-12-11: serie1: excepção do servidor {'name': 'DataBaseException', 'specificType': 'Oracle.ManagedDataAccess.Client.OracleException', 'message': 'ORA-12154: Cannot connect to database. Cannot find alias srv-rac2-sca.incm.int/dre in DataS"
+  ]
+ }
 }

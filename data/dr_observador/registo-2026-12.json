@@ -281,5 +281,19 @@
     "link": "https://diariodarepublica.pt/dr/detalhe/despacho/14961-2026-1203683869"
    }
   ]
+ },
+ {
+  "data": "2026-12-12",
+  "serie_I": {
+   "actos": 0,
+   "diarios": [],
+   "lista": []
+  },
+  "serie_II": {
+   "actos": 0,
+   "diarios": [],
+   "sha256_ids": ""
+  },
+  "correspondencias": []
  }
 ]
