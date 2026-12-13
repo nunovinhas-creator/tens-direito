@@ -295,5 +295,19 @@
    "sha256_ids": ""
   },
   "correspondencias": []
+ },
+ {
+  "data": "2026-12-13",
+  "serie_I": {
+   "actos": 0,
+   "diarios": [],
+   "lista": []
+  },
+  "serie_II": {
+   "actos": 0,
+   "diarios": [],
+   "sha256_ids": ""
+  },
+  "correspondencias": []
  }
 ]
