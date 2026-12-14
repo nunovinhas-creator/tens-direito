@@ -32,11 +32,17 @@ from sincronizar_clusters import carregar_clusters  # noqa: E402
 from verificar_urls_como_pedir import (  # noqa: E402
     CONFIG_URLS,
     ESPERAS_S,
+    DIAS_INCONCLUSIVO_ATE_FALHA,
     FetchResposta,
+    ResultadoUrl,
     carregar_config,
+    carregar_estado,
+    classificar,
     corpo_da_issue,
+    main,
     verificar_url,
 )
+import verificar_urls_como_pedir as canario  # noqa: E402
 
 CLUSTERS = carregar_clusters()
 CLUSTER_COMO_PEDIR = next(c for c in CLUSTERS if c.id == "como-pedir")
@@ -168,4 +174,109 @@ def test_corpo_da_issue_tem_mencao_e_status_head_get_de_cada_url():
     assert corpo.startswith("@nunovinhas-creator")
     assert "| ❌ https://www.sns24.gov.pt | 405 | 405 | https://www.sns24.gov.pt/ | 4 |" in corpo
     assert "| ✅ https://www.gov.pt | 200 | — | https://www.gov.pt/ | 1 |" in corpo
+    assert "**1 URL(s) a falhar**, de 2 verificados" in corpo
+
+
+# --- Inconclusivo vs falha (dez. 2026: connect timeouts em justica.gov.pt) ---
+
+def test_404_e_definitiva_e_timeout_nao():
+    assert verificar_url("https://x.gov.pt", lambda u: FetchResposta(404, 404, 404, u),
+                         dormir=_sem_dormir).definitiva is True
+
+    def timeout(url):
+        raise TimeoutError("Connection to justica.gov.pt timed out. (connect timeout=15)")
+
+    assert verificar_url("https://justica.gov.pt", timeout, dormir=_sem_dormir).definitiva is False
+
+
+def _sem_resposta(url):
+    return ResultadoUrl(url, False, None, "falhou 4/4 tentativas — erro de rede: timed out", tentativas=4)
+
+
+def _definitiva(url):
+    return ResultadoUrl(url, False, 404, "falha definitiva à tentativa 1 — HTTP 404", tentativas=1, definitiva=True)
+
+
+def _ok(url):
+    return ResultadoUrl(url, True, 200, "OK", 200, None, url, 1)
+
+
+def test_limiar_e_tres_corridas():
+    assert DIAS_INCONCLUSIVO_ATE_FALHA == 3
+
+
+def test_sem_resposta_pela_primeira_vez_nao_e_falha():
+    u = "https://justica.gov.pt"
+    falhas, inconclusivos, estado = classificar({u: _sem_resposta(u)}, {})
+    assert falhas == []
+    assert inconclusivos == {u: 1}
+    assert estado == {u: 1}
+
+
+def test_sem_resposta_tres_corridas_seguidas_passa_a_falha():
+    u = "https://justica.gov.pt"
+    falhas, inconclusivos, estado = classificar({u: _sem_resposta(u)}, {u: 2})
+    assert falhas == [u]
+    assert inconclusivos == {}
+    assert estado == {u: 3}
+    # e continua a falhar enquanto não responder
+    assert classificar({u: _sem_resposta(u)}, estado)[0] == [u]
+
+
+def test_resposta_ok_zera_a_contagem():
+    u = "https://justica.gov.pt"
+    falhas, inconclusivos, estado = classificar({u: _ok(u)}, {u: 2})
+    assert (falhas, inconclusivos, estado) == ([], {}, {})
+
+
+def test_falha_definitiva_conta_logo_e_nao_entra_no_estado():
+    u = "https://x.gov.pt/pagina-que-saiu"
+    falhas, inconclusivos, estado = classificar({u: _definitiva(u)}, {})
+    assert falhas == [u]
+    assert inconclusivos == {} and estado == {}
+
+
+@pytest.mark.parametrize("conteudo", [None, "nao e json", "[1, 2]", '{"https://a.gov.pt": "x", "https://b.gov.pt": 2}'])
+def test_estado_em_falta_ou_estragado_conta_de_zero(tmp_path, conteudo):
+    caminho = tmp_path / "estado.json"
+    if conteudo is not None:
+        caminho.write_text(conteudo, encoding="utf-8")
+    esperado = {"https://b.gov.pt": 2} if conteudo and conteudo.startswith("{") else {}
+    assert carregar_estado(caminho) == esperado
+
+
+def test_main_le_e_reescreve_o_estado_e_so_falha_no_limiar(tmp_path, monkeypatch):
+    """Caso real de dez. 2026: os 3 URLs da Justiça sem resposta, o resto OK."""
+    justica = ["https://justica.gov.pt", "https://irn.justica.gov.pt", "https://registocriminal.justica.gov.pt"]
+    monkeypatch.setattr(canario, "carregar_config", lambda: {
+        "p.html": [{"url": u} for u in justica + ["https://www.gov.pt"]]})
+    monkeypatch.setattr(canario, "verificar_url",
+                        lambda url, fetch: _ok(url) if url == "https://www.gov.pt" else _sem_resposta(url))
+    estado, relatorio = tmp_path / "e" / "estado.json", tmp_path / "r.json"
+    argv = ["--estado", str(estado), "--relatorio", str(relatorio)]
+
+    for corrida in (1, 2):
+        assert main(argv) == 0
+        assert json.loads(estado.read_text()) == {u: corrida for u in justica}
+        rel = json.loads(relatorio.read_text())
+        assert rel["falhas"] == [] and rel["corpo"] == ""
+        assert rel["inconclusivos"] == {u: corrida for u in justica}
+
+    assert main(argv) == 1
+    rel = json.loads(relatorio.read_text())
+    assert rel["falhas"] == sorted(justica)
+    assert "**3 URL(s) a falhar**, de 4 verificados" in rel["corpo"]
+    assert "| ✅ https://www.gov.pt |" in rel["corpo"]
+
+
+def test_corpo_da_issue_distingue_falha_de_inconclusivo():
+    resultados = [
+        {"url": "https://a.gov.pt", "ok": False, "status": None, "motivo": "timed out",
+         "status_head": None, "status_get": None, "url_final": None, "tentativas": 4},
+        {"url": "https://b.gov.pt", "ok": False, "status": 404, "motivo": "HTTP 404",
+         "status_head": 404, "status_get": 404, "url_final": None, "tentativas": 1},
+    ]
+    corpo = corpo_da_issue(resultados, "2026-12-14 07:23", "u", ["https://b.gov.pt"])
+    assert "| ❌ https://b.gov.pt |" in corpo
+    assert "| ⚠️ https://a.gov.pt |" in corpo
     assert "**1 URL(s) a falhar**, de 2 verificados" in corpo

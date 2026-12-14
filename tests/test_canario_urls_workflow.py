@@ -41,6 +41,7 @@ def test_job_fica_vermelho_quando_o_canario_falha():
     canario = next(p for p in passos if p.get("id") == "canario")
     assert canario["continue-on-error"] is True
     assert "--relatorio /tmp/canario.json" in canario["run"]
+    assert "--estado .canario-estado/estado.json" in canario["run"]
     final = passos[-1]
     assert final["if"] == "steps.canario.outcome != 'success'"
     assert "exit 1" in final["run"]
@@ -129,3 +130,18 @@ def test_script_rebentado_sem_relatorio_nunca_fecha_e_regista(tmp_path):
     assert "update" in [t for t, _ in chamadas]
     assert not any(t == "update" and a.get("state") == "closed" for t, a in chamadas)
     assert "sem relatório" in chamadas[0][1]["body"]
+
+
+def test_contagem_de_inconclusivos_passa_pela_cache_entre_corridas():
+    passos = WF["jobs"]["canario"]["steps"]
+    nomes = [p.get("uses", "") for p in passos]
+    i_restore = nomes.index("actions/cache/restore@v4")
+    i_save = nomes.index("actions/cache/save@v4")
+    i_canario = next(i for i, p in enumerate(passos) if p.get("id") == "canario")
+    assert i_restore < i_canario < i_save
+    restore, save = passos[i_restore]["with"], passos[i_save]["with"]
+    assert restore["path"] == save["path"] == ".canario-estado"
+    # chave única por corrida + prefixo: recupera sempre a mais recente
+    assert save["key"] == restore["key"] == "canario-estado-${{ github.run_id }}"
+    assert restore["restore-keys"] == "canario-estado-"
+    assert passos[i_save]["if"].startswith("always()")
