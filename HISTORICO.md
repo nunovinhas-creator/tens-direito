@@ -8284,6 +8284,13 @@ fonte secundária) — `data-rever-ate` passou a 2026-12-22 e os marcadores
 ESPERA-LEGAL a 2026-12-14. OE 2027, IAS, pensões, salário mínimo e CSI de
 2027 continuam sem diploma publicado.
 
+Última revisão: 2026-12-14 (2) — Garantia pública: texto oficial da
+Portaria n.º 564/2026/1 (DR n.º 240, 1.ª série) entregue pelo Nuno e lido
+por inteiro — GRAU 1. Número corrigido para «564/2026/1» em todas as
+páginas; o texto confirma que só muda o artigo 5.º, n.º 4, da Portaria n.º
+236-A/2024/1 (contratos até 31/12/2027) e que entra em vigor a 1/1/2027.
+As frases «confirmado em várias fontes secundárias» saíram das páginas.
+
 ---
 
 *Última revisão automática: 2026-12-13*
