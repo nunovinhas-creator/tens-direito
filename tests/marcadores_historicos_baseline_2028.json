@@ -1875,8 +1875,40 @@
     "pagina": "fontes.html",
     "marcador": "celebrados?\\s+at[ée]\\b",
     "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Abrangia inicialmente contratos de crédito celebrados até 31 de dezembro de 2026; o prazo foi prolongado até 31 de dezembro de 2027 pela Portaria n.º 564/2026 (ver cartão próprio).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "celebrados?\\s+at[ée]\\b",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Fixa que o protocolo do Estado se mantém vigente enquanto os contratos de crédito forem celebrados até 31 de dezembro de 2026, \"ou outra data que posteriormente corresponder ao termo de uma eventual prorrogação\" — nunca automática.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "celebrados?\\s+at[ée]\\b",
+    "tipo": "data_mes_ano",
     "correspondencia": "março de 2023",
     "frase": "Altera o n.º 2 do artigo 3.º do Decreto-Lei n.º 20-B/2023, de 22 de março (regime do Apoio Extraordinário à Renda, fechado a contratos celebrados até 15 de março de 2023) — acrescenta uma ressalva excecional e temporária: o apoio mantém-se, num contrato posterior a essa data, quando, cumulativamente, o contrato anterior tiver cessado comprovadamente por iniciativa do senhorio (nunca do locatário), o contrato em vigor disser respeito ao mesmo locatário e ao mesmo imóvel, corresponder a habitação permanente e domicílio fiscal, e isso for comprovado pela Autoridade Tributária a partir da comunicação obrigatória dos contratos.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "diário da república",
+    "tipo": "data_mes_ano",
+    "correspondencia": "outubro de 2026",
+    "frase": "Publicado no Diário da República n.º 198/2026, Série II, de 13 de outubro de 2026.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "diário da república",
+    "tipo": "prazo_outono",
+    "correspondencia": "13 de outubro de 2026",
+    "frase": "Publicado no Diário da República n.º 198/2026, Série II, de 13 de outubro de 2026.",
     "ordinal": 1
   },
   {
@@ -2277,14 +2309,6 @@
     "tipo": "data_mes_ano",
     "correspondencia": "junho de 2016",
     "frase": "Desde 1 de junho de 2016, o número de utente de um recém-nascido é atribuído automaticamente, logo no hospital, através do processo \"Nascer Cidadão\" — assim que o registo civil do bebé fica concluído, o Registo Nacional de Utentes (RNU) inscreve-o e associa-o, também automaticamente, a uma unidade de cuidados de saúde primários e, em regra, ao médico de família da mãe.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "o-que-muda-em-2027.html",
-    "marcador": "celebrados?\\s+at[ée]\\b",
-    "tipo": "data_mes_ano",
-    "correspondencia": "dezembro de 2026",
-    "frase": "Pela lei em vigor, a garantia do Estado só cobre contratos de crédito celebrados até 31 de dezembro de 2026.",
     "ordinal": 1
   },
   {

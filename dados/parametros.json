@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-13",
+  "gerado_em": "2026-12-14",
   "prestacoes": {
     "abono": {
       "escalao1_limite_cenario_pedidos_novos_2026": {
@@ -1215,14 +1215,14 @@
         "verificado_em": "2026-07-20"
       },
       "garantia_prazo_contrato_limite": {
-        "descricao": "Garantia Pública — data-limite para celebração do contrato de crédito (formato ISO AAAA-MM-DD); sem prorrogação confirmada em Diário da República à data de verificação",
+        "descricao": "Garantia Pública — data-limite para celebração do contrato de crédito (formato ISO AAAA-MM-DD)",
         "unidade": "data",
-        "valor": "2026-12-31",
-        "vigencia_inicio": "2024-09-30",
-        "referencia_legal": "Decreto-Lei n.º 44/2024, de 10 de julho, regulamentado pela Portaria n.º 236-A/2024/1, de 27 de setembro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/44-2024-871466267",
-        "fonte_url_complementar": "https://diariodarepublica.pt/dr/detalhe/portaria/236-a-2024-880840914",
-        "verificado_em": "2026-07-20"
+        "valor": "2027-12-31",
+        "vigencia_inicio": "2026-12-14",
+        "referencia_legal": "Portaria n.º 564/2026, publicada a 14 de dezembro de 2026 (prorroga até 31 de dezembro de 2027 o prazo de formalização dos contratos do Decreto-Lei n.º 44/2024; entrada em vigor a 1 de janeiro de 2027) — GRAU 2, confirmada em fontes secundárias independentes, texto do DR por ler",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/564-2026-1204392196",
+        "fonte_url_complementar": "https://eco.sapo.pt/2026/12/14/governo-prolonga-garantia-publica-para-jovens-comprarem-casa-ate-final-de-2027/",
+        "verificado_em": "2026-12-14"
       },
       "porta65_jovem_idade_minima_anos": {
         "descricao": "Porta 65 Jovem — idade mínima (inclusive) à data da candidatura. Critério estável desde o diploma-base, nunca alterado pelas revisões posteriores (DL 38/2023, DL 42/2024), que só mexeram no limite máximo e nas regras de candidatura contínua.",

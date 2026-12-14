@@ -8268,6 +8268,22 @@ salário mínimo passa a ser vigiado só pelo Observador do DR (regra
 `salario-minimo-2027`, com a lista de revisão que a issue da sentinela
 trazia). As outras 6 sentinelas ficam até ao fim de janeiro de 2027.
 
+Última revisão: 2026-12-14 — Garantia pública prorrogada até 31/12/2027
+(Portaria n.º 564/2026, DR de 14/12/2026, entrada em vigor a 1/1/2027).
+GRAU 2: ECO e Jornal de Negócios (14/12/2026) citam o texto da portaria; a
+página do DR é SPA e não foi lida. Nenhuma fonte refere mudança às outras
+condições. Actualizados: `garantia-publica-credito-habitacao.html` (prazo,
+FAQ «foi prorrogada», HowTo, checklist, aviso, fonte), `p/habitacao.html`,
+`o-que-muda-em-2027.html` (sai de «ainda por fixar»), `fontes.html` (cartão
+novo da Portaria n.º 564/2026), `dados/parametros/habitacao.yaml` (nova
+vigência de `garantia_prazo_contrato_limite`, desde 2026-12-14),
+`data/prazos.json` (fim 2027-12-31), rascunho do canal em
+`data/canal_pendente.json`, baselines de marcadores 2027/2028. Licença
+parental: continua por promulgar (texto enviado ao Presidente a 11/12,
+fonte secundária) — `data-rever-ate` passou a 2026-12-22 e os marcadores
+ESPERA-LEGAL a 2026-12-14. OE 2027, IAS, pensões, salário mínimo e CSI de
+2027 continuam sem diploma publicado.
+
 ---
 
 *Última revisão automática: 2026-12-13*

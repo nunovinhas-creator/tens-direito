@@ -133,8 +133,9 @@ def test_janeiro_esconde_o_que_acabou_e_mantem_o_que_continua(browser, servidor)
     page = _abrir(browser, servidor, "/index.html", _utc(2027, 1, 2))
     visiveis = _cartoes_visiveis(page)
     assert "Bolsa de estudo do ensino superior" in visiveis
-    for acabou in ("Prova Escolar", "Garantia pública na compra de casa",
-                   "Prestação Social Única", "O que muda em 2027"):
+    # prorrogada até 31/12/2027 pela Portaria n.º 564/2026
+    assert "Garantia pública na compra de casa" in visiveis
+    for acabou in ("Prova Escolar", "Prestação Social Única", "O que muda em 2027"):
         assert acabou not in visiveis
     # sem dados de janeiro de 2027: o cartão do pagamento fica a ligação ao calendário
     assert visiveis[0] == "Calendário de pagamentos"

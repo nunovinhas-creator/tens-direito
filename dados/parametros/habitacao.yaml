@@ -561,7 +561,7 @@ garantia_duracao_anos:
       verificado_em: "2026-07-20"
 
 garantia_prazo_contrato_limite:
-  descricao: "Garantia Pública — data-limite para celebração do contrato de crédito (formato ISO AAAA-MM-DD); sem prorrogação confirmada em Diário da República à data de verificação"
+  descricao: "Garantia Pública — data-limite para celebração do contrato de crédito (formato ISO AAAA-MM-DD)"
   unidade: data
   valores:
     - vigencia_inicio: "2024-09-30"
@@ -570,6 +570,21 @@ garantia_prazo_contrato_limite:
       fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/44-2024-871466267"
       fonte_url_complementar: "https://diariodarepublica.pt/dr/detalhe/portaria/236-a-2024-880840914"
       verificado_em: "2026-07-20"
+    # Prorrogação (2026-12-14): Portaria n.º 564/2026, publicada em DR a
+    # 14/12/2026, com entrada em vigor a 1/1/2027 — prorroga até 31/12/2027 o
+    # prazo de formalização dos contratos. GRAU 2: confirmada em fontes
+    # secundárias independentes (ECO e Jornal de Negócios, 14/12/2026, que
+    # citam o texto da portaria); o texto do DR não foi lido (página SPA,
+    # files.dre.pt bloqueado nesta sessão). vigencia_inicio = data de
+    # publicação, para o site passar já a mostrar o prazo novo (o antigo,
+    # 31/12/2026, fica coberto pelo novo). Nenhuma das fontes refere mudanças
+    # às outras condições (idade, tecto, 15%, 10 anos, 8.º escalão).
+    - vigencia_inicio: "2026-12-14"
+      valor: "2027-12-31"
+      referencia_legal: "Portaria n.º 564/2026, publicada a 14 de dezembro de 2026 (prorroga até 31 de dezembro de 2027 o prazo de formalização dos contratos do Decreto-Lei n.º 44/2024; entrada em vigor a 1 de janeiro de 2027) — GRAU 2, confirmada em fontes secundárias independentes, texto do DR por ler"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/564-2026-1204392196"
+      fonte_url_complementar: "https://eco.sapo.pt/2026/12/14/governo-prolonga-garantia-publica-para-jovens-comprarem-casa-ate-final-de-2027/"
+      verificado_em: "2026-12-14"
 
 # DEDUÇÃO DE RENDAS EM IRS (Sessão 3, 2026-07-20) — Decreto-Lei n.º 97/2026,
 # de 20 de maio (Conselho de Ministros de 27 de março; promulgado — ver
