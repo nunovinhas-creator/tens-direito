@@ -10,6 +10,11 @@ name: Canário de URLs Oficiais
 # Nuno e com @menção, com os status HEAD/GET de cada URL. A issue fecha-se
 # sozinha na primeira corrida verde seguinte. O job fica vermelho sempre que
 # há falhas — nunca mascarado.
+#
+# Sem resposta (timeout, 5xx, 403/405) é inconclusivo e só conta como falha
+# ao fim de 3 corridas seguidas; a contagem passa de corrida para corrida
+# pela cache do Actions (.canario-estado/). 404/410/domínio inexistente
+# falham logo. Ver scripts/verificar_urls_como_pedir.py.
 on:
   schedule:
     - cron: '23 7 * * *'  # diário
@@ -35,10 +40,24 @@ jobs:
       - name: Instalar dependências
         run: pip install requests
 
+      - name: Recuperar contagem de corridas sem resposta
+        uses: actions/cache/restore@v4
+        with:
+          path: .canario-estado
+          key: canario-estado-${{ github.run_id }}
+          restore-keys: canario-estado-
+
       - name: Verificar URLs oficiais citadas nos guias "Como Pedir"
         id: canario
         continue-on-error: true
-        run: python scripts/verificar_urls_como_pedir.py --relatorio /tmp/canario.json
+        run: python scripts/verificar_urls_como_pedir.py --relatorio /tmp/canario.json --estado .canario-estado/estado.json
+
+      - name: Guardar contagem de corridas sem resposta
+        if: always() && hashFiles('.canario-estado/estado.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .canario-estado
+          key: canario-estado-${{ github.run_id }}
 
       - name: Abrir, actualizar ou fechar a issue canario-urls
         if: always()
