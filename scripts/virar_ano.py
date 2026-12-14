@@ -94,6 +94,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "amim-beneficios-fiscais.html": ("A", "deduções de IRS do OE 2027"),
     "imt-jovem.html": ("A", "limiares do IMT de 2027 (OE 2027)"),
     "simulador-imt-jovem.html": ("A", "limiares do IMT de 2027 (OE 2027)"),
+    "garantia-publica-credito-habitacao.html": ("A", "prorrogada até 31/12/2027 (Portaria n.º 564/2026/1); limite de rendimento = 8.º escalão de IRS do OE 2027"),
     "tarifa-social-energia.html": ("B", "desconto da luz de 2027 já publicado (Despacho n.º 12419/2026, 33,8%) — o corpo e o cartão de p/habitacao.html passam «em 2026» → «em 2027» à mão a 1/1"),
     "simulador-abono.html": ("A", "parâmetros do abono 2027"),
     "simulador-csi.html": ("A", "parâmetros do CSI 2027"),
@@ -147,7 +148,6 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "calendario-pagamentos-psu.html": ("M", "Fase 2 PSU"),
     "simulador-psu.html": ("M", "Fase 2 PSU (#293)"),
     "majoracao-subsidio-desemprego.html": ("M", "art. 49.º do DL 166/2026 muda o n.º 5 do art. 28.º-A a 31/12/2026"),
-    "garantia-publica-credito-habitacao.html": ("M", "medida termina a 31/12/2026 — reescrita de tom (CLAUDE.md, CLUSTER HABITAÇÃO)"),
     "calendario-pagamentos-seguranca-social.html": ("M", "title gerado pelo calendario-mensal.yml — vira sozinho a 1/1 às 05:30"),
     "p/trabalho-rendimento.html": ("M", "recebe o cluster PSU (decisão 4)"),
 }

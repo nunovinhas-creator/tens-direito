@@ -3807,6 +3807,12 @@ checklist final** ("Sabes que o contrato tem de estar fechado até 31 de
 dezembro de 2026?") e a **resposta rápida do hero** ("Só para contratos
 fechados até 31 de dezembro de 2026").
 
+**Ultrapassado a 14/12/2026**: a prorrogação saiu (Portaria n.º
+564/2026/1, contratos até 31/12/2027) e as páginas foram actualizadas;
+em `scripts/virar_ano.py` a página passou do grupo M para o A (o limite
+de rendimento é o 8.º escalão de IRS do OE 2027). O esqueleto abaixo só
+volta a servir se a medida não for prorrogada no fim de 2027.
+
 **Esqueleto de redacção para o cenário "sem prorrogação" — NUNCA
 APLICADO, só para referência quando o facto estiver confirmado**: não
 tocar nas 3 páginas com base nesta tabela sozinha — confirmar primeiro
