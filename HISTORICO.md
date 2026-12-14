@@ -8291,6 +8291,13 @@ páginas; o texto confirma que só muda o artigo 5.º, n.º 4, da Portaria n.º
 236-A/2024/1 (contratos até 31/12/2027) e que entra em vigor a 1/1/2027.
 As frases «confirmado em várias fontes secundárias» saíram das páginas.
 
+
+### 2026-12-14 — Pensões e IAS de 2027: dados definitivos do INE
+
+- O INE publicou a inflação definitiva de novembro. As contas da Lusa e do Observador com esses dados mantêm 3,4% / 2,89% / 2,64% nas pensões e 555,39 € no IAS (GRAU 2).
+- `aumento-pensoes-2027.html`, `ias-2027.html` e `o-que-muda-em-2027.html`: frase de confirmação, nova data na cronologia, fontes e carimbos a 14/12/2026; FAQ JSON-LD e sitemap regenerados.
+- Falta a portaria das pensões e a do IAS (lembrete a 31/12).
+
 ---
 
 *Última revisão automática: 2026-12-13*
