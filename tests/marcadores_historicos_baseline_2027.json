@@ -3396,6 +3396,14 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_mes_ano",
     "correspondencia": "maio de 2026",
+    "frase": "Desde 16 de maio de 2026 este segundo código é sempre pedido, mesmo com a senha certa.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "senha-seguranca-social-direta.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "maio de 2026",
     "frase": "Desde 16 de maio de 2026, entrar com NISS + senha exige sempre um segundo código de validação, enviado por SMS ou email para os contactos registados — é a autenticação de dois fatores (2FA), obrigatória para reforçar a segurança do acesso.",
     "ordinal": 1
   },
@@ -3420,7 +3428,7 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "16/05/2026",
-    "frase": "Desde 16/05/2026, entrar com NISS + senha pede sempre um segundo código por SMS ou email — quem usa a Chave Móvel Digital fica dispensado.",
+    "frase": "Entra em seg-social.pt com o NISS e a senha e confirma o código que recebes por SMS ou email — é obrigatório desde 16/05/2026.",
     "ordinal": 1
   },
   {
