@@ -2088,6 +2088,22 @@
     "ordinal": 1
   },
   {
+    "pagina": "psu-quando-entra-em-vigor.html",
+    "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos\\s+a\\s+31/12/2026\\s+\\(art(?:igo|\\.)\\s*63\\.º\\)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Produção de efeitos a 31/12/2026 (art. 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-quando-entra-em-vigor.html",
+    "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos\\s+a\\s+31/12/2026\\s+\\(art(?:igo|\\.)\\s*63\\.º\\)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Produção de efeitos a 31/12/2026 (art. 63.º).",
+    "ordinal": 2
+  },
+  {
     "pagina": "psu-quem-tem-direito.html",
     "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
     "tipo": "data_mes_ano",
