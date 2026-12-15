@@ -264,6 +264,11 @@
     "pagina": "duracao-da-pensao-de-sobrevivencia.html",
     "titulo": "Duração da Pensão de Sobrevivência: quanto tempo dura"
   },
+  "escaloes-irs-2027": {
+    "chip": "Trabalho e Rendimento",
+    "pagina": "escaloes-irs-2027.html",
+    "titulo": "Escalões de IRS 2027 e mínimo de existência: a tabela aprovada"
+  },
   "fontes": {
     "chip": null,
     "pagina": "fontes.html",

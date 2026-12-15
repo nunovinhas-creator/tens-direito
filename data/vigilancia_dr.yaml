@@ -128,7 +128,7 @@ regras:
     titulo: Lei do Orçamento do Estado para 2027
     tipos_acto: ["Lei"]
     termos: ["orçamento do estado para 2027"]
-    paginas: [o-que-muda-em-2027.html, irs-jovem.html, imt-jovem.html, simulador-imt-jovem.html,
+    paginas: [o-que-muda-em-2027.html, escaloes-irs-2027.html, irs-jovem.html, imt-jovem.html, simulador-imt-jovem.html,
               deducao-rendas-irs.html, garantia-publica-credito-habitacao.html]
 
   - id: psu-regulamentacao
