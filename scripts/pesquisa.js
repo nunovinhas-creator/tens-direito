@@ -227,7 +227,7 @@ var paginas = [
   {url: '/amim.html',
    titulo: 'AMIM — Atestado de Incapacidade Multiuso',
    descricao: 'Guia completo e verificado sobre o AMIM em Portugal: quem pode pedir, junta médica, percentagens e o limiar dos 60%.',
-   keywords: 'amim atestado multiuso incapacidade junta médica 60% deficiência psi',
+   keywords: 'amim atestado multiuso incapacidade junta médica 60% 80% 90% quanto recebo deficiência psi',
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/amim-beneficios-fiscais.html',
    titulo: 'Benefícios Fiscais do AMIM 2026',
