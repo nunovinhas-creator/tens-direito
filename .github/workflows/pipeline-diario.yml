@@ -26,12 +26,12 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 2
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.12'
 
@@ -173,7 +173,7 @@ jobs:
 
       # ── Step 2: Detectar mudanças ────────────────────────────────────────────
       - name: Detectar mudanças e registar
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('fs');
@@ -456,7 +456,7 @@ jobs:
           PYTHONUNBUFFERED: '1'
 
       - name: Abrir Issues de datas expiradas
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('fs');
@@ -540,7 +540,7 @@ jobs:
 
       # ── Step 5: Actualizar README ────────────────────────────────────────────
       - name: Actualizar README
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('fs');
@@ -922,7 +922,7 @@ jobs:
 
       # ── Step 7b: Garantir label fonte-bloqueada ──────────────────────────────
       - name: Criar label fonte-bloqueada se não existir
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             try {
@@ -942,7 +942,7 @@ jobs:
 
       # ── Step 7c: Garantir label feed-morto ───────────────────────────────────
       - name: Criar label feed-morto se não existir
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             try {
@@ -962,7 +962,7 @@ jobs:
 
       # ── Step 7g: Garantir label canal-rascunho ───────────────────────────────
       - name: Criar label canal-rascunho se não existir
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             try {
@@ -1007,7 +1007,7 @@ jobs:
       # 1.ª linha — é o que garante a notificação por email ("participating"),
       # independentemente de ele estar a seguir o repositório ou não.
       - name: Criar Issue do rascunho do canal (se houver algo a publicar)
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('fs');
@@ -1116,7 +1116,7 @@ jobs:
       # Issue "não correu" se o passo do observador falhou. Atribuídas ao
       # Nuno, com @menção.
       - name: Issues do Observador do DR
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         env:
           OBSERVADOR_CORREU: ${{ steps.observador.outcome == 'success' }}
         with:
@@ -1130,7 +1130,7 @@ jobs:
 
       # ── Step 8: Abrir Issues se mudanças ou divergências ────────────────────
       - name: Abrir Issues se mudanças detectadas
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('fs');

@@ -1,0 +1,13 @@
+# As actions estão fixadas por SHA (com a versão em comentário). O Dependabot
+# abre um PR mensal a actualizar SHA e comentário em conjunto.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"

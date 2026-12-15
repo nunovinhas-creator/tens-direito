@@ -134,9 +134,10 @@ def test_script_rebentado_sem_relatorio_nunca_fecha_e_regista(tmp_path):
 
 def test_contagem_de_inconclusivos_passa_pela_cache_entre_corridas():
     passos = WF["jobs"]["canario"]["steps"]
-    nomes = [p.get("uses", "") for p in passos]
-    i_restore = nomes.index("actions/cache/restore@v4")
-    i_save = nomes.index("actions/cache/save@v4")
+    # Sem a versão: as actions estão fixadas por SHA e o Dependabot muda-o.
+    nomes = [p.get("uses", "").split("@")[0] for p in passos]
+    i_restore = nomes.index("actions/cache/restore")
+    i_save = nomes.index("actions/cache/save")
     i_canario = next(i for i, p in enumerate(passos) if p.get("id") == "canario")
     assert i_restore < i_canario < i_save
     restore, save = passos[i_restore]["with"], passos[i_save]["with"]
