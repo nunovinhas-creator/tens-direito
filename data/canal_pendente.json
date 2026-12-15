@@ -1,15 +1,4 @@
 {
   "_nota": "Fila do canal de WhatsApp — PREENCHIDA À MÃO por uma sessão editorial, sempre no MESMO COMMIT em que corrige uma página por causa de uma alteração legal confirmada (nunca por refactor/reorganização/limpeza). NUNCA escrita pelo pipeline automático — scripts/preparar_canal.py só CONSOME, removendo a entrada mais antiga entregue e preservando esta nota. Cada entrada em 'entradas': {\"titulo\": string, \"resumo\": texto pronto a copiar para o WhatsApp em PT-PT simples, \"paginas\": [\"slug.html\", ...] tocadas pela correcção}. Ver CLAUDE.md → 'CANAL DE WHATSAPP — GATILHO EDITORIAL DE PUBLICAÇÃO' → 'Mecanismo' para o detalhe completo — e a checklist das Issues dos 5 sentinelas dirigidos em pipeline-diario.yml, que aponta para aqui.",
-  "entradas": [
-    {
-      "titulo": "Garantia pública na compra de casa prolongada até ao fim de 2027",
-      "resumo": "🏠 Garantia pública para jovens comprarem casa: prolongada por mais um ano. A Portaria n.º 564/2026/1, publicada a 14 de dezembro, alarga o prazo até 31 de dezembro de 2027. Se tens até 35 anos e vais comprar a primeira casa, o Estado pode garantir até 15% do crédito (casa até 450.000 €), o que permite financiamento até 100%. Pede-se directamente ao banco. Guia: https://tensdireito.com/garantia-publica-credito-habitacao.html",
-      "paginas": [
-        "garantia-publica-credito-habitacao.html",
-        "p/habitacao.html",
-        "o-que-muda-em-2027.html",
-        "fontes.html"
-      ]
-    }
-  ]
+  "entradas": []
 }

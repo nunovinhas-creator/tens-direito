@@ -1,7 +1,7 @@
 {
   "url": "https://diariodarepublica.pt/dr/pesquisa",
   "url_original": "https://diariodarepublica.pt/dr/home",
-  "data_acesso": "2026-09-03T10:52:03.279355+00:00",
+  "data_acesso": "2026-12-15T00:39:29.308790+00:00",
   "status": "ok",
   "conteudo_extraido": {
     "titulo": "Resultados de pesquisa: \"garantia pessoal do Estado\"",
@@ -46,9 +46,10 @@
       "Resolução do Conselho de Ministros n.º 137/98 - Diário da República n.º 280/1998, Série I-B de 1998-12-04",
       "Resolução do Conselho de Ministros n.º 105/98 - Diário da República n.º 187/1998, Série I-B de 1998-08-14",
       "Resolução do Conselho de Ministros n.º 50/99 - Diário da República n.º 132/1999, Série I-B de 1999-06-08",
-      "Resolução do Conselho de Ministros n.º 107/98 - Diário da República n.º 192/1998, Série I-B de 1998-08-21"
+      "Portaria n.º 564/2026/1 - Diário da República n.º 240/2026, Série I de 2026-12-14",
+      "Portaria n.º 236-A/2024/1"
     ]
   },
   "nota": "DRE — vigiar alteração/prorrogação da Garantia Pública (DL 44/2024, prazo actual: 31 dez 2026)",
-  "hash_conteudo": "77be1579dc5ec2f2e3ec13a1b52938709cce157c5ac351f965f25c946157b2e0"
+  "hash_conteudo": "c33805e6fc024e47eaca31a0f2e266f1dc4b8f0a5133f9b2b6c2d519eff5c130"
 }

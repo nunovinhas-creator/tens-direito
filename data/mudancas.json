@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "slug": "dre_habitacao_garantia",
+    "url": "https://diariodarepublica.pt/dr/pesquisa",
+    "data": "2026-12-15",
+    "hora": "00:40",
+    "itens_adicionados": [
+      "Portaria n.º 564/2026/1 - Diário da República n.º 240/2026, Série I de 2026-12-14"
+    ],
+    "itens_removidos": []
+  },
+  {
+    "slug": "dre_habitacao_garantia_portaria",
+    "url": "https://diariodarepublica.pt/dr/pesquisa",
+    "data": "2026-12-15",
+    "hora": "00:40",
+    "itens_adicionados": [
+      "Portaria n.º 564/2026/1 - Diário da República n.º 240/2026, Série I de 2026-12-14"
+    ],
+    "itens_removidos": [
+      "Resolução do Conselho de Ministros n.º 107/98 - Diário da República n.º 192/1998, Série I-B de 1998-08-21"
+    ]
+  }
+]

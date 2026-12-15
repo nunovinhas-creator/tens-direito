@@ -1,6 +1,24 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-14",
+      "titulo": "Está a receber subsídio de desemprego? Pode ganhar mais 134 euros por mês através de um apoio do IEFP",
+      "fonte_nome": "Plataforma Media",
+      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUmtSUmxLc3ozVXV0NnZmSlFEYWVVM3Nsd2Z2OFVaMDNfSFhpVFl1SXZmc203UXJNZ0c4TUF2a1YxUnZMN1VMVWJWUG14clhUcTlxcTJQZ3VOWVdVdmduU2hsZjBVQmV6VGtsd2E0YlZiODltMTlHM1dnMmg3ZTBkTzdwcVdheEJMb1RwTkotVlhXSGN4SUhRYjdqUldNbjlIM2hpb3VoZjVsbEVZelViUDJpVV9DaXZxa041MWU3RXpLQWFERHBhak9mZUMwc28yM1FmLTUxUVRZeVZp?oc=5",
+      "resumo": "Está a receber subsídio de desemprego? Pode ganhar mais 134 euros por mês através de um apoio do IEFP Plataforma Media",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-12-14",
+      "titulo": "Beja lidera no Continente a proporção de beneficiários do RSI: apoio social chega, no máximo, a um quinto dos portugueses em risco de pobreza extrema",
+      "fonte_nome": "Rádio Pax",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxQMGNRMml5RngxSWlfU1FjNndLUUZNTFdURWxTWUhZMHVNbHV2ZEYwcGU3YVFON3BJZDcycE12Sl9RVW1HYUVlRnJ0WGxsRXRlenUyYk9Id2U2T0wydS1pTFhxRkwyODd6Q2c2VnpmbU5TOVI3cC1vTG16ZUo2UUVHc2tEdmhtTmdvLWg3UnQ1OFJjLUZWWnZiYXluNU1MU3V5VFVibHE5azVGVkl2UjJMOXBrSjJtbzF4d3RZbDlzYTlYMFBSQWI3bHVWWWo0UlA5d2pUVTlKdHVvQ1hmMHFIdzhfMjZrbzN5b2dLVWZrSkRjYk1zMEZuVnVWZnpDRE5zMXc?oc=5",
+      "resumo": "Beja lidera no Continente a proporção de beneficiários do RSI: apoio social chega, no máximo, a um quinto dos portugueses em risco de pobreza extrema Rádio Pax",
+      "categoria": "apoios",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
       "data_iso": "2026-12-11",
       "titulo": "Subsídio de desemprego: uma conquista do 25 de Abril",
       "fonte_nome": "Correio do Minho",
