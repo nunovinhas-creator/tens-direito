@@ -100,7 +100,8 @@ fact-check feito ainda):
 (Portaria do IAS e das pensões de 2027, DL do salário mínimo, OE 2027,
 Garantia Pública, regulamentação da PSU, PSI, acção social no ensino
 superior, PAER, licença parental, Fundo de Emergência para a Habitação,
-tarifa social) mais uma rede por tema. Quando sai, chega uma Issue
+tarifa social, e as medidas do OE 2027 ainda sem regras: Chave Sénior,
+garantia pública no arrendamento, lista do IVA zero) mais uma rede por tema. Quando sai, chega uma Issue
 `📜 DR — …` (ver CLAUDE.md → "OBSERVADOR DO DIÁRIO DA REPÚBLICA"). Ao
 fechar um pendente, retirar a regra.
 

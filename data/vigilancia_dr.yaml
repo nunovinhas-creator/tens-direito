@@ -181,6 +181,33 @@ regras:
     paginas: [tarifa-social-energia.html, p/habitacao.html]
     nota: "Valores em dados/parametros/energia.yaml."
 
+  # Medidas do OE 2027 aprovadas sem regras definidas (avaliação de conteúdos
+  # de 2026-12-15): só dão página quando o diploma sair.
+  - id: chave-senior
+    tipo: pendente
+    titulo: Programa Chave Sénior (apoio à renda de pensionistas, OE 2027)
+    termos: ["chave sénior"]
+    paginas: [o-que-muda-em-2027.html, p/habitacao.html, p/reformas.html]
+    nota: "Valor e condições por definir no OE. Quando sair: decidir página própria (pensionistas inquilinos)."
+
+  - id: garantia-publica-arrendamento
+    tipo: pendente
+    titulo: Garantia pública no arrendamento habitacional (OE 2027)
+    termos: ["garantia pública", "garantia do estado", "garantia pessoal do estado"]
+    todos: ["arrendamento"]
+    excluir: ["crédito à habitação"]
+    paginas: [o-que-muda-em-2027.html, p/habitacao.html]
+    nota: "Escrever do lado do inquilino. Não confundir com a garantia pública do crédito à habitação (DL 44/2024)."
+
+  - id: iva-zero-alimentos
+    tipo: pendente
+    titulo: Lista de bens alimentares com IVA a 0% (1/1 a 31/3/2027, renovável)
+    tipos_acto: ["Portaria", "Decreto-Lei", "Lei", "Despacho"]
+    termos: ["iva", "imposto sobre o valor acrescentado"]
+    todos: ["alimentares"]
+    paginas: [o-que-muda-em-2027.html, noticias.html]
+    nota: "Só notícia e canal de WhatsApp, sem página própria. Vigiar também as renovações trimestrais."
+
   # ── Temas: rede larga por grupo do site ───────────────────────────────
 
   - id: tema-familia

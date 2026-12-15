@@ -178,6 +178,39 @@ def test_lista_real_ignora_ruido_conhecido(regras, a):
     assert o.classificar([a], regras) == []
 
 
+# Pendentes do OE 2027 sem acto real ainda: sumários sintéticos, no estilo
+# do DR, para fixar o que cada regra apanha e o que deixa passar.
+ACTOS_SINTETICOS_OE2027 = [
+    (acto("Portaria n.º 1/2027", "Regulamenta o Programa Chave Sénior, apoio mensal à renda de pensionistas."),
+     "chave-senior"),
+    (acto("Decreto-Lei n.º 1/2027", "Cria a garantia pública de segurança no arrendamento habitacional."),
+     "garantia-publica-arrendamento"),
+    (acto("Portaria n.º 2/2027", "Aprova a lista de bens alimentares essenciais sujeitos à taxa de 0 % de "
+          "imposto sobre o valor acrescentado."), "iva-zero-alimentos"),
+]
+
+
+@pytest.mark.parametrize("a,regra", ACTOS_SINTETICOS_OE2027,
+                         ids=[r for _, r in ACTOS_SINTETICOS_OE2027])
+def test_pendentes_oe2027_apanham_o_acto_esperado(regras, a, regra):
+    res = o.classificar([a], regras)
+    assert res and regra in res[0]["regras"], res
+
+
+def test_garantia_do_credito_nao_e_a_do_arrendamento(regras):
+    # A garantia pública do crédito à habitação (DL 44/2024) é outra medida.
+    a = acto("Portaria n.º 3/2027", "Prorroga a garantia pública no crédito à habitação, incluindo imóveis "
+             "antes em arrendamento.")
+    res = o.classificar([a], regras)
+    assert not res or "garantia-publica-arrendamento" not in res[0]["regras"]
+
+
+def test_iva_sem_alimentos_nao_e_o_iva_zero(regras):
+    a = acto("Portaria n.º 4/2027", "Aprova os modelos de declaração periódica do imposto sobre o valor acrescentado.")
+    res = o.classificar([a], regras)
+    assert not res or "iva-zero-alimentos" not in res[0]["regras"]
+
+
 def test_tipo_de_acto_restringe_pendente(regras):
     # Um despacho que fale do IAS não é a Portaria do IAS — fica só no tema.
     a = acto("Despacho n.º 1/2026", "Esclarece a aplicação do indexante dos apoios sociais.", serie="II",
