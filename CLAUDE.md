@@ -1413,6 +1413,19 @@ da conversão — só eram lidas porque `/publicar-pagina`, `/verificar-fontes`,
 - `steward` — política de manutenção de PRs: quando um sinal conta como real e o que fica reservado para o Nuno decidir
 - `babysit` — mecânica de tomar conta de um PR aberto: o que verificar, corrigir sozinho, ou reportar
 
+**Origem externa — [wshobson/agents](https://github.com/wshobson/agents)
+(licença MIT, `.claude/THIRD_PARTY_LICENSE`), copiados a 2026-12-15 sem
+alterações** — as descrições dos agentes SEO dizem «Use PROACTIVELY», por
+isso a sessão pode chamá-los por iniciativa própria (gasta quota). São
+genéricos, em inglês, e nunca se sobrepõem às regras deste ficheiro:
+nenhum escreve conteúdo publicado nem dispensa o fact-check.
+- Agentes SEO (`.claude/agents/`), só de auditoria: `seo-cannibalization-detector`,
+  `seo-content-refresher`, `seo-authority-builder`, `seo-content-auditor`,
+  `seo-snippet-hunter`, `seo-meta-optimizer`, `seo-structure-architect`
+- `/accessibility-audit` + skill `wcag-audit-patterns` — complementam
+  `tests/test_acessibilidade.py`, não o substituem
+- Skills `python-resilience`, `python-testing-patterns`, `github-actions-templates`
+
 ---
 
 ## SISTEMA DE CLUSTERS — ARQUITECTURA DE INFORMAÇÃO

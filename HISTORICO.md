@@ -8298,6 +8298,12 @@ As frases «confirmado em várias fontes secundárias» saíram das páginas.
 - `aumento-pensoes-2027.html`, `ias-2027.html` e `o-que-muda-em-2027.html`: frase de confirmação, nova data na cronologia, fontes e carimbos a 14/12/2026; FAQ JSON-LD e sitemap regenerados.
 - Falta a portaria das pensões e a do IAS (lembrete a 31/12).
 
+### 2026-12-15 — Agentes e skills externos do Claude Code
+
+- Copiados de wshobson/agents (MIT) para `.claude/`: 7 agentes SEO de auditoria, `/accessibility-audit`, skills `wcag-audit-patterns`, `python-resilience`, `python-testing-patterns`, `github-actions-templates`; licença em `.claude/THIRD_PARTY_LICENSE`.
+- Copiados sem alterações (mantém-se «Use PROACTIVELY» nas descrições dos agentes). Fora de propósito: os agentes que escrevem conteúdo (`seo-content-writer`, `seo-content-planner`).
+- Nenhuma página, script ou workflow alterado. Ver "AGENTES DISPONÍVEIS" no CLAUDE.md.
+
 ---
 
 *Última revisão automática: 2026-12-15*
