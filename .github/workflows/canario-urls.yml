@@ -33,15 +33,15 @@ jobs:
     name: Canário de URLs Oficiais (Como Pedir)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: '3.11'
       - name: Instalar dependências
         run: pip install requests
 
       - name: Recuperar contagem de corridas sem resposta
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .canario-estado
           key: canario-estado-${{ github.run_id }}
@@ -54,14 +54,14 @@ jobs:
 
       - name: Guardar contagem de corridas sem resposta
         if: always() && hashFiles('.canario-estado/estado.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .canario-estado
           key: canario-estado-${{ github.run_id }}
 
       - name: Abrir, actualizar ou fechar a issue canario-urls
         if: always()
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7.1.0
         with:
           script: |
             const fs = require('fs');
