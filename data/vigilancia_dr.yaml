@@ -131,16 +131,6 @@ regras:
     paginas: [o-que-muda-em-2027.html, irs-jovem.html, imt-jovem.html, simulador-imt-jovem.html,
               deducao-rendas-irs.html, garantia-publica-credito-habitacao.html]
 
-  - id: garantia-publica
-    tipo: pendente
-    titulo: Prorrogação ou alteração da Garantia Pública (DL 44/2024)
-    termos: ["garantia pessoal do estado", "decreto-lei n.o 44/2024", "portaria n.o 236-a/2024"]
-    # Garantias do Estado a regiões autónomas e empresas públicas usam a
-    # mesma expressão legal (caso real: Despacho n.º 15529-CX/2025).
-    excluir: ["região autónoma", "refinanciamento", "empréstimo obrigacionista"]
-    paginas: [garantia-publica-credito-habitacao.html, fontes.html, p/habitacao.html]
-    nota: "Ver CLAUDE.md → CLUSTER HABITAÇÃO (esqueleto de redacção sem prorrogação)."
-
   - id: psu-regulamentacao
     tipo: pendente
     titulo: Portaria de regulamentação da PSU (art. 17.º; arts. 32.º/59.º)
