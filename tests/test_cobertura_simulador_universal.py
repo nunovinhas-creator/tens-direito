@@ -83,6 +83,8 @@ FORA_DO_SIMULADOR_UNIVERSAL: dict[str, tuple[str, str, str | None]] = {
     "como-e-calculada.html": ("reforma", _REFORMA, None),
     "que-anos-contam.html": ("reforma", _REFORMA, None),
     "mais-cedo-ou-mais-tarde.html": ("reforma", _REFORMA, None),
+    "como-pedir-reforma.html": ("processo", "guia de como pedir a pensão de velhice, não é um apoio", None),
+    "pensao-minima.html": ("reforma", _REFORMA, None),
     "invalidez-relativa-ou-absoluta.html": ("reforma", _REFORMA, None),
     "pensao-e-trabalho.html": ("reforma", _REFORMA, None),
     "quando-a-invalidez-vira-velhice.html": ("reforma", _REFORMA, None),

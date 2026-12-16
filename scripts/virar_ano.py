@@ -102,6 +102,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "simulador-subsidio-doenca.html": ("A", "parâmetros IAS 2027"),
     "simulador-universal.html": ("A", "condições em IAS 2027"),
     "decimo-quarto-mes-pensoes.html": ("A", "datas de pagamento de 2027"),
+    "pensao-minima.html": ("A", "valores mínimos de 2027 (portaria de actualização das pensões)"),
     "subsidio-natal.html": ("A", "datas de pagamento de 2027"),
     "registo-criminal-online.html": ("A", "preço — confirmar emolumentos de 2027"),
     "renovar-cartao-cidadao.html": ("A", "preço — confirmar emolumentos de 2027"),

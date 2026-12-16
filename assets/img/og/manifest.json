@@ -149,6 +149,11 @@
     "pagina": "como-pedir-psu.html",
     "titulo": "Como pedir a PSU 2026: requerimento, prazos e documentos"
   },
+  "como-pedir-reforma": {
+    "chip": "Reformas e Pensões",
+    "pagina": "como-pedir-reforma.html",
+    "titulo": "Como Pedir a Reforma: onde, documentos e quanto demora"
+  },
   "complemento-alojamento-estudantes-deslocados": {
     "chip": "Apoios Escolares",
     "pagina": "complemento-alojamento-estudantes-deslocados.html",
@@ -423,6 +428,11 @@
     "chip": "Reformas e Pensões",
     "pagina": "pensao-e-trabalho.html",
     "titulo": "Pensão e Trabalho: o que podes (e não podes) acumular"
+  },
+  "pensao-minima": {
+    "chip": "Reformas e Pensões",
+    "pagina": "pensao-minima.html",
+    "titulo": "Pensão Mínima 2026: valores por anos de descontos e complemento social"
   },
   "pensao-sobrevivencia-conjuge": {
     "chip": "Reformas e Pensões",
