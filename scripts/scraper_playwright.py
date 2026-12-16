@@ -815,18 +815,33 @@ def _extrair_conteudo(html: str, seletores: dict) -> dict:
     return conteudo
 
 
-def _tentar_goto(page, url: str) -> bool:
+# 4xx que não mudam com nova tentativa — 408 e 429 são transitórios.
+_STATUS_PERMANENTES = frozenset(range(400, 500)) - {408, 429}
+
+
+def _tentar_goto(page, url: str) -> tuple[bool, int | None]:
+    """Devolve `(ok, status)`. `status` é o último código HTTP recebido, ou
+    None se nenhuma tentativa chegou a ter resposta (falha de rede real).
+
+    `domcontentloaded`, não `networkidle`: numa SPA com pedidos periódicos o
+    `networkidle` pode nunca chegar, e uma página carregada ficava registada
+    como falha de rede. A espera pelo conteúdo é feita a seguir (âncora)."""
+    status = None
     for attempt in range(1, 4):
         try:
-            response = page.goto(url, timeout=30_000, wait_until="networkidle")
-            if response and response.status in (200, 301, 302):
-                return True
-            log.warning("HTTP %s em %s (tentativa %d)", response.status if response else "N/A", url, attempt)
+            response = page.goto(url, timeout=30_000, wait_until="domcontentloaded")
+            if response is not None:
+                status = response.status
+            if response is not None and 200 <= response.status < 400:
+                return True, status
+            log.warning("HTTP %s em %s (tentativa %d)", status if response else "N/A", url, attempt)
+            if status in _STATUS_PERMANENTES:
+                break
         except Exception as exc:
             log.warning("Erro tentativa %d para %s: %s", attempt, url, exc)
         if attempt < 3:
             time.sleep(2 ** attempt)
-    return False
+    return False, status
 
 
 # Só se marca BLOQUEADO no dia se estas 3 tentativas (Camada 1: recepção +
@@ -839,10 +854,13 @@ ESPERA_MAX_S = 120
 
 
 def _obter_html(page, url: str, url_fallback: str | None, slug: str,
-                 ancora: str | None = None) -> tuple[str, str] | None:
+                 ancora: str | None = None) -> tuple[str, str, int] | None:
     """Navega para `url` (com fallback opcional) e devolve `(url_usado,
-    html)`. Devolve None só em falha de navegação (rede/timeout) —
-    distinto de "conteúdo bloqueado", decidido a jusante pela Camada 1.
+    html, status)`. Devolve None só em falha de navegação sem resposta
+    HTTP (rede/timeout) — distinto de "conteúdo bloqueado", decidido a
+    jusante pela Camada 1. Uma resposta 4xx/5xx segue para a Camada 1 com
+    o status real (403 → BLOQUEADO e fallback Wayback; 404 → MUDOU), em
+    vez de ficar registada como falha de rede.
 
     Com `ancora` (fonte com verificação positiva configurada — ver
     ancora_conteudo em FonteConfig): espera explicitamente que a frase
@@ -850,14 +868,17 @@ def _obter_html(page, url: str, url_fallback: str | None, slug: str,
     portal novo seg-social.pt/ptss/pssd é uma SPA que reporta "carregada"
     antes do conteúdo real renderizar."""
     url_usado = url
-    ok = _tentar_goto(page, url)
+    ok, status = _tentar_goto(page, url)
 
     if not ok and url_fallback:
         log.warning("%s: URL principal falhou — a tentar fallback %s", slug, url_fallback)
         url_usado = url_fallback
-        ok = _tentar_goto(page, url_fallback)
+        ok, status = _tentar_goto(page, url_fallback)
 
     if not ok:
+        if status is not None:
+            log.warning("%s: HTTP %s após as tentativas — a classificar a resposta", slug, status)
+            return url_usado, page.content(), status
         log.error("Falhou após 3 tentativas (principal%s): %s",
                   " + fallback" if url_fallback else "", url)
         return None
@@ -879,11 +900,11 @@ def _obter_html(page, url: str, url_fallback: str | None, slug: str,
     else:
         time.sleep(5)
 
-    return url_usado, page.content()
+    return url_usado, page.content(), status
 
 
 def _obter_html_pesquisa(page, url: str, pesquisa: dict, slug: str,
-                         ancora: str | None) -> tuple[str, str] | None:
+                         ancora: str | None) -> tuple[str, str, int] | None:
     """Fluxo interactivo para SPAs cuja pesquisa não é accionável por URL.
 
     Caso real (dre_psu, confirmado num runner com browser real a
@@ -899,7 +920,11 @@ def _obter_html_pesquisa(page, url: str, pesquisa: dict, slug: str,
     para a Camada 1 a classificar honestamente — nunca devolve None por
     falha de interacção (None é só para falha de navegação, como em
     _obter_html)."""
-    if not _tentar_goto(page, url):
+    ok, status = _tentar_goto(page, url)
+    if not ok:
+        if status is not None:
+            log.warning("%s: HTTP %s em %s — a classificar a resposta", slug, status, url)
+            return page.url, page.content(), status
         log.error("%s: navegação para %s falhou após 3 tentativas", slug, url)
         return None
     try:
@@ -916,7 +941,7 @@ def _obter_html_pesquisa(page, url: str, pesquisa: dict, slug: str,
     except Exception as exc:
         log.warning("%s: interacção com a caixa de pesquisa falhou (%s) — "
                     "a devolver a página actual para classificação honesta", slug, exc)
-        return page.url, page.content()
+        return page.url, page.content(), status
 
     if ancora:
         try:
@@ -936,7 +961,7 @@ def _obter_html_pesquisa(page, url: str, pesquisa: dict, slug: str,
     except Exception:
         pass
     time.sleep(3)
-    return page.url, page.content()
+    return page.url, page.content(), status
 
 
 def scrape_playwright(page, fonte: dict) -> dict | None:
@@ -963,8 +988,8 @@ def scrape_playwright(page, fonte: dict) -> dict | None:
             _registar_falha_rede(slug, url)
             return None
 
-        url_usado, html = obtido
-        classif = classificar_resposta(status_code=200, corpo=html, url_final=page.url, config=config)
+        url_usado, html, status = obtido
+        classif = classificar_resposta(status_code=status, corpo=html, url_final=page.url, config=config)
 
         if classif.estado == Estado.OK:
             break
@@ -1446,7 +1471,8 @@ def _registar_bloqueio(slug: str, url: str, classif) -> None:
             _registar_aviso(slug, f"bloqueios_json_malformado_ao_registar:{exc}")
     # Substituir entrada anterior do mesmo slug para o mesmo dia
     hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    bloqueios = [b for b in bloqueios if not (b["slug"] == slug and b["data"][:10] == hoje)]
+    bloqueios = [b for b in bloqueios
+                 if not (b.get("slug") == slug and str(b.get("data", ""))[:10] == hoje)]
     bloqueios.append(entrada)
     BLOQUEIOS_PATH.parent.mkdir(parents=True, exist_ok=True)
     BLOQUEIOS_PATH.write_text(json.dumps(bloqueios, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1739,6 +1765,50 @@ def _reportar_resultado(resultados: dict, slug: str, r: dict | None) -> None:
         print("✗ Falhou")
 
 
+def _registar_erro_inesperado(slug: str, url: str, exc: Exception) -> None:
+    """Um erro não previsto também é cegueira: sem entrada em
+    data/bloqueios.json, gerir_estado_fontes.py marcava a fonte OK com
+    `ultima_ok` de hoje (mesma classe de erro da issue #367)."""
+    motivo = f"erro inesperado: {type(exc).__name__}: {exc}"[:300]
+    try:
+        _registar_bloqueio(slug, url, SimpleNamespace(motivos=[motivo], chars_uteis=0))
+    except Exception:
+        log.exception("%s: não foi possível registar o erro em %s", slug, BLOQUEIOS_PATH)
+
+
+def _reabrir_pagina(context, page):
+    """Página nova depois de um erro — a anterior pode ter caído, e todas as
+    fontes seguintes do grupo falhariam com ela. None se nem isso for possível
+    (a fonte seguinte tenta de novo e, se falhar, fica registada)."""
+    try:
+        if page is not None and not page.is_closed():
+            _fechar_pagina(page)
+    except Exception as exc:
+        log.warning("Fecho da página depois de um erro falhou: %s", exc)
+    try:
+        return context.new_page()
+    except Exception as exc:
+        log.warning("Não foi possível abrir uma página nova: %s", exc)
+        return None
+
+
+def _fechar_grupo(page, context, perfil) -> None:
+    """Um fecho que falha nunca interrompe os grupos seguintes."""
+    log.info("A fechar página e contexto (perfil=%s)", perfil)
+    if page is not None:
+        try:
+            if not page.is_closed():
+                _fechar_pagina(page)
+        except Exception as exc:
+            log.warning("Fecho da página falhou (perfil=%s): %s", perfil, exc)
+    if context is not None:
+        try:
+            context.close()
+        except Exception as exc:
+            log.warning("Fecho do contexto falhou (perfil=%s): %s", perfil, exc)
+    log.info("Contexto fechado (perfil=%s)", perfil)
+
+
 def main(mode: str = "scrape"):
     from playwright.sync_api import sync_playwright
 
@@ -1759,6 +1829,7 @@ def main(mode: str = "scrape"):
             resultados[fonte["slug"]] = f"erro: {exc}"
             log.exception("Erro inesperado em %s", fonte["slug"])
             print(f"✗ Erro: {exc}")
+            _registar_erro_inesperado(fonte["slug"], fonte["url"], exc)
 
     # ── Playwright ────────────────────────────────────────────────────────────
     # Agrupadas por perfil de browser (_perfil_fonte) — por omissão todas
@@ -1783,27 +1854,40 @@ def main(mode: str = "scrape"):
 
         for perfil, fontes_grupo in grupos.items():
             log.info("A abrir contexto do browser (perfil=%s)", perfil)
-            context = _criar_context(browser, perfil)
-            page = context.new_page()
+            context = page = None
+            try:
+                context = _criar_context(browser, perfil)
+                page = context.new_page()
 
-            for fonte in fontes_grupo:
-                print(f"\n{'='*60}")
-                print(f"[Playwright] {fonte['slug']} — {fonte['url']} (perfil={perfil})")
-                print("=" * 60)
-                try:
-                    r = scrape_playwright(page, fonte)
-                    _reportar_resultado(resultados, fonte["slug"], r)
-                except Exception as exc:
-                    resultados[fonte["slug"]] = f"erro: {exc}"
-                    log.exception("Erro inesperado em %s", fonte["slug"])
-                    print(f"✗ Erro: {exc}")
+                for fonte in fontes_grupo:
+                    print(f"\n{'='*60}")
+                    print(f"[Playwright] {fonte['slug']} — {fonte['url']} (perfil={perfil})")
+                    print("=" * 60)
+                    try:
+                        if page is None or page.is_closed():
+                            page = context.new_page()
+                        r = scrape_playwright(page, fonte)
+                        _reportar_resultado(resultados, fonte["slug"], r)
+                    except Exception as exc:
+                        resultados[fonte["slug"]] = f"erro: {exc}"
+                        log.exception("Erro inesperado em %s", fonte["slug"])
+                        print(f"✗ Erro: {exc}")
+                        _registar_erro_inesperado(fonte["slug"], fonte["url"], exc)
+                        page = _reabrir_pagina(context, page)
+            except Exception as exc:
+                # O contexto nem abriu: nenhuma fonte do grupo correu.
+                log.exception("Contexto do browser falhou (perfil=%s)", perfil)
+                for fonte in fontes_grupo:
+                    if fonte["slug"] not in resultados:
+                        resultados[fonte["slug"]] = f"erro: {exc}"
+                        _registar_erro_inesperado(fonte["slug"], fonte["url"], exc)
+            finally:
+                _fechar_grupo(page, context, perfil)
 
-            log.info("A fechar página e contexto (perfil=%s)", perfil)
-            _fechar_pagina(page)
-            context.close()
-            log.info("Contexto fechado (perfil=%s)", perfil)
-
-        browser.close()
+        try:
+            browser.close()
+        except Exception as exc:
+            log.warning("Fecho do browser falhou: %s", exc)
 
     # ── DRE — estado manual ───────────────────────────────────────────────────
     dre_status = {

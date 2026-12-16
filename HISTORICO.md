@@ -8304,6 +8304,14 @@ As frases «confirmado em várias fontes secundárias» saíram das páginas.
 - Copiados sem alterações (mantém-se «Use PROACTIVELY» nas descrições dos agentes). Fora de propósito: os agentes que escrevem conteúdo (`seo-content-writer`, `seo-content-planner`).
 - Nenhuma página, script ou workflow alterado. Ver "AGENTES DISPONÍVEIS" no CLAUDE.md.
 
+### 2026-12-16 — Resiliência do scraper e do Observador do DR
+
+Revisão com a skill `python-resilience`; corrigidos os erros que passavam em silêncio.
+- `scraper_playwright.py`: erro inesperado numa fonte regista bloqueio em `data/bloqueios.json` (antes ficava OK no `estado_fontes.json`); página nova depois de um erro; fecho de cada grupo protegido (`_fechar_grupo`); contexto que não abre regista todas as fontes do grupo.
+- `_tentar_goto`: `domcontentloaded` em vez de `networkidle`; devolve o status HTTP, e um 4xx/5xx segue para o classificador com o código real (403 → bloqueio e Wayback, 404 → MUDOU) em vez de «falha de rede»; 4xx permanentes não se repetem.
+- `observador_dr.py`: `ErrorMessage` na 1.ª Série é falha; acto da 2.ª Série sem id ou título é falha (colidia em `reportados`); dias fora da janela de 10 dias vão para a Issue «dias nunca lidos» (`issue_observador_dr.js`); `preparar()` espera pelo separador em vez de `networkidle`.
+- Por fazer: o scraper continua a sair com código 0 mesmo com todas as fontes falhadas.
+
 ---
 
 *Última revisão automática: 2026-12-16*

@@ -4254,7 +4254,10 @@ a verificar (data)`, uma por dia (2.ª corrida no mesmo dia comenta);
 `⚠️ Observador do DR sem leitura` (`fonte-bloqueada`) ao 3.º dia seguido
 sem leitura, fechada sozinha ao recuperar; `⚠️ Observador do DR não
 correu` quando o passo falha (`continue-on-error` — um erro do script não
-pára o pipeline, mas nunca passa em silêncio). Testes:
+pára o pipeline, mas nunca passa em silêncio); `⚠️ Observador do DR — dias
+nunca lidos` quando mais de `JANELA_MAX_DIAS` dias sem leitura completa
+deixam dias fora da janela (`dias_nao_lidos`) — a lista de dias e o comando
+para os ler à mão. Testes:
 `tests/test_observador_dr.py` (respostas com a forma real, caminhos de
 falha, lista real contra actos reais) e `tests/test_observador_dr_issue.py`
 (o JS real em Node com GitHub falso).

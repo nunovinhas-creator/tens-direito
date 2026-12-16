@@ -231,6 +231,8 @@ def interpretar_serie1(resposta: dict, data_pedida: str) -> list[dict]:
         diarios = resposta["data"]["DiarioByDiaList"]["List"]
     except (KeyError, TypeError) as exc:
         raise FalhaLeitura(f"1.ª Série {data_pedida}: resposta sem DiarioByDiaList ({exc})") from exc
+    if resposta["data"].get("ErrorMessage"):
+        raise FalhaLeitura(f"1.ª Série {data_pedida}: {resposta['data']['ErrorMessage']}")
     actos: list[dict] = []
     for d in diarios:
         if _data_de(d) != data_pedida:
@@ -278,8 +280,13 @@ def interpretar_detalhe(resposta: dict, serie: str, data_d: str, diario: str) ->
         raise FalhaLeitura(f"{diario}: servidor diz {total} actos, vieram {len(lista)}")
     if total == 0:
         raise FalhaLeitura(f"{diario}: diário sem actos")
-    return [_acto(serie, data_d, diario, a, campo_titulo="Titulo", campo_tipo="TipoDiploma",
-                  campo_id="DiplomaLegisId") for a in lista]
+    actos = [_acto(serie, data_d, diario, a, campo_titulo="Titulo", campo_tipo="TipoDiploma",
+                   campo_id="DiplomaLegisId") for a in lista]
+    # Sem id, o acto colide com os outros sem id em `reportados` e deixa de
+    # ser reportado a partir do segundo — perda silenciosa.
+    if any(not a["id"] or not a["titulo"] for a in actos):
+        raise FalhaLeitura(f"{diario}: acto sem id ou título")
+    return actos
 
 
 # ─── Janela de datas e estado ──────────────────────────────────────────────
@@ -297,6 +304,22 @@ def datas_a_ler(estado: dict, hoje: date) -> list[str]:
     inicio = max(inicio, hoje - timedelta(days=JANELA_MAX_DIAS - 1))
     n = (hoje - inicio).days
     return [(inicio + timedelta(days=i)).isoformat() for i in range(n + 1)]
+
+
+def dias_nao_lidos(estado: dict, datas: list[str]) -> list[str]:
+    """Dias entre a última leitura completa e o início da janela — a janela
+    de `JANELA_MAX_DIAS` deixa-os para trás e nunca mais são lidos, por isso
+    têm de ir para a Issue em vez de desaparecerem sem rasto."""
+    ultima = estado.get("ultima_data_completa")
+    if not ultima or not datas:
+        return []
+    d = date.fromisoformat(ultima) + timedelta(days=1)
+    fim = date.fromisoformat(datas[0])
+    saida = []
+    while d < fim:
+        saida.append(d.isoformat())
+        d += timedelta(days=1)
+    return saida
 
 
 def carregar_estado(caminho: Path | None = None) -> dict:
@@ -395,9 +418,11 @@ class LeitorDR:
     def preparar(self) -> None:
         self._capturar("serie1", SERV_SERIE1,
                        lambda: self.page.goto(HOME, wait_until="domcontentloaded", timeout=60_000))
-        self.page.wait_for_load_state("networkidle", timeout=30_000)
-        self._capturar("serie2", SERV_SERIE2,
-                       lambda: self.page.get_by_text("2.ª Série", exact=True).first.click())
+        # Espera pelo separador em vez de `networkidle`, que numa SPA com
+        # pedidos periódicos pode nunca chegar e bloquear todas as datas.
+        separador = self.page.get_by_text("2.ª Série", exact=True).first
+        separador.wait_for(state="visible", timeout=30_000)
+        self._capturar("serie2", SERV_SERIE2, separador.click)
 
     def _post(self, nome: str, ajustar) -> dict:
         url, base, cab = self.modelos[nome]
@@ -488,7 +513,7 @@ def processar(resultados: dict[str, dict], regras: Regras, estado: dict, hoje: d
 
 
 def saida_para_issue(novas: list[dict], regras: Regras, estado: dict,
-                     resultados: dict[str, dict]) -> dict:
+                     resultados: dict[str, dict], nao_lidos: list[str] | None = None) -> dict:
     por_id = {r.id: r for r in regras.regras}
     return {
         "correspondencias": [
@@ -502,6 +527,7 @@ def saida_para_issue(novas: list[dict], regras: Regras, estado: dict,
         "limiar_issue": LIMIAR_DIAS_PARA_ISSUE,
         "datas_lidas": sorted(d for d, r in resultados.items() if r["ok"]),
         "datas_falhadas": sorted(d for d, r in resultados.items() if not r["ok"]),
+        "dias_nao_lidos": list(nao_lidos or []),
     }
 
 
@@ -516,7 +542,11 @@ def main(argv: list[str] | None = None) -> int:
     estado = {} if args.sem_estado else carregar_estado()
     hoje = hoje_lisboa()
     datas = args.datas or datas_a_ler(estado, hoje)
+    nao_lidos = [] if args.datas else dias_nao_lidos(estado, datas)
     print(f"Observador do DR: a ler {', '.join(datas)}")
+    if nao_lidos:
+        print(f"  AVISO: {len(nao_lidos)} dia(s) fora da janela de {JANELA_MAX_DIAS} dias, "
+              f"nunca lidos: {nao_lidos[0]} a {nao_lidos[-1]}")
 
     resultados = ler_datas(datas)
     agora = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -539,7 +569,7 @@ def main(argv: list[str] | None = None) -> int:
         DIR_OBS.mkdir(parents=True, exist_ok=True)
         ESTADO_PATH.write_text(json.dumps(novo_estado, ensure_ascii=False, indent=1) + "\n",
                                encoding="utf-8")
-        SAIDA_ISSUE.write_text(json.dumps(saida_para_issue(novas, regras, novo_estado, resultados),
+        SAIDA_ISSUE.write_text(json.dumps(saida_para_issue(novas, regras, novo_estado, resultados, nao_lidos),
                                           ensure_ascii=False, indent=1), encoding="utf-8")
     return 0
 

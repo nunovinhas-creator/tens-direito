@@ -9,13 +9,16 @@
 //   2. leitura falhada 3+ dias seguidos → Issue "⚠️ Observador do DR sem
 //      leitura" (fonte-bloqueada), fechada sozinha quando volta a ler;
 //   3. o script nem correu (erro de código) → Issue "⚠️ Observador do DR não
-//      correu", fechada sozinha na primeira corrida que termine.
+//      correu", fechada sozinha na primeira corrida que termine;
+//   4. dias que ficaram fora da janela de leitura (mais de 10 dias sem ler)
+//      → Issue "⚠️ Observador do DR — dias nunca lidos", para ver à mão.
 
 'use strict';
 
 const RESPONSAVEL = 'nunovinhas-creator';
 const TITULO_SEM_LEITURA = '⚠️ Observador do DR sem leitura';
 const TITULO_NAO_CORREU = '⚠️ Observador do DR não correu';
+const TITULO_DIAS_NAO_LIDOS = '⚠️ Observador do DR — dias nunca lidos';
 
 function tituloDoDia(hoje, n) {
   return `📜 DR — ${n} acto${n === 1 ? '' : 's'} a verificar (${hoje})`;
@@ -132,6 +135,19 @@ async function fecharSeAberta(github, context, titulo, label, comentario) {
   }
 }
 
+function corpoDiasNaoLidos(dados) {
+  const dias = dados.dias_nao_lidos || [];
+  return [
+    `@${RESPONSAVEL} — o observador esteve mais de 10 dias sem ler o DR por inteiro e estes dias ` +
+      `ficaram fora da janela de leitura. Nunca vão ser lidos automaticamente:`,
+    ``,
+    ...dias.map(d => `- ${d}`),
+    ``,
+    `Verificar à mão o sumário destes dias, ou correr ` +
+      `\`python scripts/observador_dr.py --datas ${dias.join(' ')} --sem-estado\`.`,
+  ].join('\n');
+}
+
 async function executar({ github, context, fs, hoje, correu, caminho = '/tmp/dr_correspondencias.json' }) {
   await garantirLabel(github, context, 'dr-observador', '0E8A16',
     'Acto do Diário da República que pode mudar uma página do site');
@@ -164,6 +180,12 @@ async function executar({ github, context, fs, hoje, correu, caminho = '/tmp/dr_
       `✅ O observador voltou a ler o DR — ${hoje} (${(dados.datas_lidas || []).join(', ')}).`);
   }
 
+  if ((dados.dias_nao_lidos || []).length) {
+    resultado.diasNaoLidos = await abrirOuComentar(github, context, TITULO_DIAS_NAO_LIDOS,
+      corpoDiasNaoLidos(dados), ['dr-observador', 'verificar'],
+      `🔁 Mais dias fora da janela — ${hoje}:\n\n` + dados.dias_nao_lidos.map(d => `- ${d}`).join('\n'));
+  }
+
   const cs = dados.correspondencias || [];
   if (cs.length) {
     const titulo = tituloDoDia(hoje, cs.length);
@@ -189,6 +211,6 @@ async function executar({ github, context, fs, hoje, correu, caminho = '/tmp/dr_
 }
 
 module.exports = {
-  executar, corpoCorrespondencias, corpoSemLeitura, tituloDoDia,
-  TITULO_SEM_LEITURA, TITULO_NAO_CORREU, RESPONSAVEL,
+  executar, corpoCorrespondencias, corpoSemLeitura, corpoDiasNaoLidos, tituloDoDia,
+  TITULO_SEM_LEITURA, TITULO_NAO_CORREU, TITULO_DIAS_NAO_LIDOS, RESPONSAVEL,
 };
