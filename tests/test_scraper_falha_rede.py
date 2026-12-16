@@ -118,9 +118,11 @@ def test_passo_scrape_so_continua_com_o_codigo_dois(tmp_path):
     assert codigo == 0 and "todas_falharam=true" in saida
 
 
-def test_ultimo_passo_deixa_o_job_vermelho_quando_todas_falharam():
+def test_passo_final_deixa_o_job_vermelho_quando_todas_falharam():
     passos = _passos_pipeline()
-    ultimo = passos[-1]
+    # Logo antes do deploy e do smoke, que têm de ser os dois últimos.
+    ultimo = passos[-3]
+    assert ultimo["name"] == "Falhar se nenhuma fonte foi lida"
     assert "steps.scrape.outputs.todas_falharam == 'true'" in ultimo["if"]
     assert "!cancelled()" in ultimo["if"]
     assert "exit 1" in ultimo["run"]

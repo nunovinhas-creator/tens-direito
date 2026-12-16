@@ -5405,8 +5405,9 @@ de bloqueio e ter um modo degradado honesto, não esconder bloqueios.
    `codigo_saida()` — 0 se pelo menos uma fonte foi lida, 2
    (`SAIDA_TODAS_FALHARAM`) se nenhuma, já todas registadas em
    `data/bloqueios.json`. No `pipeline-diario.yml` só o 2 deixa o pipeline
-   seguir (output `todas_falharam` do passo `scrape`); o último passo,
-   «Falhar se nenhuma fonte foi lida», deixa o job vermelho. Outro código
+   seguir (output `todas_falharam` do passo `scrape`); o passo
+   «Falhar se nenhuma fonte foi lida», logo antes do deploy e do smoke
+   (que continuam a ser os dois últimos), deixa o job vermelho. Outro código
    (excepção antes de registar, tempo esgotado) pára o pipeline: seguir
    marcaria as fontes OK no `estado_fontes.json`. Falhas parciais ficam
    com a máquina de estados, como antes. Testes:

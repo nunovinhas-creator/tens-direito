@@ -60,7 +60,7 @@ jobs:
       # Código 2 (scraper_playwright.SAIDA_TODAS_FALHARAM): nenhuma fonte lida,
       # mas todas registadas em data/bloqueios.json — o pipeline continua (o
       # estado das fontes e as Issues ficam actualizados e commitados) e o
-      # passo "Falhar se nenhuma fonte foi lida", no fim, deixa o job vermelho.
+      # passo "Falhar se nenhuma fonte foi lida", antes do deploy, deixa o job vermelho.
       # Qualquer outro código (excepção, nada registado) pára aqui, como antes:
       # seguir marcaria as fontes OK por não estarem em bloqueios.json.
       - name: Scrape fontes oficiais
@@ -1818,6 +1818,17 @@ jobs:
               }
             } catch(_) {}
 
+      # ── Scrape sem nenhuma fonte lida ───────────────────────────────────────
+      # Ver o passo "Scrape fontes oficiais": com o código 2 o pipeline seguiu
+      # até aqui para registar estado e Issues; o job nunca acaba verde. Fica
+      # antes do deploy e do smoke (que têm de ser os dois últimos — ver
+      # tests/test_smoke_versao_servida.py) e não os impede: correm com !cancelled().
+      - name: Falhar se nenhuma fonte foi lida
+        if: ${{ !cancelled() && steps.scrape.outputs.todas_falharam == 'true' }}
+        run: |
+          echo "::error::O scrape não leu nenhuma fonte com sucesso — ver o passo «Scrape fontes oficiais»."
+          exit 1
+
       # ── Step 7c2: Garantir deploy do GitHub Pages ────────────────────────────
       # Achado de 2026-07-05 (fecho da auditoria): "pages build and
       # deployment" falha esporadicamente com um erro genérico de
@@ -1860,11 +1871,3 @@ jobs:
         env:
           SHA_DEPLOY: ${{ steps.commit_push.outputs.sha }}
 
-      # ── Último passo: scrape sem nenhuma fonte lida ──────────────────────────
-      # Ver o passo "Scrape fontes oficiais": com o código 2 o pipeline seguiu
-      # até aqui para registar estado e Issues; o job nunca acaba verde.
-      - name: Falhar se nenhuma fonte foi lida
-        if: ${{ !cancelled() && steps.scrape.outputs.todas_falharam == 'true' }}
-        run: |
-          echo "::error::O scrape não leu nenhuma fonte com sucesso — ver o passo «Scrape fontes oficiais»."
-          exit 1
