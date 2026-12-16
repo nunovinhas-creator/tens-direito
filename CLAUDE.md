@@ -5401,7 +5401,17 @@ de bloqueio e ter um modo degradado honesto, não esconder bloqueios.
    (`modo_arquivo:snapshot=...:dias=...`) para auditoria. Sem snapshot
    recente, cai no caminho `BLOQUEADO` normal (`_registar_bloqueio`) — nunca
    finge que a fonte respondeu.
-5. **Fontes estruturadas alternativas — investigação concluída em
+5. **Nenhuma fonte lida = job vermelho** (2026-12-16): `main()` devolve
+   `codigo_saida()` — 0 se pelo menos uma fonte foi lida, 2
+   (`SAIDA_TODAS_FALHARAM`) se nenhuma, já todas registadas em
+   `data/bloqueios.json`. No `pipeline-diario.yml` só o 2 deixa o pipeline
+   seguir (output `todas_falharam` do passo `scrape`); o último passo,
+   «Falhar se nenhuma fonte foi lida», deixa o job vermelho. Outro código
+   (excepção antes de registar, tempo esgotado) pára o pipeline: seguir
+   marcaria as fontes OK no `estado_fontes.json`. Falhas parciais ficam
+   com a máquina de estados, como antes. Testes:
+   `tests/test_scraper_falha_rede.py`.
+6. **Fontes estruturadas alternativas — investigação concluída em
    2026-07-02, testada ao vivo num runner real** (`workflow_dispatch`
    dedicado e temporário, apagado depois de recolher os resultados) —
    ver secção "FONTES — ALTERNATIVAS POR FONTE" para a tabela completa e

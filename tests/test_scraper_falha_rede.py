@@ -77,3 +77,52 @@ def test_fontes_dge_retiradas():
     assert not [f["slug"] for f in sp.FONTES_PLAYWRIGHT if "dge.mec.pt" in f["url"]]
     for slug in ("dge_ase", "dge_manuais", "mega_datas"):
         assert slug not in SLUGS_MONITORIZADOS
+
+
+# ── Código de saída quando nenhuma fonte é lida (2026-12-16) ────────────────
+
+def test_codigo_saida_zero_com_pelo_menos_uma_fonte_lida():
+    assert sp.codigo_saida({"a": "falhou", "b": "ok"}) == 0
+    assert sp.codigo_saida({"a": "erro: x", "b": "ok_via_arquivo"}) == 0
+    assert sp.codigo_saida({}) == 0
+
+
+def test_codigo_saida_dois_quando_todas_falham():
+    assert sp.codigo_saida({"a": "falhou", "b": "erro: TimeoutError"}) == sp.SAIDA_TODAS_FALHARAM == 2
+
+
+def _passos_pipeline():
+    import yaml
+    wf = yaml.safe_load((Path(__file__).parent.parent / ".github/workflows/pipeline-diario.yml")
+                        .read_text(encoding="utf-8"))
+    return next(iter(wf["jobs"].values()))["steps"]
+
+
+def _correr_passo_scrape(codigo_python, tmp_path):
+    """Corre o bloco bash real do passo, com o script trocado por um que
+    sai com `codigo_python`."""
+    import subprocess
+    passo = next(p for p in _passos_pipeline() if p.get("id") == "scrape")
+    script = passo["run"].replace("python scripts/scraper_playwright.py", f"(exit {codigo_python})")
+    saida = tmp_path / "out"
+    saida.write_text("")
+    r = subprocess.run(["bash", "-e", "-c", script], env={"GITHUB_OUTPUT": str(saida), "PATH": "/usr/bin:/bin"})
+    return r.returncode, saida.read_text()
+
+
+def test_passo_scrape_so_continua_com_o_codigo_dois(tmp_path):
+    assert _correr_passo_scrape(0, tmp_path) == (0, "")
+    # Excepção não apanhada: nada registado em bloqueios.json — tem de parar.
+    assert _correr_passo_scrape(1, tmp_path) == (1, "")
+    codigo, saida = _correr_passo_scrape(2, tmp_path)
+    assert codigo == 0 and "todas_falharam=true" in saida
+
+
+def test_ultimo_passo_deixa_o_job_vermelho_quando_todas_falharam():
+    passos = _passos_pipeline()
+    ultimo = passos[-1]
+    assert "steps.scrape.outputs.todas_falharam == 'true'" in ultimo["if"]
+    assert "!cancelled()" in ultimo["if"]
+    assert "exit 1" in ultimo["run"]
+    scrape = next(p for p in passos if p.get("id") == "scrape")
+    assert "continue-on-error" not in scrape  # um timeout continua a parar o job

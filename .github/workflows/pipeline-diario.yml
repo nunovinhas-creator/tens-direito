@@ -57,9 +57,26 @@ jobs:
       # Sem limite, um Playwright pendurado prende o job até às 6 h do runner
       # (caso real 2026-11-02, fecho do contexto depois do dge.mec.pt).
       # Exceder o limite falha o job — nunca segue como se tivesse corrido.
+      # Código 2 (scraper_playwright.SAIDA_TODAS_FALHARAM): nenhuma fonte lida,
+      # mas todas registadas em data/bloqueios.json — o pipeline continua (o
+      # estado das fontes e as Issues ficam actualizados e commitados) e o
+      # passo "Falhar se nenhuma fonte foi lida", no fim, deixa o job vermelho.
+      # Qualquer outro código (excepção, nada registado) pára aqui, como antes:
+      # seguir marcaria as fontes OK por não estarem em bloqueios.json.
       - name: Scrape fontes oficiais
+        id: scrape
         timeout-minutes: 75
-        run: python scripts/scraper_playwright.py
+        run: |
+          set +e
+          python scripts/scraper_playwright.py
+          codigo=$?
+          set -e
+          if [ "$codigo" -eq 2 ]; then
+            echo "::error::Nenhuma fonte foi lida com sucesso — bloqueios registados; o job fica vermelho no fim."
+            echo "todas_falharam=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit "$codigo"
         env:
           PYTHONUNBUFFERED: '1'
 
@@ -1842,3 +1859,12 @@ jobs:
         run: bash scripts/smoke_producao.sh
         env:
           SHA_DEPLOY: ${{ steps.commit_push.outputs.sha }}
+
+      # ── Último passo: scrape sem nenhuma fonte lida ──────────────────────────
+      # Ver o passo "Scrape fontes oficiais": com o código 2 o pipeline seguiu
+      # até aqui para registar estado e Issues; o job nunca acaba verde.
+      - name: Falhar se nenhuma fonte foi lida
+        if: ${{ !cancelled() && steps.scrape.outputs.todas_falharam == 'true' }}
+        run: |
+          echo "::error::O scrape não leu nenhuma fonte com sucesso — ver o passo «Scrape fontes oficiais»."
+          exit 1

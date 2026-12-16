@@ -1765,6 +1765,23 @@ def _reportar_resultado(resultados: dict, slug: str, r: dict | None) -> None:
         print("✗ Falhou")
 
 
+# Código de saída quando nenhuma fonte foi lida, mas cada uma ficou registada
+# em data/bloqueios.json. Distinto de 1 (excepção não apanhada, ex.: o browser
+# não abriu), em que nada ficou registado: só com 2 o pipeline pode continuar
+# a actualizar o estado das fontes sem as marcar OK por engano.
+SAIDA_TODAS_FALHARAM = 2
+
+
+def codigo_saida(resultados: dict) -> int:
+    """0 se pelo menos uma fonte foi lida (ok ou via arquivo); senão
+    SAIDA_TODAS_FALHARAM. Falhas parciais ficam com a máquina de estados."""
+    if not resultados:
+        return 0
+    if any(v in ("ok", "ok_via_arquivo") for v in resultados.values()):
+        return 0
+    return SAIDA_TODAS_FALHARAM
+
+
 def _registar_erro_inesperado(slug: str, url: str, exc: Exception) -> None:
     """Um erro não previsto também é cegueira: sem entrada em
     data/bloqueios.json, gerir_estado_fontes.py marcava a fonte OK com
@@ -1913,10 +1930,11 @@ def main(mode: str = "scrape"):
 
     ok = sum(1 for v in resultados.values() if v in ("ok", "ok_via_arquivo"))
     print(f"\n{ok}/{len(resultados)} fontes scraped com sucesso.")
+    return codigo_saida(resultados)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", default="scrape", choices=["scrape", "detect"])
     args = parser.parse_args()
-    main(args.mode)
+    sys.exit(main(args.mode))
