@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **15 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **16 de dezembro de 2026**.
 
 ### Páginas publicadas
 
@@ -60,6 +60,7 @@ Actualizado automaticamente a partir do repositório em **15 de dezembro de 2026
 | [`deducao-rendas-irs.html`](deducao-rendas-irs.html) | Dedução de rendas no IRS 2026: até 900 € por ano |
 | [`documentos.html`](documentos.html) | Gerador de Documentos — minutas grátis para a Segurança Social |
 | [`duracao-da-pensao-de-sobrevivencia.html`](duracao-da-pensao-de-sobrevivencia.html) | Duração da Pensão de Sobrevivência: quanto tempo dura |
+| [`escaloes-irs-2027.html`](escaloes-irs-2027.html) | Escalões de IRS 2027 e mínimo de existência: a tabela aprovada |
 | [`fontes.html`](fontes.html) | Fontes Oficiais — Tens Direito |
 | [`garantia-para-a-infancia.html`](garantia-para-a-infancia.html) | Garantia para a Infância 2026: 127,33€/mês, sem pedido |
 | [`garantia-publica-credito-habitacao.html`](garantia-publica-credito-habitacao.html) | Garantia Pública 2026: crédito habitação jovem até 100% |
@@ -285,7 +286,15 @@ tens-direito/
 │       ├── verificar-links.yml
 ├── .claude/
 │   ├── agents/
+│   │   ├── seo-authority-builder.md
+│   │   ├── seo-cannibalization-detector.md
+│   │   ├── seo-content-auditor.md
+│   │   ├── seo-content-refresher.md
+│   │   ├── seo-meta-optimizer.md
+│   │   ├── seo-snippet-hunter.md
+│   │   ├── seo-structure-architect.md
 │   ├── commands/
+│   │   ├── accessibility-audit.md
 │   │   ├── atualizar-cluster-psu.md
 │   │   ├── nova-noticia.md
 │   │   ├── publicar-pagina.md
@@ -295,9 +304,13 @@ tens-direito/
 │       ├── datas-e-vigencia/SKILL.md
 │       ├── estrutura-pagina/SKILL.md
 │       ├── fact-check/SKILL.md
+│       ├── github-actions-templates/SKILL.md
+│       ├── python-resilience/SKILL.md
+│       ├── python-testing-patterns/SKILL.md
 │       ├── steward/SKILL.md
 │       ├── texto-utilizador/SKILL.md
 │       ├── verificar-url/SKILL.md
+│       ├── wcag-audit-patterns/SKILL.md
 ├── scripts/
 │   ├── adicionar_article_jsonld.py
 │   ├── adicionar_autoria_artigos.py
@@ -428,6 +441,7 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 **Commands** (`.claude/commands/`) — invocar com `/nome-do-ficheiro`:
 
+- [`/accessibility-audit`](.claude/commands/accessibility-audit.md)
 - [`/atualizar-cluster-psu`](.claude/commands/atualizar-cluster-psu.md)
 - [`/nova-noticia`](.claude/commands/nova-noticia.md)
 - [`/publicar-pagina`](.claude/commands/publicar-pagina.md)
@@ -439,13 +453,23 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 - [`datas-e-vigencia`](.claude/skills/datas-e-vigencia/SKILL.md)
 - [`estrutura-pagina`](.claude/skills/estrutura-pagina/SKILL.md)
 - [`fact-check`](.claude/skills/fact-check/SKILL.md)
+- [`github-actions-templates`](.claude/skills/github-actions-templates/SKILL.md)
+- [`python-resilience`](.claude/skills/python-resilience/SKILL.md)
+- [`python-testing-patterns`](.claude/skills/python-testing-patterns/SKILL.md)
 - [`steward`](.claude/skills/steward/SKILL.md)
 - [`texto-utilizador`](.claude/skills/texto-utilizador/SKILL.md)
 - [`verificar-url`](.claude/skills/verificar-url/SKILL.md)
+- [`wcag-audit-patterns`](.claude/skills/wcag-audit-patterns/SKILL.md)
 
 **Agents** (`.claude/agents/`) — agentes especializados:
 
-- (nenhum)
+- [`seo-authority-builder`](.claude/agents/seo-authority-builder.md)
+- [`seo-cannibalization-detector`](.claude/agents/seo-cannibalization-detector.md)
+- [`seo-content-auditor`](.claude/agents/seo-content-auditor.md)
+- [`seo-content-refresher`](.claude/agents/seo-content-refresher.md)
+- [`seo-meta-optimizer`](.claude/agents/seo-meta-optimizer.md)
+- [`seo-snippet-hunter`](.claude/agents/seo-snippet-hunter.md)
+- [`seo-structure-architect`](.claude/agents/seo-structure-architect.md)
 
 <!-- END:AGENTES -->
 
@@ -473,6 +497,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 15 de dezembro de 2026 às 00:40 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 16 de dezembro de 2026 às 02:11 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->

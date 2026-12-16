@@ -1,6 +1,6 @@
 {
   "ultimo_calendario_publicado": "2026-12",
-  "ultima_entrega_canal": "2026-12-15",
+  "ultima_entrega_canal": "2026-12-16",
   "avisos_pagamento_entregues": [
     "2026-10-16",
     "2026-10-21",
@@ -14,5 +14,8 @@
     "2026-12-03",
     "2026-12-07",
     "2026-12-16"
-  ]
+  ],
+  "sentinelas_rascunhadas": {
+    "dre_habitacao_garantia_portaria_detectada": "- Portaria n.º 564/2026/1 - Diário da República n.º 240/2026, Série I de 2026-12-14"
+  }
 }

@@ -8306,4 +8306,4 @@ As frases «confirmado em várias fontes secundárias» saíram das páginas.
 
 ---
 
-*Última revisão automática: 2026-12-15*
+*Última revisão automática: 2026-12-16*

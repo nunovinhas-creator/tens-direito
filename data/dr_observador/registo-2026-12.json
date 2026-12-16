@@ -379,6 +379,50 @@
  {
   "data": "2026-12-15",
   "serie_I": {
+   "actos": 4,
+   "diarios": [
+    "Diário da República n.º 241/2026, de 15 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 565/2026/1",
+     "sumario": "Primeira alteração à Portaria n.º 281/2026/1 , de 29 de junho, que define as regras e os procedimentos aplicáveis ao pagamento de atividade assistencial em regime de produção adicional e de produção externalizada, e respetiva republicação.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/565-2026-1204759030"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 566/2026/1",
+     "sumario": "Estabelece os requisitos técnicos a que obedecem as operações integradas nos processos previstos no n.º 5 do artigo 61.º do Regulamento (UE) n.º 536/2014 , do Parlamento Europeu e do Conselho, de 16 de abril de 2014, em execução do artigo 16.º da Lei n.º 9/2026 , de 6 de março, relativos ao fabrico de medicamentos experimentais.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/566-2026-1204759031"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 567/2026/1",
+     "sumario": "Procede à primeira alteração da Portaria n.º 118/2011 , de 28 de março, que aprova a delimitação dos perímetros de proteção para as captações de águas subterrâneas destinadas ao abastecimento público de vários polos de captação no concelho de Alenquer.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/567-2026-1204759032"
+    },
+    {
+     "tipo": "Decreto Regulamentar Regional",
+     "titulo": "Decreto Regulamentar Regional n.º 19/2026/M",
+     "sumario": "Aprova a orgânica da Direção Regional da Administração Pública.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/19-2026-1204759033"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 347,
+   "diarios": [
+    "Diário da República n.º 241/2026, Suplemento, Série II de 2026-12-15",
+    "Diário da República n.º 241/2026, Série II de 2026-12-15"
+   ],
+   "sha256_ids": "d08ac6811bff7f50ebe704b09892c28bcffe09a0ef514d89db2b1c53acb76aad"
+  },
+  "correspondencias": []
+ },
+ {
+  "data": "2026-12-16",
+  "serie_I": {
    "actos": 0,
    "diarios": [],
    "lista": []
