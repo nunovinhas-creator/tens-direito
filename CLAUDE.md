@@ -3794,7 +3794,10 @@ Decreto-Lei que altere o DL 44/2024. Mesmo padrão exacto do par
 pesquisa (`"garantia pessoal do Estado"`), filtros opostos
 (`detectar_decreto_lei` vs `detectar_portaria`) — os dois vêem os
 mesmos resultados brutos do DRE, cada um reage só ao tipo de acto que
-lhe compete. Corte de recência `"desde": "2026-09-15"`, confirmado
+lhe compete. Corte de recência subido para `"desde": "2026-12-15"`
+(Issue #436: a Portaria n.º 564/2026/1, de 14/12/2026, já tratada,
+reabria uma Issue todos os dias — #424, #436; regressão sobre o scrape
+real de 2026-12-16). Corte original `"2026-09-15"`, confirmado
 contra dados reais (`data/scraped/dre_habitacao_garantia_2026-09-03.json`,
 Issue #158): as duas Portarias já conhecidas do regime (n.º
 236-A/2024/1, sem data completa; n.º 187/2025/1, de 2025-04-15) ficam
