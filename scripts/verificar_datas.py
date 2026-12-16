@@ -478,6 +478,18 @@ DATAS_PERMANENTES: dict[tuple[str, str], str] = {
         "Data da versão consolidada do DRE contra a qual o texto foi verificado — facto fixo; a actualidade da versão é tema da revisão da página.",
     ("fontes.html", "31 de janeiro de 2013"):
         "Fim da norma transitória do subsídio por morte introduzida pelo DL 13/2013 — facto passado.",
+    ("caixa-geral-aposentacoes.html", "1 de janeiro de 2006"):
+        "Data de início da convergência (Lei n.º 60/2005) e marco do âmbito do Acórdão do TC n.º 845/2026 — data fixa.",
+    ("caixa-geral-aposentacoes.html", "27 de dezembro de 2024"):
+        "Limite do âmbito da declaração de inconstitucionalidade do Acórdão do TC n.º 845/2026 (vínculo restabelecido até esta data) — data fixa.",
+    ("caixa-geral-aposentacoes.html", "6 de outubro de 2026"):
+        "Data do Acórdão do TC n.º 845/2026 (Plenário) — facto passado.",
+    ("fontes.html", "1 de janeiro de 2006"):
+        "Data de início da convergência (Lei n.º 60/2005) e marco do âmbito do Acórdão do TC n.º 845/2026 — data fixa.",
+    ("fontes.html", "27 de dezembro de 2024"):
+        "Limite do âmbito da declaração de inconstitucionalidade do Acórdão do TC n.º 845/2026 (vínculo restabelecido até esta data) — data fixa.",
+    ("fontes.html", "6 de outubro de 2026"):
+        "Data do Acórdão do TC n.º 845/2026 (Plenário) — facto passado.",
     ("caixa-geral-aposentacoes.html", "1 de setembro de 1993"):
         "Fronteira da fórmula de cálculo da pensão CGA (Lei n.º 60/2005, art. 5.º) — data fixa.",
     ("caixa-geral-aposentacoes.html", "31 de agosto de 1993"):

@@ -379,6 +379,62 @@
     "pagina": "caixa-geral-aposentacoes.html",
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "A declaração abrange quem cessou o vínculo de emprego público depois de 1 de janeiro de 2006 e o restabeleceu até 27 de dezembro de 2024: para essas pessoas, a proibição e os requisitos de reinscrição da Lei n.º 45/2024 não se aplicam.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "Quem regressou à função pública depois de 27 de dezembro de 2024 não está abrangido por esta decisão — confirma a tua situação junto da CGA.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "Se regressaste depois de 27 de dezembro de 2024, esta decisão não te abrange — confirma a tua situação junto da CGA.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "Se regressaste depois de 27 de dezembro de 2024, esta decisão não te abrange — confirma a tua situação junto da CGA.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "Se saíste depois de 1 de janeiro de 2006 e restabeleceste o vínculo de emprego público até 27 de dezembro de 2024, a proibição de reinscrição da Lei n.º 45/2024 não se aplica a ti: o Tribunal Constitucional declarou-a inconstitucional com força obrigatória geral (Acórdão n.º 845/2026, de 6 de outubro de 2026, Plenário), por violação do princípio da proteção da confiança.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "Se saíste depois de 1 de janeiro de 2006 e restabeleceste o vínculo de emprego público até 27 de dezembro de 2024, a proibição de reinscrição da Lei n.º 45/2024 não se aplica a ti: o Tribunal Constitucional declarou-a inconstitucional com força obrigatória geral (Acórdão n.º 845/2026, de 6 de outubro de 2026, Plenário), por violação do princípio da proteção da confiança.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "· Acórdão do Tribunal Constitucional n.º 845/2026, de 6 de outubro de 2026 (Plenário) — declaração de inconstitucionalidade com força obrigatória geral do art. 2.º, n.os 1 e 2, da Lei n.º 45/2024, para quem restabeleceu o vínculo até 27 de dezembro de 2024; na sequência do Acórdão n.º 689/2025 e de outras decisões em casos concretos",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
     "frase": "A CGA deixa, a partir de 1 de janeiro de 2006, de aceitar novas inscrições.",
     "ordinal": 1
@@ -412,8 +468,40 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
+    "frase": "A Lei n.º 45/2024 tentou impedir a reinscrição na CGA de quem saiu da função pública depois de 1 de janeiro de 2006 e regressou mais tarde, com efeitos retroativos a 2006.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
+    "frase": "A declaração abrange quem cessou o vínculo de emprego público depois de 1 de janeiro de 2006 e o restabeleceu até 27 de dezembro de 2024: para essas pessoas, a proibição e os requisitos de reinscrição da Lei n.º 45/2024 não se aplicam.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
     "frase": "Pelo tempo de serviço posterior a 1 de janeiro de 2006, já pelas regras do Decreto-Lei n.º 35/2002 — as mesmas usadas no regime geral.",
     "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
+    "frase": "Se saíste depois de 1 de janeiro de 2006 e restabeleceste o vínculo de emprego público até 27 de dezembro de 2024, a proibição de reinscrição da Lei n.º 45/2024 não se aplica a ti: o Tribunal Constitucional declarou-a inconstitucional com força obrigatória geral (Acórdão n.º 845/2026, de 6 de outubro de 2026, Plenário), por violação do princípio da proteção da confiança.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
+    "frase": "Se saíste depois de 1 de janeiro de 2006 e restabeleceste o vínculo de emprego público até 27 de dezembro de 2024, a proibição de reinscrição da Lei n.º 45/2024 não se aplica a ti: o Tribunal Constitucional declarou-a inconstitucional com força obrigatória geral (Acórdão n.º 845/2026, de 6 de outubro de 2026, Plenário), por violação do princípio da proteção da confiança.",
+    "ordinal": 2
   },
   {
     "pagina": "caixa-geral-aposentacoes.html",
@@ -629,6 +717,62 @@
     "tipo": "prazo_outono",
     "correspondencia": "1 de setembro de 1993",
     "frase": "📅 Segunda fronteira, mais antiga: 1 de setembro de 1993 (art. 5.º) — decide se a tua pensão tem duas parcelas ou é calculada inteiramente pelo regime geral.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "A declaração abrange quem cessou o vínculo de emprego público depois de 1 de janeiro de 2006 e o restabeleceu até 27 de dezembro de 2024: para essas pessoas, a proibição e os requisitos de reinscrição da Lei n.º 45/2024 não se aplicam.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "Quem regressou à função pública depois de 27 de dezembro de 2024 não está abrangido por esta decisão — confirma a tua situação junto da CGA.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "Se regressaste depois de 27 de dezembro de 2024, esta decisão não te abrange — confirma a tua situação junto da CGA.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "Se regressaste depois de 27 de dezembro de 2024, esta decisão não te abrange — confirma a tua situação junto da CGA.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "Se saíste depois de 1 de janeiro de 2006 e restabeleceste o vínculo de emprego público até 27 de dezembro de 2024, a proibição de reinscrição da Lei n.º 45/2024 não se aplica a ti: o Tribunal Constitucional declarou-a inconstitucional com força obrigatória geral (Acórdão n.º 845/2026, de 6 de outubro de 2026, Plenário), por violação do princípio da proteção da confiança.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "Se saíste depois de 1 de janeiro de 2006 e restabeleceste o vínculo de emprego público até 27 de dezembro de 2024, a proibição de reinscrição da Lei n.º 45/2024 não se aplica a ti: o Tribunal Constitucional declarou-a inconstitucional com força obrigatória geral (Acórdão n.º 845/2026, de 6 de outubro de 2026, Plenário), por violação do princípio da proteção da confiança.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "caixa-geral-aposentacoes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "· Acórdão do Tribunal Constitucional n.º 845/2026, de 6 de outubro de 2026 (Plenário) — declaração de inconstitucionalidade com força obrigatória geral do art. 2.º, n.os 1 e 2, da Lei n.º 45/2024, para quem restabeleceu o vínculo até 27 de dezembro de 2024; na sequência do Acórdão n.º 689/2025 e de outras decisões em casos concretos",
     "ordinal": 1
   },
   {
@@ -1395,6 +1539,14 @@
     "pagina": "fontes.html",
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2024",
+    "frase": "O Tribunal Constitucional, em Plenário, declarou a inconstitucionalidade com força obrigatória geral da norma do art. 2.º, n.os 1 e 2, aplicada a quem cessou o vínculo depois de 1 de janeiro de 2006 e o restabeleceu até 27 de dezembro de 2024 (Acórdão n.º 845/2026, de 6 de outubro de 2026), por violação do princípio da proteção da confiança (art. 2.º da Constituição).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
     "frase": "Fecha a Caixa Geral de Aposentações a novas inscrições a partir de 1 de janeiro de 2006 (art. 2.º) e revoga o art. 1.º do Estatuto da Aposentação e as normas especiais de inscrição (art. 9.º).",
     "ordinal": 1
@@ -1405,6 +1557,22 @@
     "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
     "frase": "Fixa as regras de cálculo (as mesmas do regime geral) aplicadas à parcela P2 — o tempo de serviço prestado desde 1 de janeiro de 2006 — dos subscritores da Caixa Geral de Aposentações inscritos até 31 de agosto de 1993.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
+    "frase": "O Tribunal Constitucional, em Plenário, declarou a inconstitucionalidade com força obrigatória geral da norma do art. 2.º, n.os 1 e 2, aplicada a quem cessou o vínculo depois de 1 de janeiro de 2006 e o restabeleceu até 27 de dezembro de 2024 (Acórdão n.º 845/2026, de 6 de outubro de 2026), por violação do princípio da proteção da confiança (art. 2.º da Constituição).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2006",
+    "frase": "Tentou restringir a reinscrição na Caixa Geral de Aposentações de quem saiu da função pública depois de 1 de janeiro de 2006 e regressou mais tarde, com efeitos retroativos a essa data.",
     "ordinal": 1
   },
   {
@@ -1525,6 +1693,14 @@
     "tipo": "prazo_outono",
     "correspondencia": "20 de novembro de 2023",
     "frase": "Verificado numa consolidação do DRE (texto com a Lei n.º 65/2023 já incorporada, versão de 20 de novembro de 2023), não na publicação oficial original (GRAU 2).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "prazo_outono",
+    "correspondencia": "27 de dezembro de 2024",
+    "frase": "O Tribunal Constitucional, em Plenário, declarou a inconstitucionalidade com força obrigatória geral da norma do art. 2.º, n.os 1 e 2, aplicada a quem cessou o vínculo depois de 1 de janeiro de 2006 e o restabeleceu até 27 de dezembro de 2024 (Acórdão n.º 845/2026, de 6 de outubro de 2026), por violação do princípio da proteção da confiança (art. 2.º da Constituição).",
     "ordinal": 1
   },
   {
