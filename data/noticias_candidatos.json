@@ -2671,5 +2671,338 @@
         "score": 1
       }
     ]
+  },
+  {
+    "data": "2026-12-16",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "OK",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "subsidio_desemprego": 12,
+      "rsi": 10,
+      "psu_pensoes": 14,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 14,
+      "calendario_pagamentos_seg_social": 14,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 12,
+      "csi_idosos": 10
+    },
+    "candidatos": [
+      {
+        "titulo": "Está a receber subsídio de desemprego? Pode ganhar mais 134 euros por mês através de um apoio do IEFP - Plataforma Media",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2026-12-14",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-14"
+      },
+      {
+        "titulo": "Prestação Social Única (disponível em 2027) - Segurança Social",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-15",
+        "score": 3,
+        "decisao": "vencedor",
+        "motivo": "score=3, categoria=apoios"
+      },
+      {
+        "titulo": "Apoios da Segurança Social aumentam em 2027: Este é o valor que os portugueses recebem todos os meses - Magazine.HD",
+        "feed_nome": "ias_valor_referencia",
+        "data_iso": "2026-12-16",
+        "score": 3,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "\"Prestação única\". Montenegro anuncia suplemento extraordinário ao abono de família - RTP",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo anuncia abono de família extraordinário: \"Uma prestação única\" que será paga até final do ano - SIC Notícias",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Montenegro anuncia apoio extraordinário no abono de família - Jornal de Notícias",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Subsídio de desemprego: uma conquista do 25 de Abril - Correio do Minho",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2026-12-11",
+        "score": 2,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-11"
+      },
+      {
+        "titulo": "Beja lidera no Continente a proporção de beneficiários do RSI: apoio social chega, no máximo, a um quinto dos portugueses em risco de pobreza extrema - Rádio Pax",
+        "feed_nome": "rsi",
+        "data_iso": "2026-12-14",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo atribui suplemento extraordinário de 100% do abono de família até ao final do ano - XXV Governo Constitucional",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo avança com bónus no abono de família para todas as crianças - ECO",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Primeiro-ministro anuncia suplemento extraordinário para quem recebe abono de família - Euronews",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo aprova bónus para o abono de família. Abrange 1,45 milhões de crianças e jovens - Jornal de Negócios",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Bónus no abono de família: 700 mil famílias vão receber pelo menos entre 45 a 450 euros a mais este mês - CNN Portugal",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Primeiro-ministro anuncia suplemento extraordinário do abono de família - Expresso",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo anuncia abono de família a dobrar em dezembro - A Bola",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Montenegro anuncia bónus no abono de família: é pago a dobrar em Dezembro | Governo - Público",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Montenegro anuncia suplemento extraordinário de 100% do valor do abono de família para todos os beneficiários - Diário de Notícias",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo vai pagar um mês extra de abono de família em dezembro: veja quanto vai receber - Contas Poupança",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo aprova suplemento extraordinário para todos os beneficiários de abono de família - Correio da Manhã",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo anuncia \"suplemento extraordinário\" de 100% do abono de família - Notícias ao Minuto",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Há milhares de portugueses que podem receber mais 134 euros por mês da Segurança Social e nem sabem - 4gnews",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2026-12-13",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Rendimento Social de Inserção: Tempo médio de apoio quadruplica desde 2004 - Human Resources Portugal",
+        "feed_nome": "rsi",
+        "data_iso": "2026-12-14",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "RSI perdeu 60% dos beneficiários em 15 anos - CNN Portugal",
+        "feed_nome": "rsi",
+        "data_iso": "2026-12-10",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "RSI abrange 1,9% da população, cerca de 20 por cento das pessoas em pobreza extrema - PT Jornal",
+        "feed_nome": "rsi",
+        "data_iso": "2026-12-10",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Pagamentos Segurança Social Dezembro: Datas e Calendário - CA Notícias",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-12-10",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Livraria Lello vai pagar em Portugal o salário mínimo praticado em Espanha - Imagens de Marca",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-10",
+        "score": 1,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-10"
+      },
+      {
+        "titulo": "Salário mínimo aumenta em 2027 e este é o valor que vai receber na conta - 4gnews",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-13",
+        "score": 1,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-13"
+      },
+      {
+        "titulo": "Salário mínimo no Luxemburgo aumenta mais do dobro do que o português em 2027? - Polígrafo",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-12",
+        "score": 1,
+        "decisao": "vencedor",
+        "motivo": "score=1, categoria=emprego"
+      },
+      {
+        "titulo": "Bónus no abono de família: 700 mil famílias vão receber pelo menos entre 45 a 450 euros a mais este mês - CNN Portugal",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-16",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Complemento solidário para idosos atinge número recorde de beneficiários - Now Canal",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-09",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Complemento Solidário para Idosos sobe para 720 euros em 2027: quanto vai receber - NCultura",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-13",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Complemento solidário para idosos - Correio da Manhã",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-09",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "\"É claro que André Ventura se espalhou ao comprido no número de pessoas que recebem o Complemento Solidário para Idosos\" - CNN Portugal",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-09",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Distrito de Beja lidera beneficiários do Rendimento Social de Inserção - Jornal A Planície",
+        "feed_nome": "rsi",
+        "data_iso": "2026-12-16",
+        "score": 0,
+        "decisao": "rejeitado_score",
+        "motivo": "score <= 0"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Prestação Social Única (disponível em 2027) - Segurança Social",
+        "feed_nome": "psu_pensoes",
+        "score": 3
+      },
+      {
+        "titulo": "Salário mínimo no Luxemburgo aumenta mais do dobro do que o português em 2027? - Polígrafo",
+        "feed_nome": "salario_minimo",
+        "score": 1
+      }
+    ]
   }
 ]

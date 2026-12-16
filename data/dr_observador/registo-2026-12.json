@@ -423,14 +423,37 @@
  {
   "data": "2026-12-16",
   "serie_I": {
-   "actos": 0,
-   "diarios": [],
-   "lista": []
+   "actos": 3,
+   "diarios": [
+    "Diário da República n.º 242/2026, de 16 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 568/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Dreno Terra das Freiras (458/90)», localizada na freguesia de São Cristóvão, concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/568-2026-1205170778"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 569/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo Herdade de Santana 3», localizada no Vimieiro, no concelho de Arraiolos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/569-2026-1205170779"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 570/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo Herdade de Santana 2», localizada no Vimieiro, no concelho de Arraiolos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/570-2026-1205170780"
+    }
+   ]
   },
   "serie_II": {
-   "actos": 0,
-   "diarios": [],
-   "sha256_ids": ""
+   "actos": 270,
+   "diarios": [
+    "Diário da República n.º 242/2026, Série II de 2026-12-16"
+   ],
+   "sha256_ids": "fbc57a8d16c35e7e417b1aabadfad0452dfe7391f14b4b26eb32469e828c4c2e"
   },
   "correspondencias": []
  }

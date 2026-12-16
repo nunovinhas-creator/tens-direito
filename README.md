@@ -49,6 +49,7 @@ Actualizado automaticamente a partir do repositório em **16 de dezembro de 2026
 | [`como-e-calculada.html`](como-e-calculada.html) | Como é Calculada a Pensão: as três peças da fórmula |
 | [`como-pedir-niss.html`](como-pedir-niss.html) | Pedir NISS online em 2026: formulário, documentos e levantamento |
 | [`como-pedir-psu.html`](como-pedir-psu.html) | Como pedir a PSU 2026: requerimento, prazos e documentos (DL 166/2026) |
+| [`como-pedir-reforma.html`](como-pedir-reforma.html) | Como Pedir a Reforma: onde, documentos e quanto demora |
 | [`complemento-alojamento-estudantes-deslocados.html`](complemento-alojamento-estudantes-deslocados.html) | Complemento de alojamento para estudantes deslocados 2026/2027 |
 | [`complemento-dependencia.html`](complemento-dependencia.html) | Complemento por dependência 2026: quem tem direito e quanto recebe |
 | [`complemento-solidario-idosos.html`](complemento-solidario-idosos.html) | Complemento Solidário para Idosos (CSI) 2026: valor e como pedir |
@@ -86,6 +87,7 @@ Actualizado automaticamente a partir do repositório em **16 de dezembro de 2026
 | [`passe-sub23.html`](passe-sub23.html) | Passe sub-23 gratuito 2026: dos 4 aos 23 (ou 25) anos |
 | [`pensao-de-sobrevivencia.html`](pensao-de-sobrevivencia.html) | Pensão de Sobrevivência: quem tem direito e como se calcula |
 | [`pensao-e-trabalho.html`](pensao-e-trabalho.html) | Pensão e Trabalho: o que podes (e não podes) acumular |
+| [`pensao-minima.html`](pensao-minima.html) | Pensão Mínima 2026: valores por anos de descontos e complemento social |
 | [`pensao-sobrevivencia-conjuge.html`](pensao-sobrevivencia-conjuge.html) | Pensão de Sobrevivência do Cônjuge: condições e o limite do ex-cônjuge |
 | [`pensao-sobrevivencia-uniao-de-facto.html`](pensao-sobrevivencia-uniao-de-facto.html) | União de Facto e Pensão de Sobrevivência: como comprovar |
 | [`pensao-unificada.html`](pensao-unificada.html) | Pensão Unificada: CGA e Segurança Social numa só pensão |
@@ -497,6 +499,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 16 de dezembro de 2026 às 02:11 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 16 de dezembro de 2026 às 17:05 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->
