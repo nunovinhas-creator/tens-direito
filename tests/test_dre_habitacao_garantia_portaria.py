@@ -141,9 +141,11 @@ def test_dre_habitacao_garantia_portaria_tem_deteccao_de_portaria_nunca_decreto_
     assert "%s" in deteccao["mensagem_log"]
 
 
-def test_dre_habitacao_garantia_portaria_tem_corte_de_recencia_desde_a_activacao():
+def test_dre_habitacao_garantia_portaria_tem_corte_de_recencia_depois_da_564_2026():
+    """Corte subido de 2026-09-15 para 2026-12-15 (Issue #436): o dia
+    seguinte à Portaria n.º 564/2026/1, já tratada."""
     fonte = _fonte_playwright("dre_habitacao_garantia_portaria")
-    assert fonte["detectar_portaria"].get("desde") == "2026-09-15"
+    assert fonte["detectar_portaria"].get("desde") == "2026-12-15"
 
 
 def test_dre_habitacao_garantia_portaria_esta_na_maquina_de_estados_de_fontes():
@@ -158,7 +160,7 @@ def test_portaria_que_altera_o_protocolo_dispara(monkeypatch):
     conteudo = {
         "titulo": "",
         "itens_lista": [
-            "Portaria n.º 300/2026/1 - Diário da República n.º 220/2026, Série I de 2026-11-10",
+            "Portaria n.º 300/2027/1 - Diário da República n.º 220/2027, Série I de 2027-11-10",
         ],
         "paragrafos": ["Altera a Portaria n.º 236-A/2024/1, de 27 de setembro, prorrogando o prazo."],
     }
@@ -172,7 +174,7 @@ def test_portaria_que_altera_o_protocolo_dispara(monkeypatch):
     slug, motivo = capturados[0]
     assert slug == "dre_habitacao_garantia_portaria"
     assert motivo.startswith("dre_habitacao_garantia_portaria_detectada:")
-    assert "Portaria n.º 300/2026/1" in motivo
+    assert "Portaria n.º 300/2027/1" in motivo
 
 
 def test_decreto_lei_que_cita_dl_44_2024_nunca_dispara_este_sentinela(monkeypatch):
@@ -285,7 +287,7 @@ def test_termo_encontra_as_duas_portarias_conhecidas_sem_corte(monkeypatch):
 
 
 def test_corte_de_recencia_suprime_as_duas_portarias_ja_conhecidas_em_dados_reais(monkeypatch):
-    """Com o `desde` real ("2026-09-15"), a mesma pesquisa real NUNCA
+    """Com o `desde` real ("2026-12-15"), a mesma pesquisa real NUNCA
     dispara para nenhuma das duas — já são conhecidas do regime, sem
     relação com uma prorrogação nova. A Portaria n.º 236-A/2024/1 (sem
     data completa) é excluída pelo nível 2 (ano do número, "2024" <
@@ -314,7 +316,7 @@ def test_uma_futura_portaria_de_prorrogacao_ainda_dispara_apos_o_corte(monkeypat
     capturados = _avisos_capturados(monkeypatch)
     itens_reais = _itens_reais_dre_habitacao_garantia_2026_09_03()
     itens = itens_reais + [
-        "Portaria n.º 450/2026/1 - Diário da República n.º 200/2026, Série I de 2026-10-15",
+        "Portaria n.º 120/2027/1 - Diário da República n.º 60/2027, Série I de 2027-03-26",
     ]
     conteudo = {"titulo": "", "itens_lista": itens, "paragrafos": []}
     fonte = _fonte_playwright("dre_habitacao_garantia_portaria")
@@ -328,6 +330,47 @@ def test_uma_futura_portaria_de_prorrogacao_ainda_dispara_apos_o_corte(monkeypat
     assert len(capturados) == 1
     slug, motivo = capturados[0]
     assert slug == "dre_habitacao_garantia_portaria"
-    assert "Portaria n.º 450/2026/1" in motivo
+    assert "Portaria n.º 120/2027/1" in motivo
     assert "236-A/2024/1" not in motivo
     assert "187/2025/1" not in motivo
+
+
+# ── 5. Issue #436 (2026-12-16) — a Portaria n.º 564/2026/1 já tratada ──
+#
+# `data/scraped/dre_habitacao_garantia_portaria_2026-12-16.json` foi
+# capturado pelo pipeline real — nunca reescrito à mão. Com o corte
+# antigo (2026-09-15) a 564/2026/1 disparava todos os dias (#424, #436).
+_CAMINHO_DRE_GARANTIA_PORTARIA_12_16 = (
+    Path(__file__).parent.parent / "data" / "scraped"
+    / "dre_habitacao_garantia_portaria_2026-12-16.json"
+)
+
+
+def _itens_reais_2026_12_16() -> list[str]:
+    dados = json.loads(_CAMINHO_DRE_GARANTIA_PORTARIA_12_16.read_text(encoding="utf-8"))
+    return dados["conteudo_extraido"]["itens_lista"]
+
+
+def test_fixture_real_de_2026_12_16_tem_a_portaria_564_2026():
+    assert any("564/2026/1" in item for item in _itens_reais_2026_12_16())
+
+
+def test_portaria_564_2026_ja_tratada_nunca_volta_a_disparar(monkeypatch):
+    capturados = _avisos_capturados(monkeypatch)
+    conteudo = {"titulo": "", "itens_lista": _itens_reais_2026_12_16(), "paragrafos": []}
+    deteccao = _fonte_playwright("dre_habitacao_garantia_portaria")["detectar_portaria"]
+
+    achou = sp._detectar_portaria_generico(
+        "dre_habitacao_garantia_portaria", conteudo, deteccao["chave_aviso"], deteccao["mensagem_log"],
+        data_minima=deteccao["desde"],
+    )
+    assert achou is False
+    assert capturados == []
+
+    # Sem o corte, a mesma pesquisa real disparava — prova que o teste
+    # acima não passa por o fixture estar vazio.
+    achou_sem_corte = sp._detectar_portaria_generico(
+        "dre_habitacao_garantia_portaria", conteudo, deteccao["chave_aviso"], deteccao["mensagem_log"],
+        data_minima="2026-09-15",
+    )
+    assert achou_sem_corte is True

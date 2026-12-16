@@ -720,7 +720,7 @@ FONTES_PLAYWRIGHT = [
         # parecer duplicado.
         "url": "https://diariodarepublica.pt/dr/home",
         "nota": ("DRE — vigiar Portaria de alteração/prorrogação da Garantia "
-                 "Pública (DL 44/2024, prazo actual: 31 dez 2026)"),
+                 "Pública (DL 44/2024, prazo actual: 31 dez 2027)"),
         "pesquisa_interactiva": {
             "campo": "input[type='search']",
             "termo": '"garantia pessoal do Estado"',
@@ -733,7 +733,7 @@ FONTES_PLAYWRIGHT = [
         "detectar_portaria": {
             "chave_aviso": "dre_habitacao_garantia_portaria_detectada",
             "mensagem_log": "%s: Portaria que altera a Garantia Pública (DL 44/2024) detectada em "
-                             "DRE — confirmar se prorroga o prazo de 31/12/2026!\n%s",
+                             "DRE — confirmar se altera o prazo de 31/12/2027!\n%s",
             # Corte de recência a partir da activação deste sentinela
             # (2026-09-15) — confirmado contra dados reais
             # (`data/scraped/dre_habitacao_garantia_2026-09-03.json`):
@@ -747,7 +747,14 @@ FONTES_PLAYWRIGHT = [
             # (Issue #132), onde o acto já conhecido era do MESMO ano do
             # corte. Uma Portaria genuinamente nova continua a disparar
             # normalmente.
-            "desde": "2026-09-15",
+            #
+            # Subido para "2026-12-15" (Issue #436): a Portaria n.º
+            # 564/2026/1 (DR n.º 240, Série I de 2026-12-14), que
+            # prorrogou o prazo para 31/12/2027, já foi tratada (site
+            # actualizado a 14/12, #425) — com o corte antigo voltava a
+            # abrir uma Issue todos os dias (#424, #436). Mesmo padrão do
+            # dre_psu_regulamentacao: o dia seguinte à publicação.
+            "desde": "2026-12-15",
         },
     },
 ]
