@@ -410,6 +410,28 @@ def test_relacionados_nunca_inclui_a_propria_pagina(tmp_path):
     assert "artigo-1.html" not in [p.slug for p in resultado]
 
 
+def test_relacionados_com_grupo_comecam_pelo_mesmo_grupo():
+    from sincronizar_clusters import Cluster, Pagina
+
+    def pg(slug, grupo=""):
+        return Pagina(slug=slug, titulo=slug, tipo="artigo", destaque=False, grupo=grupo)
+
+    cluster = Cluster(
+        id="c", nome="C", descricao_curta="", icone="", pillar="/p/c.html",
+        paginas=[pg("a1.html", "a"), pg("a2.html", "a"), pg("b1.html", "b"),
+                 pg("b2.html", "b"), pg("a3.html", "a"), pg("x.html")],
+        relacionados=[],
+    )
+
+    assert [p.slug for p in artigos_relacionados([cluster], cluster, "b2.html")] == [
+        "b1.html", "a1.html", "a2.html", "a3.html"]
+    assert [p.slug for p in artigos_relacionados([cluster], cluster, "a3.html")] == [
+        "a1.html", "a2.html", "b1.html", "b2.html"]
+    # Página sem grupo: ordem do cluster, como antes.
+    assert [p.slug for p in artigos_relacionados([cluster], cluster, "x.html")] == [
+        "a1.html", "a2.html", "b1.html", "b2.html"]
+
+
 # ── Secção final: dois blocos separados ─────────────────────────────────
 
 def test_render_relacionados_separa_irmaos_de_cross_cluster(tmp_path):

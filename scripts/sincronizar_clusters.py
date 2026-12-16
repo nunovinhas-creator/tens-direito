@@ -156,6 +156,10 @@ class Pagina:
     # etiqueta «Tem simulador». tests/test_etiquetas_guias.py exige que o
     # simulador exista e que a página lhe ligue.
     simulador: str = ""
+    # Subgrupo dentro de um cluster grande (ex.: os «anéis» de Reformas e
+    # Pensões). Opcional: com grupo, os relacionados começam pelas páginas
+    # do mesmo grupo; sem grupo, mantém-se a ordem do cluster.
+    grupo: str = ""
 
 
 @dataclass(frozen=True)
@@ -391,10 +395,19 @@ def artigos_relacionados(
     clusters: List[Cluster], cluster: Cluster, slug_atual: str, maximo: int = MAX_RELACIONADOS
 ) -> List[Pagina]:
     """1.º irmãos do mesmo cluster, 2.º páginas dos clusters relacionados[]
-    explícitos — ordem determinística, sem aleatoriedade."""
+    explícitos — ordem determinística, sem aleatoriedade. Se a página
+    actual tem `grupo`, os irmãos do mesmo grupo vêm primeiro."""
     escolhidos: List[Pagina] = []
 
-    for p in cluster.paginas:
+    atual = next((p for p in cluster.paginas if p.slug == slug_atual), None)
+    grupo = atual.grupo if atual else ""
+    irmaos = list(cluster.paginas)
+    if grupo:
+        irmaos = [p for p in irmaos if p.grupo == grupo] + [
+            p for p in irmaos if p.grupo != grupo
+        ]
+
+    for p in irmaos:
         if p.slug == slug_atual:
             continue
         escolhidos.append(p)
