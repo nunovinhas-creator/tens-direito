@@ -29,6 +29,7 @@ Uso (sessão manual ou workflow da Fase 3):
 """
 from __future__ import annotations
 
+from urllib.parse import urlparse
 import argparse
 import datetime as dt
 import html
@@ -234,7 +235,8 @@ def validar_dados(dados: dict) -> list[str]:
     meses = dados.get("meses")
     if not isinstance(meses, list):
         return ["'meses' em falta ou não é lista"]
-    if not dados.get("fonte_url", "").startswith("https://www.seg-social.pt"):
+    url_fonte = urlparse(str(dados.get("fonte_url", "")))
+    if url_fonte.scheme != "https" or url_fonte.hostname != "www.seg-social.pt":
         problemas.append("'fonte_url' em falta ou fora de seg-social.pt")
     vistos = set()
     for m in meses:

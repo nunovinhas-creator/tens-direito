@@ -33,6 +33,8 @@
   var CHAVE = 'td_consentimento';
   var script = document.currentScript;
   var GA4_ID = (script && script.getAttribute('data-ga4')) || '';
+  // Só um identificador GA4 bem formado entra no URL do gtag.js.
+  if (!/^G-[A-Z0-9]+$/.test(GA4_ID)) { GA4_ID = ''; }
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
@@ -58,7 +60,7 @@
     gaCarregado = true;
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
     document.head.appendChild(s);
     window.gtag('js', new Date());
     // Grupo de conteúdo = cluster da página (data/clusters.json), posto na

@@ -872,3 +872,18 @@ class TestViragemDeMesLisboa:
             assert not a_rodar
             assert page.locator('.barra-topo-msg[data-destino="whatsapp"]').is_visible()
             browser.close()
+
+
+@pytest.mark.parametrize("url", [
+    "https://www.seg-social.pt.exemplo.com/pagamentos",
+    "http://www.seg-social.pt/ptss/pssd/pagamentos",
+    "https://exemplo.com/?https://www.seg-social.pt",
+])
+def test_fonte_url_tem_de_ser_mesmo_do_dominio_seg_social(url):
+    problemas = validar_dados({"fonte_url": url, "meses": []})
+    assert any("fonte_url" in p for p in problemas)
+
+
+def test_fonte_url_real_da_seg_social_e_aceite():
+    problemas = validar_dados({"fonte_url": "https://www.seg-social.pt/ptss/pssd/pagamentos", "meses": []})
+    assert not any("fonte_url" in p for p in problemas)

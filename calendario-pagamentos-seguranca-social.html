@@ -596,12 +596,22 @@
     }
     var destaque = document.createElement('p');
     destaque.className = 'cal-destaque-proximo';
+    // Construído com textContent, nunca innerHTML: os textos vêm de #cal-dados.
+    function parte(tag, classe, texto) {
+      var el = document.createElement(tag);
+      if (classe) el.className = classe;
+      el.textContent = texto;
+      return el;
+    }
     if (proximo) {
-      destaque.innerHTML = '📅 <span class="cal-destaque-rotulo">Próximo pagamento</span> ' +
-        '<strong>' + proximo.dia + ' de ' + nomeMes + '</strong>' +
-        ' <span class="cal-destaque-itens">' + proximo.resumo + '</span>';
+      destaque.appendChild(document.createTextNode('📅 '));
+      destaque.appendChild(parte('span', 'cal-destaque-rotulo', 'Próximo pagamento'));
+      destaque.appendChild(document.createTextNode(' '));
+      destaque.appendChild(parte('strong', '', proximo.dia + ' de ' + nomeMes));
+      destaque.appendChild(document.createTextNode(' '));
+      destaque.appendChild(parte('span', 'cal-destaque-itens', String(proximo.resumo)));
     } else {
-      destaque.innerHTML = '✅ Os pagamentos de ' + nomeMes + ' já foram todos processados. ' +
+      destaque.textContent = '✅ Os pagamentos de ' + nomeMes + ' já foram todos processados. ' +
         'Vê abaixo o calendário do mês seguinte, quando disponível.';
     }
     caixa.insertBefore(destaque, caixa.firstChild);
