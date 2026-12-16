@@ -1547,6 +1547,14 @@
     "pagina": "fontes.html",
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2002",
+    "frase": "O preâmbulo descreve a regra: em geral, aplica-se o índice de preços no consumidor (IPC), sem habitação (n.os 1 e 5); para as remunerações registadas a partir de 1 de janeiro de 2002, no cálculo com toda a carreira, um índice de 75% do IPC, sem habitação, e 25% da evolução média dos ganhos declarados à Segurança Social, quando esta for superior ao IPC, com o limite do IPC acrescido de 0,5 pontos percentuais (n.os 2 e 3).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "fontes.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
     "correspondencia": "janeiro de 2006",
     "frase": "Fecha a Caixa Geral de Aposentações a novas inscrições a partir de 1 de janeiro de 2006 (art. 2.º) e revoga o art. 1.º do Estatuto da Aposentação e as normas especiais de inscrição (art. 9.º).",
     "ordinal": 1
@@ -2397,6 +2405,14 @@
     "tipo": "data_numerica",
     "correspondencia": "31/12/2026",
     "frase": "Decreto-Lei n.º 166/2026, em vigor desde 14/08/2026; produção de efeitos a 31/12/2026 (artigo 63.º) — confirma na Segurança Social Direta se já está a pagar no teu caso",
+    "ordinal": 1
+  },
+  {
+    "pagina": "que-anos-contam.html",
+    "marcador": "DATAS_PERMANENTES",
+    "tipo": "data_mes_ano",
+    "correspondencia": "janeiro de 2002",
+    "frase": "Remunerações registadas a partir de 1 de janeiro de 2002, quando a pensão é calculada com toda a carreira (arts. 32.º e 33.º) (n.os 2 e 3): o índice junta 75% do IPC, sem habitação, e 25% da evolução média dos salários declarados à Segurança Social — só quando os salários sobem mais do que os preços, e nunca mais de 0,5 pontos percentuais acima do IPC, sem habitação.",
     "ordinal": 1
   },
   {
