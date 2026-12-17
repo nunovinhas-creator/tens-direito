@@ -456,5 +456,109 @@
    "sha256_ids": "fbc57a8d16c35e7e417b1aabadfad0452dfe7391f14b4b26eb32469e828c4c2e"
   },
   "correspondencias": []
+ },
+ {
+  "data": "2026-12-17",
+  "serie_I": {
+   "actos": 14,
+   "diarios": [
+    "Diário da República n.º 243/2026, de 17 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 231/2026",
+     "sumario": "Altera o Decreto-Lei n.º 8/2017 , de 9 de janeiro, que estabelece o regime jurídico aplicável aos sapadores florestais, às equipas e às brigadas de sapadores florestais no território continental português e define os apoios públicos de que estas podem beneficiar.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/231-2026-1205281662"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 241/2026",
+     "sumario": "Aprova a 10.ª geração do «Programa Escolhas».",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/241-2026-1205281663"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 242/2026",
+     "sumario": "Autoriza a reprogramação do financiamento do investimento nas infraestruturas do centro de ambulatório e radioterapia da Unidade Local de Saúde de Viseu Dão-Lafões, E. P. E.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/242-2026-1205281664"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 243/2026",
+     "sumario": "Altera a Resolução do Conselho de Ministros n.º 132/2018 , de 10 de outubro, que aprova o apoio financeiro à construção, fiscalização da empreitada e aquisição de equipamento médico e hospitalar estrutural do futuro Hospital Central da Madeira.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/243-2026-1205281665"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 571/2026/1",
+     "sumario": "Aprova a delimitação dos perímetros de proteção de 12 captações de águas subterrâneas localizadas no concelho do Alandroal.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/571-2026-1205281666"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 572/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo da Ilha Fria», localizada no Vimieiro, no concelho de Arraiolos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/572-2026-1205281667"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 573/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Poço PGM1», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/573-2026-1205281668"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 574/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Poço PFT2», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/574-2026-1205281669"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 575/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo TCN5», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/575-2026-1205281670"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 576/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo TCN2», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/576-2026-1205281671"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 577/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo RLA1 Herdade da Albardeira», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/577-2026-1205281672"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 578/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo IC11», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/578-2026-1205281673"
+    },
+    {
+     "tipo": "Acórdão do Tribunal Constitucional",
+     "titulo": "Acórdão do Tribunal Constitucional n.º 1005/2026",
+     "sumario": "Declara a inconstitucionalidade, com força obrigatória geral, da norma constante dos artigos 196.º, n.os 1 e 2, e 235.º, n.º 1, do Código da Execução das Penas e Medidas Privativas da Liberdade, interpretados no sentido da irrecorribilidade da decisão que não conceda a licença de saída jurisdicional.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/acordao-tribunal-constitucional/1005-2026-1205281674"
+    },
+    {
+     "tipo": "Acórdão do Tribunal Constitucional",
+     "titulo": "Acórdão do Tribunal Constitucional n.º 1006/2026",
+     "sumario": "Declara a inconstitucionalidade, com força obrigatória geral, da norma constante do n.º 1 do artigo 235.º do Código de Execução das Penas e Medidas Privativas da Liberdade segundo a qual não é recorrível a decisão que indefere o pedido de concessão do período de adaptação à liberdade condicional.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/acordao-tribunal-constitucional/1006-2026-1205946375"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 318,
+   "diarios": [
+    "Diário da República n.º 243/2026, Suplemento, Série II de 2026-12-17",
+    "Diário da República n.º 243/2026, Série II de 2026-12-17"
+   ],
+   "sha256_ids": "9f157dd92ffc30e3f082459d8ddd33b86a814adcf5951a5567acedf228864119"
+  },
+  "correspondencias": []
  }
 ]

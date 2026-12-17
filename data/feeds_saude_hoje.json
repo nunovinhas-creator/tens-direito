@@ -4,8 +4,8 @@
     "url": "https://news.google.com/rss/search?q=abono+de+fam%C3%ADlia+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 100,
-    "data": "2026-12-16"
+    "n_entradas": 92,
+    "data": "2026-12-17"
   },
   {
     "nome": "subsidio_desemprego",
@@ -13,7 +13,7 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   },
   {
     "nome": "rsi",
@@ -21,7 +21,7 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   },
   {
     "nome": "psu_pensoes",
@@ -29,7 +29,7 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   },
   {
     "nome": "acao_social_escolar",
@@ -37,23 +37,23 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 76,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   },
   {
     "nome": "cuidador_informal",
     "url": "https://news.google.com/rss/search?q=cuidador+informal+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 63,
-    "data": "2026-12-16"
+    "n_entradas": 64,
+    "data": "2026-12-17"
   },
   {
     "nome": "porta65_arrendamento",
     "url": "https://news.google.com/rss/search?q=Porta+65+arrendamento+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 70,
-    "data": "2026-12-16"
+    "n_entradas": 73,
+    "data": "2026-12-17"
   },
   {
     "nome": "irs_fiscalidade",
@@ -61,15 +61,15 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   },
   {
     "nome": "ias_valor_referencia",
     "url": "https://news.google.com/rss/search?q=IAS+indexante+apoios+sociais+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 51,
-    "data": "2026-12-16"
+    "n_entradas": 50,
+    "data": "2026-12-17"
   },
   {
     "nome": "calendario_pagamentos_seg_social",
@@ -77,15 +77,15 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   },
   {
     "nome": "habitacao_arrendamento",
     "url": "https://news.google.com/rss/search?q=apoio+arrendamento+habita%C3%A7%C3%A3o+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 86,
-    "data": "2026-12-16"
+    "n_entradas": 79,
+    "data": "2026-12-17"
   },
   {
     "nome": "salario_minimo",
@@ -93,7 +93,7 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   },
   {
     "nome": "csi_idosos",
@@ -101,6 +101,6 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-16"
+    "data": "2026-12-17"
   }
 ]

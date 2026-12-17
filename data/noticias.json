@@ -1,6 +1,24 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-16",
+      "titulo": "Prestação Social Única (disponível em 2027)",
+      "fonte_nome": "Segurança Social",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUzI1WGZmSDZTWS1WdTVXWTJ6ZXhmb2dmMlNCWV9NOHpJSHVBTTRSdGtlc2VzcU4tdC1OLUpGNjdFaHRZNy1YOWFRTnVuaFRTLVF2UEphdGRfMVA0MFpkbkg5LXN2TndaUC1TN1N0b1BTemkyQnJaYjVaZXZ6dEpFTFpnMHBPMGZsZkhXcUQ5aTlZMFhSOHlqUS0xTQ?oc=5",
+      "resumo": "Prestação Social Única (disponível em 2027) Segurança Social",
+      "categoria": "apoios",
+      "cluster_id": "prestacao-social-unica"
+    },
+    {
+      "data_iso": "2026-12-16",
+      "titulo": "Governo aprova aumento do salário mínimo nacional para 970 euros em 2027",
+      "fonte_nome": "CNN Portugal",
+      "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOT2d4MnVxVVYyNVJDYTVwWktKMEs0djFLcnBXTmdMemFwTGJROFBURzdVRXdVcEhuckhkc1h5YkdQSTdQUnhFWDc5ajJ5RmNoYXljLWUzU1ZscFF4cmlSNG1TeHBzaVY4WUJ0ZTZKVU5ESk9YZEdhQlRsbkZMWDJJajNCVGxHUDBHOHN4Zng3QlZDeTI1RDFad2UwMzRpUmctUW5UdWVkcEl5QW56eGFWM2ZFNzItdnVTVnl4aG4yZU14R0NOOE5oX0p1SG1qeExCVGFWdFkzX1lyOG5fNVdTSy1SQlJ2UUNLZWVIcUtJZXBrQXZiLVFDSTBNekR1eUhUUWc?oc=5",
+      "resumo": "Governo aprova aumento do salário mínimo nacional para 970 euros em 2027 CNN Portugal",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
       "data_iso": "2026-12-15",
       "titulo": "Prestação Social Única (disponível em 2027)",
       "fonte_nome": "Segurança Social",
@@ -8,6 +26,15 @@
       "resumo": "Prestação Social Única (disponível em 2027) Segurança Social",
       "categoria": "apoios",
       "cluster_id": "prestacao-social-unica"
+    },
+    {
+      "data_iso": "2026-12-15",
+      "titulo": "Datas de Pagamento das Prestações Sociais – 2ª Quinzena de Dezembro de 2026",
+      "fonte_nome": "Economia e Finanças",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZXIwRDYyUThqWTZIazJ2cHpsUE5FekpUd2hxSURRQ3pXSXZodDAybHE5SjVKR2Q0ZWJvR1dWWWNoaFFXLW5aSm8wM1M3ZWNwVTBUX3dVbkp5Uy00Q0IyckNVbmgyem9tYjBoaVBoak5jX3JxQkRzcjRMZllldlhTTjRnREprUmF3Z0EyN0NsUjRKaEtybTctQmlMSF9uMU82VXA4NU5PUzh4SzN4?oc=5",
+      "resumo": "Datas de Pagamento das Prestações Sociais – 2ª Quinzena de Dezembro de 2026 Economia e Finanças",
+      "categoria": "fiscal",
+      "cluster_id": null
     },
     {
       "data_iso": "2026-12-14",
