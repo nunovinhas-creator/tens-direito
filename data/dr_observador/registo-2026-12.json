@@ -552,12 +552,98 @@
    ]
   },
   "serie_II": {
-   "actos": 318,
+   "actos": 360,
    "diarios": [
     "Diário da República n.º 243/2026, Suplemento, Série II de 2026-12-17",
     "Diário da República n.º 243/2026, Série II de 2026-12-17"
    ],
-   "sha256_ids": "9f157dd92ffc30e3f082459d8ddd33b86a814adcf5951a5567acedf228864119"
+   "sha256_ids": "0341ca4483f63890602c699c6aa9fcc56ba6985b2550b23c9f50cfd33bfc45fa"
+  },
+  "correspondencias": []
+ },
+ {
+  "data": "2026-12-18",
+  "serie_I": {
+   "actos": 11,
+   "diarios": [
+    "Diário da República n.º 244/2026, de 18 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Lei",
+     "titulo": "Lei n.º 71/2026",
+     "sumario": "Aprova a lei de organização e processo do Tribunal de Contas.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/lei/71-2026-1206154005"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 307/2026",
+     "sumario": "Recomenda ao Governo medidas de promoção da estabilidade laboral e da segurança operacional nos serviços de assistência em escala aeroportuária.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/307-2026-1206154006"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 308/2026",
+     "sumario": "Recomenda ao Governo o aumento da pensão dos antigos combatentes e a revisão do complemento especial de pensão.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/308-2026-1206154007"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 309/2026",
+     "sumario": "Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/309-2026-1206154008"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 310/2026",
+     "sumario": "Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito ao Instituto Nacional de Emergência Médica, IP.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/310-2026-1206154009"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 232/2026",
+     "sumario": "Procede à criação da carreira especial de técnico de salvamento marítimo, integrada no quadro do pessoal militarizado da Marinha, e regula a transição dos tripulantes de embarcações salva-vidas.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/232-2026-1206154010"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 233/2026",
+     "sumario": "No uso da autorização legislativa concedida pela Lei n.º 49/2026 , de 17 de agosto, cria o regime legal do processo especial de venda de coisa imóvel integrada em herança indivisa e o regime legal da arbitragem sucessória e altera o Código Civil, o Código de Processo Civil e o regime da procriação medicamente assistida.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/233-2026-1206154011"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 234/2026",
+     "sumario": "Altera o Regulamento da Nacionalidade Portuguesa, aprovado em anexo ao Decreto-Lei n.º 237-A/2006 , de 14 de dezembro.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-2026-1206154012"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 244/2026",
+     "sumario": "Autoriza a Força Aérea a assumir o encargo plurianual e a realizar a respetiva despesa com a aquisição de um sistema integrado de transporte aéreo estratégico e especial.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/244-2026-1206154013"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 245/2026",
+     "sumario": "Designa o conselho de administração do Teatro Nacional de São João, E. P. E., para o triénio 2027-2029.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/245-2026-1206154014"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 579/2026/1",
+     "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo IC9 Herdade da Albardeira», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/579-2026-1206154015"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 284,
+   "diarios": [
+    "Diário da República n.º 244/2026, Suplemento, Série II de 2026-12-18",
+    "Diário da República n.º 244/2026, Série II de 2026-12-18"
+   ],
+   "sha256_ids": "fdbb7aa2aa15eea265012178c17c12835a1a13fccffc80e2a2129bc90fa82c50"
   },
   "correspondencias": []
  }

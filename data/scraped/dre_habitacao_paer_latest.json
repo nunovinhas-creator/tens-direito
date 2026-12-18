@@ -1,7 +1,7 @@
 {
   "url": "https://diariodarepublica.pt/dr/pesquisa",
   "url_original": "https://diariodarepublica.pt/dr/home",
-  "data_acesso": "2026-08-28T18:21:30.860699+00:00",
+  "data_acesso": "2026-12-18T12:07:11.815301+00:00",
   "status": "ok",
   "conteudo_extraido": {
     "titulo": "Resultados de pesquisa: \"apoio extraordinário à renda\"",
@@ -31,6 +31,7 @@
       "Regulamento n.º 576/2021 - Diário da República n.º 121/2021, Série II de 2021-06-24",
       "Regulamento n.º 275/2025 - Diário da República n.º 39/2025, Série II de 2025-02-25",
       "Regulamento n.º 791/2023 - Diário da República n.º 140/2023, Série II de 2023-07-20",
+      "Aviso (extrato) n.º 31045/2026/2 - Diário da República n.º 244/2026, Série II de 2026-12-18",
       "Aviso n.º 18095/2025/2 - Diário da República n.º 138/2025, Série II de 2025-07-21",
       "Regulamento n.º 1362/2023 - Diário da República n.º 247/2023, Série II de 2023-12-26",
       "Regulamento n.º 423/2025 - Diário da República n.º 61/2025, Série II de 2025-03-27",
@@ -40,10 +41,9 @@
       "Parecer n.º 3/2024 - Diário da República n.º 215/2024, Série II de 2024-11-06",
       "Aviso n.º 9716/2026/2 - Diário da República n.º 82/2026, Série II de 2026-04-28",
       "Aviso n.º 3384/2026/2 - Diário da República n.º 32/2026, Série II de 2026-02-16",
-      "Parecer n.º 1/2026 - Diário da República n.º 15/2026, Série II de 2026-01-22",
-      "Regulamento n.º 77/2024 - Diário da República n.º 15/2024, Série II de 2024-01-22"
+      "Parecer n.º 1/2026 - Diário da República n.º 15/2026, Série II de 2026-01-22"
     ]
   },
   "nota": "DRE — vigiar revogação do PAER ou reforma dos apoios ao arrendamento",
-  "hash_conteudo": "590c67940a60f87e36ad8188293d25e738975885c932a4e1fa010072b46cbb69"
+  "hash_conteudo": "79f3bf18063d9622fb54ab2ed38bd2319f28279b47b5e87296ec85f8215c90a4"
 }

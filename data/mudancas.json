@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "slug": "seg_social_rsi",
+    "url": "https://www.seg-social.pt/ptss/pssd/menu/acao-social/apoios-respostas-sociais/rendimento-social-insercao",
+    "data": "2026-12-18",
+    "hora": "12:08",
+    "itens_adicionados": [
+      "Rendimento Social de Inserção"
+    ],
+    "itens_removidos": [
+      "Rendimento Social de Inserção (integra a Prestação Social Única em 2027)"
+    ]
+  },
+  {
+    "slug": "dre_habitacao_paer",
+    "url": "https://diariodarepublica.pt/dr/pesquisa",
+    "data": "2026-12-18",
+    "hora": "12:08",
+    "itens_adicionados": [
+      "Aviso (extrato) n.º 31045/2026/2 - Diário da República n.º 244/2026, Série II de 2026-12-18"
+    ],
+    "itens_removidos": [
+      "Regulamento n.º 77/2024 - Diário da República n.º 15/2024, Série II de 2024-01-22"
+    ]
+  }
+]
