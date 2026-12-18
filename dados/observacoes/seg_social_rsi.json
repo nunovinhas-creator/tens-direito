@@ -1,11 +1,11 @@
 {
   "fonte": "seg_social_rsi",
   "fonte_url": "https://www.seg-social.pt/ptss/pssd/menu/acao-social/apoios-respostas-sociais/rendimento-social-insercao",
-  "data_extracao": "2026-12-16T02:10:15.256087+00:00",
-  "sha256_conteudo": "47161fc7ecae039e40b692b374ddcc5de490dd3c1b6f29ffcde356847f815f66",
+  "data_extracao": "2026-12-18T12:06:49.614313+00:00",
+  "sha256_conteudo": "390cc20135036f4cdb029d5082bf3317fce7c4f411377e0e2c832825e57cff69",
   "estado": "OK",
   "valores_extraidos": {
-    "titulo": "Rendimento Social de Inserção (integra a Prestação Social Única em 2027)",
+    "titulo": "Rendimento Social de Inserção",
     "paragrafos": [
       "É um apoio para pessoas em situação de pobreza extrema e inclui: um apoio mensal em dinheiro para garantir as necessidades mínimas e um programa de integração social e profissional, com um plano de ações adaptado à situação da família (contrato de inserção).",
       "Pessoas que estão em situação de pobreza extrema que precisam de apoio para melhorar a sua integração social e profissional.",
@@ -30,7 +30,7 @@
       "Simuladores",
       "Ação Social",
       "Apoios e Respostas Sociais",
-      "Rendimento Social de Inserção (integra a Prestação Social Única em 2027)",
+      "Rendimento Social de Inserção",
       "morar em Portugal ou for equiparado a residente;",
       "não ter (nem o seu agregado familiar), na data do pedido, património mobiliário (depósitos bancários, ações, obrigações, certificados de aforro, títulos de participação e unidades de participação em instituições de investimento coletivo) que ultrapasse 60 vezes o valor do Indexante dos Apoios Sociais (IAS);",
       "estar inscrito no Centro de Emprego perto do local onde mora por estar desempregado, mas tiver condições para trabalhar;",
