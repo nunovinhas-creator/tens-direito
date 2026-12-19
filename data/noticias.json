@@ -1,6 +1,15 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-17",
+      "titulo": "Governo da Madeira aprova aumento do salário mínimo regional para 1.050 euros em 2027",
+      "fonte_nome": "Diário de Notícias",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONFpNM2xfdU0xbDdmZ2hNNnJZOVhMeTA2SjB6SkJjbml4dFQ4OXRPT05feXpweWJtZjlMQ3oxaUJPOE1KckUxYUFFbU1MWUhjd3RvT1k0NW1WV0xTZkcxbjBKcnhZMm05TDFWaElFRVpwQU8xUkRzeGF1dUtvNVpzbU1vVFRJbDVIZmxRanFtN25KQWx3eTdFWl9tY2hXNHdSeHBTdjhzRWRGUVk2Q0ppZlNQR2s?oc=5",
+      "resumo": "Governo da Madeira aprova aumento do salário mínimo regional para 1.050 euros em 2027 Diário de Notícias",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
       "data_iso": "2026-12-16",
       "titulo": "Prestação Social Única (disponível em 2027)",
       "fonte_nome": "Segurança Social",
@@ -26,6 +35,15 @@
       "resumo": "Governo aprova aumento do salário mínimo nacional para 970 euros em 2027 CNN Portugal",
       "categoria": "emprego",
       "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-12-16",
+      "titulo": "Beneficiários do abono de família vão receber o apoio em dobro em dezembro, anuncia o primeiro-ministro",
+      "fonte_nome": "SÁBADO",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQUF9fUG9ENGg3ZlpVWUxPY3ZOZHZXWlVkMzB1REVvVm5vbVpvNVdqeXp1OFBSbHpVYXp3SENWdy05QTlVa0RnN2lLcENZazQzWGRSMjhURnR0MUhWMDZyT0g5ZzNZbHMwNFlEcTJISktGLWNoQ1lEVC1HRlpXVVdqWUtB0gF8QVVfeXFMUFJoZnVJUUZVZ2xPTGdtNFpTN3dCTGZlMFpsaGtpYW5WX0dib2ZVdnlQWVFkc3NPc2RjaEdMV0pRdEhZYmZldkFHUVhuU3FzQ0ZjVTJGUmxaMmdPS3BsU0V4VndYNVVpYlVZc1YxLUdHNEZvSTJURzMzc1plTA?oc=5",
+      "resumo": "Beneficiários do abono de família vão receber o apoio em dobro em dezembro, anuncia o primeiro-ministro SÁBADO",
+      "categoria": "apoios",
+      "cluster_id": "familia"
     },
     {
       "data_iso": "2026-12-16",

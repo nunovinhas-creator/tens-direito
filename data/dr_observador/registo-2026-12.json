@@ -564,9 +564,10 @@
  {
   "data": "2026-12-18",
   "serie_I": {
-   "actos": 11,
+   "actos": 16,
    "diarios": [
-    "Diário da República n.º 244/2026, de 18 de dezembro de 2026"
+    "Diário da República n.º 244/2026, de 18 de dezembro de 2026",
+    "Suplemento do Diário da República n.º 244/2026"
    ],
    "lista": [
     {
@@ -634,16 +635,70 @@
      "titulo": "Portaria n.º 579/2026/1",
      "sumario": "Aprova a delimitação do perímetro de proteção da captação de águas subterrâneas designada por «Furo IC9 Herdade da Albardeira», localizada em Montemor-o-Novo, no concelho de Montemor-o-Novo.",
      "link": "https://diariodarepublica.pt/dr/detalhe/portaria/579-2026-1206154015"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 234-A/2026",
+     "sumario": "Estabelece um suplemento extraordinário de abono de família para crianças e jovens e de abono de família pré-natal.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-a-2026-1206654089"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 579-A/2026/1",
+     "sumario": "Procede à revisão e fixação das taxas unitárias do imposto sobre os produtos petrolíferos e energéticos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/579-a-2026-1206654092"
+    },
+    {
+     "tipo": "Lei",
+     "titulo": "Lei n.º 71-A/2026",
+     "sumario": "Regula os meios de contenção ou de treino e reforça os deveres de vigilância de animais de companhia, alterando o Decreto-Lei n.º 276/2001 , de 17 de outubro.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/lei/71-a-2026-1206704943"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 245-A/2026",
+     "sumario": "Aprova o Plano Nacional de Resposta a Crises e Incidentes de Cibersegurança em Grande Escala.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/245-a-2026-1206704944"
+    },
+    {
+     "tipo": "Lei",
+     "titulo": "Lei n.º 71-B/2026",
+     "sumario": "Altera a Lei n.º 9/2009 , de 4 de março, transpondo a Diretiva (UE) 2024/505 , a Diretiva Delegada (UE) 2024/782 e a Decisão Delegada (UE) 2024/1395 , para atualizar as regras sobre o reconhecimento de qualificações profissionais e sobre formação nas áreas da enfermagem, da medicina dentária e da farmácia.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/lei/71-b-2026-1206654098"
     }
    ]
   },
   "serie_II": {
-   "actos": 284,
+   "actos": 339,
    "diarios": [
     "Diário da República n.º 244/2026, Suplemento, Série II de 2026-12-18",
     "Diário da República n.º 244/2026, Série II de 2026-12-18"
    ],
-   "sha256_ids": "fdbb7aa2aa15eea265012178c17c12835a1a13fccffc80e2a2129bc90fa82c50"
+   "sha256_ids": "c8513081785135ab7a1d63076f6830a43dc99c5aeb5c726167cdf4fd09ce14ce"
+  },
+  "correspondencias": [
+   {
+    "titulo": "Decreto-Lei n.º 234-A/2026",
+    "serie": "I",
+    "regras": [
+     "tema-familia",
+     "tema-reformas"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-a-2026-1206654089"
+   }
+  ]
+ },
+ {
+  "data": "2026-12-19",
+  "serie_I": {
+   "actos": 0,
+   "diarios": [],
+   "lista": []
+  },
+  "serie_II": {
+   "actos": 0,
+   "diarios": [],
+   "sha256_ids": ""
   },
   "correspondencias": []
  }

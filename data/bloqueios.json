@@ -247,5 +247,14 @@
       "falha de rede em todas as tentativas"
     ],
     "chars_uteis": 0
+  },
+  {
+    "slug": "iefp_desemprego",
+    "url": "https://www.iefp.pt/subsidio-desemprego",
+    "data": "2026-12-19T11:57:10.900110+00:00",
+    "motivos": [
+      "falha de rede em todas as tentativas"
+    ],
+    "chars_uteis": 0
   }
 ]
