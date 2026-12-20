@@ -14,7 +14,9 @@ name: Canário de URLs Oficiais
 # Sem resposta (timeout, 5xx, 403/405) é inconclusivo e só conta como falha
 # ao fim de 3 corridas seguidas; a contagem passa de corrida para corrida
 # pela cache do Actions (.canario-estado/). 404/410/domínio inexistente
-# falham logo. Ver scripts/verificar_urls_como_pedir.py.
+# falham logo. Domínios que bloqueiam os runners (SEM_ACESSO_DO_RUNNER no
+# script: justica.gov.pt, autenticacao.gov.pt) sem resposta ficam só com
+# aviso. Ver scripts/verificar_urls_como_pedir.py.
 on:
   schedule:
     - cron: '23 7 * * *'  # diário

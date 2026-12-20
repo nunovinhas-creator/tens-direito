@@ -8315,3 +8315,5 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 ---
 
 *Última revisão automática: 2026-12-20*
+
+Última revisão: 2026-12-20 — Canário de URLs: `justica.gov.pt` (e subdomínios) e `autenticacao.gov.pt` davam connect timeout aos runners do GitHub todos os dias desde 16-17/12 (depois do ciberataque ao Ministério da Justiça de 8/12), deixando o job vermelho e a issue #444 aberta. O Nuno confirmou que abrem no telemóvel. Novo `SEM_ACESSO_DO_RUNNER` em `scripts/verificar_urls_como_pedir.py`: sem resposta HTTP nenhuma, estes domínios ficam só com `::warning::`; resposta HTTP de erro ou domínio inexistente contam como para os outros. Testes em `tests/test_urls_como_pedir.py` (incl. entrada órfã).

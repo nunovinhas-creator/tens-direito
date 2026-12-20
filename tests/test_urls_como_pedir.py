@@ -38,6 +38,8 @@ from verificar_urls_como_pedir import (  # noqa: E402
     carregar_config,
     carregar_estado,
     classificar,
+    SEM_ACESSO_DO_RUNNER,
+    sem_acesso_do_runner,
     corpo_da_issue,
     main,
     verificar_url,
@@ -206,16 +208,16 @@ def test_limiar_e_tres_corridas():
 
 
 def test_sem_resposta_pela_primeira_vez_nao_e_falha():
-    u = "https://justica.gov.pt"
-    falhas, inconclusivos, estado = classificar({u: _sem_resposta(u)}, {})
+    u = "https://www.sns24.gov.pt"
+    falhas, inconclusivos, estado, _ = classificar({u: _sem_resposta(u)}, {})
     assert falhas == []
     assert inconclusivos == {u: 1}
     assert estado == {u: 1}
 
 
 def test_sem_resposta_tres_corridas_seguidas_passa_a_falha():
-    u = "https://justica.gov.pt"
-    falhas, inconclusivos, estado = classificar({u: _sem_resposta(u)}, {u: 2})
+    u = "https://www.sns24.gov.pt"
+    falhas, inconclusivos, estado, _ = classificar({u: _sem_resposta(u)}, {u: 2})
     assert falhas == [u]
     assert inconclusivos == {}
     assert estado == {u: 3}
@@ -224,14 +226,13 @@ def test_sem_resposta_tres_corridas_seguidas_passa_a_falha():
 
 
 def test_resposta_ok_zera_a_contagem():
-    u = "https://justica.gov.pt"
-    falhas, inconclusivos, estado = classificar({u: _ok(u)}, {u: 2})
-    assert (falhas, inconclusivos, estado) == ([], {}, {})
+    u = "https://www.sns24.gov.pt"
+    assert classificar({u: _ok(u)}, {u: 2}) == ([], {}, {}, [])
 
 
 def test_falha_definitiva_conta_logo_e_nao_entra_no_estado():
     u = "https://x.gov.pt/pagina-que-saiu"
-    falhas, inconclusivos, estado = classificar({u: _definitiva(u)}, {})
+    falhas, inconclusivos, estado, _ = classificar({u: _definitiva(u)}, {})
     assert falhas == [u]
     assert inconclusivos == {} and estado == {}
 
@@ -246,10 +247,12 @@ def test_estado_em_falta_ou_estragado_conta_de_zero(tmp_path, conteudo):
 
 
 def test_main_le_e_reescreve_o_estado_e_so_falha_no_limiar(tmp_path, monkeypatch):
-    """Caso real de dez. 2026: os 3 URLs da Justiça sem resposta, o resto OK."""
+    """Um URL fora de SEM_ACESSO_DO_RUNNER sem resposta 3 corridas seguidas
+    falha; os da Justiça (caso real de dez. 2026) nunca, e o resto OK."""
     justica = ["https://justica.gov.pt", "https://irn.justica.gov.pt", "https://registocriminal.justica.gov.pt"]
+    outro = "https://www.sns24.gov.pt"
     monkeypatch.setattr(canario, "carregar_config", lambda: {
-        "p.html": [{"url": u} for u in justica + ["https://www.gov.pt"]]})
+        "p.html": [{"url": u} for u in justica + [outro, "https://www.gov.pt"]]})
     monkeypatch.setattr(canario, "verificar_url",
                         lambda url, fetch: _ok(url) if url == "https://www.gov.pt" else _sem_resposta(url))
     estado, relatorio = tmp_path / "e" / "estado.json", tmp_path / "r.json"
@@ -257,16 +260,53 @@ def test_main_le_e_reescreve_o_estado_e_so_falha_no_limiar(tmp_path, monkeypatch
 
     for corrida in (1, 2):
         assert main(argv) == 0
-        assert json.loads(estado.read_text()) == {u: corrida for u in justica}
+        assert json.loads(estado.read_text()) == {outro: corrida}
         rel = json.loads(relatorio.read_text())
         assert rel["falhas"] == [] and rel["corpo"] == ""
-        assert rel["inconclusivos"] == {u: corrida for u in justica}
+        assert rel["inconclusivos"] == {outro: corrida}
+        assert rel["sem_acesso_do_runner"] == sorted(justica)
 
     assert main(argv) == 1
     rel = json.loads(relatorio.read_text())
-    assert rel["falhas"] == sorted(justica)
-    assert "**3 URL(s) a falhar**, de 4 verificados" in rel["corpo"]
+    assert rel["falhas"] == [outro]
+    assert "**1 URL(s) a falhar**, de 5 verificados" in rel["corpo"]
     assert "| ✅ https://www.gov.pt |" in rel["corpo"]
+    for _ in range(5):
+        main(argv)
+        assert json.loads(relatorio.read_text())["sem_acesso_do_runner"] == sorted(justica)
+
+
+@pytest.mark.parametrize("url", [
+    "https://justica.gov.pt", "https://irn.justica.gov.pt",
+    "https://registocriminal.justica.gov.pt", "https://www.autenticacao.gov.pt",
+])
+def test_sem_acesso_do_runner_sem_resposta_nunca_falha(url):
+    falhas, inconclusivos, estado, sem_acesso = classificar({url: _sem_resposta(url)}, {url: 99})
+    assert (falhas, inconclusivos, estado, sem_acesso) == ([], {}, {}, [url])
+
+
+@pytest.mark.parametrize("url", [
+    "https://justicagov.pt", "https://justica.gov.pt.exemplo.com", "https://www.sns24.gov.pt",
+])
+def test_so_os_dominios_da_lista_e_subdominios_ficam_isentos(url):
+    assert not sem_acesso_do_runner(url)
+
+
+def test_sem_acesso_do_runner_com_resposta_http_de_erro_conta_como_os_outros():
+    """A isenção é só para «sem resposta nenhuma»: um 503 repetido falha no limiar,
+    um 404 falha logo."""
+    u = "https://justica.gov.pt"
+    erro_503 = ResultadoUrl(u, False, 503, "falhou 4/4 tentativas — HTTP 503", 503, 503, u, 4)
+    assert classificar({u: erro_503}, {u: 2})[0] == [u]
+    assert classificar({u: _definitiva(u)}, {})[0] == [u]
+
+
+def test_dominios_sem_acesso_tem_urls_na_configuracao():
+    """Entrada órfã (domínio que já não é citado) faz falhar: a isenção não
+    pode sobreviver ao motivo."""
+    urls = [e["url"] for entradas in carregar_config().values() for e in entradas]
+    for dominio in SEM_ACESSO_DO_RUNNER:
+        assert any(sem_acesso_do_runner(u, {dominio: ""}) for u in urls), dominio
 
 
 def test_corpo_da_issue_distingue_falha_de_inconclusivo():

@@ -26,6 +26,15 @@ URL fica inconclusivo `DIAS_INCONCLUSIVO_ATE_FALHA` corridas seguidas — a
 contagem vive num ficheiro de estado (`--estado`) que o workflow guarda na
 cache do Actions entre corridas. Uma falha definitiva conta sempre logo.
 
+Excepção, por domínio (`SEM_ACESSO_DO_RUNNER`): sites que bloqueiam os
+runners do GitHub mas abrem normalmente em Portugal. Desde dez. 2026, depois
+do ciberataque ao Ministério da Justiça (8/12), justica.gov.pt e subdomínios
+e autenticacao.gov.pt dão connect timeout aos runners todos os dias, e
+abrem no telemóvel do Nuno (confirmado a 20/12/2026). Para estes, ficar sem
+resposta nenhuma (sem código HTTP) nunca passa a falha — fica só como aviso
+no log. Uma resposta HTTP de erro (404, 410, 5xx, 403…) ou um domínio que
+deixe de existir continuam a contar como para qualquer outro URL.
+
 Cada pedido regista o status do HEAD, o do GET de recurso (só feito quando
 o HEAD dá ≥ 400) e o URL final, para o próximo caso ser diagnosticável.
 
@@ -67,6 +76,12 @@ CABECALHOS_NAVEGADOR = {
 # Corridas seguidas em que um URL pode ficar inconclusivo antes de contar
 # como falha (o canário corre uma vez por dia).
 DIAS_INCONCLUSIVO_ATE_FALHA = 3
+# Domínio (e subdomínios) → motivo. Só para sites confirmados a abrir num
+# navegador em Portugal enquanto dão timeout aos runners.
+SEM_ACESSO_DO_RUNNER: Dict[str, str] = {
+    "justica.gov.pt": "bloqueia os runners do GitHub desde dez. 2026 (abre em Portugal, confirmado a 20/12/2026)",
+    "autenticacao.gov.pt": "bloqueia os runners do GitHub desde dez. 2026 (abre em Portugal, confirmado a 20/12/2026)",
+}
 STATUS_DEFINITIVOS = frozenset({404, 410})
 ASSINATURAS_DNS = ("NameResolutionError", "Name or service not known", "nodename nor servname")
 
@@ -136,12 +151,27 @@ def verificar_url(
                         resposta and resposta.url_final, total)
 
 
+def sem_acesso_do_runner(url: str, dominios=None) -> bool:
+    """True se o host do URL é um dos domínios de `SEM_ACESSO_DO_RUNNER`
+    (ou subdomínio dele)."""
+    from urllib.parse import urlparse
+
+    host = (urlparse(url).hostname or "").lower()
+    dominios = SEM_ACESSO_DO_RUNNER if dominios is None else dominios
+    return any(host == d or host.endswith("." + d) for d in dominios)
+
+
 def classificar(
     resultados: Dict[str, ResultadoUrl],
     estado_anterior: Dict[str, int],
     limiar: int = DIAS_INCONCLUSIVO_ATE_FALHA,
+    dominios_sem_acesso=None,
 ) -> tuple:
-    """Devolve (falhas, inconclusivos, novo_estado).
+    """Devolve (falhas, inconclusivos, novo_estado, sem_acesso).
+
+    - sem_acesso: URLs de `SEM_ACESSO_DO_RUNNER` sem resposta HTTP nenhuma
+      — nunca falha nem entra na contagem; uma resposta HTTP de erro desses
+      sites conta como para qualquer outro URL;
 
     - falhas: URLs com falha definitiva, ou inconclusivos há `limiar`
       corridas seguidas (ou mais);
@@ -153,11 +183,15 @@ def classificar(
     falhas: List[str] = []
     inconclusivos: Dict[str, int] = {}
     novo_estado: Dict[str, int] = {}
+    sem_acesso: List[str] = []
     for url, r in resultados.items():
         if r.ok:
             continue
         if r.definitiva:
             falhas.append(url)
+            continue
+        if r.status is None and sem_acesso_do_runner(url, dominios_sem_acesso):
+            sem_acesso.append(url)
             continue
         seguidas = int(estado_anterior.get(url, 0)) + 1
         novo_estado[url] = seguidas
@@ -165,7 +199,7 @@ def classificar(
             falhas.append(url)
         else:
             inconclusivos[url] = seguidas
-    return sorted(falhas), inconclusivos, novo_estado
+    return sorted(falhas), inconclusivos, novo_estado, sorted(sem_acesso)
 
 
 def carregar_estado(caminho: Optional[Path]) -> Dict[str, int]:
@@ -254,11 +288,14 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"  [{estado}] {url} ({entrada.get('descricao', '')}) — HEAD={_fmt(r.status_head)} "
                   f"GET={_fmt(r.status_get)} final={r.url_final or '—'} — {r.motivo}")
 
-    falhas, inconclusivos, novo_estado = classificar(resultados, carregar_estado(args.estado))
+    falhas, inconclusivos, novo_estado, sem_acesso = classificar(resultados, carregar_estado(args.estado))
+    for url in sem_acesso:
+        print(f"::warning::{url} sem resposta — domínio que bloqueia os runners do GitHub "
+              "(SEM_ACESSO_DO_RUNNER), não conta como falha")
     for url, n in sorted(inconclusivos.items()):
         print(f"[INCONCLUSIVO {n}/{DIAS_INCONCLUSIVO_ATE_FALHA}] {url} — ainda não conta como falha")
     print(f"\n=== Resultado: {len(resultados)} URL(s) únicos verificados, {len(falhas)} falha(s), "
-          f"{len(inconclusivos)} inconclusivo(s) ===")
+          f"{len(inconclusivos)} inconclusivo(s), {len(sem_acesso)} sem acesso do runner ===")
     if args.estado:
         args.estado.parent.mkdir(parents=True, exist_ok=True)
         args.estado.write_text(json.dumps(novo_estado, ensure_ascii=False, indent=2, sort_keys=True),
@@ -272,6 +309,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         relatorio = {
             "falhas": falhas,
             "inconclusivos": inconclusivos,
+            "sem_acesso_do_runner": sem_acesso,
             "corpo": corpo_da_issue(dicts, data_utc, url_run, falhas) if falhas else "",
             "resultados": dicts,
         }
