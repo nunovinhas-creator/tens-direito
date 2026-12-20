@@ -1,6 +1,15 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-18",
+      "titulo": "Abono de família a dobrar em dezembro: suplemento extraordinário de 100%",
+      "fonte_nome": "Diário da República",
+      "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/234-a-2026-1206654089",
+      "resumo": "O Decreto-Lei n.º 234-A/2026 atribui a quem tem direito ao abono de família ou ao abono pré-natal de dezembro de 2026 um suplemento igual a 100% desse mês, com as majorações. É pago em dezembro, sem pedido, e só acontece em 2026.",
+      "categoria": "apoios",
+      "cluster_id": "familia"
+    },
+    {
       "data_iso": "2026-12-17",
       "titulo": "Governo da Madeira aprova aumento do salário mínimo regional para 1.050 euros em 2027",
       "fonte_nome": "Diário de Notícias",
