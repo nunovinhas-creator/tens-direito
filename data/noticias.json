@@ -20,6 +20,15 @@
     },
     {
       "data_iso": "2026-12-16",
+      "titulo": "Salário mínimo em 2027 sobe para 970 euros e fica a meio da tabela da União Europeia",
+      "fonte_nome": "Portal Impala",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPdUNvbnNWS0ZYNnhpVmY0YTJVU1ZzU2lLYWhib0plY1pQMVVhdGJfeDJDSWxDeHdDaXQxMTRObzZXdmxnVkVVanBOX2NWWWJIemEyVDV5bHV3M0FTTWFWVWRBWjlMbVVMRWxLZVNmNHFYTE0zRGpYWnNTTjFVbnNLTzBDSkZwbDh2a21PMG1n?oc=5",
+      "resumo": "Salário mínimo em 2027 sobe para 970 euros e fica a meio da tabela da União Europeia Portal Impala",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-12-16",
       "titulo": "Prestação Social Única (disponível em 2027)",
       "fonte_nome": "Segurança Social",
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUzI1WGZmSDZTWS1WdTVXWTJ6ZXhmb2dmMlNCWV9NOHpJSHVBTTRSdGtlc2VzcU4tdC1OLUpGNjdFaHRZNy1YOWFRTnVuaFRTLVF2UEphdGRfMVA0MFpkbkg5LXN2TndaUC1TN1N0b1BTemkyQnJaYjVaZXZ6dEpFTFpnMHBPMGZsZkhXcUQ5aTlZMFhSOHlqUS0xTQ?oc=5",
@@ -62,6 +71,15 @@
       "resumo": "Apoios da Segurança Social aumentam em 2027: Este é o valor que os portugueses recebem todos os meses Magazine.HD",
       "categoria": "apoios",
       "cluster_id": null
+    },
+    {
+      "data_iso": "2026-12-16",
+      "titulo": "\"Prestação única\". Montenegro anuncia suplemento extraordinário ao abono de família",
+      "fonte_nome": "RTP",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNT1JaNlM3QnNUdFdCM2RPVW9BYVdoUnNESGw4UUs3cWh3T2djdGRWSG1OX0ZSbnlrVDh2MjVaYldpSkd1aFdGdG9NQUw2ZFh6RjlZMlJ3SWZScGJSdVhKZHgtckJEck54NnhYTFpYT2k0ZEplLXJmRWd3LU1URG5DUy1nWklNZk9VSE5OakpUUXEyM0FWRV9LTHRXZmlyQkJObmJFUDVieHF2RzIybXNFZ2VQRnRWU1pnUkIyVGJ6cEZHVkpR?oc=5",
+      "resumo": "\"Prestação única\". Montenegro anuncia suplemento extraordinário ao abono de família RTP",
+      "categoria": "apoios",
+      "cluster_id": "familia"
     },
     {
       "data_iso": "2026-12-15",
