@@ -445,16 +445,16 @@ def test_telemovel_barra_sai_com_o_scroll_e_so_a_nav_fica_fixa(browser, servidor
     page.context.close()
 
 
-@pytest.mark.parametrize("largura", [700, 1200])
+@pytest.mark.parametrize("largura", [700, 1024, 1200])
 def test_ecra_largo_barra_e_nav_ficam_fixas(browser, servidor, largura):
     page, _ = _abrir(browser, servidor, ARTIGO, largura=largura)
-    if largura == 700:  # o botão do menu móvel ainda aparece até 700px
+    if largura <= 1160:  # o botão do menu móvel aparece até 1160px (nav.css)
         _abrir_menu_comprido(page)
     for scroll_y in (None, 600):
         pos = _posicoes(page, scroll_y)
         assert (pos["barra"], pos["nav"]) == (0, 40), pos
         assert pos["padding"] == 40 + pos["navAltura"] + 8, pos
-        if largura == 700:
+        if largura <= 1160:
             assert pos["menu"] == pos["navInteriorFim"], pos
             assert pos["menuFim"] == pos["alto"], pos
     page.context.close()

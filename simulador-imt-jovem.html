@@ -654,7 +654,7 @@ Acima de 660.982 € → tabela geral de IMT, sem isenção</code>
         if (r.escalao === 'sem_isencao') {
           html += `<p>Acima do limite de isenção parcial não há qualquer benefício — pagas o IMT e o Imposto do Selo pela tabela geral, como qualquer comprador.</p>`;
         }
-        html += `<div class="desagregacao-wrap"><table>`;
+        html += `<div class="desagregacao-wrap" tabindex="0" role="group" aria-label="Detalhe do cálculo"><table>`;
         html += `<thead><tr><th>Imposto</th><th>Com isenção jovem</th><th>Sem isenção</th><th>Poupança</th></tr></thead>`;
         html += `<tbody>`;
         html += `<tr><td>IMT</td><td>${formatarEuro(r.imtComIsencao)}</td><td>${formatarEuro(r.imtSemIsencao)}</td><td>${formatarEuro(r.poupancaIMT)}</td></tr>`;

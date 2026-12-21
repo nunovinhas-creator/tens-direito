@@ -860,7 +860,7 @@
         return '<p class="resultado-subtitulo">' + titulo + '</p><p>' + MENSAGENS_RSI.semRendimentos + '</p>';
       }
       var html = '<p class="resultado-subtitulo">' + titulo + '</p>';
-      html += '<div class="desagregacao-wrap"><table><thead><tr><th>Componente</th><th>Valor</th><th>Regra aplicada</th><th>Considerado</th></tr></thead><tbody>';
+      html += '<div class="desagregacao-wrap" tabindex="0" role="group" aria-label="Detalhe do cálculo"><table><thead><tr><th>Componente</th><th>Valor</th><th>Regra aplicada</th><th>Considerado</th></tr></thead><tbody>';
       componentes.forEach(function (c) {
         html += '<tr><td>' + c.label + '</td><td>' + formatarEuro(c.valor) + '</td><td>' + c.regra + '</td><td>' + formatarEuro(c.subtotal) + '</td></tr>';
       });

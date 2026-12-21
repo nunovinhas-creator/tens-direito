@@ -5,12 +5,13 @@
  * identidade visual já usada nas páginas (#0F766E / #0D9488).
  */
 
+/* Bloco normal, e não flex, para os botões seguirem o alinhamento do título
+ * por cima deles: à esquerda nos guias, ao centro nos simuladores. */
 .partilhar-artigo {
-  margin: 1rem 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  margin: 1rem 0 0.5rem;
 }
+.partilhar-artigo > button { margin-bottom: 0.5rem; }
+.partilhar-artigo > button:not(:last-child) { margin-right: 0.25rem; }
 
 /*
  * Fundo branco + borda/texto verde-azulado: o botão é inserido logo a

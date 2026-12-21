@@ -699,7 +699,7 @@
       html += `</div>`;
 
       if (r.desagregacao.length > 0) {
-        html += `<div class="desagregacao-wrap"><table><thead><tr><th>Escalão</th><th>Taxa</th><th>Dias</th><th>Valor/dia</th><th>Subtotal</th></tr></thead><tbody>`;
+        html += `<div class="desagregacao-wrap" tabindex="0" role="group" aria-label="Detalhe do cálculo"><table><thead><tr><th>Escalão</th><th>Taxa</th><th>Dias</th><th>Valor/dia</th><th>Subtotal</th></tr></thead><tbody>`;
         for (let i = 0; i < r.desagregacao.length; i++) {
           const linha = r.desagregacao[i];
           html += `<tr><td>${linha.escalao}</td><td>${(linha.taxaPct * 100).toFixed(0)}%</td><td>${linha.dias}</td><td>€${linha.valorDia.toFixed(2)}</td><td>€${linha.subtotal.toFixed(2)}</td></tr>`;

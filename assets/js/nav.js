@@ -12,13 +12,15 @@
  * aberto visualmente (achado da auditoria WCAG de 2026-07-04).
  *
  * Também anima a barra do topo (BARRA-TOPO) — ver iniciarBarraTopo() —,
- * mostra os prazos em curso (data/prazos.json) — ver iniciarPrazos() — e
- * prepara a impressão — ver iniciarImpressao().
+ * mostra os prazos em curso (data/prazos.json) — ver iniciarPrazos() —,
+ * prepara a impressão — ver iniciarImpressao() — e deixa deslizar as
+ * tabelas largas só com o teclado — ver iniciarTabelas().
  */
 document.addEventListener('DOMContentLoaded', function () {
   iniciarBarraTopo();
   iniciarPrazos();
   iniciarImpressao();
+  iniciarTabelas();
 
   var toggle = document.querySelector('.nav-toggle');
   var menuMovel = document.getElementById('navMobileMenu');
@@ -351,4 +353,35 @@ function iniciarImpressao() {
     fechados.forEach(function (d) { d.open = false; });
     fechados = [];
   });
+}
+
+/*
+ * Tabelas largas (`.tabela-wrap`): em ecrãs estreitos deslizam dentro da
+ * sua caixa. Quem só usa teclado não chegava às colunas escondidas (WCAG
+ * 2.1.1). A caixa fica focável só enquanto tem mesmo o que deslizar, para
+ * não criar paragens inúteis no Tab; revê-se ao mudar a largura e ao abrir
+ * uma pergunta frequente (uma tabela fechada mede zero).
+ */
+function iniciarTabelas() {
+  var caixas = Array.prototype.slice.call(document.querySelectorAll('.tabela-wrap'));
+  if (!caixas.length) return;
+
+  function rever() {
+    caixas.forEach(function (caixa) {
+      if (caixa.scrollWidth > caixa.clientWidth + 1) {
+        caixa.setAttribute('tabindex', '0');
+        caixa.setAttribute('role', 'group');
+        caixa.setAttribute('aria-label', 'Tabela larga: desliza para o lado para a ver toda');
+      } else {
+        caixa.removeAttribute('tabindex');
+        caixa.removeAttribute('role');
+        caixa.removeAttribute('aria-label');
+      }
+    });
+  }
+
+  rever();
+  window.addEventListener('resize', rever);
+  // `toggle` não sobe na árvore: só se apanha na fase de captura.
+  document.addEventListener('toggle', rever, true);
 }

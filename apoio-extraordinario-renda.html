@@ -129,7 +129,7 @@
     .alerta-critico { background: #FEE2E2; border-left: 4px solid #DC2626; border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; font-size: 0.95rem; color: #7F1D1D; margin-bottom: 1.5rem; line-height: 1.6; }
     .alerta-critico strong { display: block; font-size: 1rem; margin-bottom: 0.35rem; }
     .aviso-info { background: #EFF6FF; border-left: 4px solid #3B82F6; border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; font-size: 0.95rem; color: #1E3A5F; margin-bottom: 1.5rem; line-height: 1.6; }
-    .aviso-info strong { display: block; margin-bottom: 0.35rem; }
+    .aviso-info > strong:first-child { display: block; margin-bottom: 0.35rem; }
     .apoio-mini { background: white; border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 4px rgba(0,0,0,0.07); border-left: 4px solid #0F766E; }
     .apoio-mini h2 { margin-bottom: 0.5rem; }
     .apoio-mini p { color: #495057; font-size: 0.94rem; margin-bottom: 0.6rem; }
@@ -163,6 +163,7 @@
     .timeline-item .data { font-weight: 700; color: #0F766E; min-width: 115px; font-size: 0.9rem; }
     .timeline-item.pendente .data { color: #5C6770; }
     .timeline-item .desc { color: #495057; font-size: 0.95rem; }
+    @media (max-width: 640px) { .timeline-item { flex-direction: column; gap: 0.15rem; } }
   </style>
   <link rel="stylesheet" href="/assets/css/share.css">
   <script src="/assets/js/share.js" defer></script>

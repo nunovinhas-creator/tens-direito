@@ -220,14 +220,14 @@
     summary h3 { display: inline; font-size: 1rem; font-weight: 600; margin: 0; }
     .resposta { padding: 0.75rem 0 0.25rem; color: #475569; line-height: 1.7; }
     .resposta p { margin-bottom: 0.5rem; }
-    .fonte-inline { font-size: 0.8rem; color: #94A3B8; margin-top: 0.5rem; }
+    .fonte-inline { font-size: 0.8rem; color: #5C6770; margin-top: 0.5rem; }
     .aviso-info { background: #EFF6FF; border-left: 4px solid #2563EB; border-radius: 0 6px 6px 0; padding: 0.9rem 1.25rem; font-size: 0.9rem; color: #1E40AF; margin-top: 0.75rem; }
     .aviso-mudanca { background: #ECFDF5; border-left: 4px solid #059669; border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; font-size: 0.95rem; color: #065F46; margin-bottom: 1.5rem; }
-    .aviso-mudanca strong { display: block; font-size: 1rem; margin-bottom: 0.35rem; }
+    .aviso-mudanca > strong:first-child { display: block; font-size: 1rem; margin-bottom: 0.35rem; }
     .checklist { list-style: none; padding-left: 0; }
-    .checklist li { padding: 0.4rem 0; color: #495057; display: flex; gap: 0.6rem; align-items: flex-start; flex-wrap: wrap; }
-    .checklist li > ul { flex-basis: 100%; }
-    .checklist li::before { content: "✓"; color: #0F766E; font-weight: 700; flex-shrink: 0; margin-top: 0.1rem; }
+    .checklist li { padding: 0.4rem 0 0.4rem 1.5rem; color: #495057; position: relative; }
+    .checklist ul { list-style: none; padding-left: 0; }
+    .checklist li::before { content: "✓"; color: #0F766E; font-weight: 700; position: absolute; left: 0; }
     .checklist li.nao::before { content: "✗"; color: #DC2626; }
     .exemplo-calculo { background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 8px; padding: 1.25rem 1.5rem; margin: 1rem 0; }
     .exemplo-calculo .linha { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid #D1FAE5; font-size: 0.93rem; color: #374151; }
@@ -428,9 +428,9 @@
 
     <ul class="checklist" style="margin-top: 0.75rem;">
       <li><strong>Idade:</strong> igual ou superior a 66 anos e 9 meses em 2026<br>
-        <span style="font-size:0.87rem;color:#5C6770;margin-left:0.25rem">Excepção: titulares de Pensão de Invalidez do Regime Geral não sujeita a reavaliação médica podem pedir antes da idade normal de reforma.</span></li>
+        <span style="font-size:0.87rem;color:#5C6770">Excepção: titulares de Pensão de Invalidez do Regime Geral não sujeita a reavaliação médica podem pedir antes da idade normal de reforma.</span></li>
       <li><strong>Residência em Portugal:</strong> mínimo 6 anos ininterruptos<br>
-        <span style="font-size:0.87rem;color:#5C6770;margin-left:0.25rem">Cidadãos estrangeiros: Título de Residência válido ou Certificado de Registo de Cidadão da UE.</span></li>
+        <span style="font-size:0.87rem;color:#5C6770">Cidadãos estrangeiros: Título de Residência válido ou Certificado de Registo de Cidadão da UE.</span></li>
       <li><strong>Rendimentos anuais abaixo do valor de referência:</strong>
         <ul style="margin-top:0.4rem;margin-left:0.5rem">
           <li>Individual: <strong>8.040,00 €/ano</strong></li>

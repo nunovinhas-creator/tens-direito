@@ -145,7 +145,7 @@
     .hero-sub { font-size: 1rem; color: var(--muted); max-width: 540px; margin: 0 auto 1.5rem; }
     main { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
     .aviso-vigencia { background: #DBEAFE; border-left: 4px solid #1E40AF; border-radius: 0 var(--radius) var(--radius) 0; padding: 1.5rem; margin-bottom: 2rem; color: #1E3A5F; }
-    .aviso-vigencia strong { display: block; font-size: 1.05rem; margin-bottom: 0.5rem; }
+    .aviso-vigencia > strong:first-child { display: block; font-size: 1.05rem; margin-bottom: 0.5rem; }
     .aviso-vigencia p { margin-bottom: 0.5rem; }
     .aviso-vigencia a { color: #1E40AF; text-decoration: underline; font-weight: 600; }
     .aviso-info { background: #EFF6FF; border-left: 4px solid #3B82F6; border-radius: 0 var(--radius) var(--radius) 0; padding: 1rem 1.25rem; margin-bottom: 1.5rem; color: #1E40AF; font-size: 0.9rem; }
@@ -178,6 +178,7 @@
     .formula-box table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     .formula-box th, .formula-box td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
     .formula-box th { color: var(--teal); font-weight: 700; }
+    @media (max-width: 360px) { .formula-box { padding: 1.25rem 0.9rem; } .formula-box th, .formula-box td { padding: 0.5rem 0.45rem; } }
     .faq-section { margin-top: 3rem; }
     .faq-section h2 { font-size: 1.3rem; font-weight: 800; color: var(--ink); margin-bottom: 1.5rem; }
     details { border-bottom: 1px solid var(--border); padding: 1rem 0; }

@@ -49,7 +49,7 @@ a.reportar-erro {
  */
 .skip-link {
   position: absolute;
-  top: -3rem;
+  top: -5rem; /* a caixa tem 51px: com -3rem via-se um risco no topo do ecrã */
   left: 0;
   background: #0F766E;
   color: #FFFFFF;
@@ -102,7 +102,7 @@ a.reportar-erro {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
   margin-left: auto;
 }
 
@@ -174,7 +174,7 @@ a.reportar-erro {
   border: 1px solid #cbd5e1;
   border-radius: 6px;
   font-size: 0.9rem;
-  width: 150px;
+  width: 124px;
   font-family: inherit;
 }
 
@@ -214,8 +214,8 @@ a.reportar-erro {
 .resultado-titulo { font-size: 0.9rem; font-weight: 600; line-height: 1.35; }
 .resultado-excerto { font-size: 0.78rem; color: #6B7280; line-height: 1.4; }
 .resultado-titulo mark, .resultado-excerto mark {
-  background: #FEF3C7;
-  color: inherit;
+  background: #CDEF6A;
+  color: #0A3B36;
   padding: 0 1px;
   border-radius: 2px;
 }
@@ -231,7 +231,7 @@ a.reportar-erro {
   padding: 0.1rem 0.4rem;
   border-radius: 10px;
 }
-.resultado-badge-ferramenta { color: #6B7280; background: #F3F4F6; }
+.resultado-badge-ferramenta { color: #4B5563; background: #F3F4F6; }
 
 .resultado-vazio { padding: 0.85rem 0.75rem; font-size: 0.85rem; color: #6c757d; }
 .resultado-vazio p { margin: 0 0 0.4rem; }
@@ -378,12 +378,29 @@ a.reportar-erro {
   margin-top: 0;
 }
 
-@media (max-width: 700px) {
+/*
+ * O menu completo precisa de cerca de 1050px só para si. Até 2026-12-21 o
+ * corte estava nos 700px: em tablets e telemóveis deitados o menu saía do
+ * ecrã e a página inteira deslizava para o lado, em todas as páginas
+ * (tests/test_larguras.py). Mudar itens do menu obriga a rever este valor.
+ */
+@media (max-width: 1160px) {
   /* ".nav-search" sozinho apanharia também a pesquisa do menu móvel
      (".nav-search-movel" partilha a classe base) — "nav > .nav-search"
      só atinge a pesquisa do topo, fora do <nav>, escondida pelo hamburger. */
   .nav-links, .nav-wrap > nav > .nav-search { display: none; }
   .nav-toggle { display: flex; }
+}
+
+/* Tablets: o mesmo menu, em painel por baixo do botão em vez de lado a lado. */
+@media (min-width: 701px) and (max-width: 1160px) {
+  .nav-wrap .nav-mobile-menu {
+    left: auto;
+    right: 0;
+    width: 420px;
+    border-left: 1px solid #E5E7EB;
+    border-radius: 0 0 0 12px;
+  }
 }
 
 /*
@@ -485,6 +502,15 @@ html { scroll-padding-top: 117px; }
   .barra-topo-longo { display: none; }
   .barra-topo-curto { display: inline; }
 }
+
+/* Telemóveis de 320px: a frase cabe inteira em vez de acabar em «…». */
+@media (max-width: 350px) {
+  .barra-topo-msg { font-size: 0.75rem; padding: 0 0.3rem; gap: 0.25rem; }
+}
+
+/* Tabela larga que desliza dentro da sua caixa: o nav.js torna-a focável
+   (iniciarTabelas), por isso o foco tem de se ver. */
+.tabela-wrap:focus-visible { outline: 3px solid #0F766E; outline-offset: 2px; }
 
 /*
  * Ecrãs estreitos (≤640px): a barra do topo NÃO fica fixa — aparece no

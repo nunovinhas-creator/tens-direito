@@ -95,6 +95,7 @@ a.footer-nvlabs:focus-visible {
   }
   html .hero:has(.hero-search) h1 em { color: inherit; }
   html .hero-search form { border: 2px solid var(--td-tinta); border-radius: 4px; box-shadow: none; }
+  html .hero-search input { min-width: 0; } /* sem isto não encolhe, e a página desliza em ecrãs de 320px */
   html .hero-chips, html .trust-seals, html .hero-ctas { justify-content: flex-start; }
   html .revisao-auto { text-align: left; }
   html .chip { background: #FFFFFF; border: 1px solid #A9C6C1; border-radius: 4px; color: var(--td-tinta); }
@@ -159,6 +160,16 @@ a.footer-nvlabs:focus-visible {
   html .hero .resposta-rapida-tempo { color: #4F6F6B; }
 
   /* Corpo das páginas */
+  /* Ligações a que a página não deu cor: verde do site em vez do azul de origem do navegador. :where() pesa
+     zero, por isso qualquer cor já escrita na página continua a ganhar. */
+  :where(a[href]) { color: var(--td-verde); }
+  /* Aviso que atravessa o ecrã por cima do título: o texto alinha com a coluna do guia (900px) */
+  html .aviso-transicao-psu { padding-inline: max(1.25rem, calc(50% - 450px)); }
+  /* Botões e campos sem letra definida: a da página, em vez da de origem do navegador (Arial, no Windows) */
+  :where(button, input, select, textarea) { font-family: inherit; }
+  /* Quebras de linha sem palavras soltas: títulos equilibrados, seta sempre junto do texto */
+  html h1, html main h2 { text-wrap: balance; }
+  html .ver-2027 { text-wrap: pretty; }
   html main h2 { font-size: 1.5rem; letter-spacing: -.025em; line-height: 1.2; color: var(--td-tinta); }
   html main .card { border: 1px solid #D5E3E0; border-radius: 4px; box-shadow: none; }
   html main .card p > strong, html main .card li > strong {
@@ -168,7 +179,8 @@ a.footer-nvlabs:focus-visible {
   html main .card p > strong a, html main .card li > strong a { color: inherit; }
   /* Só o rótulo de secção, dentro do <main>: no topo verde precisa do fundo claro para se ler, e os selos de
      estado (.badge-fechado, .badge-pendente…) mantêm a cor, que tem significado */
-  html main .badge:not([class*="badge-"]) { background: none; color: var(--td-verde); padding: 0; font-size: .88rem; letter-spacing: 0; text-transform: none; }
+  html main .badge:not([class*="badge-"]), html main .badge-pivot { background: none; padding: 0; font-size: .88rem; letter-spacing: 0; text-transform: none; }
+  html main .badge:not([class*="badge-"]) { color: var(--td-verde); }
 }
 
 @media screen and (max-width: 640px) {
