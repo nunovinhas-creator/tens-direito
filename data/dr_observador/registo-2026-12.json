@@ -715,5 +715,78 @@
    "sha256_ids": ""
   },
   "correspondencias": []
+ },
+ {
+  "data": "2026-12-21",
+  "serie_I": {
+   "actos": 9,
+   "diarios": [
+    "Diário da República n.º 245/2026, de 21 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 235/2026",
+     "sumario": "Altera o Decreto-Lei n.º 202/2004 , de 18 de agosto, que estabelece o regime jurídico da conservação, fomento e exploração dos recursos cinegéticos, com vista à sua gestão sustentável, bem como os princípios reguladores da atividade cinegética.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/235-2026-1206654078"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 246/2026",
+     "sumario": "Determina a realização de uma contribuição voluntária destinada à iniciativa Food from Ukraine através do Programa Alimentar Mundial das Nações Unidas e direcionada para os países africanos de língua oficial portuguesa.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/246-2026-1206654079"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 247/2026",
+     "sumario": "Designa o conselho de administração da Museus e Monumentos de Portugal, E. P. E., para o triénio 2027-2029.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/247-2026-1206654080"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 248/2026",
+     "sumario": "Designa vogal executiva do conselho de administração da Unidade Local de Saúde de Viseu Dão-Lafões, E. P. E.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/248-2026-1206654081"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 249/2026",
+     "sumario": "Designa vogal executiva do conselho de administração da Unidade Local de Saúde de Gaia/Espinho, E. P. E.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/249-2026-1206654082"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 250/2026",
+     "sumario": "Altera a Resolução do Conselho de Ministros n.º 31/2025 , de 20 de fevereiro, que autoriza a Entidade de Serviços Partilhados da Administração Pública, I. P., a proceder à realização da despesa relativa à aquisição de serviços de migração do atual programa de centralização de dados e serviços para a solução de suporte à nova Lei de Enquadramento Orçamental das Finanças Públicas.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/250-2026-1206654083"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 580/2026/1",
+     "sumario": "Regulamenta os procedimentos concursais de recrutamento para ingresso e de acesso dos oficiais de justiça.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/580-2026-1206654084"
+    },
+    {
+     "tipo": "Acórdão do Supremo Tribunal Administrativo",
+     "titulo": "Acórdão do Supremo Tribunal Administrativo n.º 24/2026",
+     "sumario": "Uniformiza a Jurisprudência nos seguintes termos: Perante atos tributários de liquidação por retenção na fonte a título definitivo feitos pelo substituto, que violem o Direito da União Europeia, esse vício não pode ser considerado um «erro imputável aos serviços», nos termos do artigo 78.º, n.º 1, da LGT, para efeitos de determinação do prazo para solicitar a revisão oficiosa desses atos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/acordao-supremo-tribunal-administrativo/24-2026-1206654085"
+    },
+    {
+     "tipo": "Acórdão do Supremo Tribunal Administrativo",
+     "titulo": "Acórdão do Supremo Tribunal Administrativo n.º 25/2026",
+     "sumario": "Uniformiza a Jurisprudência nos seguintes termos: Em caso de anulação de retenções na fonte precedida de reclamação graciosa necessária, quando, formada a presunção de indeferimento tácito, a reclamação vem a ser indeferida e é este indeferimento expresso o objecto de impugnação judicial ou de pronúncia arbitral, os juros indemnizatórios previstos no artigo 43.º, n.º 1 e 3 da LGT são devidos desde a data de formação do indeferimento tácito e não desde a data do indeferimento expresso e são contados até à data do processamento da respectiva nota de crédito.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/acordao-supremo-tribunal-administrativo/25-2026-1206654086"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 284,
+   "diarios": [
+    "Diário da República n.º 245/2026, Série II de 2026-12-21"
+   ],
+   "sha256_ids": "574bbed44587b6e9f831f43e91643925e1143845956b7ad019e8f3ab4300432c"
+  },
+  "correspondencias": []
  }
 ]
