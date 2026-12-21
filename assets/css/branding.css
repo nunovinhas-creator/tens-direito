@@ -18,3 +18,160 @@ a.footer-nvlabs:focus-visible {
   outline-offset: 3px;
   border-radius: 4px;
 }
+
+/*
+ * Identidade visual «Sublinhado» (2026-12-21).
+ *
+ * Vive toda aqui de propósito: este ficheiro é o único CSS partilhado que
+ * vem depois do <style> de cada página, por isso muda o aspecto do site sem
+ * tocar em HTML nem em JavaScript. O prefixo «html» dá às regras a
+ * especificidade de que precisam para vencer os estilos inline e o nav.css.
+ * Reverter = apagar daqui até ao fim do ficheiro.
+ *
+ * Tudo dentro de «@media screen»: a versão para imprimir (nav.css) não muda.
+ *
+ * Cores: verde #0F766E (principal), tinta #0A3B36 (texto forte, fundos
+ * escuros), marcador #CDEF6A (só como fundo, com texto tinta: 9,5:1).
+ *
+ * Ícones: Phosphor Icons, duotone recolorido (MIT, © Phosphor Icons).
+ * Letra: Schibsted Grotesk (SIL OFL 1.1, ver assets/fonts/OFL-schibsted.txt).
+ */
+
+@font-face {
+  font-family: "TD Titulos";
+  src: url("/assets/fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+@media screen {
+  html {
+    --td-verde: #0F766E;
+    --td-tinta: #0A3B36;
+    --td-marcador: #CDEF6A;
+    --td-linha: #C9DBD8;
+    --td-traco: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath fill='%23CDEF6A' d='M1 5L40 1.5L99 0L97.5 15L100 28L55 30L1.5 28.5L0 16Z'/%3E%3C/svg%3E");
+    --td-titulos: "TD Titulos", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  html h1, html h2, html h3, html .logo-text, html .tema-nome, html .hero-ctas .btn { font-family: var(--td-titulos); }
+
+  /* Barra de topo, faixa de destaque e cabeçalho */
+  html .barra-topo-regiao, html .barra-topo-msg, html .barra-topo-pausa { background: var(--td-tinta); }
+  html .nav-wrap { border-bottom: 1px solid #D5E3E0; box-shadow: none; }
+  html .nav-wrap .logo svg { display: none; }
+  html .nav-wrap .logo-text { font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; }
+  html .nav-wrap .logo-text .tens { color: var(--td-tinta); }
+  html .nav-wrap .logo-text .direito {
+    color: var(--td-tinta);
+    background: var(--td-traco) center / 100% 100% no-repeat;
+    padding: .18em .32em .2em;
+    margin-left: -.12em;
+  }
+  html .destaque-banda { background: #EAF3F1; border: 0; border-bottom: 1px solid #D5E3E0; }
+  html .destaque-icone { display: none; }
+  html .destaque-titulo { color: var(--td-tinta); }
+  html .destaque-texto { color: #35524E; }
+  html .destaque-cta, html .destaque-cta:hover { background: var(--td-tinta); }
+
+  /* Página inicial: abertura com a Constituição (arts. 63.º, 64.º, 65.º e 74.º, n.º 1) */
+  html .hero:has(.hero-search) { text-align: left; padding: 2rem 1.25rem 2.25rem; }
+  html .hero:has(.hero-search) > * { max-width: 680px; margin-left: auto; margin-right: auto; }
+  html .hero:has(.hero-search)::before {
+    content: "";
+    display: block;
+    max-width: 680px;
+    height: 0;
+    margin: 0 auto 1.5rem;
+    padding-bottom: min(43%, 190px);
+    background: url("/assets/img/constituicao-sublinhada.svg") 0 0 / min(100%, 440px) auto no-repeat;
+  }
+  html .hero:has(.hero-search) h1 {
+    font-size: clamp(2.1rem, 8vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.04;
+    color: var(--td-tinta);
+  }
+  html .hero:has(.hero-search) h1 em { color: inherit; }
+  html .hero-search form { border: 2px solid var(--td-tinta); border-radius: 4px; box-shadow: none; }
+  html .hero-chips, html .trust-seals, html .hero-ctas { justify-content: flex-start; }
+  html .revisao-auto { text-align: left; }
+  html .chip { background: #FFFFFF; border: 1px solid #A9C6C1; border-radius: 4px; color: var(--td-tinta); }
+  html .chip:hover { background: var(--td-marcador); border-color: var(--td-tinta); }
+  html .btn { border-radius: 4px; }
+  html .hero .btn-primary { min-height: 56px; font-size: 1.05rem; }
+
+  /* Página inicial: temas e simuladores em lista, com ícones */
+  html .hero:has(.hero-search) ~ main .section-header h2, html .hero:has(.hero-search) ~ main .noticia-section h2 { font-size: 1.75rem; letter-spacing: -.03em; color: var(--td-tinta); }
+  html .hero:has(.hero-search) ~ main .tema-card, html .hero:has(.hero-search) ~ main .sim-card {
+    border: 0;
+    border-top: 1px solid var(--td-linha);
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+    padding: 1rem .25rem;
+  }
+  html .hero:has(.hero-search) ~ main .tema-card:hover, html .hero:has(.hero-search) ~ main .sim-card:hover { background: #F1F7F5; box-shadow: none; }
+  html .hero:has(.hero-search) ~ main .tema-nome { font-size: 1.12rem; color: var(--td-tinta); }
+  html .hero:has(.hero-search) ~ main .sim-card h3 { font-size: 1.02rem; color: var(--td-tinta); }
+  html .hero:has(.hero-search) ~ main .tema-card .emoji, html .hero:has(.hero-search) ~ main .sim-card .emoji { width: 44px; height: 44px; font-size: 0; background: center / contain no-repeat; }
+  html .hero:has(.hero-search) ~ main .tema-card[href="/p/apoios-escolares.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M208,96V216a8,8,0,0,1-8,8H176V152a16,16,0,0,0-16-16H96a16,16,0,0,0-16,16v72H56a8,8,0,0,1-8-8V96A48,48,0,0,1,96,48h64A48,48,0,0,1,208,96Z' fill='%23CDEF6A'/%3E%3Cpath d='M168,40.58V32A24,24,0,0,0,144,8H112A24,24,0,0,0,88,32v8.58A56.09,56.09,0,0,0,40,96V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V96A56.09,56.09,0,0,0,168,40.58ZM112,24h32a8,8,0,0,1,8,8v8H104V32A8,8,0,0,1,112,24Zm56,136H88v-8a8,8,0,0,1,8-8h64a8,8,0,0,1,8,8ZM88,176h48v8a8,8,0,0,0,16,0v-8h16v40H88Zm112,40H184V152a24,24,0,0,0-24-24H96a24,24,0,0,0-24,24v64H56V96A40,40,0,0,1,96,56h64a40,40,0,0,1,40,40V216ZM152,88a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,88Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .tema-card[href="/prestacao-social-unica.html"] .emoji,
+  html .hero:has(.hero-search) ~ main .sim-card[href="/simulador-psu.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M224,80l-96,56L32,80l96-56Z' fill='%23CDEF6A'/%3E%3Cpath d='M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .tema-card[href="/p/familia.html"] .emoji,
+  html .hero:has(.hero-search) ~ main .sim-card[href="/simulador-abono.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M224,128a96,96,0,1,1-96-96A96,96,0,0,1,224,128Z' fill='%23CDEF6A'/%3E%3Cpath d='M92,140a12,12,0,1,1,12-12A12,12,0,0,1,92,140Zm72-24a12,12,0,1,0,12,12A12,12,0,0,0,164,116Zm-12.27,45.23a45,45,0,0,1-47.46,0,8,8,0,0,0-8.54,13.54,61,61,0,0,0,64.54,0,8,8,0,0,0-8.54-13.54ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88.11,88.11,0,0,0-84.09-87.91C120.32,56.38,120,71.88,120,72a8,8,0,0,0,16,0,8,8,0,0,1,16,0,24,24,0,0,1-48,0c0-.73.13-14.3,8.46-30.63A88,88,0,1,0,216,128Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .tema-card[href="/p/idosos-incapacidade-cuidadores.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M16,152H48v56H16a8,8,0,0,1-8-8V160A8,8,0,0,1,16,152ZM192.54,40A39.12,39.12,0,0,0,156,64a39.12,39.12,0,0,0-36.54-24C97.67,40,80,58.31,80,80c0,14.56,7,27.71,16.73,40H140a20,20,0,0,1,0,40h4l37.78-8.68C203.82,135.07,232,109.23,232,80,232,58.31,214.33,40,192.54,40Z' fill='%23CDEF6A'/%3E%3Cpath d='M230.33,141.06a24.34,24.34,0,0,0-18.61-4.77C230.5,117.33,240,98.48,240,80c0-26.47-21.29-48-47.46-48A47.58,47.58,0,0,0,156,48.75,47.58,47.58,0,0,0,119.46,32C93.29,32,72,53.53,72,80c0,11,3.24,21.69,10.06,33a31.87,31.87,0,0,0-14.75,8.4L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM119.46,48A31.15,31.15,0,0,1,148.6,67a8,8,0,0,0,14.8,0,31.15,31.15,0,0,1,29.14-19C209.59,48,224,62.65,224,80c0,19.51-15.79,41.58-45.66,63.9l-11.09,2.55A28,28,0,0,0,140,112H100.68C92.05,100.36,88,90.12,88,80,88,62.65,102.41,48,119.46,48ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .tema-card[href="/p/trabalho-rendimento.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M224,118.31V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V118.31h0A191.14,191.14,0,0,0,128,144,191.08,191.08,0,0,0,224,118.31Z' fill='%23CDEF6A'/%3E%3Cpath d='M104,112a8,8,0,0,1,8-8h32a8,8,0,0,1,0,16H112A8,8,0,0,1,104,112ZM232,72V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8ZM40,72v41.62A184.07,184.07,0,0,0,128,136a184,184,0,0,0,88-22.39V72ZM216,200V131.63A200.25,200.25,0,0,1,128,152a200.19,200.19,0,0,1-88-20.36V200H216Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .tema-card[href="/p/habitacao.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M216,116.69V216H152V152H104v64H40V116.69l82.34-82.35a8,8,0,0,1,11.32,0Z' fill='%23CDEF6A'/%3E%3Cpath d='M240,208H224V136l2.34,2.34A8,8,0,0,0,237.66,127L139.31,28.68a16,16,0,0,0-22.62,0L18.34,127a8,8,0,0,0,11.32,11.31L32,136v72H16a8,8,0,0,0,0,16H240a8,8,0,0,0,0-16ZM48,120l80-80,80,80v88H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48Zm96,88H112V160h32Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .tema-card[href="/p/reformas.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M240,112v32a16,16,0,0,1-16,16h-8l-18.1,50.69a8,8,0,0,1-7.54,5.31H177.64a8,8,0,0,1-7.54-5.31L166.29,200H97.71L93.9,210.69A8,8,0,0,1,86.36,216H73.64a8,8,0,0,1-7.54-5.31L53,174a79.7,79.7,0,0,1-21-54h0a80,80,0,0,1,80-80h32a80,80,0,0,1,73.44,48.22,82.22,82.22,0,0,1,2.9,7.78H224A16,16,0,0,1,240,112Z' fill='%23CDEF6A'/%3E%3Cpath d='M192,116a12,12,0,1,1-12-12A12,12,0,0,1,192,116ZM152,64H112a8,8,0,0,0,0,16h40a8,8,0,0,0,0-16Zm96,48v32a24,24,0,0,1-24,24h-2.36l-16.21,45.38A16,16,0,0,1,190.36,224H177.64a16,16,0,0,1-15.07-10.62L160.65,208h-57.3l-1.92,5.38A16,16,0,0,1,86.36,224H73.64a16,16,0,0,1-15.07-10.62L46,178.22a87.69,87.69,0,0,1-21.44-48.38A16,16,0,0,0,16,144a8,8,0,0,1-16,0,32,32,0,0,1,24.28-31A88.12,88.12,0,0,1,112,32H216a8,8,0,0,1,0,16H194.61a87.93,87.93,0,0,1,30.17,37c.43,1,.85,2,1.25,3A24,24,0,0,1,248,112Zm-16,0a8,8,0,0,0-8-8h-3.66a8,8,0,0,1-7.64-5.6A71.9,71.9,0,0,0,144,48H112A72,72,0,0,0,58.91,168.64a8,8,0,0,1,1.64,2.71L73.64,208H86.36l3.82-10.69A8,8,0,0,1,97.71,192h68.58a8,8,0,0,1,7.53,5.31L177.64,208h12.72l18.11-50.69A8,8,0,0,1,216,152h8a8,8,0,0,0,8-8Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .sim-card[href="/simulador-subsidio-desemprego.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M208,48V216a8,8,0,0,1-8,8H56a8,8,0,0,1-8-8V48a8,8,0,0,1,8-8H96a39.83,39.83,0,0,0-8,24v8h80V64a39.83,39.83,0,0,0-8-24h40A8,8,0,0,1,208,48Z' fill='%23CDEF6A'/%3E%3Cpath d='M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .sim-card[href="/simulador-subsidio-doenca.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M224,72V200a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V72a8,8,0,0,1,8-8H216A8,8,0,0,1,224,72Z' fill='%23CDEF6A'/%3E%3Cpath d='M216,56H176V48a24,24,0,0,0-24-24H104A24,24,0,0,0,80,48v8H40A16,16,0,0,0,24,72V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V72A16,16,0,0,0,216,56ZM96,48a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96ZM216,200H40V72H216V200Zm-56-64a8,8,0,0,1-8,8H136v16a8,8,0,0,1-16,0V144H104a8,8,0,0,1,0-16h16V112a8,8,0,0,1,16,0v16h16A8,8,0,0,1,160,136Z'/%3E%3C/svg%3E"); }
+  html .hero:has(.hero-search) ~ main .sim-card[href="/simulador-csi.html"] .emoji { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256' fill='%230A3B36'%3E%3Cpath d='M168,144a40,40,0,1,1-40-40A40,40,0,0,1,168,144ZM64,56A32,32,0,1,0,96,88,32,32,0,0,0,64,56Zm128,0a32,32,0,1,0,32,32A32,32,0,0,0,192,56Z' fill='%23CDEF6A'/%3E%3Cpath d='M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1,0-16,24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.85,8,57,57,0,0,0-98.15,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z'/%3E%3C/svg%3E"); }
+
+  /* Página inicial: datas e notícias */
+  html .hero:has(.hero-search) ~ main .urgente-banda { background: var(--td-tinta); border: 0; padding: 2rem 0; }
+  html .hero:has(.hero-search) ~ main .urgente-titulo { font-family: var(--td-titulos); font-size: 1.5rem; letter-spacing: -.02em; text-transform: none; color: #FFFFFF; }
+  html .hero:has(.hero-search) ~ main .urgente-cards { scrollbar-color: var(--td-marcador) transparent; }
+  html .hero:has(.hero-search) ~ main .urgente-card { border: 0; border-radius: 4px; }
+  html .hero:has(.hero-search) ~ main .urgente-card .icon { display: none; }
+  html .hero:has(.hero-search) ~ main .noticia-card { background: none; border: 0; border-top: 1px solid var(--td-linha); border-radius: 0; padding: 1rem .25rem; }
+  html .hero:has(.hero-search) ~ main .noticia-card .badge-hoje { background: none; color: #4F6F6B; padding: 0; font-size: .85rem; letter-spacing: 0; text-transform: none; }
+
+  /* Guias: a resposta rápida já vem sublinhada */
+  html .hero .hero-inner h1 { font-size: clamp(1.9rem, 6.5vw, 2.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.1; }
+  html .hero .resposta-direta { background: #FFFFFF; border: 0; border-radius: 4px; color: var(--td-tinta); padding: 1.25rem; }
+  /* !important: há ligações com «color:#fff» escrito na etiqueta, do tempo em que esta caixa era verde */
+  html .hero .resposta-direta a { color: var(--td-tinta) !important; text-decoration: underline; text-underline-offset: 2px; }
+  html .hero .resposta-direta .valor-destaque { color: #FFFFFF; }
+  html .hero .resposta-rapida-label { font-size: 1rem; letter-spacing: 0; text-transform: none; color: var(--td-tinta); }
+  html .hero .resposta-rapida-texto {
+    display: inline;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--td-tinta);
+    background: var(--td-marcador);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    padding: .14em .28em;
+    margin: 0 -.28em;
+  }
+  html .hero .resposta-rapida-tempo { color: #4F6F6B; }
+
+  /* Corpo das páginas */
+  html main h2 { font-size: 1.5rem; letter-spacing: -.025em; line-height: 1.2; color: var(--td-tinta); }
+  html main .card { border: 1px solid #D5E3E0; border-radius: 4px; box-shadow: none; }
+  html main .card p > strong, html main .card li > strong {
+    color: var(--td-tinta);
+    background: linear-gradient(transparent 58%, var(--td-marcador) 58% 94%, transparent 94%);
+  }
+  html main .card p > strong a, html main .card li > strong a { color: inherit; }
+  /* Só o rótulo de secção, dentro do <main>: no topo verde precisa do fundo claro para se ler, e os selos de
+     estado (.badge-fechado, .badge-pendente…) mantêm a cor, que tem significado */
+  html main .badge:not([class*="badge-"]) { background: none; color: var(--td-verde); padding: 0; font-size: .88rem; letter-spacing: 0; text-transform: none; }
+}
+
+@media screen and (max-width: 640px) {
+  html .hero .hero-search { max-width: none; }
+  html .hero:has(.hero-search) ~ main .tema-grid, html .hero:has(.hero-search) ~ main .sim-grid { gap: 0; }
+}
