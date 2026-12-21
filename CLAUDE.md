@@ -823,7 +823,9 @@ tens-direito/
 │   ├── css/share.css         ← estilo do botão/mensagens de partilha
 │   ├── css/clusters.css      ← estilo do breadcrumb/pertence/relacionados injectados nos artigos
 │   ├── css/nav.css           ← estilo da nav principal única (todas as páginas)
-│   └── css/checklist.css     ← estilo do bloco .checklist-final
+│   ├── css/checklist.css     ← estilo do bloco .checklist-final
+│   ├── css/branding.css      ← identidade visual «Sublinhado» + atribuição NV Labs (ver "IDENTIDADE VISUAL")
+│   └── fonts/                ← letra dos títulos (Schibsted Grotesk, OFL), alojada no próprio site
 ├── scripts/
 │   ├── scraper_playwright.py ← Playwright + BS4, fontes em FONTES_PLAYWRIGHT/SLUGS_MONITORIZADOS (no próprio ficheiro)
 │   ├── extrair_valores.py    ← compara valores scraped vs HTML publicado
@@ -1682,6 +1684,34 @@ ponto acima) — JSON-LD inválido em `simulador-ase.html` e OG
 tags/disclaimer em falta nas páginas institucionais — **foram
 corrigidos na Fase 5** — ver secção "PÁGINAS INSTITUCIONAIS" e o
 commit de correcções da Fase 5.
+
+---
+
+## IDENTIDADE VISUAL — «SUBLINHADO» (2026-12-21)
+
+Ideia: ler a lei e sublinhar o que interessa. O verde `#0F766E` é a cor
+principal; tinta `#0A3B36` para texto forte e fundos escuros; marcador
+`#CDEF6A` só como fundo, sempre com texto tinta por cima (nunca como cor de
+texto). Títulos em Schibsted Grotesk; o corpo continua na letra do sistema.
+
+- Vive toda em `assets/css/branding.css`, o CSS partilhado que vem depois do
+  `<style>` de cada página. Mudar o aspecto do site faz-se aí, sem tocar em
+  HTML. O prefixo `html` nos selectores é o que os faz vencer os estilos inline.
+- Tudo dentro de `@media screen`: a versão para imprimir não é afectada.
+- Regras da página inicial presas a `.hero:has(.hero-search)`, porque
+  `simuladores.html` usa a mesma classe `.sim-card` com outro desenho.
+- Ícones dos temas e dos simuladores da página inicial escolhidos pelo `href`
+  do cartão: cartão novo precisa de uma linha nova (sem ela fica sem ícone;
+  `tests/test_identidade_visual.py` falha).
+- As frases da Constituição (`assets/img/constituicao-sublinhada.svg`) são
+  excertos dos arts. 63.º, 64.º, 65.º e 74.º, n.º 1.
+- Página nova tem de carregar `branding.css` depois do seu `<style>`; sem isso
+  aparece com o aspecto antigo, sem erro nenhum (o mesmo teste falha).
+- Os selos de estado (`.badge-fechado`, `.badge-pendente`…) mantêm a cor própria,
+  porque tem significado, e o `.badge` do topo verde mantém o fundo claro. Só
+  mudou o `.badge` simples dentro do `<main>`, que é rótulo de secção.
+- A caixa da resposta é branca: nunca `color:#fff` no que lá vai dentro. O axe
+  não assinala texto da cor do fundo; o teste desta identidade assinala.
 
 ---
 

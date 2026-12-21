@@ -8318,6 +8318,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 Última revisão: 2026-12-20 — Canário de URLs: `justica.gov.pt` (e subdomínios) e `autenticacao.gov.pt` davam connect timeout aos runners do GitHub todos os dias desde 16-17/12 (depois do ciberataque ao Ministério da Justiça de 8/12), deixando o job vermelho e a issue #444 aberta. O Nuno confirmou que abrem no telemóvel. Novo `SEM_ACESSO_DO_RUNNER` em `scripts/verificar_urls_como_pedir.py`: sem resposta HTTP nenhuma, estes domínios ficam só com `::warning::`; resposta HTTP de erro ou domínio inexistente contam como para os outros. Testes em `tests/test_urls_como_pedir.py` (incl. entrada órfã).
 
+*Última revisão: 2026-12-21 — Identidade visual «Sublinhado», escolhida pelo Nuno entre três propostas. Só CSS (`assets/css/branding.css`), uma letra alojada no site e um desenho SVG; em HTML, só a linha que faltava na `404.html` para carregar esse ficheiro; nenhum JavaScript alterado. Regras em "IDENTIDADE VISUAL" no `CLAUDE.md`; teste novo `tests/test_identidade_visual.py`. Por fazer, noutro PR: `favicon.svg`, imagens de partilha (`gerar_og_images.py`) e emojis dentro dos textos. Problemas anteriores a esta mudança, encontrados na auditoria a 390 px: `amim.html` e `dados.html` transbordam na horizontal; tabelas com deslocamento horizontal sem foco por teclado (o teste de acessibilidade só corre a 1280 px); em `dados.html`, o texto do botão «Abrir no Datasette Lite» tem a cor do fundo; `.fonte-inline` nas perguntas frequentes tem contraste 2,45:1 (mínimo 4,5:1), escondido do axe por estar dentro de `<details>` fechado.*
+
 ---
 
 *Última revisão automática: 2026-12-21*
