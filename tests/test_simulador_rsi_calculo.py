@@ -315,7 +315,7 @@ def test_g1_rendimento_exactamente_no_limite_nunca_menos_zero(pagina):
     assert r["valorRSI"] == 0
     assert not (str(r["valorRSI"]).startswith("-"))
     formatado = _formatar(pagina, r["valorRSI"])
-    assert formatado == "€0.00"
+    assert formatado == "0,00\u00a0€"
 
 
 def test_g2_um_centimo_abaixo_do_limite(pagina):
@@ -406,13 +406,13 @@ def test_n1_soma_de_percentagens_nunca_mostra_residuo_flutuante(pagina):
     r = _calcular(pagina, {"adultos": 1, "dependente": 100})
     assert r["componentesRendimento"][0]["subtotal"] == 80.00
     formatado = _formatar(pagina, r["componentesRendimento"][0]["subtotal"])
-    assert formatado == "€80.00"
+    assert formatado == "80,00\u00a0€"
 
 
 def test_n2_diferenca_exacta_nunca_fica_negativa_residual(pagina):
     r = _calcular(pagina, {"adultos": 2, "outros": 420.85})
     assert r["valorRSI"] == 0
-    assert _formatar(pagina, r["valorRSI"]) == "€0.00"
+    assert _formatar(pagina, r["valorRSI"]) == "0,00\u00a0€"
 
 
 def test_n3_idade_residencia_patrimonio_e_limite_exacto_em_simultaneo(pagina):
@@ -528,7 +528,7 @@ def test_ui_caso_valido_mostra_breakdown_completo(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "218.41" in texto or "218,41" in texto
+    assert "218,41" in texto
     assert "Valor máximo" in texto
     assert "Rendimentos considerados" in texto
     assert "Cálculo final" in texto
@@ -541,7 +541,7 @@ def test_ui_patrimonio_ultrapassa_nunca_esconde_breakdown(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "247.56" in texto or "247,56" in texto
+    assert "247,56" in texto
     assert "património" in texto.lower()
 
 
@@ -575,7 +575,7 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     pagina_real.click("button[type=submit]")
     pagina_real.wait_for_selector("#resultado.show", timeout=5000)
     texto = pagina_real.inner_text("#resultado")
-    assert "218,41" in texto or "218.41" in texto  # mesmo exemplo do golden test
+    assert "218,41" in texto  # mesmo exemplo do golden test
 
 
 def test_runtime_fetch_com_falha_bloqueia_o_botao_e_nunca_calcula(servidor):

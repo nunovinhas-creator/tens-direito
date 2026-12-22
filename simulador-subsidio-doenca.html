@@ -647,6 +647,14 @@
       };
     }
 
+    // Euros à portuguesa: 1234.5 → "1.234,50 €", com espaço que não quebra
+    // antes do €. Nunca toLocaleString, que varia com o navegador, nem "-0,00".
+    function formatarEuro(valor) {
+      const n = Math.abs(valor) < 0.005 ? 0 : valor;
+      const partes = n.toFixed(2).split('.');
+      return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + partes[1] + '\u00a0€';
+    }
+
     // ── Ligação ao formulário (não testada directamente — só calcularSubsidioDoenca) ──
     function alternarFamiliaresTuberculose() {
       const tuberculose = document.getElementById('situacaoEspecial').value === 'tuberculose';
@@ -687,12 +695,12 @@
 
       let html = `<div class="resultado-card">`;
       html += `<div class="resultado-titulo">Estimativa do subsídio de doença</div>`;
-      html += `<div class="resultado-valor">€${r.totalGeral.toFixed(2)}</div>`;
+      html += `<div class="resultado-valor">${formatarEuro(r.totalGeral)}</div>`;
       html += `<div class="resultado-detalhe">`;
-      html += `<p>Remuneração de referência diária: <strong>€${r.rrDiaria.toFixed(2)}</strong></p>`;
+      html += `<p>Remuneração de referência diária: <strong>${formatarEuro(r.rrDiaria)}</strong></p>`;
       html += `<p>Dias de espera (não pagos): <strong>${r.diasEspera}</strong></p>`;
       html += `<p>Dias pagos: <strong>${r.diasPagos}</strong> de ${r.duracaoEfetiva} dias de incapacidade considerados</p>`;
-      html += `<p>Valor médio por dia pago: €${r.valorMedioDiarioPago.toFixed(2)}</p>`;
+      html += `<p>Valor médio por dia pago: ${formatarEuro(r.valorMedioDiarioPago)}</p>`;
       if (r.majoracaoAplicavel) {
         html += `<p>✓ Majoração de +5 pontos percentuais aplicada nos escalões de 55%/60%.</p>`;
       }
@@ -702,12 +710,12 @@
         html += `<div class="desagregacao-wrap" tabindex="0" role="group" aria-label="Detalhe do cálculo"><table><thead><tr><th>Escalão</th><th>Taxa</th><th>Dias</th><th>Valor/dia</th><th>Subtotal</th></tr></thead><tbody>`;
         for (let i = 0; i < r.desagregacao.length; i++) {
           const linha = r.desagregacao[i];
-          html += `<tr><td>${linha.escalao}</td><td>${(linha.taxaPct * 100).toFixed(0)}%</td><td>${linha.dias}</td><td>€${linha.valorDia.toFixed(2)}</td><td>€${linha.subtotal.toFixed(2)}</td></tr>`;
+          html += `<tr><td>${linha.escalao}</td><td>${(linha.taxaPct * 100).toFixed(0)}%</td><td>${linha.dias}</td><td>${formatarEuro(linha.valorDia)}</td><td>${formatarEuro(linha.subtotal)}</td></tr>`;
         }
         html += `</tbody></table></div>`;
       }
 
-      html += `<button type="button" class="btn btn-copiar" onclick="copiarResultado(this.dataset.texto)" data-texto="Simulação subsídio de doença: €${r.totalGeral.toFixed(2)} (${r.diasPagos} dias pagos).">📋 Copiar resultado</button>`;
+      html += `<button type="button" class="btn btn-copiar" onclick="copiarResultado(this.dataset.texto)" data-texto="Simulação subsídio de doença: ${formatarEuro(r.totalGeral)} (${r.diasPagos} dias pagos).">📋 Copiar resultado</button>`;
       html += `</div>`;
 
       if (r.duracaoExcedeTeto) {

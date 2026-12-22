@@ -353,7 +353,7 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     page.click("#btnCalcularAbono")
     page.wait_for_selector("#resultado.show", timeout=5000)
     texto = page.inner_text("#resultado")
-    assert "190.98" in texto  # mesmo exemplo do golden test
+    assert "190,98\u00a0€/mês" in texto  # mesmo exemplo do golden test
 
 
 def test_runtime_fetch_com_falha_bloqueia_o_botao_e_nunca_calcula(pagina_real):

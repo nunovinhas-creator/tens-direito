@@ -323,8 +323,15 @@ a.reportar-erro {
 
 .nav-mobile-menu a.nav-mobile-destaque { color: #0F766E; font-weight: 700; }
 
-/* Acordeão "Apoios" — <details>/<summary> nativo, funciona sem JS. */
-.nav-mobile-acordeao { border-bottom: 1px solid #E5E7EB; }
+/* Acordeão "Apoios" — <details>/<summary> nativo, funciona sem JS. As regras
+   "details" que as páginas têm para as perguntas frequentes não contam aqui. */
+.nav-mobile-menu .nav-mobile-acordeao {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-bottom: 1px solid #E5E7EB;
+  border-radius: 0;
+}
 
 .nav-mobile-acordeao summary {
   display: flex;
@@ -366,6 +373,13 @@ a.reportar-erro {
 
 .nav-mobile-acordeao .nav-mobile-sub:last-child { border-bottom: none; }
 
+/* A homepage centra a pesquisa do topo (.nav-search com margin auto e
+   max-width); a do menu móvel ocupa sempre a largura toda. */
+.nav-search-movel {
+  max-width: none;
+  margin: 0;
+}
+
 .nav-search-movel input {
   width: 100%;
   padding: 0.5rem 0.75rem;
@@ -376,6 +390,14 @@ a.reportar-erro {
   box-shadow: none;
   border: none;
   margin-top: 0;
+}
+
+/* ".nav-mobile-menu a" pesa mais do que ".resultado-item" e centrava os
+   títulos: no menu móvel os resultados ficam alinhados à esquerda, como na
+   barra do topo. */
+.nav-mobile-menu a.resultado-item {
+  align-items: stretch;
+  padding: 0.55rem 0;
 }
 
 /*

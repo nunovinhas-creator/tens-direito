@@ -539,6 +539,14 @@
       };
     }
 
+    // Euros à portuguesa: 1234.5 → "1.234,50 €", com espaço que não quebra
+    // antes do €. Nunca toLocaleString, que varia com o navegador, nem "-0,00".
+    function formatarEuro(valor) {
+      const n = Math.abs(valor) < 0.005 ? 0 : valor;
+      const partes = n.toFixed(2).split('.');
+      return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + partes[1] + '\u00a0€';
+    }
+
     // ── Ligação ao formulário (não testada directamente — só calcularCSI) ───
     function alternarConjuge() {
       const casal = document.getElementById('situacao').value === 'casal';
@@ -592,21 +600,21 @@
         html += `<div class="resultado-titulo">Resultado da simulação</div>`;
         html += `<div class="resultado-valor">Sem direito</div>`;
         html += `<div class="resultado-detalhe">`;
-        html += `<p>Rendimento considerado: <strong>€${r.rendimentoConsiderado.toFixed(2)}/ano</strong></p>`;
-        html += `<p>Valor de referência: €${r.valorReferencia.toFixed(2)}/ano</p>`;
+        html += `<p>Rendimento considerado: <strong>${formatarEuro(r.rendimentoConsiderado)}/ano</strong></p>`;
+        html += `<p>Valor de referência: ${formatarEuro(r.valorReferencia)}/ano</p>`;
         html += `<p>O rendimento considerado é igual ou superior ao valor de referência — sem CSI a receber.</p>`;
         html += `</div></div>`;
       } else {
         html = `<div class="resultado-card com-direito">`;
         html += `<div class="resultado-titulo">Resultado da simulação</div>`;
-        html += `<div class="resultado-valor">€${r.csiMensal.toFixed(2)}/mês</div>`;
+        html += `<div class="resultado-valor">${formatarEuro(r.csiMensal)}/mês</div>`;
         html += `<div class="resultado-detalhe">`;
-        html += `<p>Valor de referência: €${r.valorReferencia.toFixed(2)}/ano</p>`;
-        html += `<p>Rendimento considerado: €${r.rendimentoConsiderado.toFixed(2)}/ano</p>`;
-        html += `<p>CSI anual estimado: €${r.csiAnual.toFixed(2)}</p>`;
+        html += `<p>Valor de referência: ${formatarEuro(r.valorReferencia)}/ano</p>`;
+        html += `<p>Rendimento considerado: ${formatarEuro(r.rendimentoConsiderado)}/ano</p>`;
+        html += `<p>CSI anual estimado: ${formatarEuro(r.csiAnual)}</p>`;
         html += `<p>✓ Se aprovado, dá também direito ao BAS (medicamentos com receita gratuitos e reembolso de óculos e próteses dentárias).</p>`;
         html += `</div>`;
-        html += `<button type="button" class="btn btn-copiar" onclick="copiarResultado(this.dataset.texto)" data-texto="Simulação CSI: €${r.csiMensal.toFixed(2)}/mês (€${r.csiAnual.toFixed(2)}/ano).">📋 Copiar resultado</button>`;
+        html += `<button type="button" class="btn btn-copiar" onclick="copiarResultado(this.dataset.texto)" data-texto="Simulação CSI: ${formatarEuro(r.csiMensal)}/mês (${formatarEuro(r.csiAnual)}/ano).">📋 Copiar resultado</button>`;
         html += `</div>`;
       }
 

@@ -629,15 +629,16 @@
       return Math.round((valor + Number.EPSILON) * 100) / 100;
     }
 
-    // formatarEuro: nunca mostra "-0.00" nem resíduos de ponto flutuante;
-    // sempre exactamente 2 casas decimais. Mesmo padrão visual (€ + ponto
-    // decimal) dos outros 4 simuladores do site — não PT-PT com vírgula,
-    // por consistência absoluta com o código já existente.
-    // Entradas: valor (number). Saída: string, ex. "€247.56".
+    // formatarEuro: nunca mostra "-0,00" nem resíduos de ponto flutuante;
+    // sempre exactamente 2 casas decimais. Formato português, igual em todos
+    // os simuladores, com espaço que não quebra antes do € (nunca
+    // toLocaleString, que varia com o navegador).
+    // Entradas: valor (number). Saída: string, ex. "247,56 €".
     function formatarEuro(valor) {
       var arredondado = arredondarCentimos(valor);
       if (Object.is(arredondado, -0) || arredondado === 0) arredondado = 0;
-      return '€' + arredondado.toFixed(2);
+      var partes = arredondado.toFixed(2).split('.');
+      return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + partes[1] + '\u00a0€';
     }
 
     // calcularIdade: comparação por componentes de data (ano/mês/dia),
