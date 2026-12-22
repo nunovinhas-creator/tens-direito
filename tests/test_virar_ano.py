@@ -1,6 +1,9 @@
-"""Testes de scripts/virar_ano.py — viragem de ano dos metadados."""
+"""Testes de scripts/virar_ano.py — viragem de ano dos metadados — e ensaio
+do primeiro dia do ano no pipeline diário (Step 4c)."""
+import os
+import subprocess
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 import pytest
@@ -63,6 +66,90 @@ def test_main_sem_write_nao_escreve(tmp_path, monkeypatch):
     assert pag.read_text(encoding="utf-8") == PAGINA
     va.main(["--para", "2027", "--grupo", "B", "--write", "--raiz", str(tmp_path)])
     assert "<title>Guia X 2027" in pag.read_text(encoding="utf-8")
+
+
+PESQUISA = """var paginas = [
+  {url: '/passe-sub23.html',
+   titulo: 'Passe sub-23 gratuito 2026',
+   descricao: 'Regras de 2026, Portaria n.º 7-A/2026 e prazo até 31/12/2026.',
+   keywords: 'passe 2026'},
+  {url: '/abono-de-familia.html',
+   titulo: 'Abono de família 2026',
+   descricao: 'Valores de 2026.',
+   keywords: 'abono'},
+];"""
+
+
+def test_trocar_pesquisa_so_nas_paginas_pedidas_e_so_ano_solto():
+    novo, n = va.trocar_pesquisa(PESQUISA, {"passe-sub23.html"}, 2026, 2027)
+    assert n == 2
+    assert "titulo: 'Passe sub-23 gratuito 2027'" in novo
+    assert "'Regras de 2027, Portaria n.º 7-A/2026 e prazo até 31/12/2026.'" in novo
+    assert "titulo: 'Abono de família 2026'" in novo
+
+
+def test_todas_as_entradas_da_pesquisa_sao_reconhecidas():
+    """O formato do índice é o que trocar_pesquisa() sabe ler."""
+    js = (RAIZ / "scripts" / "pesquisa.js").read_text(encoding="utf-8")
+    indice = js[: js.index("\n];")]
+    assert len(va._ENTRADA_PESQUISA.findall(js)) == indice.count("{url: '/")
+
+
+# ── O primeiro dia do ano ─────────────────────────────────────────────────
+
+
+def test_ensaio_do_step_4c_no_primeiro_dia_do_ano():
+    """Os dois ficheiros do Step 4c, com a data e os parâmetros legais de 1 de
+    janeiro (tests/dia_dos_testes.py). Vermelho aqui: o pipeline diário pára
+    nesse dia. Depois da viragem, quem vigia é o próprio Step 4c."""
+    if date.today().year > va.ANO_A_VIRAR:
+        return
+    dia = f"{va.ANO_A_VIRAR + 1}-01-01"
+    r = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "--no-header", "--tb=line",
+         "tests/test_valores_ancora.py", "tests/test_anos_metadados.py"],
+        cwd=RAIZ, env={**os.environ, "ENSAIO_DATA": dia}, capture_output=True, text=True,
+    )
+    assert r.returncode == 0, f"A {dia} o pipeline diário parava:\n{r.stdout[-4000:]}{r.stderr[-1000:]}"
+
+
+def test_o_ensaio_corre_os_mesmos_testes_que_o_pipeline():
+    pipeline = (RAIZ / ".github" / "workflows" / "pipeline-diario.yml").read_text(encoding="utf-8")
+    assert "pytest tests/test_valores_ancora.py tests/test_anos_metadados.py -q" in pipeline
+    for wf in (RAIZ / ".github" / "workflows").glob("*.yml"):
+        assert "ENSAIO_DATA" not in wf.read_text(encoding="utf-8"), f"{wf.name}: ENSAIO_DATA é só para o ensaio"
+
+
+@pytest.mark.parametrize("pagina, ano, pode", [
+    ("abono-de-familia.html", 2026, True),      # A
+    ("irs-jovem.html", 2026, True),             # C
+    ("rsi.html", 2026, True),                   # M
+    ("creche-gratuita.html", 2026, False),      # B: já devia ter virado
+    ("pagina-nova.html", 2026, False),          # sem grupo
+    ("abono-de-familia.html", 2025, False),     # outro ano
+])
+def test_pode_manter_ano(pagina, ano, pode):
+    assert va.pode_manter_ano(pagina, ano) is pode
+
+
+def test_ninguem_passou_do_prazo_para_manter_o_ano_anterior():
+    """As páginas dos grupos A, C e M mantêm o ano anterior só até à data de
+    MANTEM_ANO_ATE. Este teste não corre no pipeline diário: avisa na suite,
+    sem parar o site."""
+    fora = va.fora_de_prazo(RAIZ, date.today())
+    assert not fora, (
+        f"Páginas ainda com {va.ANO_A_VIRAR} no title/description depois do prazo do "
+        f"seu grupo ({va.MANTEM_ANO_ATE}): {fora}"
+    )
+
+
+def test_fora_de_prazo_muda_no_dia_seguinte_ao_limite():
+    limite = va.MANTEM_ANO_ATE["A"]
+    assert "abono-de-familia.html" not in va.fora_de_prazo(RAIZ, limite)
+    depois = va.fora_de_prazo(RAIZ, date(limite.year, limite.month + 1, 1))
+    ainda = va.precisa_de_viragem((RAIZ / "abono-de-familia.html").read_text(encoding="utf-8"), va.ANO_A_VIRAR)
+    assert ("abono-de-familia.html" in depois) is ainda
+    assert "noticias-2026.html" not in va.fora_de_prazo(RAIZ, date(2030, 1, 1))
 
 
 def test_grupos_sem_entradas_orfas():

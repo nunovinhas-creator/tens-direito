@@ -8,12 +8,15 @@ problema já resolvido para valores legais em tests/test_valores_ancora.py
 — uma promessa visível no Google que fica errada em silêncio.
 
 Este teste falha sempre que um <title>/description contenha um ano civil
-inferior ao ano corrente (calculado via `datetime.now().year`, nunca uma
+inferior ao ano corrente (calculado pelo dia em que corre, nunca uma
 constante fixa — o ponto é o teste ficar vermelho sozinho em janeiro, sem
-precisar de ninguém "lembrar" de o actualizar), excepto para referências
-históricas legítimas — citações de diplomas legais (ex.: "DL 138/2025") ou
-factos permanentes com data no passado (ex.: "fechado desde 2023") — que
-vivem em EXCECOES_ANOS_HISTORICOS, cada uma com o motivo registado.
+precisar de ninguém "lembrar" de o actualizar), excepto para:
+- referências históricas legítimas — citações de diplomas legais (ex.: "DL
+  138/2025") ou factos permanentes com data no passado (ex.: "fechado desde
+  2023") — que vivem em EXCECOES_ANOS_HISTORICOS, cada uma com o motivo;
+- o ano que acabou, nas páginas cuja viragem está decidida e tem data-limite
+  em scripts/virar_ano.py (`pode_manter_ano`). tests/test_virar_ano.py corre
+  este ficheiro também com a data de 1 de janeiro, antes de ela chegar.
 
 Corre sobre as páginas reais (mesmo padrão de test_higiene_indexacao.py/
 test_acessibilidade.py), nunca uma cópia.
@@ -30,16 +33,18 @@ históricos".
 """
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
 
 import pytest
 
+from dia_dos_testes import HOJE
+
 RAIZ = Path(__file__).parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 from sincronizar_clusters import encontrar_paginas  # noqa: E402
+from virar_ano import pode_manter_ano  # noqa: E402
 
-ANO_ATUAL = datetime.now().year
+ANO_ATUAL = HOJE.year
 
 PAGINAS = sorted(encontrar_paginas(RAIZ), key=lambda p: str(p))
 IDS = [str(p.relative_to(RAIZ)) for p in PAGINAS]
@@ -211,13 +216,17 @@ def test_sem_ano_civil_desactualizado_em_title_ou_description(caminho):
         return
 
     anos_antigos = sorted(_anos_antigos(texto))
-    nao_excecionados = [a for a in anos_antigos if (pagina, a) not in EXCECOES_ANOS_HISTORICOS]
+    nao_excecionados = [
+        a for a in anos_antigos
+        if (pagina, a) not in EXCECOES_ANOS_HISTORICOS and not pode_manter_ano(pagina, a)
+    ]
 
     assert not nao_excecionados, (
         f"{pagina}: <title>/description menciona ano(s) {nao_excecionados} "
         f"anterior(es) ao ano corrente ({ANO_ATUAL}), sem excepção registada em "
-        f"EXCECOES_ANOS_HISTORICOS — reveja se é um esquecimento de actualização "
-        f"ou uma citação legítima a acrescentar às excepções"
+        f"EXCECOES_ANOS_HISTORICOS nem decisão de viragem em scripts/virar_ano.py "
+        f"— reveja se é um esquecimento de actualização ou uma citação legítima "
+        f"a acrescentar às excepções"
     )
 
 

@@ -15,7 +15,7 @@ var paginas = [
    keywords: 'garantia infância abono complemento automático 1.º escalão rendimento referência segurança social',
    cluster: 'familia', clusterNome: 'Família e Crianças', tipo: 'artigo'},
   {url: '/creche-gratuita.html',
-   titulo: 'Creche gratuita 2026',
+   titulo: 'Creche gratuita 2027',
    descricao: 'Quem tem direito à creche gratuita, os três canais de acesso (rede solidária, rede pública, bolsa de aderentes) e o que a gratuitidade cobre — nunca a caução.',
    keywords: 'creche gratuita rede solidária acordo bolsa aderentes caução vaga ISS gratuitidade',
    cluster: 'familia', clusterNome: 'Família e Crianças', tipo: 'artigo'},
@@ -86,7 +86,7 @@ var paginas = [
    cluster: 'familia', clusterNome: 'Família e Crianças', tipo: 'artigo'},
   {url: '/rsi.html',
    titulo: 'RSI 2026 — Rendimento Social de Inserção',
-   descricao: 'RSI 2026: valores, condições e como pedir. O RSI será absorvido pela Prestação Social Única (PSU), aprovada em junho 2026.',
+   descricao: 'RSI 2026: valores, condições e como pedir. A partir de 31/12/2026 o RSI passa para a Prestação Social Única (PSU).',
    keywords: 'rsi rendimento social insercao pobreza extrema valor como pedir segurança social',
    cluster: 'trabalho-rendimento', clusterNome: 'Trabalho e Rendimento', tipo: 'artigo'},
   {url: '/subsidio-desemprego.html',
@@ -155,12 +155,12 @@ var paginas = [
    keywords: 'baixa médica subsídio doença autodeclaração autobaixa cit certificado incapacidade temporária sns24 junta médica',
    cluster: 'trabalho-rendimento', clusterNome: 'Trabalho e Rendimento', tipo: 'artigo'},
   {url: '/como-pedir-niss.html',
-   titulo: 'Como pedir o NISS 2026',
+   titulo: 'Como pedir o NISS 2027',
    descricao: 'Pedido online e grátis do NISS para quem não tem Cartão de Cidadão: documentos por perfil, levantamento presencial e o que esperar do prazo.',
    keywords: 'niss número identificação segurança social pedir estrangeiro bilhete identidade vitalício nif utente sns aima',
    cluster: 'como-pedir', clusterNome: 'Como Pedir', tipo: 'artigo'},
   {url: '/declaracao-situacao-contributiva.html',
-   titulo: 'Declaração de situação contributiva 2026',
+   titulo: 'Declaração de situação contributiva 2027',
    descricao: 'Como pedir grátis a declaração de situação contributiva (certidão de não dívida): online, na hora, válida 4 meses. Nunca trabalhaste? Só ao balcão.',
    keywords: 'declaração situação contributiva certidão não dívida segurança social direta rc3042 consentimento entidades públicas',
    cluster: 'como-pedir', clusterNome: 'Como Pedir', tipo: 'artigo'},
@@ -175,7 +175,7 @@ var paginas = [
    keywords: 'renovar cartão de cidadão preço prazo online presencial pin automática mrz zona leitura ótica',
    cluster: 'como-pedir', clusterNome: 'Como Pedir', tipo: 'artigo'},
   {url: '/numero-utente-sns.html',
-   titulo: 'Número de utente do SNS 2026',
+   titulo: 'Número de utente do SNS 2027',
    descricao: 'Automático com o Cartão de Cidadão; presencial e grátis para estrangeiros num centro de saúde. Recém-nascidos e como consultar o número.',
    keywords: 'número utente sns serviço nacional saúde pedir estrangeiro recém-nascido consultar sns24 nascer cidadão',
    cluster: 'como-pedir', clusterNome: 'Como Pedir', tipo: 'artigo'},
@@ -185,12 +185,12 @@ var paginas = [
    keywords: 'registo criminal certificado pedir online preço prazo validade justiça dgaj chave móvel digital finalidade',
    cluster: 'como-pedir', clusterNome: 'Como Pedir', tipo: 'artigo'},
   {url: '/certidao-situacao-tributaria.html',
-   titulo: 'Certidão de Situação Tributária 2026',
+   titulo: 'Certidão de Situação Tributária 2027',
    descricao: 'Como pedir grátis a Certidão de Dívida e Não Dívida no Portal das Finanças: online, na hora, válida 4 meses. Diferente da declaração da Segurança Social.',
    keywords: 'certidão situação tributária dívida não dívida finanças portal das finanças declaração não dívida',
    cluster: 'como-pedir', clusterNome: 'Como Pedir', tipo: 'artigo'},
   {url: '/marcar-atendimento-seguranca-social.html',
-   titulo: 'Marcar Atendimento na Segurança Social 2026',
+   titulo: 'Marcar Atendimento na Segurança Social 2027',
    descricao: 'Como marcar atendimento na Segurança Social: SIGA (web e app), Linha de Marcações (210 548 888), vídeo-atendimento e quando não precisas de marcar.',
    keywords: 'marcar atendimento segurança social siga linha de marcações vídeo atendimento senha presencial niss',
    cluster: 'como-pedir', clusterNome: 'Como Pedir', tipo: 'artigo'},
@@ -235,8 +235,8 @@ var paginas = [
    keywords: 'amim benefícios fiscais irs isv iuc iva dedução isenção veículo deficiência 60%',
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/cartao-europeu-estacionamento.html',
-   titulo: 'Cartão Europeu de Estacionamento 2026',
-   descricao: 'Cartão europeu de estacionamento 2026: quem tem direito (AMIM ≥60%, ≥95% em deficiência visual), como pedir ao IMT e validade de 10 anos.',
+   titulo: 'Cartão Europeu de Estacionamento 2027',
+   descricao: 'Cartão europeu de estacionamento 2027: quem tem direito (AMIM ≥60%, ≥95% em deficiência visual), como pedir ao IMT e validade de 10 anos.',
    keywords: 'cartão estacionamento europeu deficiência mobilidade imt lugar reservado amim',
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/prestacao-social-para-a-inclusao.html',
@@ -271,7 +271,7 @@ var paginas = [
    cluster: 'prestacao-social-unica', clusterNome: 'Prestação Social Única', tipo: 'artigo'},
   {url: '/psu-trabalho-social.html',
    titulo: 'Trabalho social na PSU 2026: obrigatório, com excepções',
-   descricao: 'Até 15h/semana de atividades de solidariedade social na PSU: quem se aplica, quem está isento, e a disputa PS-PSD sobre a obrigatoriedade.',
+   descricao: 'Até 15h/semana de atividades de solidariedade social na PSU, obrigatórias pelo DL n.º 166/2026: quem está isento e a sanção por recusa.',
    keywords: 'psu trabalho social solidariedade obrigatório facultativo 15 horas isento incapacidade',
    cluster: 'prestacao-social-unica', clusterNome: 'Prestação Social Única', tipo: 'artigo'},
   {url: '/como-pedir-psu.html',
@@ -295,22 +295,22 @@ var paginas = [
    keywords: 'simulador psu calculadora prestação social única valor referência adultos equivalentes cit',
    cluster: 'prestacao-social-unica', clusterNome: 'Prestação Social Única', tipo: 'ferramenta'},
   {url: '/p/habitacao.html',
-   titulo: 'Apoios à Habitação em Portugal 2026',
-   descricao: 'Arrendar (Porta 65), comprar (IMT Jovem, Garantia Pública) ou carência habitacional (1.º Direito): apoios à habitação em vigor em 2026.',
+   titulo: 'Apoios à Habitação em Portugal 2027',
+   descricao: 'Arrendar (Porta 65), comprar (IMT Jovem, Garantia Pública) ou carência habitacional (1.º Direito): apoios à habitação em vigor.',
    keywords: 'habitação arrendamento renda porta 65 apoio extraordinário imt jovem garantia pública dedução rendas irs primeiro direito cluster guia',
    cluster: 'habitacao', clusterNome: 'Habitação', tipo: 'pillar'},
   {url: '/porta-65.html',
-   titulo: 'Porta 65 Jovem e Porta 65+ 2026',
-   descricao: 'Apoio ao arrendamento para jovens até 35 anos ou qualquer idade com quebra de rendimentos. Candidaturas contínuas, sem prazo em 2026.',
+   titulo: 'Porta 65 Jovem e Porta 65+ 2027',
+   descricao: 'Apoio ao arrendamento para jovens até 35 anos ou qualquer idade com quebra de rendimentos. Candidaturas contínuas, sem prazo.',
    keywords: 'porta 65 jovem arrendamento renda apoio ihru candidatura sem prazo requisitos valores',
    cluster: 'habitacao', clusterNome: 'Habitação', tipo: 'artigo'},
   {url: '/deducao-rendas-irs.html',
-   titulo: 'Dedução de rendas no IRS 2026: até 900 € por ano',
-   descricao: 'O limite de dedução das rendas no IRS sobe para 900 € em 2026 e 1.000 € em 2027 — mas a declaração entregue em 2026 usa ainda 700 €.',
+   titulo: 'Dedução de rendas no IRS: 900 € em 2026, 1.000 € em 2027',
+   descricao: 'Deduzes 15% da renda no IRS: até 900 € nas rendas de 2026 (declaração de 2027) e até 1.000 € nas de 2027.',
    keywords: 'dedução rendas irs inquilino 900 euros contrato comunicação autoridade tributária rsaa',
    cluster: 'habitacao', clusterNome: 'Habitação', tipo: 'artigo'},
   {url: '/apoio-extraordinario-renda.html',
-   titulo: 'Apoio Extraordinário à Renda 2026: o que aconteceu e alternativas',
+   titulo: 'Apoio Extraordinário à Renda 2027: o que aconteceu e alternativas',
    descricao: 'Fechado a novos beneficiários desde 15-03-2023, com revogação anunciada mas ainda não publicada. Estado actual e alternativas.',
    keywords: 'apoio extraordinário renda paer fechado revogação alternativas arrendamento',
    cluster: 'habitacao', clusterNome: 'Habitação', tipo: 'artigo'},
@@ -325,13 +325,13 @@ var paginas = [
    keywords: 'garantia pública crédito habitação jovem 100% financiamento sem entrada banco 450000 estado',
    cluster: 'habitacao', clusterNome: 'Habitação', tipo: 'artigo'},
   {url: '/primeiro-direito.html',
-   titulo: '1.º Direito 2026: apoio a quem vive em habitação indigna',
+   titulo: '1.º Direito 2027: apoio a quem vive em habitação indigna',
    descricao: 'Programa do IHRU para quem vive em condições habitacionais indignas sem meios para as resolver. Candidatura sempre através do município.',
    keywords: 'primeiro direito ihru habitação indigna precariedade insalubridade sobrelotação município elh candidatura',
    cluster: 'habitacao', clusterNome: 'Habitação', tipo: 'artigo'},
   {url: '/tarifa-social-energia.html',
-   titulo: 'Tarifa Social de Energia 2026: luz e gás, quem tem direito',
-   descricao: 'Luz: desconto de 33,8% em 2026. Gás natural: 31,2% até 30/09/2027. Regras diferentes para cada uma e atribuição automática. Vê se tens direito.',
+   titulo: 'Tarifa Social de Energia 2027: luz e gás, quem tem direito',
+   descricao: 'Luz: desconto de 33,8%. Gás natural: 31,2% até 30/09/2027. Regras diferentes para cada uma e atribuição automática. Vê se tens direito.',
    keywords: 'tarifa social energia eletricidade luz gás natural desconto fatura dgeg erse csi rsi abono desemprego pensão social automática',
    cluster: 'habitacao', clusterNome: 'Habitação', tipo: 'artigo'},
   {url: '/simulador-abono.html',
@@ -395,12 +395,12 @@ var paginas = [
    keywords: 'simuladores calculadoras abono ase csi ferramentas hub',
    cluster: null, clusterNome: null, tipo: null},
   {url: '/p/familia.html',
-   titulo: 'Apoios para Família e Crianças 2026',
+   titulo: 'Apoios para Família e Crianças 2027',
    descricao: 'Abono de família e licença parental (subsídio parental): valores, condições e simulador. Guia completo para quem tem filhos.',
    keywords: 'família crianças abono licença parental subsidio parental cluster guia',
    cluster: 'familia', clusterNome: 'Família e Crianças', tipo: 'pillar'},
   {url: '/p/idosos-incapacidade-cuidadores.html',
-   titulo: 'Apoios para Idosos, Incapacidade e Cuidadores 2026',
+   titulo: 'Apoios para Idosos, Incapacidade e Cuidadores 2027',
    descricao: 'Complemento Solidário para Idosos (CSI), Estatuto do Cuidador Informal e AMIM: quem tem direito, valores e como pedir.',
    keywords: 'idosos incapacidade cuidadores csi complemento solidário cuidador informal amim cluster guia',
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'pillar'},
@@ -669,7 +669,7 @@ function construirExcerto(texto, termoLower) {
 // 3) keywords indexadas — nunca misturadas sem ordem, para que
 // "sub" não devolva a mesma desordem de sempre entre título e
 // keywords. Dentro de cada camada, ordem alfabética (determinística).
-function pesquisar(termo) {
+function procurar(termo) {
   var t = (termo || '').toLowerCase().trim();
   if (t.length < MIN_CARACTERES) return [];
 
@@ -714,6 +714,15 @@ function pesquisar(termo) {
   });
 
   return encontrados.slice(0, MAX_RESULTADOS);
+}
+
+// "abono 2027": o índice pode só ter outro ano, ou nenhum. Sem resultados,
+// procura outra vez sem o ano.
+function pesquisar(termo) {
+  var encontrados = procurar(termo);
+  if (encontrados.length) return encontrados;
+  var semAno = (termo || '').replace(/\b20\d{2}\b/g, ' ').replace(/\s+/g, ' ').trim();
+  return semAno === (termo || '').trim() ? encontrados : procurar(semAno);
 }
 
 function mostrarResultados(resultados, termo, idResultados) {

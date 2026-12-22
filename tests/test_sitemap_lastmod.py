@@ -169,6 +169,7 @@ _RE_SCRIPT = re.compile(r"scripts/([a-z_]+\.py)")
 # mencionar as datas tem de sair.
 SCRIPTS_SO_LEEM_DATAS = {
     "verificar_datas.py": "compara datas do texto com o carimbo; só escreve data/alertas_datas.json",
+    "gerar_condicoes_json.py": "só um comentário no código; só escreve dados/condicoes.json",
     # Não é leitura: escreve uma nota de secção FIXA na PSU_NOTA («Verificado a
     # 19/10/2026 no Decreto-Lei n.º 166/2026…», #357), nunca o carimbo da página
     # nem o dateModified — a data da página continua a ser o carimbo do rodapé,

@@ -21,18 +21,22 @@ Cada página fica num grupo (ver `GRUPOS`, decisão editorial curada à mão):
 
 - `A` — o ano acompanha valores que dependem de um diploma de 2027 (IAS,
         portarias, OE). Só se troca depois de esse diploma estar confirmado
-        e os valores actualizados. Sem ele, a 1/1 vai para excepção temporária
-        (plano B, aprovado pelo Nuno a 2026-12-01).
+        e os valores actualizados.
 - `B` — o ano é só "o ano corrente" (regras sem valores anuais). Troca-se no
         fim de dezembro.
-- `C` — excepção deliberada em EXCECOES_ANOS_HISTORICOS (citação, data, ano
-        lectivo em curso, rendimentos do ano anterior). Só se acrescenta a
-        1/1 — antes disso o braço "já resolvida" do teste falha.
+- `C` — o ano anterior é o assunto da página (citação, data, ano lectivo em
+        curso, rendimentos do ano anterior).
 - `M` — revisão manual (PSU — Fase 2 do plano 2027 —, prazos que terminam a
         31/12, páginas geradas por workflow).
 
+A 1/1, as páginas dos grupos A, C e M continuam com o ano anterior sem parar
+o pipeline: `pode_manter_ano()` diz ao teste que a decisão está tomada, até à
+data de `MANTEM_ANO_ATE` (plano B, aprovado pelo Nuno a 2026-12-01). Uma
+página do grupo B, ou sem grupo, falha.
+
 `--write` só troca ocorrências `solto` de páginas do grupo pedido, e só nas
-zonas de metadados + H1. Nunca toca no corpo do artigo. Depois de escrever:
+zonas de metadados + H1, mais o título e a descrição dessas páginas no índice
+de `scripts/pesquisa.js`. Nunca toca no corpo do artigo. Depois de escrever:
 `python scripts/gerar_og_images.py --write` (o og:title mudou) e a suite.
 
 Plano completo: documento do projecto `claude/plano-2027-psu.md`.
@@ -43,6 +47,7 @@ import argparse
 import re
 import sys
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -67,9 +72,24 @@ ZONAS = {
     "twitter:title": re.compile(r'<meta name="twitter:title" content="([^"]*)"'),
     "twitter:description": re.compile(r'<meta name="twitter:description" content="([^"]*)"'),
     "headline": re.compile(r'"headline":\s*"([^"]*)"'),
+    "howto": re.compile(r'"@type":\s*"HowTo",\s*"name":\s*"([^"]*)"'),
+    "breadcrumb": re.compile(r'"position":\s*3,\s*"name":\s*"([^"]*)",\s*"item"'),
+    "etiqueta": re.compile(r'<span class="badge">([^<]* · \d{4})</span>'),
     "h1": re.compile(r"<h1[^>]*>(.*?)</h1>", re.S),
 }
 ZONAS_DO_TESTE = ("title", "description")
+
+# A viragem decidida em GRUPOS: ANO_A_VIRAR passa a ano antigo a 1/1 do ano
+# seguinte. Na viragem seguinte, rever GRUPOS e MANTEM_ANO_ATE e subir este ano.
+ANO_A_VIRAR = 2026
+
+# Até quando cada grupo pode manter ANO_A_VIRAR no title/description. Passada
+# a data, tests/test_virar_ano.py falha (na suite, nunca no pipeline diário).
+MANTEM_ANO_ATE = {
+    "A": date(2027, 3, 31),  # as portarias do abono e da PSI de 2026 saíram em fevereiro
+    "C": date(2027, 9, 30),  # fim do ano lectivo e da entrega do IRS
+    "M": date(2027, 3, 31),  # Fase 2 da PSU
+}
 
 # ---------------------------------------------------------------------------
 # Grupos — decisão editorial (2026-12-01). Página com ano antigo e sem
@@ -95,7 +115,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "imt-jovem.html": ("A", "limiares do IMT de 2027 (OE 2027)"),
     "simulador-imt-jovem.html": ("A", "limiares do IMT de 2027 (OE 2027)"),
     "garantia-publica-credito-habitacao.html": ("A", "prorrogada até 31/12/2027 (Portaria n.º 564/2026/1); limite de rendimento = 8.º escalão de IRS do OE 2027"),
-    "tarifa-social-energia.html": ("B", "desconto da luz de 2027 já publicado (Despacho n.º 12419/2026, 33,8%) — o corpo e o cartão de p/habitacao.html passam «em 2026» → «em 2027» à mão a 1/1"),
+    "tarifa-social-energia.html": ("B", "desconto da luz de 2027 já publicado (Despacho n.º 12419/2026, 33,8%, igual ao de 2026)"),
     "simulador-abono.html": ("A", "parâmetros do abono 2027"),
     "simulador-csi.html": ("A", "parâmetros do CSI 2027"),
     "simulador-subsidio-desemprego.html": ("A", "parâmetros IAS 2027"),
@@ -122,9 +142,9 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "p/habitacao.html": ("B", "pilar — ano corrente"),
     "p/idosos-incapacidade-cuidadores.html": ("B", "pilar — ano corrente"),
     "p/reformas.html": ("B", "pilar — ano corrente"),
-    # C — excepção deliberada a 1/1
+    # C — o ano anterior é o assunto da página
     "irs-jovem.html": ("C", "rendimentos de 2026, declarados em 2027 (ROADMAP)"),
-    "deducao-rendas-irs.html": ("C", "rendas de 2026, declaradas em 2027 — ou reescrever para 1.000 €"),
+    "deducao-rendas-irs.html": ("C", "limite das rendas de 2026 (declaradas em 2027) ao lado do das rendas de 2027"),
     "noticias-2026.html": ("C", "arquivo das notícias de 2026 — o ano é o assunto da página"),
     "acao-social-escolar.html": ("C", "ano lectivo 2026/2027 em curso até ao verão"),
     "bolsa-de-estudo-ensino-superior.html": ("C", "ano lectivo 2026/2027 em curso"),
@@ -136,6 +156,11 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "manuais-escolares-mega.html": ("C", "ano lectivo 2026/2027 em curso"),
     "p/apoios-escolares.html": ("C", "ano lectivo 2026/2027 em curso"),
     "simulador-ase.html": ("C", "ano lectivo 2026/2027 em curso"),
+    "aumento-pensoes-2027.html": ("C", "o ano é o assunto da página"),
+    "escaloes-irs-2027.html": ("C", "o ano é o assunto da página"),
+    "ias-2027.html": ("C", "o ano é o assunto da página"),
+    "o-que-muda-em-2027.html": ("C", "o ano é o assunto da página"),
+    "salario-minimo-2027.html": ("C", "o ano é o assunto da página"),
     # M — revisão manual
     "rsi.html": ("M", "reescrever como 'RSI passou para a PSU' (decisão 1)"),
     "simulador-rsi.html": ("M", "transformar em comparador RSI vs PSU (decisão 2)"),
@@ -149,7 +174,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "calendario-pagamentos-psu.html": ("M", "Fase 2 PSU"),
     "simulador-psu.html": ("M", "Fase 2 PSU (#293)"),
     "majoracao-subsidio-desemprego.html": ("M", "art. 49.º do DL 166/2026 muda o n.º 5 do art. 28.º-A a 31/12/2026"),
-    "calendario-pagamentos-seguranca-social.html": ("M", "title gerado pelo calendario-mensal.yml — vira sozinho a 1/1 às 05:30"),
+    "calendario-pagamentos-seguranca-social.html": ("M", "title gerado pelo calendario-mensal.yml, que chega a correr horas depois do pipeline (a 1/12/2026 correu no dia 2) — a frescura é de tests/test_calendario_frescura.py"),
     "p/trabalho-rendimento.html": ("M", "recebe o cluster PSU (decisão 4)"),
 }
 
@@ -220,6 +245,46 @@ def trocar(html: str, ano_antigo: int, ano_novo: int) -> tuple[str, int]:
     return html, total
 
 
+def pode_manter_ano(pagina: str, ano: int) -> bool:
+    """A página pode manter `ano` no title/description depois da viragem?
+    Só o ano da viragem decidida, e só nos grupos A, C e M."""
+    return ano == ANO_A_VIRAR and GRUPOS.get(pagina, ("",))[0] in MANTEM_ANO_ATE
+
+
+def fora_de_prazo(raiz: Path, hoje: date) -> list[str]:
+    """Páginas que ainda mantêm ANO_A_VIRAR depois da data do seu grupo.
+    As de arquivo e as que têm o ano no endereço ficam sempre de fora."""
+    return [
+        linha["pagina"] for linha in relatorio(raiz, ANO_A_VIRAR)
+        if hoje > MANTEM_ANO_ATE.get(linha["grupo"], date(ANO_A_VIRAR, 12, 31))
+        and str(ANO_A_VIRAR) not in linha["pagina"]
+    ]
+
+
+_ENTRADA_PESQUISA = re.compile(r"\{url: '/([^']+)',\s*titulo: '[^']*',\s*descricao: '[^']*',")
+
+
+def trocar_pesquisa(js: str, paginas: set[str], ano_antigo: int, ano_novo: int) -> tuple[str, int]:
+    """Troca o ano `solto` no título e na descrição das `paginas` no índice
+    da pesquisa do site. Devolve (js, n)."""
+    total = 0
+
+    def _entrada(m: re.Match) -> str:
+        nonlocal total
+        texto = m.group(0)
+        if m.group(1) not in paginas:
+            return texto
+        partes, ultimo = [], 0
+        for a in REGEX_ANO.finditer(texto):
+            if int(a.group(0)) == ano_antigo and classificar(texto, a.start(), a.end()) == "solto":
+                partes += [texto[ultimo:a.start()], str(ano_novo)]
+                ultimo = a.end()
+                total += 1
+        return "".join(partes) + texto[ultimo:]
+
+    return _ENTRADA_PESQUISA.sub(_entrada, js), total
+
+
 def relatorio(raiz: Path, ano_antigo: int) -> list[dict]:
     linhas = []
     for p in encontrar_paginas(raiz):
@@ -279,6 +344,14 @@ def main(argv=None) -> int:
                 print(f"    {o.zona}: …{o.contexto}…")
         if args.write:
             caminho.write_text(novo, encoding="utf-8")
+    pesquisa = args.raiz / "scripts" / "pesquisa.js"
+    if pesquisa.exists():
+        do_grupo = {p for p, (g, _) in GRUPOS.items() if g == args.grupo}
+        js, n = trocar_pesquisa(pesquisa.read_text(encoding="utf-8"), do_grupo, antigo, args.para)
+        total += n
+        print(f"scripts/pesquisa.js: {n} troca(s)")
+        if args.write and n:
+            pesquisa.write_text(js, encoding="utf-8")
     print(f"\n{total} troca(s) em {len(alvo)} página(s) do grupo {args.grupo}"
           + ("" if args.write else " — nada escrito (falta --write)"))
     if args.write and total:
