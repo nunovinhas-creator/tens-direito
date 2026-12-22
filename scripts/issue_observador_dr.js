@@ -3,7 +3,12 @@
 // (actions/github-script). Separado num ficheiro para ser testado em Node
 // (tests/test_observador_dr_issue.py) sem correr o workflow.
 //
-// Três casos, todos atribuídos ao Nuno e com @menção (é o que garante o
+// Corre logo a seguir ao observador e ANTES do commit do estado: se falhar, o
+// job pára, o estado não é commitado e a corrida seguinte volta a trazer os
+// mesmos actos. O que já tinha sido publicado reconhece-se pelo marcador
+// `<!-- dr-id:ID -->` de cada acto e não se repete.
+//
+// Quatro casos, todos atribuídos ao Nuno e com @menção (é o que garante o
 // email, como nas Issues canal-rascunho):
 //   1. correspondências novas → uma Issue por dia "📜 DR — N acto(s) a verificar";
 //   2. leitura falhada 3+ dias seguidos → Issue "⚠️ Observador do DR sem
@@ -19,6 +24,11 @@ const RESPONSAVEL = 'nunovinhas-creator';
 const TITULO_SEM_LEITURA = '⚠️ Observador do DR sem leitura';
 const TITULO_NAO_CORREU = '⚠️ Observador do DR não correu';
 const TITULO_DIAS_NAO_LIDOS = '⚠️ Observador do DR — dias nunca lidos';
+// Igual a DIAS_GUARDAR_REPORTADOS (observador_dr.py).
+const DIAS_PROCURAR_PUBLICADOS = 45;
+const RE_MARCADOR = /<!--\s*dr-id:(\S+)\s*-->/g;
+
+const marcador = c => `<!-- dr-id:${c.id} -->`;
 
 function tituloDoDia(hoje, n) {
   return `📜 DR — ${n} acto${n === 1 ? '' : 's'} a verificar (${hoje})`;
@@ -27,7 +37,7 @@ function tituloDoDia(hoje, n) {
 function linhaActo(c) {
   const serie = c.serie === 'I' ? '1.ª Série' : '2.ª Série';
   return [
-    `- **[${c.titulo}](${c.link})** — ${serie}, ${c.data}`,
+    `- **[${c.titulo}](${c.link})** — ${serie}, ${c.data} ${marcador(c)}`,
     `  ${c.sumario || '(sem sumário)'}`,
     ...(c.emissor ? [`  _Emitente: ${c.emissor}_`] : []),
   ];
@@ -97,6 +107,27 @@ async function abertasComTitulo(github, context, titulo, label) {
     owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: label, per_page: 50,
   });
   return r.data.filter(i => i.title === titulo);
+}
+
+// Issues "dr-observador" mexidas nos últimos 45 dias, abertas ou fechadas, e
+// os ids dos actos já publicados no corpo ou nos comentários delas.
+async function jaPublicados(github, context, hoje) {
+  const desde = new Date(`${hoje}T00:00:00Z`);
+  desde.setUTCDate(desde.getUTCDate() - DIAS_PROCURAR_PUBLICADOS);
+  const repo = { owner: context.repo.owner, repo: context.repo.repo };
+  const issues = await github.paginate(github.rest.issues.listForRepo, {
+    ...repo, state: 'all', labels: 'dr-observador', since: desde.toISOString(), per_page: 100,
+  });
+  const ids = new Set();
+  const juntar = texto => { for (const m of (texto || '').matchAll(RE_MARCADOR)) ids.add(m[1]); };
+  for (const i of issues) {
+    juntar(i.body);
+    const comentarios = await github.paginate(github.rest.issues.listComments, {
+      ...repo, issue_number: i.number, per_page: 100,
+    });
+    comentarios.forEach(c => juntar(c.body));
+  }
+  return { issues, ids };
 }
 
 async function garantirLabel(github, context, nome, cor, descricao) {
@@ -186,22 +217,24 @@ async function executar({ github, context, fs, hoje, correu, caminho = '/tmp/dr_
       `🔁 Mais dias fora da janela — ${hoje}:\n\n` + dados.dias_nao_lidos.map(d => `- ${d}`).join('\n'));
   }
 
-  const cs = dados.correspondencias || [];
+  const encontrados = dados.correspondencias || [];
+  const publicados = encontrados.length ? await jaPublicados(github, context, hoje) : null;
+  const cs = encontrados.filter(c => !publicados.ids.has(String(c.id)));
+  if (cs.length < encontrados.length) resultado.jaPublicados = encontrados.length - cs.length;
   if (cs.length) {
     const titulo = tituloDoDia(hoje, cs.length);
-    const doDia = (await github.rest.issues.listForRepo({
-      owner: context.repo.owner, repo: context.repo.repo, state: 'all', labels: 'dr-observador', per_page: 30,
-    })).data.find(i => i.title.startsWith('📜 DR —') && i.title.endsWith(`(${hoje})`));
+    const corpo = corpoCorrespondencias({ ...dados, correspondencias: cs }, hoje);
+    const doDia = publicados.issues.find(i => i.title.startsWith('📜 DR —') && i.title.endsWith(`(${hoje})`));
     if (doDia) {
       await github.rest.issues.createComment({
         owner: context.repo.owner, repo: context.repo.repo, issue_number: doDia.number,
-        body: corpoCorrespondencias(dados, hoje),
+        body: corpo,
       });
       resultado.correspondencias = 'comentada';
     } else {
       await github.rest.issues.create({
         owner: context.repo.owner, repo: context.repo.repo, title: titulo,
-        body: corpoCorrespondencias(dados, hoje), labels: ['dr-observador', 'verificar'],
+        body: corpo, labels: ['dr-observador', 'verificar'],
         assignees: [RESPONSAVEL],
       });
       resultado.correspondencias = 'criada';

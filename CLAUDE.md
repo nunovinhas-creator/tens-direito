@@ -4309,10 +4309,25 @@ sem diário (fim de semana, feriado) só quando o servidor respondeu no
 formato certo com a lista vazia.
 
 **Janela**: desde o dia seguinte à última data lida por inteiro até hoje
-(Lisboa), no máximo `JANELA_MAX_DIAS` (10); relê sempre o dia anterior (um
-suplemento pode sair depois da corrida). Um dia falhado nunca é saltado —
-`ultima_data_completa` só avança por dias contíguos lidos. Um acto já
-reportado (`reportados`, id do DR, guardado 45 dias) não volta a sair.
+(Lisboa), no máximo `JANELA_MAX_DIAS` (10). Um dia falhado nunca é saltado —
+`ultima_data_completa` só avança por dias contíguos lidos e **nunca passa de
+ontem**: uma corrida de madrugada lê o dia ainda vazio, e um suplemento pode
+sair depois, por isso hoje é sempre relido, mesmo que a corrida seguinte
+falhe ou não exista. Com `--datas` não se mexe em `ultima_data_completa`. Um
+acto já reportado (`reportados`, id do DR, guardado 45 dias) não volta a sair.
+
+**Novas tentativas** (`com_repeticao()`, 2026-12-22): 3 por operação — página
+inicial, cada pedido, abertura de cada diário —, com espera crescente e
+aleatória (`ESPERAS_S`), registadas no log. Só para falhas passageiras
+(`e_passageira()`): timeout, rede, 408, 429, 5xx e "exception" do servidor
+(caso real: 12/12, ORA-12154). `Retry-After` é respeitado, também na data
+seguinte. Uma resposta fora do formato nunca se repete. Depois de uma data
+falhada, página nova e `preparar()` outra vez antes da seguinte.
+
+**Tempo**: `ORCAMENTO_S` (20 min) para a leitura toda, verificado antes de
+cada tentativa. Esgotado, as datas que faltam ficam falhadas («sem tempo») e
+o estado é gravado normalmente. O limite do passo (30 min) tem de ficar
+sempre acima, com folga: se for o GitHub a matar o passo, nada é gravado.
 
 **`data/vigilancia_dr.yaml`** (curado à mão): `regras` com `tipo`
 `pendente` (acto concreto que o site espera — 🎯 no topo da Issue) ou
@@ -4335,18 +4350,32 @@ correspondências) — commitados pelo push diário. `/tmp/dr_correspondencias.j
 é efémero.
 
 **Issues** (`scripts/issue_observador_dr.js`, passo "Issues do Observador
-do DR", depois do push; atribuídas ao Nuno com @menção): `📜 DR — N actos
-a verificar (data)`, uma por dia (2.ª corrida no mesmo dia comenta);
+do DR", logo a seguir ao do observador; atribuídas ao Nuno com @menção):
+`📜 DR — N actos a verificar (data)`, uma por dia (2.ª corrida no mesmo dia
+comenta);
 `⚠️ Observador do DR sem leitura` (`fonte-bloqueada`) ao 3.º dia seguido
 sem leitura, fechada sozinha ao recuperar; `⚠️ Observador do DR não
 correu` quando o passo falha (`continue-on-error` — um erro do script não
 pára o pipeline, mas nunca passa em silêncio); `⚠️ Observador do DR — dias
 nunca lidos` quando mais de `JANELA_MAX_DIAS` dias sem leitura completa
 deixam dias fora da janela (`dias_nao_lidos`) — a lista de dias e o comando
-para os ler à mão. Testes:
-`tests/test_observador_dr.py` (respostas com a forma real, caminhos de
-falha, lista real contra actos reais) e `tests/test_observador_dr_issue.py`
-(o JS real em Node com GitHub falso).
+para os ler à mão.
+
+**As Issues vêm antes do commit, de propósito** (2026-12-22): o estado marca
+os actos como reportados, por isso só é commitado depois de a Issue existir.
+O passo tem `retries: 3` e não tem `continue-on-error` — se falhar, o job
+pára sem commit e a corrida seguinte repete. Cada acto leva um marcador
+`<!-- dr-id:ID -->`; antes de publicar, o script ignora os ids já presentes
+no corpo ou nos comentários das Issues `dr-observador` mexidas nos últimos 45
+dias, abertas ou fechadas. Nunca apagar esses marcadores. O observador e as
+Issues correm mesmo que o scrape falhe (`!cancelled()`); nesse caso não há
+commit e a corrida seguinte relê os mesmos dias.
+
+Testes: `tests/test_observador_dr.py` (respostas com a forma real, caminhos
+de falha, lista real contra actos reais, dias perdidos),
+`tests/test_observador_dr_leitura.py` (tentativas e orçamento, com um
+Playwright e um relógio falsos) e `tests/test_observador_dr_issue.py` (o JS
+real em Node com GitHub falso).
 
 ---
 

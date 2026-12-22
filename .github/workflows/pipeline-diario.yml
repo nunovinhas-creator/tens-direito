@@ -95,19 +95,49 @@ jobs:
       # (suplementos incluídos) dos dias por ler e compara cada acto com
       # data/vigilancia_dr.yaml. Escreve só data/dr_observador/ (estado +
       # registo mensal) e /tmp/dr_correspondencias.json (efémero, lido pelo
-      # passo "Issues do Observador do DR" mais abaixo). Nunca escreve
+      # passo "Issues do Observador do DR", logo a seguir). Nunca escreve
       # páginas nem valores. Uma leitura falhada do DR fica no estado e não
       # pára o pipeline; um erro do próprio script também não o pára
       # (continue-on-error), mas nunca passa em silêncio: o passo de Issues
       # abre "⚠️ Observador do DR não correu" quando `outcome` não é success.
+      # !cancelled(): corre mesmo que o scrape falhe — são fontes diferentes.
+      # timeout-minutes acima do orçamento de leitura do script (ORCAMENTO_S,
+      # 20 min), que grava o estado com as datas que faltam como falhadas.
       # Ver CLAUDE.md → "OBSERVADOR DO DIÁRIO DA REPÚBLICA".
       - name: Observador do Diário da República
         id: observador
+        if: ${{ !cancelled() }}
         continue-on-error: true
         timeout-minutes: 30
         run: python3 scripts/observador_dr.py
         env:
           PYTHONUNBUFFERED: '1'
+
+      # ── Step 1b3: Issues do Observador do DR ─────────────────────────────────
+      # Lógica em scripts/issue_observador_dr.js (testada em Node por
+      # tests/test_observador_dr_issue.py): uma Issue por dia com os actos
+      # que correspondem a data/vigilancia_dr.yaml; Issue fonte-bloqueada
+      # ao 3.º dia seguido sem leitura (fecho automático ao recuperar);
+      # Issue "não correu" se o passo do observador falhou. Atribuídas ao
+      # Nuno, com @menção.
+      # Fica ANTES do commit de propósito, e sem continue-on-error: o estado
+      # marca os actos como reportados, por isso só pode ser commitado depois
+      # de a Issue existir. Se este passo falhar, o job pára aqui e a corrida
+      # seguinte repete; os marcadores dr-id evitam publicar duas vezes.
+      - name: Issues do Observador do DR
+        if: ${{ !cancelled() }}
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          OBSERVADOR_CORREU: ${{ steps.observador.outcome == 'success' }}
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const m = require(`${process.env.GITHUB_WORKSPACE}/scripts/issue_observador_dr.js`);
+            const hoje = new Date().toISOString().slice(0, 10);
+            const r = await m.executar({ github, context, fs, hoje,
+                                         correu: process.env.OBSERVADOR_CORREU === 'true' });
+            console.log(`Observador do DR — issues: ${JSON.stringify(r)}`);
 
       # ── Step 1c: Git scraping — historial auditável de observações ──────────
       # FASE 1 da sessão de dados abertos (2026-07-19): dados/observacoes/,
@@ -1127,26 +1157,6 @@ jobs:
               assignees: [RESPONSAVEL],
             });
             console.log(`Issue de rascunho criada: ${tituloIssue}`);
-
-      # ── Step 7i: Issues do Observador do DR ──────────────────────────────────
-      # Lógica em scripts/issue_observador_dr.js (testada em Node por
-      # tests/test_observador_dr_issue.py): uma Issue por dia com os actos
-      # que correspondem a data/vigilancia_dr.yaml; Issue fonte-bloqueada
-      # ao 3.º dia seguido sem leitura (fecho automático ao recuperar);
-      # Issue "não correu" se o passo do observador falhou. Atribuídas ao
-      # Nuno, com @menção.
-      - name: Issues do Observador do DR
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
-        env:
-          OBSERVADOR_CORREU: ${{ steps.observador.outcome == 'success' }}
-        with:
-          script: |
-            const fs = require('fs');
-            const m = require(`${process.env.GITHUB_WORKSPACE}/scripts/issue_observador_dr.js`);
-            const hoje = new Date().toISOString().slice(0, 10);
-            const r = await m.executar({ github, context, fs, hoje,
-                                         correu: process.env.OBSERVADOR_CORREU === 'true' });
-            console.log(`Observador do DR — issues: ${JSON.stringify(r)}`);
 
       # ── Step 8: Abrir Issues se mudanças ou divergências ────────────────────
       - name: Abrir Issues se mudanças detectadas
