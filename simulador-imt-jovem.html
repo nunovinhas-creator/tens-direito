@@ -513,8 +513,10 @@ Acima de 660.982 € → tabela geral de IMT, sem isenção</code>
     // ── Mecânica de cálculo — funções puras, nunca tocam no DOM ────────────
     // Testadas em tests/test_simulador_imt_jovem_calculo.py (golden tests
     // calculados à mão a partir da tabela verificada no PASSO 0).
+    // Meio cêntimo arredonda para cima; 1e-6 corrige o erro das contas com
+    // decimais no computador (1,005 × 100 dá 100,49999999999999).
     function arredondarCentimos(v) {
-      return Math.round(v * 100) / 100;
+      return Math.round(v * 100 + 1e-6) / 100;
     }
 
     // Tabela geral de IMT 2026 (habitação própria e permanente, Continente):
@@ -593,12 +595,12 @@ Acima de 660.982 € → tabela geral de IMT, sem isenção</code>
 
     // Formatação PT determinística (milhares com ponto, decimais com
     // vírgula) — nunca toLocaleString, cujo separador de milhares varia
-    // com a versão de ICU do navegador; elimina também o "-0,00".
+    // com a versão de ICU do navegador; elimina também o "-0,00". O espaço
+    // antes do € não quebra, para o € não cair sozinho na linha de baixo.
     function formatarEuro(v) {
-      const n = Math.abs(v) < 0.005 ? 0 : v;
-      const partes = n.toFixed(2).split('.');
+      const partes = arredondarCentimos(v).toFixed(2).split('.');
       const inteiro = partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-      return inteiro + ',' + partes[1] + ' €';
+      return inteiro + ',' + partes[1] + '\u00a0€';
     }
 
     // ── Ligação ao formulário ───────────────────────────────────────────────

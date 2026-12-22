@@ -329,10 +329,10 @@ def test_vpt_ausente_usa_o_preco(pagina):
 
 # ── Formatação PT determinística ────────────────────────────────────────────
 def test_formatar_euro_pt_e_nunca_menos_zero(pagina):
-    assert pagina.evaluate("formatarEuro(5556.88)") == "5.556,88 €"
-    assert pagina.evaluate("formatarEuro(0)") == "0,00 €"
-    assert pagina.evaluate("formatarEuro(-0)") == "0,00 €"
-    assert pagina.evaluate("formatarEuro(1150853)") == "1.150.853,00 €"
+    assert pagina.evaluate("formatarEuro(5556.88)") == "5.556,88\u00a0€"
+    assert pagina.evaluate("formatarEuro(0)") == "0,00\u00a0€"
+    assert pagina.evaluate("formatarEuro(-0)") == "0,00\u00a0€"
+    assert pagina.evaluate("formatarEuro(1150853)") == "1.150.853,00\u00a0€"
 
 
 # ── Runtime real: fetch de /dados/parametros.json (sucesso e falha) ────────

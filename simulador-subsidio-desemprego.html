@@ -658,8 +658,9 @@
     // arredondarCentimos: elimina resíduos de ponto flutuante antes de
     // qualquer soma/subtração subsequente. Entradas: valor (number).
     // Saída: number arredondado a 2 casas.
+    // Meio cêntimo arredonda para cima; Number.EPSILON só o garantia abaixo de 2 €.
     function arredondarCentimos(valor) {
-      return Math.round((valor + Number.EPSILON) * 100) / 100;
+      return Math.round(valor * 100 + 1e-6) / 100;
     }
 
     // formatarEuro: nunca mostra "-0,00" nem resíduos de ponto flutuante.
