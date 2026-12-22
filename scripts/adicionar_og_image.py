@@ -16,10 +16,9 @@ Insere, logo a seguir à última tag `og:*` existente de cada página:
   - `og:image:alt` — acessibilidade
   - `twitter:card = summary_large_image` — mesma imagem no X/Twitter
 
-A imagem vive em `assets/img/og-default.png` (gerada com a marca real
-do site — quadrado teal #0F766E + visto branco do favicon.svg — nunca
-um logótipo inventado). Uma imagem única para o site inteiro é a
-decisão pragmática: imagens por página seriam um projecto à parte.
+A imagem vive em `assets/img/og-default.png` (mesmo cartão das imagens
+por página, com o título do site). É só o ponto de partida de uma página
+nova: `gerar_og_images.py --write` troca-a logo pela imagem própria.
 
 Âmbito: todas as páginas HTML servidas (raiz, `p/`, `documentos/`),
 incluindo `404.html`/`simulador-psu.html` — uma og:image não faz mal a

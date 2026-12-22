@@ -941,7 +941,7 @@
       html += '<p>Subsídio mensal bruto' + (r.majoracaoAplicada ? ' (com majoração)' : '') + ' = <strong>' + formatarEuro(r.subsidioMensalBruto) + '</strong></p>';
 
       html += '<p class="resultado-subtitulo">Aplicação de limites</p>';
-      html += '<div class="desagregacao-wrap"><table><thead><tr><th>Limite</th><th>Valor</th><th>Aplicado?</th></tr></thead><tbody>';
+      html += '<div class="desagregacao-wrap" tabindex="0" role="group" aria-label="Detalhe do cálculo"><table><thead><tr><th>Limite</th><th>Valor</th><th>Aplicado?</th></tr></thead><tbody>';
       html += '<tr><td>Mínimo</td><td>' + formatarEuro(r.minimoAplicavel) + '</td><td>' + (r.minimoAplicado ? 'Sim' : 'Não') + '</td></tr>';
       html += '<tr><td>Máximo</td><td>' + formatarEuro(r.maximoAplicavel) + '</td><td>' + (r.maximoAplicado ? 'Sim' : 'Não') + '</td></tr>';
       html += '</tbody></table></div>';

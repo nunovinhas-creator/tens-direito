@@ -79,8 +79,9 @@ footer { text-align: center; padding: 2rem; color: #5C6770; font-size: 0.85rem; 
 .recurso-item { border: 1px solid #E2E8F0; border-radius: 8px; padding: 1rem 1.1rem; }
 .recurso-item strong { display: block; margin-bottom: 0.35rem; color: #0F172A; }
 .recurso-item code { font-size: 0.82rem; background: #F1F5F9; padding: 0.15rem 0.4rem; border-radius: 4px; word-break: break-all; }
-.btn-datasette { display: inline-block; margin-top: 0.75rem; background: #0F766E; color: #fff; padding: 0.65rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 600; }
-.btn-datasette:hover { background: #0D5D57; }
+.card a.btn-datasette { display: inline-block; margin-top: 0.75rem; background: #0F766E; color: #fff; padding: 0.65rem 1.1rem; border-radius: 6px; text-decoration: none; font-weight: 600; }
+.card a.btn-datasette:hover { background: #0D5D57; }
+.tabela-wrap { overflow-x: auto; }
 table.exemplo { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
 table.exemplo th, table.exemplo td { border: 1px solid #E2E8F0; padding: 0.5rem 0.6rem; text-align: left; }
 table.exemplo th { background: #F1F5F9; }
@@ -215,6 +216,7 @@ table.exemplo th { background: #F1F5F9; }
       <p>A base de dados corre inteiramente no teu browser via <a href="https://lite.datasette.io/" target="_blank" rel="noopener">Datasette Lite</a> (WebAssembly) — sem servidor nenhum a processar a tua pesquisa, sem instalação.</p>
       <a class="btn-datasette" href="https://lite.datasette.io/?url=https://tensdireito.com/dados/tensdireito.db" target="_blank" rel="noopener">🔎 Abrir no Datasette Lite</a>
       <p style="margin-top: 0.9rem;">Exemplo de tabela (<code>parametros</code>):</p>
+      <div class="tabela-wrap">
       <table class="exemplo">
         <thead><tr><th>prestacao</th><th>parametro</th><th>valor</th><th>vigencia_inicio</th><th>verificado_em</th></tr></thead>
         <tbody>
@@ -222,6 +224,7 @@ table.exemplo th { background: #F1F5F9; }
           <tr><td>csi</td><td>valor_referencia_casal_anual</td><td>14070</td><td>2026-01-01</td><td>2026-06-25</td></tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <div class="card">

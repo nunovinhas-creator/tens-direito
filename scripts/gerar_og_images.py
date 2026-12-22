@@ -7,10 +7,11 @@ adicionar_og_image.py do mesmo dia): em vez da imagem única do site,
 cada página ganha a sua própria imagem 1200×630 com o título real do
 artigo (o `og:title`, curado à mão) e o guia/cluster a que pertence —
 estilo jornal. Renderizadas com Chromium real (Playwright) a partir de
-um template HTML com a marca do site (teal #0F766E + visto do
-favicon.svg), guardadas em `assets/img/og/<slug>.jpg` (JPEG q88, ~55KB
-cada — PNG seriam ~260KB, 5× mais pesado no repositório, sem ganho
-visível numa pré-visualização social).
+um template HTML com a identidade do site («Sublinhado», ver CLAUDE.md →
+"IDENTIDADE VISUAL": o assunto do guia sublinhado a marcador), guardadas
+em `assets/img/og/<slug>.jpg` (JPEG q80 — PNG seria várias vezes mais
+pesado no repositório, sem ganho visível numa pré-visualização social).
+Mudar o template não muda títulos: é preciso `--write --force`.
 
 Script de SESSÃO MANUAL (mesma categoria de sincronizar_clusters.py)
 — nunca corre no pipeline automático. Correr ao publicar uma página
@@ -33,6 +34,7 @@ o hub de simuladores; sem chip nas institucionais.
 from __future__ import annotations
 
 import argparse
+import base64
 import html as _html
 import json
 import re
@@ -46,86 +48,79 @@ DIR_OG = RAIZ / "assets" / "img" / "og"
 MANIFEST = DIR_OG / "manifest.json"
 DOMINIO = "https://tensdireito.com"
 LARGURA, ALTURA = 1200, 630
-QUALIDADE_JPEG = 88
+QUALIDADE_JPEG = 80
+ALTURA_TITULO = 300   # px livres entre a marca e o rodapé do cartão
+MAX_ASSUNTO = 46      # caracteres que ainda cabem em duas linhas sublinhadas
 
 _RE_OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]*)">')
 _RE_OG_IMAGE = re.compile(r'(<meta property="og:image" content=")[^"]*(">)')
 _RE_OG_ALT = re.compile(r'(<meta property="og:image:alt" content=")[^"]*(">)')
+
+# Letra dos títulos do site, embutida em base64: a página do cartão é criada
+# com set_content() (origem about:blank), de onde não se lêem ficheiros locais.
+FONTE = RAIZ / "assets" / "fonts" / "schibsted-grotesk.woff2"
 
 _TEMPLATE = """<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
 <style>
+  @font-face {{
+    font-family: "TD Titulos"; font-weight: 400 900;
+    src: url("data:font/woff2;base64,{fonte}") format("woff2");
+  }}
   * {{ margin: 0; padding: 0; box-sizing: border-box; }}
   body {{
-    width: 1200px; height: 630px;
-    font-family: -apple-system, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
-    background: linear-gradient(135deg, #0F766E 0%, #0B5D57 100%);
-    color: #fff;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 0 96px;
-    position: relative; overflow: hidden;
+    width: 1200px; height: 630px; padding: 60px 72px 54px;
+    font-family: "TD Titulos", sans-serif;
+    background: #0F766E; color: #fff;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
   }}
-  .marca-agua {{
-    position: absolute; right: -70px; bottom: -90px;
-    width: 460px; height: 460px; opacity: 0.10;
+  .linha {{ display: flex; align-items: center; justify-content: space-between; }}
+  .marca {{ display: flex; align-items: center; gap: 6px; font-size: 46px; font-weight: 800; letter-spacing: -0.9px; }}
+  .marca span {{
+    color: #0A3B36; padding: 6px 16px 9px;
+    background: center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 30' preserveAspectRatio='none'%3E%3Cpath fill='%23CDEF6A' d='M1 5L40 1.5L99 0L97.5 15L100 28L55 30L1.5 28.5L0 16Z'/%3E%3C/svg%3E");
   }}
-  .topo {{ display: flex; align-items: center; gap: 22px; margin-bottom: 40px; }}
-  .logo {{
-    width: 76px; height: 76px; border-radius: 17px; background: #fff;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  .chip {{ font-size: 28px; font-weight: 600; }}
+  .titulo {{ font-size: 100px; font-weight: 800; text-wrap: balance; }}
+  .assunto {{ line-height: 1.24; letter-spacing: -0.03em; }}
+  .assunto mark {{
+    color: #0A3B36; background: #CDEF6A; padding: 0 0.16em 0.04em; margin-left: -0.16em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }}
-  .nome {{ font-size: 46px; font-weight: 800; letter-spacing: -0.5px; }}
-  .chip {{
-    margin-left: auto;
-    font-size: 24px; font-weight: 600;
-    background: rgba(255,255,255,0.14);
-    border: 2px solid rgba(255,255,255,0.35);
-    border-radius: 999px; padding: 10px 24px;
-    white-space: nowrap;
-  }}
-  .titulo {{
-    font-size: {tamanho_titulo}px; font-weight: 700; line-height: 1.22;
-    max-width: 980px; margin-bottom: 34px;
-    display: -webkit-box; -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical; overflow: hidden;
-  }}
-  .selo {{
-    display: inline-flex; align-items: center; gap: 12px;
-    font-size: 25px; font-weight: 600; width: fit-content;
-  }}
-  .selo svg {{ flex-shrink: 0; }}
-  .dominio {{
-    position: absolute; bottom: 42px; right: 96px;
-    font-size: 25px; font-weight: 600; opacity: 0.85; letter-spacing: 0.5px;
-  }}
+  .resto {{ font-size: 0.62em; font-weight: 600; line-height: 1.22; letter-spacing: -0.015em; margin-top: 0.36em; }}
+  .resto:first-child {{ font-size: 0.8em; font-weight: 700; margin-top: 0; }}
+  .rodape {{ font-size: 28px; font-weight: 600; }}
+  .selo {{ display: flex; align-items: center; gap: 14px; }}
 </style>
 </head>
 <body>
-  <svg class="marca-agua" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-    <path d="M7 16 L13 22 L25 10" fill="none" stroke="#fff"
-          stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
-  <div class="topo">
-    <div class="logo">
-      <svg width="48" height="48" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-        <path d="M7 16 L13 22 L25 10" fill="none" stroke="#0F766E"
-              stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-    <div class="nome">Tens Direito</div>
+  <div class="linha">
+    <div class="marca">Tens<span>Direito</span></div>
     {chip_html}
   </div>
-  <div class="titulo">{titulo}</div>
-  <div class="selo">
-    <svg width="24" height="24" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
-      <path d="M7 16 L13 22 L25 10" fill="none" stroke="#fff"
-            stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-    Verificado em fontes oficiais
+  <div class="titulo">{titulo_html}</div>
+  <div class="linha rodape">
+    <div class="selo">
+      <svg width="34" height="34" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 16.5L12 23.5 27 8" fill="none" stroke="#CDEF6A" stroke-width="5.4"/>
+      </svg>
+      Verificado em fontes oficiais
+    </div>
+    <div>tensdireito.com</div>
   </div>
-  <div class="dominio">tensdireito.com</div>
+  <script>
+    // O maior tamanho que cabe: títulos de 5 a 80 caracteres no mesmo cartão.
+    document.fonts.ready.then(function () {{
+      var t = document.querySelector('.titulo');
+      for (var px = 100; px > 40 && (t.offsetHeight > {altura_titulo} || t.scrollWidth > t.clientWidth); px -= 2) {{
+        t.style.fontSize = px + 'px';
+      }}
+      document.documentElement.dataset.pronto = '1';
+    }});
+  </script>
 </body>
 </html>
 """
@@ -184,25 +179,31 @@ def _mapa_chips() -> dict[str, str]:
     return mapa
 
 
-def tamanho_fonte(titulo: str) -> int:
-    n = len(titulo)
-    if n <= 40:
-        return 58
-    if n <= 60:
-        return 52
-    if n <= 85:
-        return 46
-    if n <= 110:
-        return 40
-    return 34
+def partir_titulo(titulo: str) -> tuple[str, str]:
+    """(assunto, resto): o assunto sai sublinhado a marcador, o resto por
+    baixo a branco. Corta no primeiro «: » ou travessão. Um título curto sem
+    corte é todo assunto; um longo não leva marcador — uma mancha de quatro
+    linhas já não destaca nada."""
+    partes = re.split(r":\s+|\s+[—–]\s+", titulo, maxsplit=1)
+    if len(partes) == 2 and len(partes[0]) <= MAX_ASSUNTO:
+        return partes[0], partes[1]
+    if len(titulo) <= MAX_ASSUNTO:
+        return titulo, ""
+    return "", titulo
 
 
 def render_html_cartao(titulo: str, chip: str | None) -> str:
-    chip_html = f'<div class="chip">{_html.escape(chip)}</div>' if chip else ""
+    assunto, resto = partir_titulo(titulo)
+    titulo_html = ""
+    if assunto:
+        titulo_html += f'<div class="assunto"><mark>{_html.escape(assunto)}</mark></div>'
+    if resto:
+        titulo_html += f'<div class="resto">{_html.escape(resto)}</div>'
     return _TEMPLATE.format(
-        titulo=_html.escape(titulo),
-        chip_html=chip_html,
-        tamanho_titulo=tamanho_fonte(titulo),
+        fonte=base64.b64encode(FONTE.read_bytes()).decode("ascii"),
+        titulo_html=titulo_html,
+        chip_html=f'<div class="chip">{_html.escape(chip)}</div>' if chip else "",
+        altura_titulo=ALTURA_TITULO,
     )
 
 
@@ -288,7 +289,7 @@ def main():
                 if not render:
                     continue
                 page.set_content(render_html_cartao(titulo, chip))
-                page.wait_for_timeout(120)
+                page.wait_for_selector("html[data-pronto]", state="attached")
                 page.screenshot(path=str(DIR_OG / f"{slug}.jpg"), type="jpeg", quality=QUALIDADE_JPEG)
                 print(f"[render] assets/img/og/{slug}.jpg")
             browser.close()

@@ -211,7 +211,9 @@
     .info-box a { color: #b45309; text-decoration: underline; font-weight: 600; }
 
     .formula-box { background: #F9FAFB; border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
+    @media (max-width: 360px) { .formula-box { padding: 1.25rem 0.9rem; } .btn { white-space: normal; padding-inline: 1rem; } }
     .formula-box h2 { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 1rem; }
+    .tabela-wrap { overflow-x: auto; }
     .formula-box table { width: 100%; border-collapse: collapse; font-size: 0.87rem; margin-bottom: 1rem; }
     .formula-box th, .formula-box td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
     .formula-box th { font-weight: 700; color: var(--muted); }
@@ -455,6 +457,7 @@
 
     <div class="formula-box">
       <h2>Como o simulador avalia as condições</h2>
+      <div class="tabela-wrap">
       <table>
         <thead><tr><th>Via</th><th>Condição</th><th>Norma</th></tr></thead>
         <tbody>
@@ -465,6 +468,7 @@
           <tr><td>Idade pessoal</td><td>−4 meses por cada ano acima de 40, nunca abaixo dos 60</td><td>art. 20.º n.º 8</td></tr>
         </tbody>
       </table>
+      </div>
       <ul>
         <li>Mostramos <strong>todas</strong> as vias em que cabes, não só a primeira — a escolha entre elas é tua, e as consequências diferem.</li>
         <li>O <strong>factor de sustentabilidade</strong> nunca é uma condição de acesso — só aparece no resultado, como informação sobre se se aplica ou não a cada via.</li>

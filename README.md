@@ -179,8 +179,8 @@ Três fossos reais, todos mal servidos em PT-PT, todos de alto valor comercial.
 - **Nome:** Tens Direito
 - **Domínio:** `tensdireito.pt` (confirmar `.com`)
 - **Tagline:** *Os teus direitos, com data e fonte.*
-- **Logótipo:** selo de verificação arredondado (não-institucional) em teal, com *checkmark* branco que funciona como a resposta afirmativa à pergunta "tens direito?". Wordmark com "Direito" a teal. Ficheiros: `tens-direito-logo.svg` (lockup) e o selo isolado como favicon/avatar.
-- **Paleta:** teal de confiança `#0F766E`→`#115E59`, acento `#0D9488`, tinta `#0F172A`, texto secundário `#475569`. (Evitar o azul institucional do Estado.)
+- **Identidade:** «Sublinhado» — ler a lei e sublinhar o que interessa. "Tens Direito" com "Direito" sublinhado a marcador; o símbolo (`favicon.svg`) é um visto feito com o mesmo marcador sobre verde, a resposta afirmativa à pergunta "tens direito?". Regras em `CLAUDE.md`, "IDENTIDADE VISUAL".
+- **Paleta:** verde `#0F766E`, tinta `#0A3B36`, marcador `#CDEF6A` (só como fundo). (Evitar o azul institucional do Estado.)
 - **Tom:** próximo mas rigoroso; trata por "tu"; explica sem jargão; nunca paternalista.
 
 **Guardrail do nome:** como "Tens Direito" afirma direito, o conteúdo **nunca** diz "tu, especificamente, tens direito a X". É sempre condicional: "tens direito **se** cumprires A e B; confirma no simulador oficial". A marca faz a promessa; o texto entrega-a como **regra**, não como veredito sobre o caso da pessoa.

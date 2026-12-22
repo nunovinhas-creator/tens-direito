@@ -12,13 +12,15 @@
  * aberto visualmente (achado da auditoria WCAG de 2026-07-04).
  *
  * Também anima a barra do topo (BARRA-TOPO) — ver iniciarBarraTopo() —,
- * mostra os prazos em curso (data/prazos.json) — ver iniciarPrazos() — e
- * prepara a impressão — ver iniciarImpressao().
+ * mostra os prazos em curso (data/prazos.json) — ver iniciarPrazos() —,
+ * prepara a impressão — ver iniciarImpressao() — e deixa deslizar as
+ * tabelas largas só com o teclado — ver iniciarTabelas().
  */
 document.addEventListener('DOMContentLoaded', function () {
   iniciarBarraTopo();
   iniciarPrazos();
   iniciarImpressao();
+  iniciarTabelas();
 
   var toggle = document.querySelector('.nav-toggle');
   var menuMovel = document.getElementById('navMobileMenu');
@@ -350,5 +352,37 @@ function iniciarImpressao() {
   window.addEventListener('afterprint', function () {
     fechados.forEach(function (d) { d.open = false; });
     fechados = [];
+  });
+}
+
+/*
+ * Tabelas largas (`.tabela-wrap`): em ecrãs estreitos deslizam dentro da
+ * sua caixa. Quem só usa teclado não chegava às colunas escondidas (WCAG
+ * 2.1.1). A caixa fica focável só enquanto tem mesmo o que deslizar, para
+ * não criar paragens inúteis no Tab. Observa a caixa e a tabela: apanha o
+ * ecrã que muda de largura, a pergunta frequente que se abre (uma tabela
+ * fechada mede zero) e a tabela que um simulador preenche mais tarde.
+ */
+function iniciarTabelas() {
+  var caixas = document.querySelectorAll('.tabela-wrap');
+  if (!caixas.length || !window.ResizeObserver) return;
+
+  var observador = new ResizeObserver(function () {
+    caixas.forEach(function (caixa) {
+      if (caixa.scrollWidth > caixa.clientWidth + 1) {
+        caixa.setAttribute('tabindex', '0');
+        caixa.setAttribute('role', 'group');
+        caixa.setAttribute('aria-label', 'Tabela larga: desliza para o lado para a ver toda');
+      } else {
+        caixa.removeAttribute('tabindex');
+        caixa.removeAttribute('role');
+        caixa.removeAttribute('aria-label');
+      }
+    });
+  });
+
+  caixas.forEach(function (caixa) {
+    observador.observe(caixa);
+    if (caixa.firstElementChild) observador.observe(caixa.firstElementChild);
   });
 }

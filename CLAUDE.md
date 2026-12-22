@@ -895,7 +895,7 @@ tens-direito/
 ├── CNAME                     ← tensdireito.com — NÃO APAGAR
 ├── .nojekyll                 ← força HTML estático — NÃO APAGAR
 ├── sitemap.xml
-├── favicon.svg
+├── favicon.svg               ← símbolo do site (favicon.ico e apple-touch-icon.png: o mesmo, sem SVG)
 └── CLAUDE.md                 ← este ficheiro
 ```
 
@@ -1663,6 +1663,18 @@ cima do outro.
   estreito, o fim do menu passa uns 40px do ecrã e o scroll traz-o.
   `simulador-universal.html` usa `scroll-margin-top: 11px` (a mesma folga
   de 19px por baixo do topo fixo que tinha antes da barra).
+- **Larguras** (2026-12-21): o menu completo só aparece a partir de 1161px;
+  até aí é o botão, e entre 701 e 1160px o painel tem 420px, encostado à
+  direita. Antes o corte era nos 700px e, em tablets e telemóveis deitados,
+  o menu saía do ecrã em todas as páginas. Pôr mais um item no menu obriga a
+  rever o corte em `nav.css`: `tests/test_larguras.py` abre todas as páginas
+  em várias larguras e falha se alguma for mais larga do que o ecrã. O mesmo
+  ficheiro apanha frases partidas — texto corrido num `display: flex`, ou um
+  negrito do meio da frase em linha própria (o título de um aviso é
+  `.aviso > strong:first-child { display: block }`, nunca `.aviso strong`) —
+  e tabelas largas sem acesso por teclado — uma tabela que
+  possa não caber vai dentro de `<div class="tabela-wrap">` com
+  `overflow-x: auto`, e o `nav.js` (`iniciarTabelas()`) trata do resto.
 - **Testes**: `tests/test_barra_topo.py` — um bloco por página, igual ao
   gerado e logo a seguir ao skip-link; utm; modo estático exactamente no
   gerador; o `sincronizar_nav.py` só muda os blocos NAV/BARRA-TOPO e o
@@ -1673,7 +1685,7 @@ cima do outro.
   pausas, último dia do mês, os cinco casos de «nunca uma data passada»,
   uma linha de 40px sem overflow a 375px, evento GA4, rede-zero no
   gerador e a posição antes e depois do scroll (375px no artigo e na
-  homepage, 700 e 1200px): barra, nav, menu colado à nav e a acabar no
+  homepage, 700, 1024 e 1200px): barra, nav, menu colado à nav e a acabar no
   fundo do ecrã, `scroll-padding-top` — sempre por relação medida na
   página, nunca por alturas supostas. `tests/test_calendario_frescura.py` (corrido pelo workflow
   mensal antes do commit) exige o JSON igual a `#cal-home-dados` e
@@ -1712,6 +1724,16 @@ texto). Títulos em Schibsted Grotesk; o corpo continua na letra do sistema.
   mudou o `.badge` simples dentro do `<main>`, que é rótulo de secção.
 - A caixa da resposta é branca: nunca `color:#fff` no que lá vai dentro. O axe
   não assinala texto da cor do fundo; o teste desta identidade assinala.
+- Ligação sem cor na página sai a verde, e botão ou campo sem letra definida usa
+  a da página: regras `:where()` em `branding.css`, que pesam zero e perdem
+  sempre para o que a página já define.
+- **Símbolo**: visto feito com o marcador sobre o verde. `favicon.svg` é o
+  original; `favicon.ico` e `apple-touch-icon.png` são o mesmo desenho para os
+  navegadores que não lêem SVG (pedem-nos à raiz sozinhos, sem linha no HTML).
+- **Imagens de partilha** (`scripts/gerar_og_images.py`): o que vem antes dos
+  dois pontos ou do travessão do `og:title` sai sublinhado, o resto por baixo.
+  O tamanho ajusta-se ao título. Mudar o desenho obriga a
+  `--write --force`; mudar só um título, a `--write`.
 
 ---
 
