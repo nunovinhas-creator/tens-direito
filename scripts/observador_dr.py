@@ -25,12 +25,21 @@ Nenhum estado de erro parece sucesso:
 - um dia sem diário (fim de semana, feriado) só conta como tal quando o
   servidor respondeu no formato esperado com a lista vazia;
 - falhas consecutivas ficam em `data/dr_observador/estado.json`; ao 3.º dia
-  seguido o pipeline abre Issue.
+  seguido o pipeline abre Issue;
+- só as falhas passageiras (timeout, rede, 408/429/5xx, "exception" do
+  servidor) se repetem, e cada repetição fica no log; uma resposta fora do
+  formato nunca se repete.
 
 Janela: lê desde o dia a seguir à última data lida por inteiro até hoje
-(Lisboa), no máximo `JANELA_MAX_DIAS` dias, e relê sempre o dia anterior —
-um suplemento pode sair já depois da corrida desse dia. Um acto já
-reportado (`reportados`, por id do DR) nunca volta a ser reportado.
+(Lisboa), no máximo `JANELA_MAX_DIAS` dias. O dia de hoje nunca conta como
+lido por inteiro — o diário ou um suplemento podem sair depois da corrida —,
+por isso a corrida seguinte relê-o sempre, mesmo que uma falhe ou não exista
+pelo meio. Um acto já reportado (`reportados`, por id do DR) nunca volta a
+ser reportado.
+
+Tempo: `ORCAMENTO_S` para a leitura toda, verificado antes de cada
+tentativa. Esgotado, as datas que faltam ficam falhadas ("sem tempo") e o
+estado é gravado na mesma, em vez de o limite do passo deitar tudo fora.
 
 Uso:
     python scripts/observador_dr.py                    # corrida normal
@@ -42,11 +51,14 @@ import argparse
 import copy
 import hashlib
 import json
+import random
 import re
 import sys
+import time
 import unicodedata
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Iterable
 from zoneinfo import ZoneInfo
@@ -70,6 +82,12 @@ RELER_DIAS_ANTERIORES = 1
 MAX_RECORDS = 5000
 DIAS_GUARDAR_REPORTADOS = 45
 LIMIAR_DIAS_PARA_ISSUE = 3
+TENTATIVAS = 3
+# Espera antes da 2.ª e da 3.ª tentativa, sorteada dentro do intervalo.
+ESPERAS_S = ((5, 10), (20, 40))
+# Folga para o limite de 30 min do passo no pipeline-diario.yml: a última
+# tentativa pode começar mesmo no fim do orçamento e levar uns 3 min.
+ORCAMENTO_S = 20 * 60
 LISBOA = ZoneInfo("Europe/Lisbon")
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
@@ -77,6 +95,103 @@ UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 
 class FalhaLeitura(Exception):
     """A resposta do DR não permite dizer com segurança o que saiu nesse dia."""
+
+
+class FalhaPassageira(FalhaLeitura):
+    """Falha do servidor que pode passar sozinha — a única que se repete."""
+
+    def __init__(self, mensagem: str, retry_after: float = 0):
+        super().__init__(mensagem)
+        self.retry_after = retry_after
+
+
+class SemTempo(FalhaLeitura):
+    """O orçamento de tempo da leitura esgotou-se."""
+
+
+# ─── Novas tentativas e orçamento de tempo ──────────────────────────────────
+
+_ERRO_REDE = re.compile(
+    r"net::ERR_|ECONN|ETIMEDOUT|EAI_AGAIN|ENOTFOUND|EPIPE|ENETUNREACH|EHOSTUNREACH|"
+    r"socket hang up|timed out", re.I)
+
+
+def e_passageira(exc: Exception) -> bool:
+    """Timeout, falha de rede, 408/429/5xx ou "exception" do servidor."""
+    if isinstance(exc, FalhaLeitura):
+        return isinstance(exc, FalhaPassageira)
+    # O TimeoutError do Playwright não herda do TimeoutError do Python; pelo
+    # nome, não é preciso importar o Playwright para classificar.
+    if any(c.__name__ == "TimeoutError" for c in type(exc).__mro__):
+        return True
+    return isinstance(exc, ConnectionError) or bool(_ERRO_REDE.search(str(exc)))
+
+
+def ler_retry_after(cabecalhos: dict) -> float:
+    """Segundos pedidos em Retry-After (número ou data HTTP); 0 sem cabeçalho útil."""
+    valor = next((v for k, v in cabecalhos.items() if k.lower() == "retry-after"), "").strip()
+    if valor.isdigit():
+        return float(valor)
+    try:
+        quando = parsedate_to_datetime(valor)
+    except (TypeError, ValueError):
+        return 0
+    if quando.tzinfo is None:
+        quando = quando.replace(tzinfo=timezone.utc)
+    return max(0.0, (quando - datetime.now(timezone.utc)).total_seconds())
+
+
+def falha_http(onde: str, resposta) -> FalhaLeitura:
+    estado = resposta.status
+    if estado in (408, 429) or estado >= 500:
+        return FalhaPassageira(f"{onde}: HTTP {estado}", ler_retry_after(resposta.headers))
+    return FalhaLeitura(f"{onde}: HTTP {estado}")
+
+
+class Orcamento:
+    """Tempo total da leitura e hora a partir da qual se pode tentar de novo.
+
+    A espera fica guardada aqui, e não em cada operação, para um Retry-After
+    valer também para a data seguinte."""
+
+    def __init__(self, segundos: float = ORCAMENTO_S):
+        self.minutos = round(segundos / 60)
+        self.limite = time.monotonic() + segundos
+        self.nao_antes = 0.0
+
+    def adiar(self, segundos: float) -> None:
+        self.nao_antes = max(self.nao_antes, time.monotonic() + segundos)
+
+    def antes_de_tentar(self) -> None:
+        agora = time.monotonic()
+        if max(agora, self.nao_antes) >= self.limite:
+            raise SemTempo(f"sem tempo (orçamento de {self.minutos} min)")
+        if self.nao_antes > agora:
+            time.sleep(self.nao_antes - agora)
+
+
+def com_repeticao(onde: str, operacao, orcamento: Orcamento):
+    """Corre `operacao` até `TENTATIVAS` vezes; só repete falhas passageiras."""
+    anterior = ""
+    for n in range(1, TENTATIVAS + 1):
+        try:
+            orcamento.antes_de_tentar()
+        except SemTempo as exc:
+            raise SemTempo(f"{exc}; última falha: {anterior}" if anterior else str(exc)) from None
+        try:
+            return operacao()
+        except Exception as exc:  # noqa: BLE001
+            if not e_passageira(exc):
+                raise
+            pedido = getattr(exc, "retry_after", 0)
+            if n == TENTATIVAS:
+                orcamento.adiar(pedido)
+                raise
+            espera = max(random.uniform(*ESPERAS_S[n - 1]), pedido)
+            orcamento.adiar(espera)
+            anterior = (str(exc).strip() or type(exc).__name__).splitlines()[0][:200]
+            print(f"  {onde}: tentativa {n} de {TENTATIVAS} falhou ({anterior}); "
+                  f"repetir daqui a {espera:.0f} s")
 
 
 # ─── Normalização e correspondência ─────────────────────────────────────────
@@ -330,19 +445,23 @@ def carregar_estado(caminho: Path | None = None) -> dict:
 
 
 def actualizar_estado(estado: dict, resultados: dict[str, dict], novos: list[dict],
-                      hoje: date, agora_iso: str) -> dict:
+                      hoje: date, agora_iso: str, avancar: bool = True) -> dict:
     """`resultados`: data → {"ok": bool, ...}. Avança `ultima_data_completa`
     só por dias lidos sem falha e contíguos — um dia falhado fica para a
-    corrida seguinte, nunca é saltado."""
+    corrida seguinte, nunca é saltado — e nunca além de ontem: hoje ainda
+    pode ter publicações depois desta corrida. `avancar=False` (corrida com
+    `--datas`) não lhe toca: datas soltas não provam que o resto foi lido."""
     estado = copy.deepcopy(estado)
-    ultima = estado.get("ultima_data_completa")
-    for d in sorted(resultados):
-        if not resultados[d]["ok"]:
-            break
-        if ultima is None or d > ultima:
-            ultima = d
-    if ultima:
-        estado["ultima_data_completa"] = ultima
+    if avancar:
+        ultima = estado.get("ultima_data_completa")
+        for d in sorted(resultados):
+            if not resultados[d]["ok"]:
+                break
+            if ultima is None or d > ultima:
+                ultima = d
+        if ultima:
+            ontem = (hoje - timedelta(days=1)).isoformat()
+            estado["ultima_data_completa"] = min(ultima, ontem)
     falhas = [d for d, r in resultados.items() if not r["ok"]]
     if falhas:
         estado["falhas_consecutivas"] = estado.get("falhas_consecutivas", 0) + 1
@@ -400,8 +519,9 @@ def gravar_registo(registos: list[dict], dir_obs: Path | None = None) -> None:
 class LeitorDR:
     """Uma sessão de browser; repete os pedidos da própria página com outras datas."""
 
-    def __init__(self, page):
+    def __init__(self, page, orcamento: Orcamento | None = None):
         self.page = page
+        self.orcamento = orcamento or Orcamento()
         self.modelos: dict[str, tuple[str, dict, dict]] = {}
 
     @staticmethod
@@ -415,29 +535,43 @@ class LeitorDR:
         req = info.value
         self.modelos[nome] = (req.url, json.loads(req.post_data), self._cabecalhos(req))
 
+    def _abrir(self, url: str) -> None:
+        r = self.page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+        # Só as falhas passageiras: com outro código a página ainda pode
+        # fazer o pedido que interessa, e é esse que conta.
+        if r is not None and r.status != 200:
+            falha = falha_http("página", r)
+            if e_passageira(falha):
+                raise falha
+
     def preparar(self) -> None:
-        self._capturar("serie1", SERV_SERIE1,
-                       lambda: self.page.goto(HOME, wait_until="domcontentloaded", timeout=60_000))
+        com_repeticao("página inicial", self._preparar, self.orcamento)
+
+    def _preparar(self) -> None:
+        self._capturar("serie1", SERV_SERIE1, lambda: self._abrir(HOME))
         # Espera pelo separador em vez de `networkidle`, que numa SPA com
         # pedidos periódicos pode nunca chegar e bloquear todas as datas.
         separador = self.page.get_by_text("2.ª Série", exact=True).first
         separador.wait_for(state="visible", timeout=30_000)
         self._capturar("serie2", SERV_SERIE2, separador.click)
 
-    def _post(self, nome: str, ajustar) -> dict:
+    def _post(self, nome: str, ajustar, onde: str) -> dict:
         url, base, cab = self.modelos[nome]
         corpo = copy.deepcopy(base)
         ajustar(corpo)
-        r = self.page.request.post(url, headers=cab, data=json.dumps(corpo), timeout=60_000)
-        if r.status != 200:
-            raise FalhaLeitura(f"{nome}: HTTP {r.status}")
-        try:
-            dados = r.json()
-        except Exception as exc:  # noqa: BLE001
-            raise FalhaLeitura(f"{nome}: resposta não é JSON ({exc})") from exc
-        if dados.get("exception"):
-            raise FalhaLeitura(f"{nome}: excepção do servidor {str(dados['exception'])[:200]}")
-        return dados
+
+        def pedir() -> dict:
+            r = self.page.request.post(url, headers=cab, data=json.dumps(corpo), timeout=60_000)
+            if r.status != 200:
+                raise falha_http(nome, r)
+            try:
+                dados = r.json()
+            except Exception as exc:  # noqa: BLE001
+                raise FalhaLeitura(f"{nome}: resposta não é JSON ({exc})") from exc
+            if dados.get("exception"):
+                raise FalhaPassageira(f"{nome}: excepção do servidor {str(dados['exception'])[:200]}")
+            return dados
+        return com_repeticao(onde, pedir, self.orcamento)
 
     def _com_data(self, d: str):
         def ajustar(corpo):
@@ -446,16 +580,19 @@ class LeitorDR:
         return ajustar
 
     def ler_dia(self, d: str) -> list[dict]:
-        actos = interpretar_serie1(self._post("serie1", self._com_data(d)), d)
-        for diario in interpretar_lista_serie2(self._post("serie2", self._com_data(d)), d):
+        actos = interpretar_serie1(self._post("serie1", self._com_data(d), f"1.ª Série {d}"), d)
+        lista = self._post("serie2", self._com_data(d), f"2.ª Série {d}")
+        for diario in interpretar_lista_serie2(lista, d):
             actos.extend(self._ler_diario_serie2(diario, d))
         return actos
 
     def _ler_diario_serie2(self, diario: dict, d: str) -> list[dict]:
         ano = d[:4]
         url = f"{BASE}/dr/detalhe/diario-republica/{diario['numero']}-{ano}-{diario['id']}"
-        self._capturar("detalhe", SERV_DETALHE,
-                       lambda: self.page.goto(url, wait_until="domcontentloaded", timeout=60_000))
+        onde = f"diário {diario['numero']}/{ano}, 2.ª Série"
+        com_repeticao(f"{onde} (abrir)",
+                      lambda: self._capturar("detalhe", SERV_DETALHE, lambda: self._abrir(url)),
+                      self.orcamento)
 
         def ajustar(corpo):
             v = corpo["screenData"]["variables"]
@@ -463,7 +600,7 @@ class LeitorDR:
                 raise FalhaLeitura(f"{diario['titulo']}: a página abriu outro diário")
             v["MaxRecords"] = MAX_RECORDS
             v["StartIndex"] = 0
-        return interpretar_detalhe(self._post("detalhe", ajustar), "II", d, diario["titulo"])
+        return interpretar_detalhe(self._post("detalhe", ajustar, onde), "II", d, diario["titulo"])
 
 
 def ler_datas(datas: list[str]) -> dict[str, dict]:
@@ -471,22 +608,29 @@ def ler_datas(datas: list[str]) -> dict[str, dict]:
     from playwright.sync_api import sync_playwright
 
     resultados: dict[str, dict] = {}
+    orcamento = Orcamento()
     with sync_playwright() as p:
         browser = p.chromium.launch()
         try:
             ctx = browser.new_context(user_agent=UA, locale="pt-PT", timezone_id="Europe/Lisbon",
                                       viewport={"width": 1280, "height": 900})
-            leitor = LeitorDR(ctx.new_page())
-            try:
-                leitor.preparar()
-            except Exception as exc:  # noqa: BLE001
-                erro = f"página inicial do DR ilegível: {exc}"
-                return {d: {"ok": False, "erro": erro} for d in datas}
+            leitor = None
             for d in datas:
                 try:
+                    orcamento.antes_de_tentar()
+                    if leitor is None:
+                        # Primeira data, ou a anterior falhou: página nova e
+                        # sessão nova — a antiga pode ter ficado estragada.
+                        novo = LeitorDR(ctx.new_page(), orcamento)
+                        try:
+                            novo.preparar()
+                        except Exception as exc:
+                            raise FalhaLeitura(f"página inicial do DR ilegível: {exc}") from exc
+                        leitor = novo
                     resultados[d] = {"ok": True, "actos": leitor.ler_dia(d)}
                 except Exception as exc:  # noqa: BLE001
                     resultados[d] = {"ok": False, "erro": f"{d}: {exc}"[:400]}
+                    leitor = None
         finally:
             browser.close()
     return resultados
@@ -495,7 +639,7 @@ def ler_datas(datas: list[str]) -> dict[str, dict]:
 # ─── Orquestração ──────────────────────────────────────────────────────────
 
 def processar(resultados: dict[str, dict], regras: Regras, estado: dict, hoje: date,
-              agora_iso: str) -> tuple[dict, list[dict], list[dict]]:
+              agora_iso: str, avancar: bool = True) -> tuple[dict, list[dict], list[dict]]:
     """Puro: devolve (estado novo, registos por dia, correspondências novas)."""
     reportados = set(estado.get("reportados", {}))
     registos, novas = [], []
@@ -509,7 +653,7 @@ def processar(resultados: dict[str, dict], regras: Regras, estado: dict, hoje: d
             if c["id"] not in reportados:
                 novas.append(c)
                 reportados.add(c["id"])
-    return actualizar_estado(estado, resultados, novas, hoje, agora_iso), registos, novas
+    return actualizar_estado(estado, resultados, novas, hoje, agora_iso, avancar), registos, novas
 
 
 def saida_para_issue(novas: list[dict], regras: Regras, estado: dict,
@@ -550,7 +694,8 @@ def main(argv: list[str] | None = None) -> int:
 
     resultados = ler_datas(datas)
     agora = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    novo_estado, registos, novas = processar(resultados, regras, estado, hoje, agora)
+    novo_estado, registos, novas = processar(resultados, regras, estado, hoje, agora,
+                                            avancar=not args.datas)
 
     for d in sorted(resultados):
         r = resultados[d]
@@ -567,10 +712,12 @@ def main(argv: list[str] | None = None) -> int:
     if not args.sem_estado:
         gravar_registo(registos)
         DIR_OBS.mkdir(parents=True, exist_ok=True)
-        ESTADO_PATH.write_text(json.dumps(novo_estado, ensure_ascii=False, indent=1) + "\n",
-                               encoding="utf-8")
+        # O estado é o último a ser gravado: se algo falhar antes, os actos não
+        # ficam em `reportados` sem terem chegado ao passo das Issues.
         SAIDA_ISSUE.write_text(json.dumps(saida_para_issue(novas, regras, novo_estado, resultados, nao_lidos),
                                           ensure_ascii=False, indent=1), encoding="utf-8")
+        ESTADO_PATH.write_text(json.dumps(novo_estado, ensure_ascii=False, indent=1) + "\n",
+                               encoding="utf-8")
     return 0
 
 

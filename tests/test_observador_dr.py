@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 import pytest
@@ -295,7 +295,42 @@ def test_dia_falhado_trava_o_avanco_e_conta_falha():
     ok = o.actualizar_estado(e, {"2026-12-08": {"ok": True, "actos": []},
                                  "2026-12-09": {"ok": True, "actos": []}}, [], date(2026, 12, 9), "depois")
     assert ok["falhas_consecutivas"] == 0 and ok["estado"] == "OK"
-    assert ok["ultima_data_completa"] == "2026-12-09"
+    assert ok["ultima_data_completa"] == "2026-12-08"   # hoje nunca conta como lido por inteiro
+
+
+def _corridas(regras, dias, publicacao, falham=()):
+    """Corridas em `dias` (AAAA-MM-DD), uma por dia. Um acto do DIA_D só
+    aparece no DR a partir da corrida de `publicacao`."""
+    estado, reportados = {"ultima_data_completa": "2026-12-08"}, []
+    a = acto("Portaria n.º 600/2026/1", "Atualização anual do valor do indexante dos apoios sociais.", i="42")
+    for dia in dias:
+        hoje = date.fromisoformat(dia)
+        res = {d: {"ok": False, "erro": "HTTP 503"} if dia in falham else
+                  {"ok": True, "actos": [a] if d == DIA_D and dia >= publicacao else []}
+               for d in o.datas_a_ler(estado, hoje)}
+        estado, _, novas = o.processar(res, regras, estado, hoje, dia)
+        reportados += [(dia, c["id"]) for c in novas]
+        if dia not in falham:
+            assert estado["ultima_data_completa"] == (hoje - timedelta(days=1)).isoformat()
+    return reportados
+
+
+DIA_D = "2026-12-10"
+
+
+def test_dia_lido_vazio_e_corrida_seguinte_falhada_nao_perde_o_acto(regras):
+    assert _corridas(regras, ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"], "2026-12-11",
+                     falham=["2026-12-11"]) == [("2026-12-12", "42")]
+
+
+def test_dia_lido_vazio_e_sem_corrida_no_dia_seguinte_nao_perde_o_acto(regras):
+    assert _corridas(regras, ["2026-12-10", "2026-12-12", "2026-12-13"], "2026-12-11") == [("2026-12-12", "42")]
+
+
+@pytest.mark.parametrize("publicacao", ["2026-12-10", "2026-12-11"])
+def test_corridas_normais_reportam_uma_so_vez(regras, publicacao):
+    dias = ["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"]
+    assert _corridas(regras, dias, publicacao) == [(publicacao, "42")]
 
 
 def test_reportados_nao_repetem_e_expiram(regras):
@@ -363,6 +398,33 @@ def test_main_com_sucesso_grava_estado_registo_e_correspondencias(tmp_path, monk
     assert (tmp_path / "registo-2026-12.json").exists()
 
 
+def test_main_com_datas_nunca_mexe_na_ultima_data_completa(tmp_path, monkeypatch):
+    monkeypatch.setattr(o, "DIR_OBS", tmp_path)
+    monkeypatch.setattr(o, "ESTADO_PATH", tmp_path / "estado.json")
+    monkeypatch.setattr(o, "SAIDA_ISSUE", tmp_path / "saida.json")
+    monkeypatch.setattr(o, "hoje_lisboa", lambda: date(2026, 12, 9))
+    monkeypatch.setattr(o, "ler_datas", lambda datas: {d: {"ok": True, "actos": []} for d in datas})
+    # Ler só o dia 8 não prova que 2 a 7 foram lidos.
+    (tmp_path / "estado.json").write_text(json.dumps({"ultima_data_completa": "2026-12-01"}))
+    assert o.main(["--datas", "2026-12-08"]) == 0
+    assert json.loads((tmp_path / "estado.json").read_text())["ultima_data_completa"] == "2026-12-01"
+    (tmp_path / "estado.json").unlink()
+    assert o.main(["--datas", "2026-12-08"]) == 0
+    assert "ultima_data_completa" not in json.loads((tmp_path / "estado.json").read_text())
+
+
+def test_estado_so_e_gravado_depois_da_saida_para_as_issues(tmp_path, monkeypatch):
+    """Se a saída não chegar a ser escrita, o acto não pode ficar em
+    `reportados`: o passo das Issues não o publicaria e nunca mais voltava."""
+    monkeypatch.setattr(o, "DIR_OBS", tmp_path)
+    monkeypatch.setattr(o, "ESTADO_PATH", tmp_path / "estado.json")
+    monkeypatch.setattr(o, "SAIDA_ISSUE", tmp_path / "nao-existe" / "saida.json")
+    monkeypatch.setattr(o, "ler_datas", lambda datas: {d: {"ok": True, "actos": []} for d in datas})
+    with pytest.raises(OSError):
+        o.main([])
+    assert not (tmp_path / "estado.json").exists()
+
+
 # ─── Ligação ao pipeline ──────────────────────────────────────────────────
 
 def test_pipeline_corre_o_observador_e_nunca_esconde_um_erro():
@@ -375,8 +437,16 @@ def test_pipeline_corre_o_observador_e_nunca_esconde_um_erro():
     iss = next(p for p in passos if p.get("name") == "Issues do Observador do DR")
     assert "steps.observador.outcome == 'success'" in iss["env"]["OBSERVADOR_CORREU"]
     assert "issue_observador_dr.js" in iss["with"]["script"]
-    # Corre depois do commit (o estado já está gravado) e o commit apanha data/dr_observador/.
-    assert nomes.index("Issues do Observador do DR") > nomes.index("Commit e push (único por dia)")
+    # As Issues vêm logo a seguir ao observador e ANTES do commit. Até
+    # 2026-12-22 era ao contrário, de propósito ("o estado já está gravado"),
+    # mas o estado marca os actos como reportados: com o commit primeiro, uma
+    # falha a criar a Issue perdia-os para sempre. Assim, se as Issues
+    # falharem, o job pára sem commit e a corrida seguinte repete; os
+    # marcadores dr-id (issue_observador_dr.js) evitam publicar duas vezes.
+    assert nomes.index("Issues do Observador do DR") == nomes.index("Observador do Diário da República") + 1
+    assert nomes.index("Issues do Observador do DR") < nomes.index("Commit e push (único por dia)")
+    assert "continue-on-error" not in iss and iss["with"]["retries"] == 3
+    # Correm mesmo que o scrape falhe; o commit não (continua sem `if`).
+    assert obs["if"] == iss["if"] == "${{ !cancelled() }}"
     commit = next(p for p in passos if p.get("name") == "Commit e push (único por dia)")
-    assert "git add data/" in commit["run"]
-    assert nomes.index("Observador do Diário da República") < nomes.index("Commit e push (único por dia)")
+    assert "git add data/" in commit["run"] and "if" not in commit

@@ -17,11 +17,24 @@ const m = require(process.argv[1]);
 const cenario = JSON.parse(process.argv[2]);
 const chamadas = [];
 const issues = cenario.issues || [];
-const github = { rest: { issues: {
+// Como a API real: nunca mais de `per_page` (30 por omissão, 100 no máximo).
+const pagina = (a, lista) => {
+  const n = Math.min(a.per_page || 30, 100), p = a.page || 1;
+  return { data: lista.slice((p - 1) * n, p * n) };
+};
+const github = { paginate: async (metodo, a) => {
+  const tudo = [];
+  for (let page = 1; ; page++) {
+    const { data } = await metodo({ ...a, page });
+    if (!data.length) return tudo;
+    tudo.push(...data);
+  }
+}, rest: { issues: {
   getLabel: async () => { if (!cenario.label) throw new Error('404'); },
   createLabel: async a => chamadas.push(['createLabel', a.name]),
-  listForRepo: async a => ({ data: issues.filter(i => (a.state === 'all' || i.state === a.state) &&
-                                                      i.labels.includes(a.labels)) }),
+  listForRepo: async a => pagina(a, issues.filter(i => (a.state === 'all' || i.state === a.state) &&
+    i.labels.includes(a.labels) && !(a.since && i.updated_at && i.updated_at < a.since))),
+  listComments: async a => pagina(a, issues.find(i => i.number === a.issue_number).comentarios || []),
   create: async a => chamadas.push(['create', a.title, a.body, a.labels, a.assignees]),
   createComment: async a => chamadas.push(['comment', a.issue_number, a.body]),
   update: async a => chamadas.push(['update', a.issue_number, a.state]),
@@ -117,3 +130,61 @@ def test_script_que_nao_correu_abre_issue_e_fecha_quando_volta():
 def test_label_criada_quando_falta():
     s = correr({"label": False, "dados": dados()})
     assert ["createLabel", "dr-observador"] in s["chamadas"]
+
+
+# ─── Sem duplicados quando uma corrida é repetida ─────────────────────────
+
+def issue_dr(numero, dia, corpo="", comentarios=(), **extra):
+    return {"number": numero, "title": f"📜 DR — 1 acto a verificar ({dia})", "state": "closed",
+            "labels": ["dr-observador"], "body": corpo, "updated_at": f"{dia}T12:00:00Z",
+            "comentarios": [{"body": c} for c in comentarios], **extra}
+
+
+def publicacoes(saida):
+    return [c for c in saida["chamadas"] if c[0] in ("create", "comment")]
+
+
+ACTO = corr("Portaria n.º 600/2026/1", "pendente", ["ias-2027.html"], "1206654089")
+
+
+def test_acto_novo_e_publicado_com_marcador():
+    s = correr({"label": True, "dados": dados([ACTO]), "issues": [issue_dr(3, "2026-12-08", "<!-- dr-id:77 -->")]})
+    (c,) = publicacoes(s)
+    assert c[0] == "create" and c[2].count("<!-- dr-id:1206654089 -->") == 1
+
+
+def test_acto_ja_publicado_nao_se_repete():
+    # O corpo é o que o próprio script escreveu na corrida anterior.
+    corpo = criadas(correr({"label": True, "dados": dados([ACTO])}))[0][2]
+    s = correr({"label": True, "dados": dados([ACTO]), "issues": [issue_dr(3, "2026-12-08", corpo)]})
+    assert publicacoes(s) == [] and s["r"]["jaPublicados"] == 1
+
+
+def test_acto_publicado_so_num_comentario_nao_se_repete():
+    comentarios = ["visto"] * 130 + ["🔁 <!-- dr-id:1206654089 -->"]      # fora da 1.ª página
+    s = correr({"label": True, "dados": dados([ACTO]),
+                "issues": [issue_dr(3, "2026-12-08", "outro", comentarios)]})
+    assert publicacoes(s) == []
+
+
+def test_procura_em_todas_as_paginas_de_issues():
+    muitas = [issue_dr(1000 + i, "2026-12-08", state="open") for i in range(130)]
+    s = correr({"label": True, "dados": dados([ACTO]),
+                "issues": muitas + [issue_dr(3, "2026-11-20", "<!-- dr-id:1206654089 -->")]})
+    assert publicacoes(s) == []
+
+
+def test_so_o_que_falta_e_publicado_e_contado():
+    novo = corr("Decreto-Lei n.º 9/2026", "tema", ["p/familia.html"], "2")
+    s = correr({"label": True, "dados": dados([ACTO, novo]),
+                "issues": [issue_dr(3, "2026-12-08", "<!-- dr-id:1206654089 -->")]})
+    (c,) = publicacoes(s)
+    assert c[1] == "📜 DR — 1 acto a verificar (2026-12-09)"
+    assert "Decreto-Lei n.º 9/2026" in c[2] and "Portaria n.º 600/2026/1" not in c[2]
+
+
+def test_issues_com_mais_de_45_dias_nao_contam():
+    antiga = issue_dr(3, "2026-10-20", "<!-- dr-id:1206654089 -->")
+    recente = issue_dr(4, "2026-10-26", "<!-- dr-id:1206654089 -->")
+    assert len(publicacoes(correr({"label": True, "dados": dados([ACTO]), "issues": [antiga]}))) == 1
+    assert publicacoes(correr({"label": True, "dados": dados([ACTO]), "issues": [antiga, recente]})) == []
