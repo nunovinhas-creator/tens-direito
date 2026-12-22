@@ -351,6 +351,26 @@
         "fonte_url": "https://dre.pt",
         "fonte_url_complementar": null,
         "verificado_em": "2026-09-27"
+      },
+      "idade_limite_deficiencia": {
+        "descricao": "Idade limite do abono para crianças e jovens com deficiência, sem requisito escolar",
+        "unidade": "anos",
+        "valor": 24,
+        "vigencia_inicio": "2026-01-01",
+        "referencia_legal": "Art. 11.º, n.º 2, al. e), do Decreto-Lei n.º 176/2003, de 2 de agosto, e Guia Prático 4001 do ISS, I.P., v4.82, de 17/12/2026, págs. 8-9",
+        "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1z3qdt00j1kl2ya2677byz",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-22"
+      },
+      "idade_limite_deficiencia_ensino_superior": {
+        "descricao": "Idade limite do abono para jovens com deficiência que frequentam o ensino superior",
+        "unidade": "anos",
+        "valor": 27,
+        "vigencia_inicio": "2026-01-01",
+        "referencia_legal": "Art. 11.º, n.º 5, do Decreto-Lei n.º 176/2003, de 2 de agosto (alargamento até três anos a partir dos 24), e Guia Prático 4001 do ISS, I.P., v4.82, de 17/12/2026, págs. 8-10",
+        "fonte_url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1z3qdt00j1kl2ya2677byz",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-22"
       }
     },
     "cartao-estacionamento": {

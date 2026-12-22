@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-10-11",
-  "verificado_em": "2026-10-04",
+  "gerado_em": "2026-12-22",
+  "verificado_em": "2026-12-22",
   "perguntas": {
     "data_nascimento_requerente": {
       "descricao": "Data de nascimento da pessoa que faz o pedido, quando é também a própria beneficiária do apoio (ex.: CSI, subsídios individuais)",
@@ -651,9 +651,9 @@
               "id": "ate_16_anos",
               "tipo": "limiar",
               "campo": "data_nascimento_crianca",
-              "operador_comparacao": "lte",
+              "operador_comparacao": "lt",
               "valor": 16,
-              "unidade_comparacao": "anos",
+              "unidade_comparacao": "anos_antes_do_ano_escolar",
               "fonte": {
                 "tipo": "parametro",
                 "referencia": "abono.idade_limite_sem_requisito_escolar"
@@ -668,9 +668,9 @@
                   "id": "idade_ate_18",
                   "tipo": "limiar",
                   "campo": "data_nascimento_crianca",
-                  "operador_comparacao": "lte",
+                  "operador_comparacao": "lt",
                   "valor": 18,
-                  "unidade_comparacao": "anos",
+                  "unidade_comparacao": "anos_antes_do_ano_escolar",
                   "fonte": {
                     "tipo": "parametro",
                     "referencia": "abono.idade_limite_ensino_basico"
@@ -698,9 +698,9 @@
                   "id": "idade_ate_21",
                   "tipo": "limiar",
                   "campo": "data_nascimento_crianca",
-                  "operador_comparacao": "lte",
+                  "operador_comparacao": "lt",
                   "valor": 21,
-                  "unidade_comparacao": "anos",
+                  "unidade_comparacao": "anos_antes_do_ano_escolar",
                   "fonte": {
                     "tipo": "parametro",
                     "referencia": "abono.idade_limite_ensino_secundario"
@@ -728,9 +728,9 @@
                   "id": "idade_ate_24",
                   "tipo": "limiar",
                   "campo": "data_nascimento_crianca",
-                  "operador_comparacao": "lte",
+                  "operador_comparacao": "lt",
                   "valor": 24,
-                  "unidade_comparacao": "anos",
+                  "unidade_comparacao": "anos_antes_do_ano_escolar",
                   "fonte": {
                     "tipo": "parametro",
                     "referencia": "abono.idade_limite_ensino_superior"
@@ -751,15 +751,75 @@
               ]
             },
             {
-              "id": "sem_limite_por_deficiencia",
-              "tipo": "categorica",
-              "campo": "tem_deficiencia_ou_incapacidade_reconhecida",
-              "operador_comparacao": "eq",
-              "valor": "sim",
-              "unidade_comparacao": null,
-              "fonte": {
-                "tipo": "literal_enum"
-              }
+              "id": "com_deficiencia",
+              "operador": "all",
+              "condicoes": [
+                {
+                  "id": "idade_ate_24_com_deficiencia",
+                  "tipo": "limiar",
+                  "campo": "data_nascimento_crianca",
+                  "operador_comparacao": "lt",
+                  "valor": 24,
+                  "unidade_comparacao": "anos_antes_do_ano_escolar",
+                  "fonte": {
+                    "tipo": "parametro",
+                    "referencia": "abono.idade_limite_deficiencia"
+                  },
+                  "verificado_em": "2026-12-22"
+                },
+                {
+                  "id": "tem_deficiencia",
+                  "tipo": "categorica",
+                  "campo": "tem_deficiencia_ou_incapacidade_reconhecida",
+                  "operador_comparacao": "eq",
+                  "valor": "sim",
+                  "unidade_comparacao": null,
+                  "fonte": {
+                    "tipo": "literal_enum"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "com_deficiencia_no_superior",
+              "operador": "all",
+              "condicoes": [
+                {
+                  "id": "idade_ate_27_com_deficiencia",
+                  "tipo": "limiar",
+                  "campo": "data_nascimento_crianca",
+                  "operador_comparacao": "lt",
+                  "valor": 27,
+                  "unidade_comparacao": "anos_antes_do_ano_escolar",
+                  "fonte": {
+                    "tipo": "parametro",
+                    "referencia": "abono.idade_limite_deficiencia_ensino_superior"
+                  },
+                  "verificado_em": "2026-12-22"
+                },
+                {
+                  "id": "frequenta_superior_com_deficiencia",
+                  "tipo": "categorica",
+                  "campo": "nivel_ensino_frequentado",
+                  "operador_comparacao": "eq",
+                  "valor": "superior_ou_equivalente",
+                  "unidade_comparacao": null,
+                  "fonte": {
+                    "tipo": "literal_enum"
+                  }
+                },
+                {
+                  "id": "tem_deficiencia_no_superior",
+                  "tipo": "categorica",
+                  "campo": "tem_deficiencia_ou_incapacidade_reconhecida",
+                  "operador_comparacao": "eq",
+                  "valor": "sim",
+                  "unidade_comparacao": null,
+                  "fonte": {
+                    "tipo": "literal_enum"
+                  }
+                }
+              ]
             }
           ]
         },
@@ -812,7 +872,7 @@
           "verificado_em": "2026-09-27"
         }
       ],
-      "verificado_em": "2026-10-04",
+      "verificado_em": "2026-12-22",
       "calendario": "prestacoes_familiares"
     },
     "ase": {

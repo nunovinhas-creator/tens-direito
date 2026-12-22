@@ -284,8 +284,45 @@ def test_abono_real_inelegivel_25_anos_no_superior(pagina):
     assert _abono(pagina, "2001-01-01", "superior_ou_equivalente")["estado"] == "inelegivel"  # 25 anos
 
 
-def test_abono_real_elegivel_por_deficiencia_apesar_de_25_anos(pagina):
-    assert _abono(pagina, "2001-01-01", "nao_estuda", deficiencia="sim")["estado"] == "elegivel"
+@pytest.mark.parametrize("nascimento, nivel, esperado", [
+    ("2003-01-01", "nao_estuda", "elegivel"),  # 23 anos: com deficiência não precisa de estudar
+    ("2001-01-01", "nao_estuda", "inelegivel"),  # 25 anos
+    ("2001-01-01", "secundario_ou_equivalente", "inelegivel"),  # 25 anos: só o superior prolonga
+    ("2001-01-01", "superior_ou_equivalente", "elegivel"),  # 25 anos
+    ("1998-01-01", "superior_ou_equivalente", "inelegivel"),  # 28 anos
+])
+def test_abono_real_com_deficiencia_ate_24_anos_ou_27_no_superior(pagina, nascimento, nivel, esperado):
+    # Guia Prático 4001 do ISS (v4.82, págs. 8-10); antes, qualquer idade servia.
+    assert _abono(pagina, nascimento, nivel, deficiencia="sim")["estado"] == esperado
+
+
+@pytest.mark.parametrize("nascimento, nivel, hoje, esperado", [
+    # Fez 24 anos em julho, antes de o ano escolar começar: já não tem direito.
+    ("2002-07-15", "superior_ou_equivalente", "2026-09-27", "inelegivel"),
+    # Faz 24 anos a 10 de setembro: mantém até 31 de agosto seguinte.
+    ("2002-09-10", "superior_ou_equivalente", "2026-09-27", "elegivel"),
+    ("2002-09-10", "superior_ou_equivalente", "2027-08-31", "elegivel"),
+    ("2002-09-10", "superior_ou_equivalente", "2027-09-01", "inelegivel"),
+    # Fronteira do ano escolar: 31 de agosto já não conta, 1 de setembro conta.
+    ("2002-08-31", "superior_ou_equivalente", "2026-12-22", "inelegivel"),
+    ("2002-09-01", "superior_ou_equivalente", "2026-12-22", "elegivel"),
+    # Antes de setembro, o ano escolar em curso começou no ano civil anterior.
+    ("2002-07-15", "superior_ou_equivalente", "2026-08-20", "elegivel"),
+    # O exemplo do guia: 17 anos a 1 de setembro, no básico, faz 18 em janeiro.
+    ("2009-01-20", "basico_ou_equivalente", "2027-02-10", "elegivel"),
+    ("2009-01-20", "basico_ou_equivalente", "2027-09-01", "inelegivel"),
+    # 16 anos feitos antes do ano escolar e sem estudar.
+    ("2010-05-01", "nao_estuda", "2026-12-22", "inelegivel"),
+])
+def test_abono_real_idade_limite_conta_antes_do_ano_escolar(pagina, nascimento, nivel, hoje, esperado):
+    # DL 176/2003, art. 20.º, n.º 3; Guia Prático 4001 do ISS (v4.82, pág. 9).
+    respostas = {
+        **RESPOSTAS_ABONO_BASE,
+        "data_nascimento_crianca": nascimento,
+        "nivel_ensino_frequentado": nivel,
+        "tem_deficiencia_ou_incapacidade_reconhecida": "nao",
+    }
+    assert _avaliar(pagina, _condicoes_reais(), respostas, hoje)["abono"]["estado"] == esperado
 
 
 def test_abono_real_indeterminado_aos_25_anos_sem_responder_a_deficiencia(pagina):
