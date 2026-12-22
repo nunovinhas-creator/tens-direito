@@ -44,7 +44,7 @@ estar ausente — ver `simulador-ase.html`).
 Corre só sobre páginas com exactamente um bloco `Article` JSON-LD — o
 universo onde "esta página foi verificada nesta data" é uma afirmação
 com sentido. Exclui por construção `index.html` e hubs (`documentos.html`,
-`simuladores.html`, `dados.html`), que não têm `Article` e listam/citam
+`simuladores.html`), que não têm `Article` e listam/citam
 datas de vários artigos diferentes por desenho (nunca uma única data de
 página).
 

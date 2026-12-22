@@ -273,10 +273,6 @@ Correcções/decisões adiadas, já documentadas — sem prazo, sem decisão de
   `gitleaks detect --source . --log-opts="--all"` localmente antes de tornar
   o repositório privado — ver CLAUDE.md **"AUDITORIA DE INFRAESTRUTURA"**
   achado 5.
-- **Gitleaks vs. `dados/tensdireito.db`** — confirmar que o job "Verificar
-  Segredos" nunca lê o binário SQLite como texto/o escaneia por engano;
-  nenhum problema observado nos testes locais, mas nunca confirmado em CI
-  real — ver CLAUDE.md **"DADOS ABERTOS"**.
 - **Variante clara de `clusters.css`** — se um dia se quiser dar
   breadcrumb/relacionados também aos simuladores, sem forçar hero escuro —
   ver CLAUDE.md **"FECHO DO PROJECTO"** → "Registado para o futuro", ponto 2.
@@ -478,12 +474,6 @@ Correcções/decisões adiadas, já documentadas — sem prazo, sem decisão de
     está confirmada como facto (via `WebSearch`, marcada GRAU 2 em
     `carreiras-contributivas-estrangeiro.html`), mas o texto exacto da
     adaptação nos dois anexos nunca foi lido em fonte oficial.
-- **Confirmar que o Datasette Lite abre `dados/tensdireito.db` sem erro de
-  CORS** — pendente desde a publicação da Fase 3 de Dados Abertos
-  (2026-07-19): `https://lite.datasette.io/?url=https://tensdireito.com/dados/tensdireito.db`
-  nunca foi testado directamente contra produção real (sandbox sem acesso
-  à internet completo, mesma limitação de sempre) — ver CLAUDE.md
-  **"DADOS ABERTOS"** → Fase 3.
 - **Reescrita de tom da Garantia Pública para 1 de janeiro de 2027, sem
   redacção aplicada ainda** (levantamento da caducidade da Garantia
   Pública, 2026-09-15, ponto 2): confirmado que `verificar_datas.py`

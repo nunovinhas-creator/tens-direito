@@ -1,5 +1,10 @@
 # Levantamento — Dados Abertos (Fase 0)
 
+> **Actualização de 2026-12-22:** a publicação (Fase 3) foi retirada do site
+> por decisão do Nuno: `dados.html`, `dados/tensdireito.db` e o gerador da base
+> já não existem. O que este documento diz sobre eles é histórico. Ver
+> CLAUDE.md, "DADOS ABERTOS", Fase 3.
+
 Documento privado, mesma categoria de `ROADMAP.md`/`ANALISE-CLUSTER-ESCOLAR.md`
 — raiz do repositório, nunca servido (`.md`, fora do sitemap/nav/pesquisa.js).
 Não altera nenhum ficheiro existente. Objectivo: medir a distância real entre

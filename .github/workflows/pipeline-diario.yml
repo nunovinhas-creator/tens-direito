@@ -158,32 +158,28 @@ jobs:
         env:
           PYTHONUNBUFFERED: '1'
 
-      # ── Step 1d: Publicar base de dados aberta (JSON + SQLite) ───────────────
-      # FASES 2+3 da sessão de dados abertos (2026-07-19). Corre depois do
-      # Step 1c para que a tabela `historial` do SQLite reflicta o commit de
-      # observações de hoje (se algum). scripts/gerar_parametros_json.py
-      # falha (exit 1) sozinho se algum parâmetro em
+      # ── Step 1d: Actualizar os parâmetros legais dos simuladores ─────────────
+      # Regenera dados/parametros.json (lido pelos simuladores) para um valor
+      # cuja vigência comece hoje passar a contar sozinho.
+      # scripts/gerar_parametros_json.py falha (exit 1) se algum parâmetro em
       # dados/parametros/*.yaml violar o PASSO 0 (vigência já iniciada sem
       # verificado_em/referencia_legal/fonte_url) — nunca publica um valor
-      # não confirmado. gerar_base_dados.py é determinístico (nunca guarda
-      # um "gerado_em" dentro das tabelas), por isso só commita quando o
-      # conteúdo mudar de facto — nunca ruído diário.
-      - name: Publicar base de dados aberta (parâmetros + SQLite)
+      # não confirmado. Só commita quando o conteúdo mudar de facto.
+      - name: Actualizar parâmetros legais (dados/parametros.json)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           python3 scripts/gerar_parametros_json.py
-          python3 scripts/gerar_base_dados.py
-          ALTERADOS=$(git status --porcelain -- dados/parametros.json dados/tensdireito.db)
+          ALTERADOS=$(git status --porcelain -- dados/parametros.json)
           if [ -z "$ALTERADOS" ]; then
-            echo "Base de dados aberta sem alterações — nada a commitar."
+            echo "Parâmetros legais sem alterações — nada a commitar."
           else
-            git add dados/parametros.json dados/tensdireito.db
+            git add dados/parametros.json
             DATE=$(date -u +%Y-%m-%d)
-            git commit -m "dados: publicar base de dados aberta ${DATE}"
+            git commit -m "dados: actualizar parâmetros legais ${DATE}"
             git pull --rebase --autostash origin main
             git push
-            echo "Base de dados aberta publicada."
+            echo "Parâmetros legais actualizados."
           fi
         env:
           PYTHONUNBUFFERED: '1'
@@ -1684,7 +1680,7 @@ jobs:
                       `2. \`dados/parametros/subsidio-doenca.yaml\` — piso diário (fixado sobre a RMMG, não o IAS — confirmar se a Portaria também altera a RMMG antes de mexer aqui)`,
                       `3. \`dados/parametros/csi.yaml\` — valor de referência e limite do complemento`,
                       `4. \`dados/parametros/habitacao.yaml\` — limiares de IMT Jovem/Garantia Pública derivados do IAS`,
-                      `5. Depois de editar os YAML: correr \`python scripts/gerar_parametros_json.py\` e \`python scripts/gerar_base_dados.py\``,
+                      `5. Depois de editar os YAML: correr \`python scripts/gerar_parametros_json.py\``,
                       `6. \`simulador-ase.html\`/\`acao-social-escolar.html\` — escalões derivados do IAS (50%/100%), ainda não migrados para o padrão YAML (ver CLAUDE.md \"DADOS ABERTOS\", commit 3 bloqueado à espera do despacho anual da DGEstE)`,
                       `7. \`tests/test_valores_ancora.py\` — o novo valor do IAS tem de substituir a constante \`IAS_2026 = 537.13\` (e o nome da constante, se o ano mudar) — este canário cobre \"537,13€\" em vários \`<title>\`/meta description; falha sozinho enquanto não for actualizado`,
                       `8. Actualizar a data de verificação em todas as páginas tocadas — e \`ias-2027.html\`: confirmar o valor previsto (constante \`IAS_2027_PREVISTO\` em tests/test_valores_ancora.py), retirar «previsto» e o marcador ESPERA-LEGAL; \`python scripts/projetar_ias.py --ias-novo <valor>\` lista os outros valores ligados ao IAS`,

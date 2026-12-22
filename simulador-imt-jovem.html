@@ -70,7 +70,7 @@
         "name": "Este simulador serve para os Açores e a Madeira?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Não. Este simulador cobre só o Continente — uma opção deliberada de âmbito, para manter o formulário simples com um único conjunto de escalões, não por falta de dados: os limites e a tabela geral de IMT das Regiões Autónomas já estão confirmados e disponíveis nos Dados Abertos do site. Nos Açores e na Madeira os limites são 25% mais altos — em 2026, isenção total até 413.174 € e parcial até 826.228 € — por isso este resultado não se aplica ao teu caso. Vê a nota sobre as Regiões Autónomas no guia ou confirma o valor exacto na Autoridade Tributária."
+          "text": "Não. Este simulador cobre só o Continente, para manter o formulário simples com um único conjunto de escalões. Nos Açores e na Madeira os limites são 25% mais altos — em 2026, isenção total até 413.174 € e parcial até 826.228 € — por isso este resultado não se aplica ao teu caso. Vê a nota sobre as Regiões Autónomas no guia ou confirma o valor exacto na Autoridade Tributária."
         }
       },
       {
@@ -393,7 +393,7 @@ Acima de 660.982 € → tabela geral de IMT, sem isenção</code>
       <details>
         <summary>Este simulador serve para os Açores e a Madeira?</summary>
         <div class="faq-resposta">
-          Não. Este simulador cobre só o Continente — uma opção deliberada de âmbito, para manter o formulário simples com um único conjunto de escalões, não por falta de dados: os limites e a tabela geral de IMT das Regiões Autónomas já estão confirmados e disponíveis nos <a href="/dados.html">Dados Abertos</a> do site. Nos <strong>Açores e na Madeira</strong> os limites são <strong>25% mais altos</strong> — em 2026, isenção total até 413.174 € e parcial até 826.228 € — por isso este resultado não se aplica ao teu caso. Vê a <a href="/imt-jovem.html">nota sobre as Regiões Autónomas no guia</a> ou confirma o valor exacto na Autoridade Tributária.
+          Não. Este simulador cobre só o Continente, para manter o formulário simples com um único conjunto de escalões. Nos <strong>Açores e na Madeira</strong> os limites são <strong>25% mais altos</strong> — em 2026, isenção total até 413.174 € e parcial até 826.228 € — por isso este resultado não se aplica ao teu caso. Vê a <a href="/imt-jovem.html">nota sobre as Regiões Autónomas no guia</a> ou confirma o valor exacto na Autoridade Tributária.
         </div>
       </details>
 
@@ -454,8 +454,8 @@ Acima de 660.982 € → tabela geral de IMT, sem isenção</code>
     // razão original desta limitação (parcelas a abater RA não
     // confirmadas) deixou de existir. Mantém-se só Continente para não
     // duplicar o formulário com um selector de região; o aviso
-    // #avisoRegiao explica isto ao utilizador e aponta para o guia, os
-    // Dados Abertos e a Autoridade Tributária.
+    // #avisoRegiao explica isto ao utilizador e aponta para o guia e a
+    // Autoridade Tributária.
     let PARAMETROS_IMT_JOVEM = null;
 
     async function carregarParametrosIMTJovem() {

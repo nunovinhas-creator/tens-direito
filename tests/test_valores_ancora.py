@@ -1452,9 +1452,8 @@ def test_psu_como_pedir_nunca_confunde_pedido_inicial_com_renovacao():
 
 def test_psu_veiculo_coeficientes_batem_com_o_yaml():
     """Os 11 coeficientes acumulados (ano zero a dez+ anos) — parâmetros
-    ESCALARES `veiculo_coeficiente_anoN`, nunca uma lista (uma lista
-    partiria a coluna REAL de dados/tensdireito.db, ver o comentário em
-    dados/parametros/psu.yaml) — recalculados a partir de
+    ESCALARES `veiculo_coeficiente_anoN`, nunca uma lista (ver o
+    comentário em dados/parametros/psu.yaml) — recalculados a partir de
     dados/parametros.json (nunca hardcoded aqui) têm de bater com os
     publicados na tabela de psu-quem-tem-direito.html, formatados com
     vírgula decimal como o resto do site."""

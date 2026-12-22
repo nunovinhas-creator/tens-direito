@@ -367,14 +367,9 @@ senha_participacao_multiplicador_ias:
 # procedimental, não um 12.º coeficiente.
 #
 # PREFIXO `veiculo_coeficiente_anoN`, 11 parâmetros escalares, nunca uma
-# lista — achado real desta sessão: `scripts/gerar_base_dados.py` tem a
-# coluna `valor` da tabela SQLite tipada `REAL` (um número por linha);
-# `sqlite3.executemany` rejeita uma lista Python com
-# `sqlite3.ProgrammingError` (apanhado por `tests/test_gerar_base_dados.py`,
-# que corre sobre TODAS as vigências do YAML, não só as consolidadas em
-# `dados/parametros.json`). Mesmo padrão já usado para `art17_*`/`cit_*`
-# neste ficheiro — o consolidador (e agora também o gerador da base SQLite)
-# nunca suportaram um valor composto, só escalares agrupados por prefixo.
+# lista: o consolidador (`scripts/gerar_parametros_json.py`) só suporta
+# escalares, agrupados por prefixo. Mesmo padrão já usado para
+# `art17_*`/`cit_*` neste ficheiro.
 veiculo_coeficiente_ano0:
   descricao: "PSU — Anexo I: coeficiente de desvalorização acumulada para veículo com 0 anos (ano de aquisição), usado na fórmula valor de mercado = valor de aquisição − (valor de aquisição × coeficiente). Ver o comentário acima para o âmbito completo (só PSU, artigo 4.º/7 — nunca assumido para RSI/CSI)."
   unidade: "ratio (0-1)"

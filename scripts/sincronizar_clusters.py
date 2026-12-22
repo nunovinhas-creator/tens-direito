@@ -96,11 +96,6 @@ EXCLUIDAS = {
     # cross-cluster (cobre desemprego, abono, RSI, pensão, CSI…, um por
     # cluster diferente), mesma categoria de comecar-aqui.html/calendário.
     "pagamento-apos-deferimento.html",
-    # Dados Abertos (FASE 3 da sessão de dados abertos, 2026-07-19) —
-    # página institucional/dataset (parâmetros legais + historial de
-    # observações), não pertence a nenhum cluster único, mesma categoria
-    # de acessibilidade.html/sobre.html.
-    "dados.html",
     # Verificador de Apoios — removido a 2026-08-19 (zero impressões em 3
     # meses no Search Console). O ficheiro verificador-apoios.html
     # continua a existir, mas só como página-fantasma de redirecionamento
