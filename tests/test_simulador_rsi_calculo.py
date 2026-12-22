@@ -315,7 +315,7 @@ def test_g1_rendimento_exactamente_no_limite_nunca_menos_zero(pagina):
     assert r["valorRSI"] == 0
     assert not (str(r["valorRSI"]).startswith("-"))
     formatado = _formatar(pagina, r["valorRSI"])
-    assert formatado == "€0.00"
+    assert formatado == "0,00\u00a0€"
 
 
 def test_g2_um_centimo_abaixo_do_limite(pagina):
@@ -406,13 +406,13 @@ def test_n1_soma_de_percentagens_nunca_mostra_residuo_flutuante(pagina):
     r = _calcular(pagina, {"adultos": 1, "dependente": 100})
     assert r["componentesRendimento"][0]["subtotal"] == 80.00
     formatado = _formatar(pagina, r["componentesRendimento"][0]["subtotal"])
-    assert formatado == "€80.00"
+    assert formatado == "80,00\u00a0€"
 
 
 def test_n2_diferenca_exacta_nunca_fica_negativa_residual(pagina):
     r = _calcular(pagina, {"adultos": 2, "outros": 420.85})
     assert r["valorRSI"] == 0
-    assert _formatar(pagina, r["valorRSI"]) == "€0.00"
+    assert _formatar(pagina, r["valorRSI"]) == "0,00\u00a0€"
 
 
 def test_n3_idade_residencia_patrimonio_e_limite_exacto_em_simultaneo(pagina):

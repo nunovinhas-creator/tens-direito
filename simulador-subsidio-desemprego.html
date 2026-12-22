@@ -661,12 +661,15 @@
       return Math.round((valor + Number.EPSILON) * 100) / 100;
     }
 
-    // formatarEuro: nunca mostra "-0.00" nem resíduos de ponto flutuante.
-    // Entradas: valor (number). Saída: string, ex. "€780.00".
+    // formatarEuro: nunca mostra "-0,00" nem resíduos de ponto flutuante.
+    // Formato português, com espaço que não quebra antes do € (nunca
+    // toLocaleString, que varia com o navegador).
+    // Entradas: valor (number). Saída: string, ex. "780,00 €".
     function formatarEuro(valor) {
       var arredondado = arredondarCentimos(valor);
       if (Object.is(arredondado, -0) || arredondado === 0) arredondado = 0;
-      return '€' + arredondado.toFixed(2);
+      var partes = arredondado.toFixed(2).split('.');
+      return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + partes[1] + '\u00a0€';
     }
 
     // calcularIdade: comparação por componentes de data (ano/mês/dia),

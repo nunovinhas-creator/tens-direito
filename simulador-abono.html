@@ -559,6 +559,14 @@
     // <script> — ver <script src> no <head> do fluxo desta página),
     // testadas em tests/test_simulador_abono_calculo.py.
 
+    // Euros à portuguesa: 1234.5 → "1.234,50 €", com espaço que não quebra
+    // antes do €. Nunca toLocaleString, que varia com o navegador, nem "-0,00".
+    function formatarEuro(valor) {
+      const n = Math.abs(valor) < 0.005 ? 0 : valor;
+      const partes = n.toFixed(2).split('.');
+      return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + partes[1] + '\u00a0€';
+    }
+
     // ── Ligação ao formulário (não testada directamente — só calcularAbonoValor) ──
     function calcularAbono(e) {
       e.preventDefault();
@@ -585,20 +593,20 @@
 
       if (r.escalao === 5) {
         html += `<div class="resultado-valor">Sem direito</div>`;
-        html += `<div class="resultado-detalhe"><p>Rendimento de Referência: <strong>€${r.rr.toFixed(2)}</strong></p>`;
-        html += `<p>O agregado ultrapassa o limite máximo do 4.º escalão (€18.287,50).</p></div>`;
+        html += `<div class="resultado-detalhe"><p>Rendimento de Referência: <strong>${formatarEuro(r.rr)}</strong></p>`;
+        html += `<p>O agregado ultrapassa o limite máximo do 4.º escalão (18.287,50&nbsp;€).</p></div>`;
       } else {
-        html += `<div class="resultado-valor">€${r.valorTotal.toFixed(2)}/mês</div>`;
+        html += `<div class="resultado-valor">${formatarEuro(r.valorTotal)}/mês</div>`;
         html += `<div class="resultado-detalhe">`;
         html += `<p><strong>${r.nomeEscalao}</strong></p>`;
-        html += `<p>Rendimento de Referência: €${r.rr.toFixed(2)}</p>`;
+        html += `<p>Rendimento de Referência: ${formatarEuro(r.rr)}</p>`;
         if (numCriancas === 1) {
-          html += `<p>Valor mensal: €${r.valorBase.toFixed(2)}</p>`;
+          html += `<p>Valor mensal: ${formatarEuro(r.valorBase)}</p>`;
         } else {
-          html += `<p>Valor base (${numCriancas} crianças): €${r.valorBase.toFixed(2)}</p>`;
+          html += `<p>Valor base (${numCriancas} crianças): ${formatarEuro(r.valorBase)}</p>`;
         }
-        if (r.majoracao > 0) html += `<p>Majoração monoparental (+50%): €${r.majoracao.toFixed(2)}</p>`;
-        if (r.garantiaAplicada) html += `<p>✓ Aplicada Garantia para a Infância (mín. €127,33/criança)</p>`;
+        if (r.majoracao > 0) html += `<p>Majoração monoparental (+50%): ${formatarEuro(r.majoracao)}</p>`;
+        if (r.garantiaAplicada) html += `<p>✓ Aplicada Garantia para a Infância (mín. 127,33&nbsp;€/criança)</p>`;
         html += `</div>`;
       }
 

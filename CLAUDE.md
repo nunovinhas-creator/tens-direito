@@ -1368,6 +1368,10 @@ workflows, `CLAUDE.md` ou outros docs internos.
    conceito usa sempre a mesma palavra em todas as páginas — nunca
    "navegador" numa página e "browser" noutra. Antes de introduzir um
    termo novo, confirmar como o resto do site já lhe chama.
+7. **Euros à portuguesa.** «1.234,50 €»: ponto nos milhares, vírgula nos
+   cêntimos e € depois do número. Nos simuladores, sempre por
+   `formatarEuro()`, nunca `toFixed()` directo no texto.
+   `tests/test_formato_euros.py` falha com o € antes do número.
 
 ### Checklist antes de publicar uma página nova
 
@@ -1601,6 +1605,12 @@ todas as páginas).
    referências a `nav.css`/`nav.js`/`pesquisa.js` presentes, e o
    dropdown "Apoios" + pesquisa (desktop e mobile) + "Começa aqui"
    presentes dentro do bloco.
+8. **O menu do telemóvel é igual em todas as páginas** (2026-12-22). O
+   `<style>` de cada página chega ao menu (`details` das perguntas
+   frequentes, `.nav-search` da homepage), e `.nav-mobile-menu a` pesa mais
+   do que uma classe sozinha, como `.resultado-item`. Regra nova para dentro
+   do menu leva o prefixo `.nav-mobile-menu`. `tests/test_menu_movel.py`
+   mede o menu em todas as páginas.
 
 **Dívida técnica conhecida (fora do âmbito da Fase 4):**
 - CSS morto da nav antiga — **totalmente limpo a 2026-07-07**, em duas
