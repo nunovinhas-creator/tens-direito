@@ -221,7 +221,7 @@ var paginas = [
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/cuidador-informal.html',
    titulo: 'Estatuto do Cuidador Informal 2026',
-   descricao: 'Estatuto do Cuidador Informal 2026: subsídio até 590,84 €/mês (1,1 × IAS), condições de elegibilidade e como pedir.',
+   descricao: 'Estatuto do Cuidador Informal 2026: como se calcula o subsídio a partir de 590,84 €/mês, condições de elegibilidade e como pedir.',
    keywords: 'cuidador informal estatuto subsídio apoio dependência ias seguro social voluntário majoração',
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/amim.html',
