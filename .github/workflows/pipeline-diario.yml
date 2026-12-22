@@ -25,6 +25,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # O dia desta corrida, fixado uma vez: o cron arranca muitas vezes com
+      # horas de atraso e a corrida pode passar a meia-noite UTC a meio. Sem
+      # isto, um bloqueio registado às 23:58 era ignorado às 00:03 e a fonte
+      # ficava OK. Lido por scripts/corrida_pipeline.py e por todos os passos
+      # que calculam «hoje»; é sempre o primeiro passo do job.
+      - name: Fixar o dia da corrida
+        run: echo "PIPELINE_HOJE=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -58,11 +66,11 @@ jobs:
       # (caso real 2026-11-02, fecho do contexto depois do dge.mec.pt).
       # Exceder o limite falha o job — nunca segue como se tivesse corrido.
       # Código 2 (scraper_playwright.SAIDA_TODAS_FALHARAM): nenhuma fonte lida,
-      # mas todas registadas em data/bloqueios.json — o pipeline continua (o
+      # mas todas registadas em data/bloqueios.json ou data/fontes_mudou.json — o pipeline continua (o
       # estado das fontes e as Issues ficam actualizados e commitados) e o
       # passo "Falhar se nenhuma fonte foi lida", antes do deploy, deixa o job vermelho.
       # Qualquer outro código (excepção, nada registado) pára aqui, como antes:
-      # seguir marcaria as fontes OK por não estarem em bloqueios.json.
+      # seguir marcaria as fontes OK por não terem registo nenhum.
       - name: Scrape fontes oficiais
         id: scrape
         timeout-minutes: 75
@@ -80,11 +88,13 @@ jobs:
         env:
           PYTHONUNBUFFERED: '1'
 
-      # ── Step 1b: Máquina de estados de fontes bloqueadas ─────────────────────
-      # Actualiza data/estado_fontes.json a partir de data/bloqueios.json (Camada
-      # 1 do scraper, Step 1 acima) — não decide Issues, só calcula
-      # {estado, dias_consecutivos_bloqueado, ultima_ok} por fonte monitorizada.
-      # Consumido pelo Step 7b/8 abaixo.
+      # ── Step 1b: Máquina de estados das fontes ───────────────────────────────
+      # Actualiza data/estado_fontes.json a partir de data/bloqueios.json e de
+      # data/fontes_mudou.json (Camada 1 do scraper, Step 1 acima) — não decide
+      # Issues, só calcula o estado (OK/BLOQUEADO/MUDOU), os dias consecutivos e
+      # ultima_ok por fonte monitorizada. Consumido pelo Step 7b/8 abaixo.
+      # Pára o job se um dos dois registos estiver malformado: sem o ler,
+      # todas as fontes passavam a OK.
       - name: Actualizar estado das fontes
         run: python3 scripts/gerir_estado_fontes.py
         env:
@@ -134,7 +144,7 @@ jobs:
           script: |
             const fs = require('fs');
             const m = require(`${process.env.GITHUB_WORKSPACE}/scripts/issue_observador_dr.js`);
-            const hoje = new Date().toISOString().slice(0, 10);
+            const hoje = process.env.PIPELINE_HOJE || new Date().toISOString().slice(0, 10);
             const r = await m.executar({ github, context, fs, hoje,
                                          correu: process.env.OBSERVADOR_CORREU === 'true' });
             console.log(`Observador do DR — issues: ${JSON.stringify(r)}`);
@@ -177,7 +187,7 @@ jobs:
           else
             for f in $ALTERADOS; do
               slug=$(basename "$f" .json)
-              DATE=$(date -u +%Y-%m-%d)
+              DATE="${PIPELINE_HOJE:-$(date -u +%Y-%m-%d)}"
               git add "$f"
               git commit -m "dados: atualização ${slug} ${DATE}"
               git pull --rebase --autostash origin main
@@ -209,7 +219,7 @@ jobs:
             echo "Parâmetros legais sem alterações — nada a commitar."
           else
             git add dados/parametros.json dados/condicoes.json
-            DATE=$(date -u +%Y-%m-%d)
+            DATE="${PIPELINE_HOJE:-$(date -u +%Y-%m-%d)}"
             git commit -m "dados: actualizar parâmetros legais ${DATE}"
             git pull --rebase --autostash origin main
             git push
@@ -230,7 +240,7 @@ jobs:
             const scraped_dir = 'data/scraped';
             if (!fs.existsSync(scraped_dir)) return;
 
-            const hoje = new Date().toISOString().slice(0, 10);
+            const hoje = process.env.PIPELINE_HOJE || new Date().toISOString().slice(0, 10);
             const hora = new Date().toISOString().slice(11, 16);
 
             const fontes = {
@@ -512,7 +522,7 @@ jobs:
               alertas = JSON.parse(fs.readFileSync('data/alertas_datas.json', 'utf8'));
             } catch(_) {}
 
-            const hoje = new Date().toISOString().slice(0, 10);
+            const hoje = process.env.PIPELINE_HOJE || new Date().toISOString().slice(0, 10);
 
             // paginate: listForRepo devolve só 30, e as Issues a partir da
             // 31.ª seriam criadas de novo todos os dias.
@@ -595,6 +605,7 @@ jobs:
           script: |
             const fs = require('fs');
 
+            // Hora a que o README é escrito (Lisboa), não o dia da corrida.
             const hoje = new Date();
             const data_str = hoje.toLocaleDateString('pt-PT', {
               day: '2-digit', month: 'long', year: 'numeric', timeZone: 'Europe/Lisbon'
@@ -792,8 +803,8 @@ jobs:
       # ── Step 6: Actualizar data de verificação no index.html ────────────────
       - name: Actualizar data de verificação no index.html
         run: |
-          DATE_MES=$(python3 -c "from datetime import datetime,timezone; meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']; now=datetime.now(timezone.utc); print(f'{meses[now.month-1]} {now.year}')")
-          DATE_FULL=$(date -u +%Y-%m-%d)
+          DATE_MES=$(PYTHONPATH=scripts python3 -c "from datetime import date; from corrida_pipeline import hoje_corrida; meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']; now=date.fromisoformat(hoje_corrida()); print(f'{meses[now.month-1]} {now.year}')")
+          DATE_FULL="${PIPELINE_HOJE:-$(date -u +%Y-%m-%d)}"
           sed -i "s|id=\"ultima-revisao-mes\">[^<]*<|id=\"ultima-revisao-mes\">${DATE_MES}<|g" index.html
           sed -i "s|\"dateModified\": \"[0-9-]*\"|\"dateModified\": \"${DATE_FULL}\"|g" index.html
           echo "Revisão atualizada: ${DATE_MES} (dateModified: ${DATE_FULL})"
@@ -802,8 +813,11 @@ jobs:
       - name: Destaque sazonal
         run: |
           python3 << 'PYEOF'
-          import json, re
-          from datetime import datetime, timezone
+          import json, re, sys
+          from datetime import date
+
+          sys.path.insert(0, 'scripts')
+          from corrida_pipeline import hoje_corrida
 
           EVERGREEN = {
               'id': 'evergreen-fallback',
@@ -814,8 +828,7 @@ jobs:
               'icone': '✅',
           }
 
-          hoje = datetime.now(timezone.utc)
-          mes  = hoje.month
+          mes = date.fromisoformat(hoje_corrida()).month
           destaque = None
           avisos   = []
 
@@ -962,7 +975,7 @@ jobs:
             echo "Sem alterações para commitar."
             echo "pushed=false" >> "$GITHUB_OUTPUT"
           else
-            DATE=$(date -u +%Y-%m-%d)
+            DATE="${PIPELINE_HOJE:-$(date -u +%Y-%m-%d)}"
             git commit -m "auto: pipeline diário ${DATE}"
             git pull --rebase --autostash origin main
             git push
@@ -988,6 +1001,26 @@ jobs:
                 description: 'Scraper cego: recebeu defesa/login/vazio, não mudança',
               });
               console.log('Label fonte-bloqueada criada.');
+            }
+
+      # ── Step 7b2: Garantir label fonte-mudou ─────────────────────────────────
+      - name: Criar label fonte-mudou se não existir
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            try {
+              await github.rest.issues.getLabel({
+                owner: context.repo.owner, repo: context.repo.repo,
+                name: 'fonte-mudou',
+              });
+            } catch(_) {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner, repo: context.repo.repo,
+                name: 'fonte-mudou',
+                color: 'D93F0B',
+                description: 'A fonte respondeu, mas o conteúdo esperado desapareceu',
+              });
+              console.log('Label fonte-mudou criada.');
             }
 
       # ── Step 7c: Garantir label feed-morto ───────────────────────────────────
@@ -1090,7 +1123,7 @@ jobs:
             const porConfirmar = b => b.confirmado === false;
             const algumPorConfirmar = blocos.some(porConfirmar);
 
-            const hoje = rascunho.data || new Date().toISOString().slice(0, 10);
+            const hoje = rascunho.data || process.env.PIPELINE_HOJE || new Date().toISOString().slice(0, 10);
             const prefixoTitulo = algumPorConfirmar ? '⚠️ Canal (por confirmar)' : '📱 Canal';
             const tituloIssue = `${prefixoTitulo} — ${blocos.map(b => b.titulo).join(' + ')} (${hoje})`;
 
@@ -1165,8 +1198,9 @@ jobs:
           script: |
             const fs = require('fs');
 
-            const hoje = new Date().toISOString().slice(0, 10);
-            const hora = new Date().toISOString().slice(11, 16);
+            const hoje = process.env.PIPELINE_HOJE || new Date().toISOString().slice(0, 10);
+            // Hora real, só para mostrar — pode já ser do dia seguinte a `hoje`.
+            const data_hora = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
             // Issues de mudanças de fontes
             let mudancas = [];
@@ -1214,7 +1248,7 @@ jobs:
                     body: [
                       `## 🔔 Mudança detectada: \`${m.slug}\``,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte:** ${m.url}`,
                       ...linhas_diff,
                       ``,
@@ -1231,7 +1265,7 @@ jobs:
                     owner: context.repo.owner,
                     repo: context.repo.repo,
                     issue_number: duplicate.number,
-                    body: `🔁 Mudança ainda persiste em \`${m.slug}\` — confirmado novamente em ${hoje} ${hora} UTC.`,
+                    body: `🔁 Mudança ainda persiste em \`${m.slug}\` — confirmado novamente em ${data_hora} UTC.`,
                   });
                 }
               }
@@ -1248,13 +1282,17 @@ jobs:
               estado_fontes = JSON.parse(fs.readFileSync('data/estado_fontes.json', 'utf8'));
             } catch(_) {}
 
+            // Dia da corrida que escreveu o registo; `data` é a hora real
+            // (mesma regra de corrida_pipeline.dia_do_registo).
+            const diaDoRegisto = r => r.dia || (r.data || '').slice(0, 10);
+
             let bloqueios = [];
             try {
               bloqueios = JSON.parse(fs.readFileSync('data/bloqueios.json', 'utf8'));
             } catch(_) {}
             const bloqueio_por_slug_hoje = {};
             for (const b of bloqueios) {
-              if (b.data && b.data.slice(0, 10) === hoje) bloqueio_por_slug_hoje[b.slug] = b;
+              if (diaDoRegisto(b) === hoje) bloqueio_por_slug_hoje[b.slug] = b;
             }
 
             const LIMIAR_DIAS_PARA_ISSUE = 3;
@@ -1328,6 +1366,94 @@ jobs:
                   state_reason: 'completed',
                 });
                 console.log(`Issue fonte-bloqueada fechada automaticamente: ${slug}`);
+              }
+            }
+
+            // Issues de fontes MUDOU: a fonte respondeu, mas o conteúdo esperado
+            // desapareceu (âncora em falta, 404 ou 410). Mesmo limiar e mesmo
+            // fecho automático de fonte-bloqueada, com Issue e label próprias —
+            // um bloqueio é falta de acesso, isto é uma página que mudou.
+            let fontes_mudou = [];
+            try {
+              fontes_mudou = JSON.parse(fs.readFileSync('data/fontes_mudou.json', 'utf8'));
+            } catch(_) {}
+            const mudou_por_slug_hoje = {};
+            for (const r of fontes_mudou) {
+              if (diaDoRegisto(r) === hoje) mudou_por_slug_hoje[r.slug] = r;
+            }
+
+            const existing_mudou = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'fonte-mudou',
+            });
+            // Slug exacto, nunca includes(): 'dre_psu' é prefixo de
+            // 'dre_psu_regulamentacao'.
+            const slugDaIssueMudou = i => (i.title.match(/Fonte sem o conteúdo esperado: ([a-z0-9_]+)/) || [])[1];
+
+            for (const [slug, info] of Object.entries(estado_fontes)) {
+              if (info.estado !== 'MUDOU' || info.dias_consecutivos_mudou < LIMIAR_DIAS_PARA_ISSUE) continue;
+              const r = mudou_por_slug_hoje[slug];
+              const dup_mudou = existing_mudou.data.find(i => slugDaIssueMudou(i) === slug);
+              if (!dup_mudou) {
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: `🧭 Fonte sem o conteúdo esperado: ${slug} (${hoje})`,
+                  body: [
+                    `## 🧭 A fonte respondeu, mas o conteúdo esperado desapareceu: \`${slug}\``,
+                    ``,
+                    `**Há:** ${info.dias_consecutivos_mudou} dia(s) consecutivos`,
+                    `**Última leitura com sucesso:** ${info.ultima_ok || 'nenhuma registada'}`,
+                    `**Data/hora:** ${r ? r.data : hoje} UTC`,
+                    `**URL:** ${r ? r.url : '—'}`,
+                    ``,
+                    `### Motivos`,
+                    r ? r.motivos.map(m => `- \`${m}\``).join('\n') : '(ver data/estado_fontes.json)',
+                    ``,
+                    `**Texto útil recebido:** ${r ? r.chars_uteis : '—'} chars`,
+                    ``,
+                    `### Isto NÃO é um bloqueio`,
+                    `O site respondeu ao scraper. A página pode ter mudado de endereço (404/410) ou de texto (\`ancoras_nao_encontradas\`). Até isto ser resolvido, esta fonte não está a ser vigiada.`,
+                    ``,
+                    `### Ação necessária`,
+                    `1. Abrir a página no navegador e ver se mudou de endereço ou de conteúdo`,
+                    `2. Se os valores ou as condições mudaram: actualizar a página HTML e a data de verificação`,
+                    `3. Corrigir a URL ou a \`ancora_conteudo\` da fonte em scripts/scraper_playwright.py`,
+                    `4. Esta issue fecha-se sozinha quando o pipeline voltar a ler a fonte`,
+                  ].join('\n'),
+                  labels: ['fonte-mudou', 'verificar'],
+                });
+                console.log(`Issue fonte-mudou criada: ${slug} (${info.dias_consecutivos_mudou} dias)`);
+              } else {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: dup_mudou.number,
+                  body: `🔁 \`${slug}\` continua sem o conteúdo esperado — ${info.dias_consecutivos_mudou} dia(s) consecutivos, confirmado em ${hoje}.`,
+                });
+                console.log(`Issue fonte-mudou já existe para ${slug}, comentário adicionado.`);
+              }
+            }
+
+            for (const issue of existing_mudou.data) {
+              const slug = slugDaIssueMudou(issue);
+              if (slug && estado_fontes[slug] && estado_fontes[slug].estado === 'OK') {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  body: `✅ Fonte \`${slug}\` voltou a ter o conteúdo esperado a ${hoje} — fechado pelo pipeline.`,
+                });
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issue.number,
+                  state: 'closed',
+                  state_reason: 'completed',
+                });
+                console.log(`Issue fonte-mudou fechada automaticamente: ${slug}`);
               }
             }
 
@@ -1485,7 +1611,7 @@ jobs:
                     body: [
                       `## 📅 Datas MEGA 2026/2027 detectadas automaticamente`,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte vigiada:** https://www.igefe.mec.pt/Page/Index/199`,
                       ``,
                       `### Excertos detectados`,
@@ -1526,7 +1652,7 @@ jobs:
                     body: [
                       `## 🚨 Decreto-lei da PSU detectado automaticamente em dre.pt`,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte monitorizada:** https://diariodarepublica.pt (pesquisa de frase exacta: \"prestação social única\")`,
                       ``,
                       `### Excertos detectados`,
@@ -1580,7 +1706,7 @@ jobs:
                     body: [
                       `## 🏠 Decreto-lei sobre o Apoio Extraordinário à Renda detectado automaticamente em dre.pt`,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte monitorizada:** https://diariodarepublica.pt (pesquisa de frase exacta: \"apoio extraordinário à renda\")`,
                       ``,
                       `### Excertos detectados`,
@@ -1629,7 +1755,7 @@ jobs:
                     body: [
                       `## 🔑 Decreto-lei que cita o Decreto-Lei n.º 44/2024 detectado automaticamente em dre.pt`,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte monitorizada:** https://diariodarepublica.pt (pesquisa de frase exacta: \"Decreto-Lei n.º 44/2024\")`,
                       ``,
                       `### Excertos detectados`,
@@ -1681,7 +1807,7 @@ jobs:
                     body: [
                       `## 💶 Nova Portaria do IAS (Indexante dos Apoios Sociais) detectada automaticamente em dre.pt`,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte monitorizada:** https://diariodarepublica.pt (pesquisa de frase exacta: \"indexante dos apoios sociais\")`,
                       ``,
                       `### Excertos detectados`,
@@ -1739,7 +1865,7 @@ jobs:
                     body: [
                       `## 📋 Portaria que regulamenta o Decreto-Lei n.º 166/2026 (PSU) detectada automaticamente em dre.pt`,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte monitorizada:** https://diariodarepublica.pt (pesquisa de frase exacta: \"Decreto-Lei n.º 166/2026\", só resultados do tipo Portaria)`,
                       ``,
                       `### Excertos detectados`,
@@ -1803,7 +1929,7 @@ jobs:
                     body: [
                       `## 📜 Portaria que altera o protocolo da Garantia Pessoal do Estado (DL 44/2024) detectada automaticamente em dre.pt`,
                       ``,
-                      `**Data/hora:** ${hoje} ${hora} UTC`,
+                      `**Data/hora:** ${data_hora} UTC`,
                       `**Fonte monitorizada:** https://diariodarepublica.pt (pesquisa de frase exacta: \"garantia pessoal do Estado\", só resultados do tipo Portaria)`,
                       ``,
                       `### Excertos detectados`,

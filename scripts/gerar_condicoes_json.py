@@ -30,6 +30,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from atualizar_calendario import PRESTACOES as PRESTACOES_CALENDARIO, _ROTULO_SLUG  # noqa: E402
+from corrida_pipeline import hoje_corrida  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 CONDICOES_DIR = RAIZ / "dados" / "condicoes"
@@ -648,7 +649,7 @@ def consolidar() -> dict:
 
     datas = [a["verificado_em"] for a in apoios.values() if a.get("verificado_em")]
     return {
-        "gerado_em": date.today().isoformat(),
+        "gerado_em": hoje_corrida(),
         "verificado_em": max(datas) if datas else None,
         "perguntas": perguntas,
         "apoios": apoios,

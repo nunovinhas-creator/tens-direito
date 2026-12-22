@@ -66,6 +66,7 @@ import re
 from datetime import date, datetime
 
 from classificar_datas import classificar_data_estruturada
+from corrida_pipeline import hoje_corrida
 from decisao_datas import decidir_acao_estruturada
 from sincronizar_clusters import verificado_em_do_texto
 
@@ -1021,7 +1022,7 @@ def agrupar_alertas(alertas, ano):
 
 
 def main():
-    hoje = datetime.now()
+    hoje = date.fromisoformat(hoje_corrida(datetime.now()))
     ano, mes = hoje.year, hoje.month
 
     alertas = []

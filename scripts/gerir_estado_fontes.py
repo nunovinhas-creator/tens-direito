@@ -2,11 +2,23 @@
 """
 scripts/gerir_estado_fontes.py
 
-Máquina de estados de fontes bloqueadas (Fase 2 do robustecimento do
-Shadow Mode / higiene de Issues). Lê `data/bloqueios.json` (bloqueios
-de hoje, escritos por `scraper_playwright.py`) e `data/estado_fontes.json`
-(estado da corrida anterior, se existir) e calcula o novo estado por
-fonte monitorizada: `{estado, dias_consecutivos_bloqueado, ultima_ok}`.
+Máquina de estados das fontes do scraper (Fase 2 do robustecimento do
+Shadow Mode / higiene de Issues). Lê os registos de hoje escritos por
+`scraper_playwright.py` — `data/bloqueios.json` (não se conseguiu ler) e
+`data/fontes_mudou.json` (respondeu, mas o conteúdo esperado desapareceu) —
+e `data/estado_fontes.json` (corrida anterior, se existir) e calcula o novo
+estado por fonte monitorizada:
+
+- `OK`        — `{estado, dias_consecutivos_bloqueado: 0, ultima_ok: hoje}`
+- `BLOQUEADO` — `{estado, dias_consecutivos_bloqueado: n, ultima_ok}`
+- `MUDOU`     — `{estado, dias_consecutivos_bloqueado: 0,
+                  dias_consecutivos_mudou: n, ultima_ok}`
+
+As duas contagens nunca se somam: são problemas diferentes (acesso negado
+vs. página que mudou), com Issues diferentes. Só `OK` actualiza `ultima_ok`.
+
+Um ficheiro de registos malformado é erro (exit 1), nunca «sem bloqueios»:
+sem o conseguir ler, todas as fontes passavam a OK.
 
 Puramente funcional na parte de decisão (`calcular_novo_estado`,
 `fontes_para_issue`) — não cria, fecha nem comenta nenhuma Issue; isso
@@ -17,17 +29,21 @@ fontes monitorizadas é a mesma lista usada no step "Detectar mudanças"
 de `pipeline-diario.yml`, mantida aqui em sincronia deliberada (ver
 `SLUGS_MONITORIZADOS`).
 
-Regra: só se abre Issue `fonte-bloqueada` ao 3.º dia consecutivo de
-bloqueio (`LIMIAR_DIAS_PARA_ISSUE`) — bloqueios de 1-2 dias a fontes
+Regra: só se abre Issue (`fonte-bloqueada` ou `fonte-mudou`) ao 3.º dia
+consecutivo (`LIMIAR_DIAS_PARA_ISSUE`) — bloqueios de 1-2 dias a fontes
 oficiais são frequentemente transitórios e ficam só registados aqui,
 sem ruído no GitHub.
 """
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+import sys
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, Iterable, List, Optional
+
+from corrida_pipeline import (
+    RegistosIlegiveis, dia_do_registo, escrever_json_atomico, hoje_corrida, ler_registos,
+)
 
 LIMIAR_DIAS_PARA_ISSUE = 3
 
@@ -67,15 +83,17 @@ def calcular_novo_estado(
     todos_os_slugs: List[str],
     *,
     hoje: str,
+    slugs_mudou_hoje: Iterable[str] = (),
 ) -> Dict[str, dict]:
     """Calcula o estado do dia para cada fonte monitorizada.
 
-    Uma fonte que não aparece em `slugs_bloqueados_hoje` é tratada como
-    recuperada/OK hoje — reinicia o contador de dias consecutivos e
-    actualiza `ultima_ok`, mesmo que o estado anterior fosse BLOQUEADO.
+    Uma fonte sem registo de hoje é tratada como recuperada/OK — reinicia
+    os contadores e actualiza `ultima_ok`. Passar de BLOQUEADO a MUDOU (ou o
+    contrário) recomeça a contagem do estado novo em 1.
     """
     estado_anterior = estado_anterior or {}
     bloqueados_hoje = set(slugs_bloqueados_hoje or [])
+    mudou_hoje = set(slugs_mudou_hoje or [])
     novo_estado: Dict[str, dict] = {}
 
     for slug in todos_os_slugs:
@@ -88,6 +106,13 @@ def calcular_novo_estado(
                 "dias_consecutivos_bloqueado": anterior.get("dias_consecutivos_bloqueado", 0) + 1,
                 "ultima_ok": ultima_ok,
             }
+        elif slug in mudou_hoje:
+            novo_estado[slug] = {
+                "estado": "MUDOU",
+                "dias_consecutivos_bloqueado": 0,
+                "dias_consecutivos_mudou": anterior.get("dias_consecutivos_mudou", 0) + 1,
+                "ultima_ok": ultima_ok,
+            }
         else:
             novo_estado[slug] = {
                 "estado": "OK",
@@ -98,28 +123,36 @@ def calcular_novo_estado(
     return novo_estado
 
 
+def _no_limiar(estado: Dict[str, dict], nome: str, contador: str, limiar: int) -> List[str]:
+    return sorted(
+        slug
+        for slug, info in (estado or {}).items()
+        if info.get("estado") == nome and info.get(contador, 0) >= limiar
+    )
+
+
 def fontes_para_issue(estado: Dict[str, dict], *, limiar: int = LIMIAR_DIAS_PARA_ISSUE) -> List[str]:
     """Slugs bloqueados com `dias_consecutivos_bloqueado >= limiar` hoje —
     candidatos a Issue (criada ao atingir o limiar, comentada nos dias
     seguintes enquanto o bloqueio persistir; dedup fica a cargo do passo
     que consome esta lista, por título já contém o slug)."""
-    return sorted(
-        slug
-        for slug, info in (estado or {}).items()
-        if info.get("estado") == "BLOQUEADO"
-        and info.get("dias_consecutivos_bloqueado", 0) >= limiar
-    )
+    return _no_limiar(estado, "BLOQUEADO", "dias_consecutivos_bloqueado", limiar)
+
+
+def fontes_mudou_para_issue(estado: Dict[str, dict], *, limiar: int = LIMIAR_DIAS_PARA_ISSUE) -> List[str]:
+    """O mesmo para MUDOU (Issue `fonte-mudou`)."""
+    return _no_limiar(estado, "MUDOU", "dias_consecutivos_mudou", limiar)
 
 
 def fontes_recuperadas(estado_anterior: Dict[str, dict], estado_novo: Dict[str, dict]) -> List[str]:
-    """Slugs que estavam BLOQUEADO no estado anterior e passaram a OK
-    nesta execução — candidatos a fecho automático da Issue
+    """Slugs que estavam BLOQUEADO ou MUDOU no estado anterior e passaram a
+    OK nesta execução — candidatos a fecho automático da Issue
     correspondente (se existir)."""
     estado_anterior = estado_anterior or {}
     return sorted(
         slug
         for slug, novo in (estado_novo or {}).items()
-        if (estado_anterior.get(slug) or {}).get("estado") == "BLOQUEADO"
+        if (estado_anterior.get(slug) or {}).get("estado") in ("BLOQUEADO", "MUDOU")
         and novo.get("estado") == "OK"
     )
 
@@ -140,50 +173,39 @@ def carregar_estado(caminho: Path) -> Dict[str, dict]:
 
 
 def guardar_estado(caminho: Path, estado: Dict[str, dict]) -> None:
-    caminho.parent.mkdir(parents=True, exist_ok=True)
-    caminho.write_text(
-        json.dumps(estado, ensure_ascii=False, indent=2, sort_keys=True), encoding="utf-8"
-    )
+    escrever_json_atomico(caminho, estado, sort_keys=True)
 
 
-def _slugs_bloqueados_hoje(bloqueios: list, hoje: str) -> List[str]:
-    return sorted({
-        b["slug"] for b in (bloqueios or [])
-        if isinstance(b, dict) and isinstance(b.get("data"), str) and b["data"][:10] == hoje
-    })
+def _slugs_de_hoje(caminho: Path, hoje: str) -> List[str]:
+    """Fontes com registo da corrida de hoje. RegistosIlegiveis passa para
+    quem chama: um ficheiro ilegível nunca conta como «nenhuma»."""
+    return sorted({r["slug"] for r in ler_registos(caminho) if dia_do_registo(r) == hoje})
 
 
 def main(*, raiz: Optional[Path] = None, hoje: Optional[str] = None) -> Dict[str, dict]:
     raiz = raiz or Path(__file__).resolve().parent.parent
-    hoje = hoje or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    hoje = hoje or hoje_corrida()
+    dados = raiz / "data"
+    caminho_estado = dados / "estado_fontes.json"
 
-    caminho_bloqueios = raiz / "data" / "bloqueios.json"
-    caminho_estado = raiz / "data" / "estado_fontes.json"
-
-    bloqueios = []
-    if caminho_bloqueios.exists():
-        try:
-            bloqueios = json.loads(caminho_bloqueios.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            # Sem isto, um bloqueios.json corrompido faz TODAS as fontes
-            # parecerem "não bloqueadas hoje" -- uma fonte genuinamente
-            # bloqueada há dias podia ter o contador reiniciado sem
-            # nenhum sinal.
-            print(f"⚠ {caminho_bloqueios.name} malformado ({exc}) — tratado como sem bloqueios hoje.")
-            bloqueios = []
+    bloqueados = _slugs_de_hoje(dados / "bloqueios.json", hoje)
+    mudou = _slugs_de_hoje(dados / "fontes_mudou.json", hoje)
 
     estado_anterior = carregar_estado(caminho_estado)
-    slugs_bloqueados_hoje = _slugs_bloqueados_hoje(bloqueios, hoje)
     estado_novo = calcular_novo_estado(
-        estado_anterior, slugs_bloqueados_hoje, list(SLUGS_MONITORIZADOS), hoje=hoje
+        estado_anterior, bloqueados, list(SLUGS_MONITORIZADOS), hoje=hoje, slugs_mudou_hoje=mudou
     )
     guardar_estado(caminho_estado, estado_novo)
 
     para_issue = fontes_para_issue(estado_novo)
+    mudou_para_issue = fontes_mudou_para_issue(estado_novo)
     recuperadas = fontes_recuperadas(estado_anterior, estado_novo)
-    print(f"Estado de fontes actualizado ({hoje}): {len(para_issue)} para issue, {len(recuperadas)} recuperada(s)")
+    print(f"Estado de fontes actualizado ({hoje}): {len(para_issue)} bloqueada(s) e "
+          f"{len(mudou_para_issue)} MUDOU para issue, {len(recuperadas)} recuperada(s)")
     for slug in para_issue:
         print(f"  - {slug}: {estado_novo[slug]['dias_consecutivos_bloqueado']} dia(s) consecutivos bloqueado")
+    for slug in mudou_para_issue:
+        print(f"  - {slug}: {estado_novo[slug]['dias_consecutivos_mudou']} dia(s) consecutivos MUDOU")
     for slug in recuperadas:
         print(f"  - {slug}: recuperou hoje")
 
@@ -191,4 +213,8 @@ def main(*, raiz: Optional[Path] = None, hoje: Optional[str] = None) -> Dict[str
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RegistosIlegiveis as exc:
+        print(f"::error::{exc} — estado das fontes por calcular; corrigir o ficheiro à mão.")
+        sys.exit(1)

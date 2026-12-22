@@ -13,6 +13,10 @@ bloqueio, redirect/titulo de login, ou um marcador de desafio forte numa
 pagina pequena); sem nenhum sinal real e sem as ancoras esperadas, o
 resultado e MUDOU -- a fonte respondeu mas o conteudo mudou de forma
 inesperada, nunca disfarcado de BLOQUEADO.
+
+Antes de tudo isto, o status HTTP: uma resposta >= 400 nunca e OK, mesmo com
+as ancoras no menu e texto suficiente (2026-12-22). 404 e 410 -> MUDOU (a
+fonte respondeu: a pagina ja nao esta la); os outros -> BLOQUEADO.
 """
 from __future__ import annotations
 import hashlib
@@ -41,7 +45,9 @@ _MARCADORES_DESAFIO_FORTE = (
     "captcha-container", "challenge-container", "attention required",
     "enable javascript and cookies", "please verify you are a human",
 )
-_STATUS_BLOQUEIO = {401, 403, 407, 429, 503}
+# A fonte respondeu e disse que a página já não existe: repetir o pedido
+# minutos depois não muda a resposta.
+STATUS_DESAPARECIDO = frozenset({404, 410})
 
 # "Página < 15KB" (spec da Fase de correcção do classificador): abaixo
 # disto, um marcador de desafio forte é tratado como sinal real; acima,
@@ -62,8 +68,7 @@ class FonteConfig:
     # máximo, escolhidas por serem específicas ao conteúdo real (não a
     # navegação/rodapé genéricos do site). Vazio por omissão: fontes sem
     # âncoras configuradas mantêm o comportamento anterior a esta secção
-    # (nunca ficam MUDOU por omissão — só as fontes migradas para este
-    # sistema, ver CLAUDE.md "CLASSIFICADOR — VERIFICAÇÃO POSITIVA").
+    # (só ficam MUDOU por 404/410 — ver CLAUDE.md "CLASSIFICADOR — VERIFICAÇÃO POSITIVA").
     ancora_conteudo: tuple = ()
     # "http" (requests/urllib simples) ou "playwright" — usado por
     # scraper_playwright.py para decidir a estratégia de obtenção por
@@ -119,10 +124,12 @@ def classificar_resposta(*, status_code, corpo, url_final, config, headers=None)
     n = len(util)
     util_norm = _normalizar(util)
 
-    # Status HTTP de bloqueio é sempre um sinal real — nem o corpo parecer
-    # ter as âncoras certas o sobrepõe (um WAF pode devolver uma página de
-    # erro com texto coincidente).
-    if status_code in _STATUS_BLOQUEIO:
+    # Um erro HTTP é sempre um sinal real — nem o corpo parecer ter as
+    # âncoras certas o sobrepõe (uma página de erro traz o menu do site, e
+    # um WAF pode devolver texto coincidente).
+    if status_code in STATUS_DESAPARECIDO:
+        return Classificacao(Estado.MUDOU, [f"status_http={status_code}"], n)
+    if status_code is not None and status_code >= 400:
         return Classificacao(Estado.BLOQUEADO, [f"status_http={status_code}"], n)
 
     # 1) Verificação positiva primeiro: âncoras todas presentes + tamanho

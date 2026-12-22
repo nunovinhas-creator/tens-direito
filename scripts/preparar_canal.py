@@ -128,6 +128,7 @@ DOMINIO = "https://tensdireito.com"
 
 sys.path.insert(0, str(RAIZ_MODULO / "scripts"))
 from atualizar_calendario import MESES_PT, PRESTACOES, VISTA_PRESTACOES  # noqa: E402
+from corrida_pipeline import hoje_corrida  # noqa: E402
 from feriados import (  # noqa: E402,F401 — reexportados: os testes do canal importam daqui
     _domingo_de_pascoa,
     e_dia_util,
@@ -451,7 +452,7 @@ def formatar_aviso_pagamento(raiz: Path, hoje: dt.date, data: dt.date, slugs: li
 
 
 def _escolher_principal(
-    raiz: Path, hoje_data: dt.date, estado: dict
+    raiz: Path, hoje_data: dt.date, estado: dict, dia_corrida: str
 ) -> dict | None:
     """
     Gatilhos 1a > 1b > 3 — no máximo um por dia. Actualiza `estado` em
@@ -478,7 +479,7 @@ def _escolher_principal(
             "texto": formatar_rascunho_legal(entrada),
         }
 
-    avisos_hoje = avisos_de_hoje(raiz / "data" / "scraped" / "avisos.log", hoje_data.isoformat())
+    avisos_hoje = avisos_de_hoje(raiz / "data" / "scraped" / "avisos.log", dia_corrida)
     ja_rascunhados = estado.get("sentinelas_rascunhadas", {})
     deteccao = obter_deteccao_sentinela(avisos_hoje, ja_rascunhados)
     if deteccao is not None:
@@ -549,13 +550,17 @@ def main(
     hoje_data = (
         dt.date.fromisoformat(hoje) if hoje else dt.datetime.now(dt.timezone.utc).date()
     )
+    # Os avisos.log são os da corrida do scraper, que pode ter começado antes
+    # da meia-noite. As datas de pagamento seguem o dia real: com o dia da
+    # corrida, o texto dizia «Amanhã» no próprio dia do pagamento.
+    dia_corrida = hoje or hoje_corrida()
     saida = saida or SAIDA_OMISSAO
     caminho_estado = raiz / "data" / "canal_estado.json"
     estado = _carregar_json(caminho_estado, {})
 
     blocos = [
         b for b in (
-            _escolher_principal(raiz, hoje_data, estado),
+            _escolher_principal(raiz, hoje_data, estado, dia_corrida),
             # Nunca adiado por colisão — um aviso de véspera no dia
             # seguinte já não serve para nada.
             _preparar_aviso_pagamento(raiz, hoje_data, estado),

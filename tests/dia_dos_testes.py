@@ -1,6 +1,7 @@
 """Dia e parâmetros legais usados pelos testes do Step 4c do pipeline diário.
 
-São os de hoje. `tests/test_virar_ano.py` corre os mesmos testes com
+São os de hoje — no pipeline, os do dia da corrida (PIPELINE_HOJE), com que
+o Step 1d gerou dados/parametros.json. `tests/test_virar_ano.py` corre os mesmos testes com
 ENSAIO_DATA=<1 de janeiro> para saber, antes do tempo, se o pipeline pára
 nesse dia: os parâmetros passam então a ser os que o pipeline vai gerar nessa
 data (valores com vigência futura já escritos nos YAML), nunca o ficheiro
@@ -19,7 +20,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 PARAMETROS_JSON = RAIZ / "dados" / "parametros.json"
 
 _ENSAIO = os.environ.get("ENSAIO_DATA")
-HOJE = date.fromisoformat(_ENSAIO) if _ENSAIO else date.today()
+_DIA = _ENSAIO or os.environ.get("PIPELINE_HOJE")
+HOJE = date.fromisoformat(_DIA) if _DIA else date.today()
 
 if _ENSAIO:
     sys.path.insert(0, str(RAIZ / "scripts"))

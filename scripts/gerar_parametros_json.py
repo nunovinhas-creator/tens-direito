@@ -31,6 +31,8 @@ from typing import Optional
 
 import yaml
 
+from corrida_pipeline import hoje_corrida
+
 RAIZ = Path(__file__).resolve().parent.parent
 PARAMETROS_DIR = RAIZ / "dados" / "parametros"
 SAIDA_JSON = RAIZ / "dados" / "parametros.json"
@@ -84,7 +86,9 @@ def _valor_vigente(nome_prestacao: str, nome_parametro: str, valores: list, hoje
 
 
 def consolidar(hoje: Optional[date] = None) -> dict:
-    hoje = hoje or date.today()
+    # Dia da corrida: o Step 4c volta a validar o ficheiro horas depois e, a
+    # 31 de dezembro, um dia recalculado mudava os valores vigentes a meio.
+    hoje = hoje or date.fromisoformat(hoje_corrida())
     prestacoes: dict[str, dict] = {}
 
     for ficheiro in sorted(PARAMETROS_DIR.glob("*.yaml")):
