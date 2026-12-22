@@ -204,6 +204,44 @@ def test_main_sem_feeds_saude_hoje_json_mantem_estado_anterior(tmp_path):
     assert estado == {"dre": {"estado": "MORTO", "dias_consecutivos_morto": 5, "ultima_ok": "2026-06-01"}}
 
 
+def test_main_com_a_saude_da_vespera_mantem_estado_e_nao_da_recuperado(tmp_path, capsys):
+    """gerar_noticias.py falhou antes de gravar: em disco está o ficheiro da
+    véspera. Até 2026-12-22 todos os feeds ficavam OK e as Issues fechavam."""
+    anterior = {
+        "dre": {"estado": "MORTO", "dias_consecutivos_morto": 4, "ultimo_dia_contado": "2026-06-30",
+                "ultima_ok": "2026-06-26"},
+        "abono_familia": {"estado": "OK", "dias_consecutivos_morto": 0, "ultima_ok": "2026-06-30"},
+    }
+    _preparar_repo_falso(
+        tmp_path,
+        saude_hoje=[
+            {"nome": "dre", "estado": "MORTO", "data": "2026-06-30"},
+            {"nome": "abono_familia", "estado": "OK", "data": "2026-06-30"},
+        ],
+        estado_anterior=anterior,
+    )
+    ficheiro = tmp_path / "data" / "estado_feeds.json"
+    antes = ficheiro.read_bytes()
+
+    estado = main(raiz=tmp_path, hoje="2026-07-01")
+
+    assert estado == anterior
+    assert ficheiro.read_bytes() == antes
+    assert feeds_recuperados(anterior, estado) == []
+    assert "recuper" not in capsys.readouterr().out
+
+
+def test_main_so_conta_os_registos_da_corrida(tmp_path):
+    _preparar_repo_falso(
+        tmp_path,
+        saude_hoje=[
+            {"nome": "dre", "estado": "MORTO", "data": "2026-06-30"},
+            {"nome": "abono_familia", "estado": "OK", "data": "2026-07-01"},
+        ],
+    )
+    assert set(main(raiz=tmp_path, hoje="2026-07-01")) == {"abono_familia"}
+
+
 def test_main_nao_escreve_fora_de_data(tmp_path):
     _preparar_repo_falso(
         tmp_path,

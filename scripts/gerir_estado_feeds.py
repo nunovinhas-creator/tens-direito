@@ -116,15 +116,13 @@ def guardar_estado(caminho: Path, estado: Dict[str, dict]) -> None:
     )
 
 
-def _feeds_mortos_hoje(saude_hoje: list, hoje: str) -> List[str]:
-    return sorted({
-        s["nome"] for s in (saude_hoje or [])
-        if isinstance(s, dict) and s.get("estado") == "MORTO" and isinstance(s.get("data"), str) and s["data"][:10] == hoje
-    })
-
-
-def _todos_os_feeds(saude_hoje: list) -> List[str]:
-    return sorted({s["nome"] for s in (saude_hoje or []) if isinstance(s, dict) and "nome" in s})
+def _registos_da_corrida(saude: list, hoje: str) -> List[dict]:
+    """Só os registos com a data da corrida. Se `gerar_noticias.py` falhar
+    antes de gravar, em disco está o ficheiro da véspera: nada diz sobre hoje."""
+    return [
+        s for s in (saude or [])
+        if isinstance(s, dict) and "nome" in s and isinstance(s.get("data"), str) and s["data"][:10] == hoje
+    ]
 
 
 def main(*, raiz: Optional[Path] = None, hoje: Optional[str] = None) -> Dict[str, dict]:
@@ -142,16 +140,17 @@ def main(*, raiz: Optional[Path] = None, hoje: Optional[str] = None) -> Dict[str
             print(f"⚠ {caminho_saude_hoje.name} malformado ({exc}) — tratado como sem dados de saúde hoje.")
             saude_hoje = []
 
-    todos_os_feeds = _todos_os_feeds(saude_hoje)
-    if not todos_os_feeds:
+    registos = _registos_da_corrida(saude_hoje, hoje)
+    todos_os_feeds = sorted({s["nome"] for s in registos})
+    if not registos:
         # Sem dados de saúde hoje (ex.: gerar_noticias.py falhou antes de
         # escrever) — mantém o estado anterior intacto, nunca inventa
         # "morto" nem "OK" sem dados reais desta corrida.
-        print("Sem data/feeds_saude_hoje.json (ou vazio) — estado dos feeds não alterado.")
+        print(f"Sem registos de {hoje} em data/feeds_saude_hoje.json — estado dos feeds não alterado.")
         return carregar_estado(caminho_estado)
 
     estado_anterior = carregar_estado(caminho_estado)
-    mortos_hoje = _feeds_mortos_hoje(saude_hoje, hoje)
+    mortos_hoje = sorted({s["nome"] for s in registos if s.get("estado") == "MORTO"})
     estado_novo = calcular_novo_estado(estado_anterior, mortos_hoje, todos_os_feeds, hoje=hoje)
     guardar_estado(caminho_estado, estado_novo)
 
