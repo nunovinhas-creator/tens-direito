@@ -528,7 +528,7 @@ def test_ui_caso_valido_mostra_breakdown_completo(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "218.41" in texto or "218,41" in texto
+    assert "218,41" in texto
     assert "Valor máximo" in texto
     assert "Rendimentos considerados" in texto
     assert "Cálculo final" in texto
@@ -541,7 +541,7 @@ def test_ui_patrimonio_ultrapassa_nunca_esconde_breakdown(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "247.56" in texto or "247,56" in texto
+    assert "247,56" in texto
     assert "património" in texto.lower()
 
 
@@ -575,7 +575,7 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     pagina_real.click("button[type=submit]")
     pagina_real.wait_for_selector("#resultado.show", timeout=5000)
     texto = pagina_real.inner_text("#resultado")
-    assert "218,41" in texto or "218.41" in texto  # mesmo exemplo do golden test
+    assert "218,41" in texto  # mesmo exemplo do golden test
 
 
 def test_runtime_fetch_com_falha_bloqueia_o_botao_e_nunca_calcula(servidor):

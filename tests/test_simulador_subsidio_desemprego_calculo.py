@@ -691,7 +691,7 @@ def test_ui_caso_valido_mostra_breakdown_e_duracao(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "780.00" in texto or "780,00" in texto
+    assert "780,00" in texto
     assert "Duração estimada" in texto
     assert "Remuneração de Referência" in texto
 
@@ -703,7 +703,7 @@ def test_ui_inelegivel_nunca_esconde_breakdown(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "780.00" in texto or "780,00" in texto
+    assert "780,00" in texto
     assert "prazo de garantia" in texto.lower()
 
 
@@ -736,7 +736,7 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     pagina_real.click("button[type=submit]")
     pagina_real.wait_for_selector("#resultado.show", timeout=5000)
     texto = pagina_real.inner_text("#resultado")
-    assert "780.00" in texto or "780,00" in texto  # mesmo exemplo do golden test
+    assert "780,00" in texto  # mesmo exemplo do golden test
 
 
 def test_runtime_fetch_com_falha_bloqueia_o_botao_e_nunca_calcula(servidor):
