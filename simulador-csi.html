@@ -542,8 +542,9 @@
 
     // Euros à portuguesa: 1234.5 → "1.234,50 €", com espaço que não quebra
     // antes do €. Nunca toLocaleString, que varia com o navegador, nem "-0,00".
+    // Meio cêntimo arredonda para cima (112,695 → "112,70 €"); toFixed corta-o.
     function formatarEuro(valor) {
-      const n = Math.abs(valor) < 0.005 ? 0 : valor;
+      const n = Math.round(valor * 100 + 1e-6) / 100;
       const partes = n.toFixed(2).split('.');
       return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + partes[1] + '\u00a0€';
     }

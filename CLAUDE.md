@@ -1374,8 +1374,10 @@ workflows, `CLAUDE.md` ou outros docs internos.
    resultados passam sempre por `formatarEuro()` e os campos em euros são
    `type="text" inputmode="decimal"`, lidos por `assets/js/ler-euros.js`:
    `type="number"` recusa o que não for múltiplo do `step` e lê «1.200» como
-   1,2. `tests/test_formato_euros.py` e `tests/test_ler_euros.py` falham se
-   uma página nova não cumprir.
+   1,2. O meio cêntimo arredonda para cima, como nas tabelas da Segurança
+   Social: `Math.round(v * 100 + 1e-6) / 100`, nunca `toFixed()` sozinho, que
+   o corta. `tests/test_formato_euros.py` e `tests/test_ler_euros.py` falham
+   se uma página nova não cumprir.
 
 ### Checklist antes de publicar uma página nova
 
