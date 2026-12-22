@@ -8322,6 +8322,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 *Última revisão: 2026-12-21 (2) — Retoques da identidade, depois de ver o site publicado e todas as páginas em telemóvel e em computador. Símbolo novo (`favicon.svg`, mais `favicon.ico` e `apple-touch-icon.png`) e imagens de partilha com a nova marca (`gerar_og_images.py`, JPEG q80). Defeitos que já vinham de antes da identidade: entre 701 e 1160 px o menu saía do ecrã em todas as páginas (o botão passa a aparecer até 1160 px); `amim.html` e `dados.html` mais largas do que o telemóvel; frases partidas em colunas ou em linhas soltas em 9 páginas; botão ilegível em `dados.html`; linha da fonte das perguntas frequentes demasiado clara em 11 guias; tabelas largas sem acesso por teclado; botão de partilha encostado à margem em 28 páginas; risco da ligação «Saltar para o conteúdo» no topo; ligações com o azul de origem do navegador. Teste novo `tests/test_larguras.py`, que falha nas 128 páginas da versão anterior.*
 
+*Última revisão: 2026-12-22 — Página «Dados Abertos» retirada do site, por decisão do Nuno: saem `dados.html`, a base SQLite pública (`dados/tensdireito.db`), o gerador e os testes dela, a ligação no rodapé da página inicial e as entradas na pesquisa, no sitemap e no smoke test. O endereço antigo passa a dar a página 404. `dados/parametros.json` fica, porque os simuladores o lêem, e o Step 1d do pipeline continua a regenerá-lo. `simulador-imt-jovem.html`: a pergunta sobre os Açores e a Madeira deixa de remeter para essa página. Achado na revisão: desde o início, a tabela do historial guardava quase sempre um só registo, sem relação com as fontes, porque o pipeline trabalha com uma cópia curta do repositório.*
+
 ---
 
 *Última revisão automática: 2026-12-21*

@@ -55,7 +55,6 @@ Actualizado automaticamente a partir do repositório em **21 de dezembro de 2026
 | [`complemento-solidario-idosos.html`](complemento-solidario-idosos.html) | Complemento Solidário para Idosos (CSI) 2026: valor e como pedir |
 | [`creche-gratuita.html`](creche-gratuita.html) | Creche gratuita 2026: quem tem direito e o que está incluído |
 | [`cuidador-informal.html`](cuidador-informal.html) | Cuidador Informal 2026: subsídio, quem tem direito e como pedir |
-| [`dados.html`](dados.html) | Dados Abertos — Tens Direito |
 | [`decimo-quarto-mes-pensoes.html`](decimo-quarto-mes-pensoes.html) | 14.º mês das pensões 2026: quando é pago e diferença do Natal |
 | [`declaracao-situacao-contributiva.html`](declaracao-situacao-contributiva.html) | Declaração de situação contributiva: certidão de não dívida 2026 |
 | [`deducao-rendas-irs.html`](deducao-rendas-irs.html) | Dedução de rendas no IRS 2026: até 900 € por ano |
@@ -330,7 +329,6 @@ tens-direito/
 │   ├── enviar_indexnow.py
 │   ├── extrair_valores.py
 │   ├── feriados.py
-│   ├── gerar_base_dados.py
 │   ├── gerar_calendarios_ics.py
 │   ├── gerar_condicoes_json.py
 │   ├── gerar_noticias.py

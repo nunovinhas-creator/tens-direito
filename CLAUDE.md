@@ -27,7 +27,6 @@ O pipeline automático (`pipeline-diario.yml`) só pode escrever em:
 - `data/noticias_candidatos.json` — log auditável de candidatos/decisões de cada corrida de notícias (últimos 14 dias)
 - `dados/observacoes/<slug>.json` — historial auditável de observações do scraper, um ficheiro por fonte monitorizada, escrito por `scripts/registar_observacao.py` (Fase 1 de "DADOS ABERTOS", só quando `sha256_conteudo` mudar — ver essa secção)
 - `dados/parametros.json` — consolidado dos parâmetros legais (Fase 2 de "DADOS ABERTOS"), gerado por `scripts/gerar_parametros_json.py` a partir de `dados/parametros/*.yaml` (esses YAML continuam curados manualmente, nunca escritos pelo pipeline)
-- `dados/tensdireito.db` — base SQLite pública (Fase 3 de "DADOS ABERTOS"), gerada por `scripts/gerar_base_dados.py`
 - `data/canal_pendente.json` — fila de rascunhos por entregar ao canal de WhatsApp (gatilho de alteração legal); o pipeline só CONSOME (remove a entrada mais antiga entregue) — quem a preenche é sempre uma sessão editorial manual, nunca o pipeline (ver secção "CANAL DE WHATSAPP")
 - `data/dr_observador/` — estado e registo mensal do Observador do Diário da República, escritos por `scripts/observador_dr.py` (ver secção "OBSERVADOR DO DIÁRIO DA REPÚBLICA")
 - `data/canal_estado.json` — estado do mecanismo do canal (último rascunho entregue, último mês do calendário publicado, dias de pagamento já avisados na véspera), escrito por `scripts/preparar_canal.py` (ver secção "CANAL DE WHATSAPP")
@@ -696,7 +695,6 @@ para esses três casos.
 | `fontes.html` | Fontes Oficiais | jun. 2026 |
 | `privacidade.html` | Política de Privacidade | jun. 2026 |
 | `acessibilidade.html` | Acessibilidade | 4 jul. 2026 |
-| `dados.html` | Dados Abertos | 19 jul. 2026 |
 | `404.html` | Página não encontrada | jun. 2026 |
 
 *Tabela corrigida a 2026-07-02 — faltavam 7 páginas já publicadas (rsi, subsidio-desemprego,
@@ -3802,8 +3800,7 @@ explicavam a limitação (`#avisoRegiao`, FAQ visível + JSON-LD,
 comentário JS, lista de limitações) foram reescritos para reflectir a
 razão real, deixam claro ao utilizador dos Açores/Madeira que o
 resultado não se aplica ao seu caso, e apontam para o guia do IMT
-Jovem, para os Dados Abertos (onde a tabela RA já vive, verificada) e
-para a Autoridade Tributária. Se um dia se quiser estender o simulador
+Jovem e para a Autoridade Tributária. Se um dia se quiser estender o simulador
 às Regiões Autónomas, os parâmetros já existem — falta só ligar a
 coluna "sem isenção" a um selector de região.
 
@@ -4894,11 +4891,11 @@ integração funciona).
 
 ---
 
-## DADOS ABERTOS — GIT SCRAPING, PARÂMETROS OPENFISCA E PUBLICAÇÃO (FASES 1-3)
+## DADOS ABERTOS — GIT SCRAPING E PARÂMETROS OPENFISCA
 
-Três camadas, cada uma útil por si só: historial auditável em
-`dados/observacoes/`, parâmetros legais versionados em YAML, e publicação
-consolidada (JSON + SQLite). Nenhum valor legal fica hardcoded fora da
+Duas camadas internas: historial auditável em `dados/observacoes/` e
+parâmetros legais versionados em YAML, consolidados no JSON que os
+simuladores lêem. A página pública saiu (ver Fase 3). Nenhum valor legal fica hardcoded fora da
 fonte canónica destas camadas; nenhum estado de erro pode parecer sucesso
 (ver "INVARIANTE"); `escrever_ficheiro_seguro()`/allow-lists próprias
 continuam a ser a única via de escrita automática.
@@ -4906,7 +4903,7 @@ continuam a ser a única via de escrita automática.
 ### Fase 1 — Git scraping: historial auditável (`dados/observacoes/`)
 
 O pipeline diário commita os dados extraídos das fontes oficiais, criando
-um historial público (`git log -- dados/observacoes/<slug>.json`) de
+um historial (`git log -- dados/observacoes/<slug>.json`) de
 quando cada valor mudou — um ficheiro por fonte monitorizada
 (`SLUGS_MONITORIZADOS`, a mesma lista de `gerir_estado_fontes.py`),
 sobrescrito no lugar; **o historial vive no `git log`, nunca num array a
@@ -4965,12 +4962,10 @@ apagados, só deixam de ser o "vigente").
   derivado em runtime ou no teste, nunca duplicado no YAML.
 - **Um parâmetro só existe se houver código que o consuma**: uma
   entrada em `dados/parametros/*.yaml` exige um consumidor real — um
-  simulador/página via `dados/parametros.json`, um teste-âncora, ou, no
-  mínimo, os exportadores de Dados Abertos (`gerar_parametros_json.py`/
-  `gerar_base_dados.py`, que publicam qualquer YAML por desenho, mesmo
-  antes de um simulador o usar — caso de `imt_geral_hpp_ra_*` em
-  `habitacao.yaml`). Nunca um valor especulativo sem nenhum consumidor,
-  real ou de exportação (mesmo problema documentado para
+  simulador/página via `dados/parametros.json` ou um teste-âncora (caso
+  de `imt_geral_hpp_ra_*` em `habitacao.yaml`, que nenhum simulador usa
+  mas `tests/test_valores_ancora.py` confere). Nunca um valor
+  especulativo sem nenhum consumidor (mesmo problema documentado para
   `source_adapter.py`, secção "IDEIAS RECUPERADAS — cascata de
   fontes").
 - `scripts/gerar_parametros_json.py` consolida `dados/parametros/*.yaml`
@@ -5003,59 +4998,18 @@ apagados, só deixam de ser o "vigente").
   sincronizado com os YAML (`--check`); nenhum parâmetro vigente fica
   sem `verificado_em` (réplica visível da guarda dura do PASSO 0).
 
-### Fase 3 — Publicação: `dados.html` + SQLite + Datasette Lite
+### Fase 3 — Página pública e base SQLite: RETIRADAS (2026-12-22)
 
-`scripts/gerar_base_dados.py` consolida `dados/parametros/*.yaml` (TODAS
-as vigências, não só a vigente — série temporal completa, diferente de
-`dados/parametros.json`) e o historial de `dados/observacoes/` numa base
-SQLite única, sem servidor (ficheiro binário estático, servido tal e
-qual pelo GitHub Pages):
+Decisão do Nuno: a página «Dados Abertos» (`dados.html`), a base SQLite que
+oferecia (`dados/tensdireito.db`) e o seu gerador saíram do site. Não voltar a
+criar página, ligação ou ficheiro público com estes dados.
 
-- Tabela `parametros` (prestacao/parametro/descricao/unidade/valor/
-  vigencia_inicio/referencia_legal/fonte_url/verificado_em) — uma linha
-  por (prestação, parâmetro, vigência).
-- Tabela `historial` (fonte/commit_sha/data_commit/mensagem) — derivada
-  de `git log --format=... --name-only -- dados/observacoes/`, parseada
-  com um separador de campos `\x1e`/`\x1f` (nunca `\x00` —
-  `subprocess`/argv não aceita NUL embutido).
-- **Determinismo deliberado**: nenhuma tabela guarda um campo tipo
-  `gerado_em`/timestamp de geração — por isso duas corridas sobre o
-  mesmo estado do repositório produzem `dados/tensdireito.db`
-  **byte-idêntico** (`tests/test_gerar_base_dados.py::test_gerar_e_deterministico`),
-  a mesma condição que já vale para `registar_observacao.py`: o
-  pipeline só precisa de commitar quando o conteúdo mudar de facto,
-  nunca ruído diário.
-- `pipeline-diario.yml`, Step 1d ("Publicar base de dados aberta"),
-  logo a seguir ao Step 1c: corre `gerar_parametros_json.py` +
-  `gerar_base_dados.py` e commita `dados/parametros.json`/
-  `dados/tensdireito.db` só se algo mudou — corre depois do Step 1c de
-  propósito, para a tabela `historial` do SQLite já reflectir o commit
-  de observações do próprio dia.
-- `dados.html` — página nova (cluster: nenhum, `EXCLUIDAS` em
-  `sincronizar_clusters.py`, mesma categoria de `acessibilidade.html`/
-  `sobre.html`): explica as 3 camadas, link directo para o Datasette
-  Lite (`https://lite.datasette.io/?url=https://tensdireito.com/dados/tensdireito.db`
-  — corre inteiramente no browser via WebAssembly, zero servidor),
-  downloads de `/dados/parametros.json` e `/dados/tensdireito.db`, nota
-  de licença **CC BY 4.0** (atribuição "tensdireito.com") com o aviso
-  de que a fonte autoritativa de qualquer valor legal é sempre o
-  diploma citado em `referencia_legal`, nunca estes dados. JSON-LD
-  `Dataset` (schema.org) com `distribution` (`DataDownload` para os dois
-  ficheiros) e `creator`/`isPartOf` a apontar para as entidades já
-  definidas (`Organization` da NV Labs, `WebSite` único da homepage —
-  ver secção "SCHEMA.ORG — GRAFO DO SITE"), elegível para o Google
-  Dataset Search. Ligada a partir do footer de `index.html` (link "Dados
-  Abertos", junto de "Fontes"/"Privacidade") — sem isso ficaria órfã,
-  apanhado por `tests/test_higiene_indexacao.py`.
-- `scripts/smoke_producao.sh`: `/dados.html`, `/dados/parametros.json`
-  e `/dados/tensdireito.db` em `scripts/urls_criticas.txt`;
-  `parametros.json` tem uma verificação extra — o corpo tem de parsear
-  como JSON válido, não só devolver 200 (apanha um 200 com corpo
-  truncado/corrompido, ex.: cache de CDN a meio de um deploy);
-  `tensdireito.db` tem uma verificação de `Access-Control-Allow-Origin`
-  — nunca falha o smoke test por isto (só `::warning::`), porque
-  confirma comportamento da plataforma (GitHub Pages), não do nosso
-  código.
+- **`dados/parametros.json` fica**: os simuladores lêem-no em cada visita.
+  Apagá-lo parte-os todos. Continua em `scripts/urls_criticas.txt`, com a
+  verificação de JSON válido no smoke test.
+- O Step 1d do `pipeline-diario.yml` continua a regenerá-lo todos os dias: é
+  assim que um valor com vigência futura entra em vigor na data certa.
+- `dados/observacoes/` continua, só para uso interno (Fase 1).
 
 ---
 

@@ -23,9 +23,7 @@
 /calendario/pensoes.ics
 /calendario-escolar-apoios.html
 /p/como-pedir.html
-/dados.html
 /dados/parametros.json
-/dados/tensdireito.db
 /p/habitacao.html
 /imt-jovem.html
 /garantia-publica-credito-habitacao.html

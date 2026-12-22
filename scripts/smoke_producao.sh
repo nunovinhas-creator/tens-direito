@@ -44,8 +44,8 @@ ESPERA_VERSAO_S="${ESPERA_VERSAO_S:-30}"
 # simulador novo for publicado.
 SIMULADORES=("/simulador-abono.html" "/simulador-ase.html" "/simulador-csi.html" "/simulador-imt-jovem.html" "/simulador-universal.html")
 
-# FASE 3 (sessão de dados abertos, 2026-07-19): além do 200, o JSON
-# consolidado tem mesmo de parsear como JSON válido — um 200 com corpo
+# Além do 200, os parâmetros legais que os simuladores lêem têm mesmo de
+# parsear como JSON válido — um 200 com corpo
 # truncado/corrompido (ex.: cache de CDN a meio de um deploy) nunca deve
 # passar despercebido só porque o status code estava certo.
 JSON_A_VALIDAR=("/dados/parametros.json")
@@ -121,18 +121,6 @@ verificar_url() {
       fi
       ;;
   esac
-
-  # dados/tensdireito.db (FASE 3): confirma que o GitHub Pages serve o
-  # ficheiro com CORS aberto, condição necessária para o Datasette Lite o
-  # conseguir ler directamente no browser de outro domínio. Nunca falha o
-  # smoke test por isto — só ::warning:: — porque isto é uma confirmação
-  # de comportamento da plataforma, não do nosso código, e um cabeçalho
-  # ausente não significa que a página em si esteja quebrada.
-  if [ "$caminho" = "/dados/tensdireito.db" ]; then
-    if ! curl -sS -A "$USER_AGENT" -I "$url" 2>/dev/null | grep -qi "^access-control-allow-origin:"; then
-      echo "::warning::${url} não devolveu Access-Control-Allow-Origin — confirmar manualmente se o Datasette Lite consegue mesmo ler o ficheiro"
-    fi
-  fi
 
   echo "OK  ${url} (${http_code})"
   rm -f "$corpo_ficheiro"
