@@ -78,7 +78,7 @@
         "name": "A partir de que idade posso pedir o CSI?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A idade normal de acesso em 2026 é 66 anos e 9 meses. Titulares de Pensão de Invalidez do Regime Geral não sujeita a reavaliação médica podem pedir antes dessa idade."
+          "text": "A idade normal de acesso é de 66 anos e 9 meses em 2026 e de 66 anos e 11 meses em 2027. Titulares de Pensão de Invalidez do Regime Geral não sujeita a reavaliação médica podem pedir antes dessa idade."
         }
       },
       {
@@ -334,7 +334,7 @@
               <small>meses</small>
             </div>
           </div>
-          <small>Idade normal de acesso em 2026: 66 anos e 9 meses completos — indica os meses a mais desde o teu último aniversário.</small>
+          <small>Idade normal de acesso: 66 anos e 9 meses completos em 2026, 66 anos e 11 meses em 2027 — indica os meses a mais desde o teu último aniversário.</small>
         </div>
 
         <div class="form-group">
@@ -385,7 +385,7 @@
         <li>Valor de referência 2026: <strong>8.040€/ano</strong> (isolado) ou <strong>14.070€/ano</strong> (casal) — Portaria n.º 480-D/2025/1, de 30 de dezembro, nos termos do Decreto-Lei n.º 232/2005, actualizado anualmente.</li>
         <li>Pensões (nacionais ou estrangeiras) contam a <strong>100%</strong> do valor recebido.</li>
         <li>Rendimentos de trabalho (dependente ou independente) contam a <strong>100%</strong> do valor declarado, tal como as pensões.</li>
-        <li>Idade normal de acesso: <strong>66 anos e 9 meses completos</strong> (801 meses) em 2026 (excepção: pensionistas de invalidez do regime geral não sujeitos a reavaliação médica).</li>
+        <li>Idade normal de acesso: <strong>66 anos e 9 meses completos em 2026</strong> e <strong>66 anos e 11 meses em 2027</strong> (excepção: pensionistas de invalidez do regime geral não sujeitos a reavaliação médica).</li>
         <li>O valor mensal é 1/12 da diferença anual.</li>
       </ul>
       <p style="font-size:0.85rem;color:var(--muted)">Não inclui: saldos bancários acima de 10.500€, outros imóveis (além da habitação própria) nem rendimentos fictícios sobre patrimônio — a Segurança Social considera estes factores no pedido real. Ver <a href="/complemento-solidario-idosos.html">guia completo do CSI</a> para o detalhe.</p>
@@ -418,7 +418,7 @@
       <details>
         <summary>A partir de que idade posso pedir o CSI?</summary>
         <div class="faq-resposta">
-          A idade normal de acesso em 2026 é 66 anos e 9 meses. Titulares de Pensão de Invalidez do Regime Geral não sujeita a reavaliação médica podem pedir antes dessa idade.
+          A idade normal de acesso é de 66 anos e 9 meses em 2026 e de 66 anos e 11 meses em 2027. Titulares de Pensão de Invalidez do Regime Geral não sujeita a reavaliação médica podem pedir antes dessa idade.
         </div>
       </details>
 
@@ -509,7 +509,8 @@
     // comparada em MESES TOTAIS, nunca só anos completos — a versão
     // anterior comparava só `idade >= 66`, o que dava falso-elegível a
     // alguém com, por exemplo, 66 anos e 3 meses (que ainda não cumpre
-    // os 66 anos e 9 meses exigidos em 2026).
+    // os 66 anos e 9 meses exigidos em 2026). A idade muda todos os anos:
+    // vem sempre do parâmetro vigente, no cálculo e na mensagem.
     function calcularCSI(params, input) {
       const situacaoCasal = input.situacao === 'casal';
       const valorReferencia = situacaoCasal
@@ -579,10 +580,12 @@
 
       let html;
       if (!r.idadeElegivel) {
+        const minimo = PARAMETROS_CSI.idadeMinimaMesesTotais;
+        const ano = String(minimo.vigencia_inicio).slice(0, 4);
         html = `<div class="resultado-card sem-direito">`;
         html += `<div class="resultado-titulo">Resultado da simulação</div>`;
         html += `<div class="resultado-valor">Ainda sem direito por idade</div>`;
-        html += `<div class="resultado-detalhe"><p>A idade normal de acesso ao CSI em 2026 é <strong>66 anos e 9 meses</strong> (801 meses). Indicaste ${input.idadeAnos} anos e ${input.idadeMeses} meses (${r.idadeTotalMeses} meses).</p></div>`;
+        html += `<div class="resultado-detalhe"><p>A idade normal de acesso ao CSI em ${ano} é <strong>${Math.floor(minimo.valor / 12)} anos e ${minimo.valor % 12} meses</strong> (${minimo.valor} meses). Indicaste ${input.idadeAnos} anos e ${input.idadeMeses} meses (${r.idadeTotalMeses} meses).</p></div>`;
         html += `</div>`;
       } else if (!r.temDireito) {
         html = `<div class="resultado-card sem-direito">`;

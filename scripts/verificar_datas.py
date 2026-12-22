@@ -984,6 +984,42 @@ def detectar_alertas(conteudo, nome_pagina, ano, mes, dia=None):
     return None
 
 
+# Alertas com data própria: uma Issue por página, sempre.
+TIPOS_COM_ISSUE_PROPRIA = ("revisao_marcada", "compromisso_futuro", "carimbo_antigo")
+
+# Os outros só dependem do ano: a 1 de janeiro, todas as datas do ano que
+# acabou passam a antigas no mesmo dia (mais de 50 páginas em 2027). Acima
+# deste número, uma só Issue com a lista.
+MAX_ISSUES_POR_PAGINA = 10
+PAGINA_DA_LISTA = "datas-antigas"
+
+
+def agrupar_alertas(alertas, ano):
+    """Alertas a mais no mesmo dia → um só, com a lista das páginas.
+
+    O pipeline abre uma Issue por alerta e fecha-a quando a `pagina` deixa de
+    vir na lista; PAGINA_DA_LISTA é fixa para a Issue ser sempre a mesma.
+    """
+    da_lista = [a for a in alertas if a["tipo"] not in TIPOS_COM_ISSUE_PROPRIA]
+    if len(da_lista) <= MAX_ISSUES_POR_PAGINA:
+        return alertas
+    paginas = "\n".join(f"- [ ] `{a['pagina']}`" for a in da_lista)
+    return [a for a in alertas if a["tipo"] in TIPOS_COM_ISSUE_PROPRIA] + [{
+        "pagina": PAGINA_DA_LISTA,
+        "tipo": "lista",
+        "titulo": f"📅 REVER: {PAGINA_DA_LISTA} — {len(da_lista)} páginas com datas anteriores a {ano}",
+        "corpo": (
+            f"Estas páginas citam datas anteriores a {ano}. Muitas são factos que "
+            f"continuam certos (publicação de diplomas, versões de guias). Rever "
+            f"primeiro as frases no presente ou no futuro sobre uma data que já "
+            f"passou.\n\n{paginas}\n\n"
+            f"Lista à data em que a Issue foi aberta. Fecha sozinha quando restarem "
+            f"até {MAX_ISSUES_POR_PAGINA} páginas, que passam a ter Issue própria.\n\n"
+            f"Esta Issue foi gerada automaticamente pelo pipeline diário."
+        ),
+    }]
+
+
 def main():
     hoje = datetime.now()
     ano, mes = hoje.year, hoje.month
@@ -1014,7 +1050,7 @@ def main():
 
     os.makedirs("data", exist_ok=True)
     with open("data/alertas_datas.json", "w", encoding="utf-8") as f:
-        json.dump(alertas, f, ensure_ascii=False, indent=2)
+        json.dump(agrupar_alertas(alertas, ano), f, ensure_ascii=False, indent=2)
 
     print(f"{len(alertas)} páginas com potencial desactualização detectadas")
     for a in alertas:

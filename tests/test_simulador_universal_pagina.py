@@ -722,6 +722,28 @@ def test_carimbo_verificado_vem_dos_dados_e_nao_da_data_de_hoje(browser, servido
     contexto.close()
 
 
+def _verificado_em_sem_valores_que_entraram_sozinhos(condicoes, parametros):
+    """O verificado_em mais recente, sem os valores escritos e verificados
+    antes de a vigência começar (ex.: a idade normal de 2027, verificada em
+    novembro de 2026). O pipeline põe-nos em dados/condicoes.json no dia certo,
+    mas não escreve no HTML."""
+    datas = []
+
+    def percorrer(lista):
+        for c in lista:
+            percorrer(c.get("condicoes", []))
+            fonte = c.get("fonte") or {}
+            if c.get("verificado_em") and fonte.get("tipo") == "parametro":
+                prestacao, nome = fonte["referencia"].split(".")
+                vigencia = parametros["prestacoes"][prestacao][nome]["vigencia_inicio"]
+                if not (vigencia.endswith("-01-01") and c["verificado_em"] < vigencia):
+                    datas.append(c["verificado_em"])
+
+    for apoio in condicoes["apoios"].values():
+        percorrer(apoio["condicoes"])
+    return max(datas)
+
+
 def test_carimbo_estatico_bate_com_os_dados_e_com_o_date_modified():
     # O HTML traz a data já escrita (para quem lê a página sem JS e para os
     # testes de carimbo/coerência, que lêem o fonte), mas nunca à mão: tem de
@@ -732,8 +754,27 @@ def test_carimbo_estatico_bate_com_os_dados_e_com_o_date_modified():
     html = (RAIZ / "simulador-universal.html").read_text(encoding="utf-8")
     m = re.search(r'<strong id="dataVerificacao">Verificado a ([^<]*)</strong>', html)
     assert m, "#dataVerificacao com 'Verificado a <data>' não encontrado"
-    assert m.group(1) == _data_pt(CONDICOES["verificado_em"])
-    assert f'"dateModified": "{CONDICOES["verificado_em"]}"' in html
+    aceites = {
+        CONDICOES["verificado_em"],
+        _verificado_em_sem_valores_que_entraram_sozinhos(CONDICOES, PARAMETROS),
+    }
+    [data] = [d for d in aceites if _data_pt(d) == m.group(1)] or [None]
+    assert data, f"carimbo {m.group(1)!r} no HTML; os dados dizem {sorted(aceites)}"
+    assert f'"dateModified": "{data}"' in html
+
+
+def test_carimbo_so_ignora_valores_verificados_antes_de_entrarem_em_vigor():
+    def dados(vigencia, verificado):
+        cond = [{"id": "a", "fonte": {"tipo": "parametro", "referencia": "x.antigo"}, "verificado_em": "2026-10-04"},
+                {"id": "g", "condicoes": [
+                    {"id": "b", "fonte": {"tipo": "parametro", "referencia": "x.novo"}, "verificado_em": verificado}]}]
+        par = {"prestacoes": {"x": {"antigo": {"vigencia_inicio": "2026-01-01"}, "novo": {"vigencia_inicio": vigencia}}}}
+        return {"apoios": {"x": {"condicoes": cond}}}, par
+
+    f = _verificado_em_sem_valores_que_entraram_sozinhos
+    assert f(*dados("2027-01-01", "2026-11-13")) == "2026-10-04"   # entrou sozinho
+    assert f(*dados("2027-01-01", "2027-01-05")) == "2027-01-05"   # escrito depois: obriga a novo carimbo
+    assert f(*dados("2026-01-01", "2026-11-13")) == "2026-11-13"
 
 
 # ── Ecrã de resultados: resumo, «Não tens direito» fechado, partilha, canal ─

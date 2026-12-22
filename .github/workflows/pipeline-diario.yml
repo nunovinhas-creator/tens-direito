@@ -159,22 +159,26 @@ jobs:
           PYTHONUNBUFFERED: '1'
 
       # ── Step 1d: Actualizar os parâmetros legais dos simuladores ─────────────
-      # Regenera dados/parametros.json (lido pelos simuladores) para um valor
-      # cuja vigência comece hoje passar a contar sozinho.
+      # Regenera dados/parametros.json (lido pelos simuladores) e, a partir
+      # dele, dados/condicoes.json (simulador universal): um valor cuja
+      # vigência comece hoje passa a contar sozinho nos dois.
       # scripts/gerar_parametros_json.py falha (exit 1) se algum parâmetro em
       # dados/parametros/*.yaml violar o PASSO 0 (vigência já iniciada sem
       # verificado_em/referencia_legal/fonte_url) — nunca publica um valor
-      # não confirmado. Só commita quando o conteúdo mudar de facto.
-      - name: Actualizar parâmetros legais (dados/parametros.json)
+      # não confirmado. parametros.json leva a data do dia, por isso há um
+      # commit por dia; condicoes.json só é reescrito quando um valor muda
+      # (o --check ignora a data).
+      - name: Actualizar parâmetros legais (parametros.json e condicoes.json)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           python3 scripts/gerar_parametros_json.py
-          ALTERADOS=$(git status --porcelain -- dados/parametros.json)
+          python3 scripts/gerar_condicoes_json.py --check || python3 scripts/gerar_condicoes_json.py
+          ALTERADOS=$(git status --porcelain -- dados/parametros.json dados/condicoes.json)
           if [ -z "$ALTERADOS" ]; then
             echo "Parâmetros legais sem alterações — nada a commitar."
           else
-            git add dados/parametros.json
+            git add dados/parametros.json dados/condicoes.json
             DATE=$(date -u +%Y-%m-%d)
             git commit -m "dados: actualizar parâmetros legais ${DATE}"
             git pull --rebase --autostash origin main
@@ -480,11 +484,14 @@ jobs:
 
             const hoje = new Date().toISOString().slice(0, 10);
 
-            const existing_datas = await github.rest.issues.listForRepo({
+            // paginate: listForRepo devolve só 30, e as Issues a partir da
+            // 31.ª seriam criadas de novo todos os dias.
+            const existing_datas = await github.paginate(github.rest.issues.listForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: 'open',
               labels: 'data-expirada',
+              per_page: 100,
             });
 
             for (const a of alertas) {
@@ -492,7 +499,7 @@ jobs:
               // independentemente do tipo de padrão que a despoletou (o tipo pode
               // variar de mês para mês — ex.: "Ano letivo" em junho, "Data com mês
               // e ano" em julho — mas é sempre a mesma página por rever).
-              const duplicate = existing_datas.data.find(i => i.title.includes(`REVER: ${a.pagina}`));
+              const duplicate = existing_datas.find(i => i.title.includes(`REVER: ${a.pagina}`));
               if (!duplicate) {
                 await github.rest.issues.create({
                   owner: context.repo.owner,
@@ -512,7 +519,7 @@ jobs:
             // gerou deixou de existir (página corrigida manualmente, ou a própria
             // deteção da Camada 1 melhorou) — fechar sozinha, nunca ficar órfã.
             const paginas_com_alerta_hoje = new Set(alertas.map(a => a.pagina));
-            for (const issue of existing_datas.data) {
+            for (const issue of existing_datas) {
               const m = issue.title.match(/REVER: ([^\s—]+)/);
               const pagina = m ? m[1] : null;
               if (pagina && !paginas_com_alerta_hoje.has(pagina)) {

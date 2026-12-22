@@ -190,3 +190,17 @@ def test_estado_vazio_tem_link_para_todos_os_guias(pagina):
     assert "guias-de-apoios" in html_dropdown
     display = pagina.eval_on_selector("#resultados-pesquisa", "el => getComputedStyle(el).display")
     assert display == "block"
+
+
+# ── Ano na pesquisa ───────────────────────────────────────────────────────
+
+def test_ano_que_nao_esta_no_indice_nao_esvazia_a_pesquisa(pagina):
+    """Em janeiro pesquisa-se com o ano novo e há páginas que ainda têm o
+    anterior: sem resultados, a pesquisa repete-se sem o ano."""
+    urls = [r["url"] for r in _pesquisar(pagina, "abono de família 2099")]
+    assert "/abono-de-familia.html" in urls
+
+
+def test_ano_sozinho_ou_termo_desconhecido_continua_sem_resultados(pagina):
+    assert _pesquisar(pagina, "2099") == []
+    assert _pesquisar(pagina, "xyz 2099") == []

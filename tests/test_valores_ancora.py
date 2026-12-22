@@ -22,6 +22,8 @@ CLAUDE.md secção "FONTES VERIFICADAS E APROVADAS".
 import re
 from pathlib import Path
 
+from dia_dos_testes import HOJE, PARAMETROS_JSON
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 IAS_2026 = 537.13
@@ -118,7 +120,7 @@ def test_simulador_ase_nao_usa_ias_nem_rendimento_por_pessoa():
 
 import json as _json_pisos  # noqa: E402 (nome local para não colidir com o import json mais abaixo no ficheiro)
 
-_PARAMETROS_JSON_PATH = BASE_DIR / "dados" / "parametros.json"
+_PARAMETROS_JSON_PATH = PARAMETROS_JSON
 
 
 def _param_subsidio_doenca(nome: str):
@@ -611,9 +613,10 @@ def test_assistencia_familia_percentagens_pos_loe2026():
     html = _ler("assistencia-familia-filhos.html")
     assert "80% da remuneração de referência" in html
     assert "100% da remuneração de referência" in html
-    # A description promete "30 dias" e "2026" — canário do metadado.
+    # A description promete "30 dias" e o ano — canário do metadado. Qual é
+    # o ano, diz test_anos_metadados.py.
     desc = _meta_description("assistencia-familia-filhos.html")
-    assert "30 dias" in desc and "2026" in desc and "subsídio" in desc
+    assert "30 dias" in desc and re.search(r"\b20\d{2}\b", desc) and "subsídio" in desc
 
 
 # ── Renovação do Cartão de Cidadão — preços administrativos (justica.gov.pt) ─
@@ -658,15 +661,17 @@ from datetime import date  # noqa: E402
 import yaml  # noqa: E402
 
 PARAMETROS_DIR = BASE_DIR / "dados" / "parametros"
-PARAMETROS_JSON = BASE_DIR / "dados" / "parametros.json"
 
 
 def test_csi_dados_parametros_json_bate_com_a_pagina_do_artigo():
     """dados/parametros.json (consumido em runtime por simulador-csi.html)
-    tem de continuar a bater com os valores 2026 já fact-checked e
+    tem de continuar a bater com os valores já fact-checked e
     publicados em complemento-solidario-idosos.html — corrigir SEMPRE na
     fonte (dados/parametros/csi.yaml + a própria página do artigo), nunca
     só aqui, quando a lei mudar.
+
+    A idade normal sobe todos os anos por portaria e o JSON muda sozinho a
+    1 de janeiro: a página e o simulador têm de dizer a do ano em vigor.
 
     CORRECÇÃO PASSO 0 (2026-07-19): idade mínima passa a MESES TOTAIS
     (801 = 66 anos e 9 meses) — nunca só anos completos (66), que dava
@@ -678,12 +683,18 @@ def test_csi_dados_parametros_json_bate_com_a_pagina_do_artigo():
     csi = todos["prestacoes"]["csi"]
     assert csi["valor_referencia_individual_anual"]["valor"] == 8040
     assert csi["valor_referencia_casal_anual"]["valor"] == 14070
-    assert csi["idade_minima_meses_totais"]["valor"] == 801
+    idade = csi["idade_minima_meses_totais"]
+    ano = idade["vigencia_inicio"][:4]
+    assert idade["valor"] == {"2026": 801, "2027": 803}[ano]
+    anos, meses = divmod(idade["valor"], 12)
 
     artigo = _ler("complemento-solidario-idosos.html")
     assert "8.040" in artigo
     assert "14.070" in artigo
-    assert "66 anos e 9 meses" in artigo
+    for pagina in ("complemento-solidario-idosos.html", "simulador-csi.html"):
+        assert f"{anos} anos e {meses} meses em {ano}" in _ler(pagina), (
+            f"{pagina}: falta a idade normal de {ano} ({anos} anos e {meses} meses)"
+        )
 
 
 def test_percentagem_rendimento_trabalho_nunca_reaparece_sem_confirmacao():
@@ -985,7 +996,7 @@ def test_nenhum_parametro_vigente_fica_sem_verificado_em():
     cuja vigência já começou pode ter 'verificado_em' vazio. Confirmado a
     falhar de propósito nesta sessão (verificado_em esvaziado
     manualmente, gerar_parametros_json.py rejeitou com ERRO, revertido)."""
-    hoje = date.today()
+    hoje = HOJE
     for ficheiro in sorted(PARAMETROS_DIR.glob("*.yaml")):
         bruto = yaml.safe_load(ficheiro.read_text(encoding="utf-8")) or {}
         for nome_parametro, definicao in bruto.items():
@@ -1030,10 +1041,24 @@ def _valores_deducao_rendas_por_ano(nome: str):
     }
 
 
-def test_deducao_rendas_title_e_description_mostram_o_valor_vigente_900():
+def test_deducao_rendas_title_e_description_batem_com_o_yaml():
+    """Cada «N € em AAAA» do title é o limite das rendas pagas nesse ano, e o
+    limite em vigor está no title e na description. O valor em vigor muda
+    sozinho a 1 de janeiro; o title já diz os dois."""
     pagina = "deducao-rendas-irs.html"
-    assert _valores_eur_inteiros_sem_milhares(_title(pagina)) == [_param_habitacao("deducao_rendas_irs_limite_eur")], _title(pagina)
-    assert _param_habitacao("deducao_rendas_irs_limite_eur") in _valores_eur_inteiros_sem_milhares(_meta_description(pagina))
+    por_ano = {
+        int(str(vigencia)[:4]): valor
+        for vigencia, valor in _valores_deducao_rendas_por_ano("deducao_rendas_irs_limite_eur").items()
+    }
+    pares = {
+        int(ano): int(valor.replace(".", ""))
+        for valor, ano in re.findall(r"(\d[\d.]*) € em (\d{4})", _title(pagina))
+    }
+    assert pares, _title(pagina)
+    assert pares == {ano: por_ano.get(ano) for ano in pares}, _title(pagina)
+    vigente = _param_habitacao("deducao_rendas_irs_limite_eur")
+    assert vigente in pares.values(), _title(pagina)
+    assert vigente in _valores_eur_inteiros_sem_milhares(_meta_description(pagina))
 
 
 def test_deducao_rendas_og_tags_espelham_title_e_description():
@@ -2070,7 +2095,7 @@ def test_tarifa_social_descontos_dentro_do_periodo_de_vigencia():
     assert erros_vigencia_tarifa_social(
         date.fromisoformat(luz["vigencia_inicio"]),
         date.fromisoformat(gas["vigencia_inicio"]),
-        date.today(),
+        HOJE,
     ) == []
 
 
@@ -2105,13 +2130,25 @@ def test_tarifa_social_periodo_do_gas_bate_com_a_vigencia():
 
 def test_tarifa_social_cartao_do_pillar_habitacao_bate_com_o_yaml():
     """O cartão de p/habitacao.html repete os dois descontos e o período do
-    gás — escritos à mão, por isso ligados ao YAML aqui."""
+    gás — escritos à mão, por isso ligados ao YAML aqui. O da luz pode dizer
+    mais do que um ano («33,8% em 2026 e em 2027»): cada um tem de ter esse
+    valor no YAML, e o ano em vigor tem de lá estar."""
     html = _ler("p/habitacao.html")
     luz = _param_energia("tarifa_social_luz_desconto_pct")
     gas = _param_energia("tarifa_social_gas_desconto_pct")
     ano_luz = date.fromisoformat(luz["vigencia_inicio"]).year
     inicio_gas = date.fromisoformat(gas["vigencia_inicio"])
-    assert f"{_pct_pt(luz['valor'])} em {ano_luz}" in html
+    bruto = yaml.safe_load((PARAMETROS_DIR / "energia.yaml").read_text(encoding="utf-8"))
+    por_ano = {
+        date.fromisoformat(str(v["vigencia_inicio"])).year: v["valor"]
+        for v in bruto["tarifa_social_luz_desconto_pct"]["valores"]
+    }
+    for pagina in ("p/habitacao.html", "tarifa-social-energia.html"):
+        m = re.search(rf"{re.escape(_pct_pt(luz['valor']))} em (\d{{4}}(?: e em \d{{4}})*)", _ler(pagina))
+        assert m, f"{pagina}: desconto da luz sem ano"
+        anos = [int(a) for a in re.findall(r"\d{4}", m.group(1))]
+        assert ano_luz in anos, f"{pagina}: falta o desconto da luz de {ano_luz}"
+        assert {a: por_ano.get(a) for a in anos} == dict.fromkeys(anos, luz["valor"]), pagina
     assert (
         f"{_pct_pt(gas['valor'])} de 1 de outubro de {inicio_gas.year} "
         f"a 30 de setembro de {inicio_gas.year + 1}"

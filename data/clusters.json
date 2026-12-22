@@ -123,7 +123,7 @@
     {
       "id": "habitacao",
       "nome": "Habitação",
-      "descricao_curta": "Arrendar (Porta 65), comprar (IMT Jovem, Garantia Pública) ou carência habitacional (1.º Direito) — os apoios à habitação em vigor em 2026.",
+      "descricao_curta": "Arrendar (Porta 65), comprar (IMT Jovem, Garantia Pública) ou carência habitacional (1.º Direito) — os apoios à habitação em vigor.",
       "icone": "🏠",
       "pillar": "/p/habitacao.html",
       "paginas": [

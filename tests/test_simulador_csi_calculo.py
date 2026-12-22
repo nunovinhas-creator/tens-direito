@@ -123,19 +123,26 @@ def test_idade_bem_abaixo_do_minimo_fica_inelegivel(pagina):
     assert r["idadeElegivel"] is False
 
 
-def test_idade_66_anos_8_meses_fica_inelegivel(pagina):
-    # Fronteira exacta: 66*12+8 = 800 meses, 1 mês abaixo do mínimo (801).
+def _idade_minima() -> int:
+    """Idade normal em vigor, em meses (801 em 2026, 803 em 2027): muda
+    sozinha a 1 de janeiro em dados/parametros.json."""
+    return _parametros_csi_de_producao()["idadeMinimaMesesTotais"]["valor"]
+
+
+def test_um_mes_abaixo_da_idade_normal_fica_inelegivel(pagina):
     # Regressão directa do bug real: a versão anterior comparava só
     # `idade >= 66` (anos completos) e dava falso-elegível aqui.
-    r = _calcular(pagina, {"idadeAnos": 66, "idadeMeses": 8, "situacao": "isolado", "pensoesRequerente": 0})
-    assert r["idadeTotalMeses"] == 800
+    anos, meses = divmod(_idade_minima() - 1, 12)
+    assert anos >= 66
+    r = _calcular(pagina, {"idadeAnos": anos, "idadeMeses": meses, "situacao": "isolado", "pensoesRequerente": 0})
+    assert r["idadeTotalMeses"] == _idade_minima() - 1
     assert r["idadeElegivel"] is False
 
 
-def test_idade_66_anos_9_meses_e_elegivel(pagina):
-    # Fronteira exacta: 66*12+9 = 801 meses, exactamente o mínimo.
-    r = _calcular(pagina, {"idadeAnos": 66, "idadeMeses": 9, "situacao": "isolado", "pensoesRequerente": 0})
-    assert r["idadeTotalMeses"] == 801
+def test_na_idade_normal_exacta_e_elegivel(pagina):
+    anos, meses = divmod(_idade_minima(), 12)
+    r = _calcular(pagina, {"idadeAnos": anos, "idadeMeses": meses, "situacao": "isolado", "pensoesRequerente": 0})
+    assert r["idadeTotalMeses"] == _idade_minima()
     assert r["idadeElegivel"] is True
 
 
@@ -254,7 +261,8 @@ def test_parametros_producao_tem_todos_os_valores_confirmados(pagina):
     params = _parametros_csi_de_producao()
     assert params["valorReferenciaIndividual"]["valor"] == 8040
     assert params["valorReferenciaCasal"]["valor"] == 14070
-    assert params["idadeMinimaMesesTotais"]["valor"] == 801
+    idade = params["idadeMinimaMesesTotais"]
+    assert idade["valor"] == {"2026": 801, "2027": 803}[idade["vigencia_inicio"][:4]]
     for chave in params:
         assert params[chave]["verificado_em"], f"{chave} sem verificado_em"
         assert params[chave]["referencia_legal"], f"{chave} sem referencia_legal"

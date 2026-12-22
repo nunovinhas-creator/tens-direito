@@ -1,0 +1,29 @@
+"""Dia e parâmetros legais usados pelos testes do Step 4c do pipeline diário.
+
+São os de hoje. `tests/test_virar_ano.py` corre os mesmos testes com
+ENSAIO_DATA=<1 de janeiro> para saber, antes do tempo, se o pipeline pára
+nesse dia: os parâmetros passam então a ser os que o pipeline vai gerar nessa
+data (valores com vigência futura já escritos nos YAML), nunca o ficheiro
+publicado.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import tempfile
+from datetime import date
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+PARAMETROS_JSON = RAIZ / "dados" / "parametros.json"
+
+_ENSAIO = os.environ.get("ENSAIO_DATA")
+HOJE = date.fromisoformat(_ENSAIO) if _ENSAIO else date.today()
+
+if _ENSAIO:
+    sys.path.insert(0, str(RAIZ / "scripts"))
+    from gerar_parametros_json import consolidar
+
+    PARAMETROS_JSON = Path(tempfile.mkdtemp(prefix="ensaio-")) / "parametros.json"
+    PARAMETROS_JSON.write_text(json.dumps(consolidar(HOJE), ensure_ascii=False), encoding="utf-8")

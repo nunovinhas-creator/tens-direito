@@ -27,6 +27,7 @@ O pipeline automático (`pipeline-diario.yml`) só pode escrever em:
 - `data/noticias_candidatos.json` — log auditável de candidatos/decisões de cada corrida de notícias (últimos 14 dias)
 - `dados/observacoes/<slug>.json` — historial auditável de observações do scraper, um ficheiro por fonte monitorizada, escrito por `scripts/registar_observacao.py` (Fase 1 de "DADOS ABERTOS", só quando `sha256_conteudo` mudar — ver essa secção)
 - `dados/parametros.json` — consolidado dos parâmetros legais (Fase 2 de "DADOS ABERTOS"), gerado por `scripts/gerar_parametros_json.py` a partir de `dados/parametros/*.yaml` (esses YAML continuam curados manualmente, nunca escritos pelo pipeline)
+- `dados/condicoes.json` — condições do simulador universal, gerado por `scripts/gerar_condicoes_json.py`; o pipeline só o reescreve quando um valor de `dados/parametros.json` muda (Step 1d)
 - `data/canal_pendente.json` — fila de rascunhos por entregar ao canal de WhatsApp (gatilho de alteração legal); o pipeline só CONSOME (remove a entrada mais antiga entregue) — quem a preenche é sempre uma sessão editorial manual, nunca o pipeline (ver secção "CANAL DE WHATSAPP")
 - `data/dr_observador/` — estado e registo mensal do Observador do Diário da República, escritos por `scripts/observador_dr.py` (ver secção "OBSERVADOR DO DIÁRIO DA REPÚBLICA")
 - `data/canal_estado.json` — estado do mecanismo do canal (último rascunho entregue, último mês do calendário publicado, dias de pagamento já avisados na véspera), escrito por `scripts/preparar_canal.py` (ver secção "CANAL DE WHATSAPP")
@@ -1263,21 +1264,41 @@ desactualizado_em_title_ou_description[abono-de-familia.html]` falha com
 mensagem clara (`assert [2025] == []`, ano sem excepção registada);
 revertido e confirmado a passar de novo.
 
-### Viragem de ano — `scripts/virar_ano.py` (2026-12-01)
+### Viragem de ano — `scripts/virar_ano.py` (2026-12-01, revisto a 2026-12-22)
 
-A 1 de janeiro este teste falha em todas as páginas com o ano anterior no
-title/description — e, como corre no Step 4c, **pára o pipeline diário**.
+A 1 de janeiro o ano que acabou passa a antigo em todas as páginas ao mesmo
+tempo, e este teste corre no Step 4c: se falhar, **pára o pipeline diário**.
 `scripts/virar_ano.py --para <ano>` faz o relatório (só leitura) e classifica
 cada ocorrência (`solto`, `citacao`, `data`, `ano_letivo`); `--grupo A|B
---write` troca só as `solto`, só em title/description/og/twitter/`headline`/H1,
-nunca no corpo. Cada página com o ano corrente no title/description tem de
-ter grupo decidido em `GRUPOS` (A: depende de diploma do ano novo — IAS,
-portarias, OE; B: só o ano corrente; C: excepção deliberada, acrescentada a
-1/1; M: revisão manual) — `tests/test_virar_ano.py` falha se faltar. Plano
-B aprovado pelo Nuno (2026-12-01): sem a Portaria do IAS a 1/1, as páginas
-do grupo A entram temporariamente em `EXCECOES_ANOS_HISTORICOS` («valores
-de <ano> em vigor até à Portaria do IAS»), nunca com valores do ano novo.
-Depois de `--write`: `gerar_og_images.py --write` e a suite.
+--write` troca só as `solto`, só em title/description/og/twitter/`headline`/
+nomes do HowTo e do caminho no JSON-LD/etiqueta por cima do H1/H1 e no título e descrição dessas
+páginas em `scripts/pesquisa.js`, nunca no corpo. Cada página com o ano
+corrente no title/description tem de ter grupo decidido em `GRUPOS` (A:
+depende de diploma do ano novo — IAS, portarias, OE; B: só o ano corrente; C:
+o ano anterior é o assunto da página; M: revisão manual) —
+`tests/test_virar_ano.py` falha se faltar.
+
+**Nada a fazer na madrugada de 1 de janeiro.** As páginas dos grupos A, C e M
+mantêm o ano anterior sem entrada em `EXCECOES_ANOS_HISTORICOS`:
+`pode_manter_ano()` lê a decisão de `GRUPOS`, até à data de `MANTEM_ANO_ATE`.
+Passada essa data falha `test_ninguem_passou_do_prazo_para_manter_o_ano_anterior`
+(na suite, nunca no pipeline). É o plano B aprovado pelo Nuno (2026-12-01):
+sem a Portaria do IAS, as páginas do grupo A continuam com os valores do ano
+anterior, nunca com valores do ano novo por confirmar. Inclui o calendário de
+pagamentos, porque o `calendario-mensal.yml` do dia 1 pode correr depois do
+pipeline (a 1/12/2026 correu às 00:05 do dia 2).
+
+**Ensaio**: `test_ensaio_do_step_4c_no_primeiro_dia_do_ano` corre os dois
+ficheiros do Step 4c com ENSAIO_DATA=1 de janeiro (`tests/dia_dos_testes.py`):
+a data e os parâmetros legais desse dia, incluindo os que já estão nos YAML com
+vigência futura. A 22/12/2026 apanhou três falhas fora dos títulos: a idade
+normal do CSI, o limite da dedução de rendas e o desconto da luz mudam
+sozinhos a 1/1 e as páginas só diziam os de 2026. **Regra: um valor com vigência
+futura no YAML tem de estar na página com os dois anos** («66 anos e 9 meses em
+2026 e 66 anos e 11 meses em 2027»), para ser verdade antes e depois.
+
+Na viragem seguinte: rever `GRUPOS` e `MANTEM_ANO_ATE`, subir `ANO_A_VIRAR`, e
+correr `--grupo B --write`, `gerar_og_images.py --write` e a suite.
 
 **Valores que dependem do IAS — `scripts/projetar_ias.py`** (2026-12-02): com
 a portaria do IAS publicada, `python scripts/projetar_ias.py --ias-novo <valor>`
@@ -2906,7 +2927,7 @@ Páginas que têm datas que expiram e precisam de revisão manual anual:
 | `bolsa-de-merito.html` | Setembro — valor do ano lectivo (2,5×IAS em vigor), **nunca** um despacho próprio (ver nota abaixo) | Calendário anual — corrigida a 25/08/2026, ver nota |
 | `abono-de-familia.html` | Janeiro (novo IAS) | Issue automática do scraper |
 | `rsi.html` | Janeiro (novo IAS/RSI) | Issue automática do scraper |
-| `complemento-solidario-idosos.html` | Janeiro (novo valor CSI) | Issue automática do scraper |
+| `complemento-solidario-idosos.html` | Janeiro (novo valor CSI). A idade normal muda todos os anos por portaria: a página e o simulador dizem a de 2026 e a de 2027 (66 anos e 11 meses, Portaria n.º 476/2025/1); quando sair a de 2028, juntar a entrada ao YAML e trocar os dois anos nas duas páginas | Issue automática do scraper (valor); `test_csi_dados_parametros_json_bate_com_a_pagina_do_artigo` (idade) |
 | `prestacao-social-unica.html` | Ago 2026 (decreto-lei publicado, já em vigor) + **31 de dezembro de 2026** (produção de efeitos, art. 63.º DL 166/2026) | Ver "IMPACTO DA PSU" |
 | `psu-quando-entra-em-vigor.html` | Idem | Ver "IMPACTO DA PSU" |
 | `psu-quem-tem-direito.html` | Idem | Ver "IMPACTO DA PSU" |
@@ -2914,16 +2935,16 @@ Páginas que têm datas que expiram e precisam de revisão manual anual:
 | `simulador-psu.html` | Idem — banner de vigência já ligado a `data_producao_efeitos` | Ver "IMPACTO DA PSU" |
 | `simulador-rsi.html` | Cita directamente o artigo 57.º do Decreto-Lei n.º 166/2026 (conversão oficiosa do RSI em PSU) e a mesma data de 31 de dezembro de 2026, no corpo e no JSON-LD da FAQ; `verificar_datas.py` passa a expor sozinho a partir de 2027 (Issue #186) — **ao rever, mudar sempre os dois sítios**: o bloco de vigência no corpo E o `<script type="application/ld+json">` da FAQ; corrigir só o corpo deixa o JSON-LD a prometer ao Google o texto antigo | Ver "IMPACTO DA PSU" |
 | `subsidio-desemprego.html` | Janeiro (novos limites) | Issue automática do scraper |
-| `majoracao-subsidio-desemprego.html` | **31 de dezembro de 2026** — o Decreto-Lei n.º 166/2026 (art. 49.º) altera a redação do n.º 5 do art. 28.º-A do DL 220/2006 nesta data (a majoração passa a manter-se quando o cônjuge transita para a PSU, em vez de "subsídio social de desemprego subsequente") — rever a secção "Se a situação mudar" e a FAQ correspondente, confirmando que o texto passa de "vai mudar a partir de" para o estado já em vigor | A partir de 2027, `verificar_datas.py` expõe isto sozinho (portão de confirmação de `MARCADORES_HISTORICOS`, #187); até lá, verificação manual, mesma data já vigiada pelo `pipeline-diario.yml` para o resto do cluster PSU |
+| `majoracao-subsidio-desemprego.html` | **31 de dezembro de 2026** — o Decreto-Lei n.º 166/2026 (art. 49.º) altera a redação do n.º 5 do art. 28.º-A do DL 220/2006 nesta data (a majoração passa a manter-se quando o cônjuge transita para a PSU, em vez de "subsídio social de desemprego subsequente") — desde 22/12/2026 a FAQ diz as duas redações com as datas («vale até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026…»), verdadeira antes e depois; em 2027, retirar a antiga da secção "Se a situação mudar" e da FAQ | A partir de 2027, `verificar_datas.py` expõe isto sozinho (portão de confirmação de `MARCADORES_HISTORICOS`, #187); até lá, verificação manual, mesma data já vigiada pelo `pipeline-diario.yml` para o resto do cluster PSU |
 | `garantia-publica-credito-habitacao.html` | **31 de dezembro de 2027** — prazo-limite dos contratos abrangidos pela Garantia Pública, prorrogado pela Portaria n.º 564/2026/1 (DR n.º 240, 1.ª série, de 14/12/2026, em vigor a 1/1/2027 — GRAU 1, só muda o art. 5.º, n.º 4, da Portaria n.º 236-A/2024/1; antes: 31/12/2026). Rever antes do fim de 2027. Ocorrências na página (meta/og description, FAQ, HowTo, resposta rápida, checklist, aviso) — nenhuma lê o valor em runtime | `dre_habitacao_garantia` (Decreto-Lei) + `dre_habitacao_garantia_portaria` (Portaria, 2026-09-15 — cobre a via mais plausível de prorrogação, uma Portaria que altera o protocolo) — ver "CLUSTER HABITAÇÃO" |
 | `fontes.html` | Idem — cartões do DL 44/2024 e da Portaria n.º 236-A/2024/1 citam a mesma cláusula de vigência (2 ocorrências) | Idem — ver "CLUSTER HABITAÇÃO" |
 | `p/habitacao.html` | Idem — 4 ocorrências (FAQ e corpo, secções "Comprar"/"Perguntas") | Idem — ver "CLUSTER HABITAÇÃO" |
 | `subsidio-parental.html` | Janeiro (novo IAS) + **acompanhamento da lei da licença parental** (Projeto de Lei n.º 176/XVII/1.ª, aprovado a 16/10/2026, por promulgar/publicar — issue #331): revisão marcada em `data-rever-ate` no `.aviso-lei` (curta: nenhum sentinela detecta a publicação antes); quando a lei for publicada, mudar `data-estado-legislativo` para `publicado` e passar o texto aprovado a regras em vigor só com o número do diploma, a entrada em vigor e as normas transitórias confirmados | Issue automática do scraper + alerta `revisao_marcada` de `verificar_datas.py` no dia seguinte a `data-rever-ate` |
-| `tarifa-social-energia.html` | **1/1/2027**: o desconto da luz de 2027 já está publicado (33,8%, Despacho n.º 12419/2026, DR n.º 198/2026, Série II — texto oficial, entrada de 2027 em `energia.yaml`); a 1/1 passar «33,8% em 2026» a «em 2027» no corpo da página e no cartão de `p/habitacao.html` (`test_tarifa_social_cartao_do_pillar_habitacao_bate_com_o_yaml` exige o ano da entrada vigente) e **antes de 1/10/2027** (desconto do gás de 2027/2028 — o de 1/10/2026 a 30/9/2027 é 31,2%); frase da PSU a acompanhar em 2027 (issue #293). O cartão de `p/habitacao.html` repete os dois descontos | `test_tarifa_social_descontos_dentro_do_periodo_de_vigencia` (`tests/test_valores_ancora.py`, corre todos os dias no Step 4c) falha quando o período acaba sem entrada nova em `dados/parametros/energia.yaml` — `verificar_datas.py` não apanha "33,8% (2026)" e só trataria uma data de 2027 como antiga em 2028 |
+| `tarifa-social-energia.html` | **1/1/2027**: o desconto da luz de 2027 já está publicado (33,8%, Despacho n.º 12419/2026, DR n.º 198/2026, Série II — texto oficial, entrada de 2027 em `energia.yaml`) e a página e o cartão de `p/habitacao.html` já dizem «33,8% em 2026 e em 2027» (`test_tarifa_social_cartao_do_pillar_habitacao_bate_com_o_yaml` exige o ano da entrada vigente e confere cada ano com o YAML). Falta **antes de 1/10/2027** (desconto do gás de 2027/2028 — o de 1/10/2026 a 30/9/2027 é 31,2%); frase da PSU a acompanhar em 2027 (issue #293). O cartão de `p/habitacao.html` repete os dois descontos | `test_tarifa_social_descontos_dentro_do_periodo_de_vigencia` (`tests/test_valores_ancora.py`, corre todos os dias no Step 4c) falha quando o período acaba sem entrada nova em `dados/parametros/energia.yaml` — `verificar_datas.py` não apanha "33,8% (2026)" e só trataria uma data de 2027 como antiga em 2028 |
 | `pensao-minima.html` | **Janeiro de 2027** — valores mínimos de pensão de 2027 (portaria anual de actualização das pensões, que substitui a Portaria n.º 480-B/2025/1): actualizar a tabela, a resposta rápida, o resumo e a pergunta frequente; grupo A em `scripts/virar_ano.py` | Verificação manual quando sair a portaria das pensões de 2027 |
 | `amim.html` | Janeiro (novo IAS: afeta IRS 4×/2,5×IAS e valor PSI) | Issue automática do scraper |
 | `o-que-muda-em-2027.html` | **24 de novembro de 2026** (votação final global do OE 2027) e **fim de dezembro de 2026** (portarias do IAS e das pensões) — passar os itens confirmados de «Ainda por fixar» para «Já decidido», ou retirá-los; em 2027, decidir se a página passa a «o que mudou» ou dá lugar a uma página de 2028. Desde 13/11/2026 é o banner de destaque da homepage (`data/destaque_evento.json`, id `o-que-muda-2027` — substituiu o da PSU) e tem uma ligação no topo de 7 guias relacionados (bloco `<!-- VER-2027:INICIO/FIM -->`, estilo `.ver-2027` em `nav.css`): rever os dois quando a página mudar | Verificação manual — `verificar_datas.py` expõe as datas de 2026 a partir de janeiro de 2027 |
-| `irs-jovem.html` | **8 de janeiro de 2027** (`data-rever-ate` no cartão «E em 2027?» — OE 2027 aprovado em votação final global a 24/11/2026 (issue #404); falta promulgação e publicação em DR, só então o regime de 2027 é lei) e **fim de dezembro de 2026** (IAS de 2027 → novo limite de 55 × IAS). O `<title>` leva «2026» de propósito: a página trata os rendimentos de 2026, declarados entre abril e junho de 2027 — a 1/1/2027 entra como **excepção deliberada** em `EXCECOES_ANOS_HISTORICOS` (`tests/test_anos_metadados.py`), no PR da virada do ano; passa a 2027 quando houver IAS de 2027 e OE 2027 publicado | `revisao_marcada` de `verificar_datas.py` a partir de 26/11/2026; sem ela, a data da votação (24 de novembro de 2026) dá alerta em 2027; `tests/test_valores_ancora.py` (`test_irs_jovem_*`, 55 × IAS) |
+| `irs-jovem.html` | **8 de janeiro de 2027** (`data-rever-ate` no cartão «E em 2027?» — OE 2027 aprovado em votação final global a 24/11/2026 (issue #404); falta promulgação e publicação em DR, só então o regime de 2027 é lei) e **fim de dezembro de 2026** (IAS de 2027 → novo limite de 55 × IAS). O `<title>` leva «2026» de propósito: a página trata os rendimentos de 2026, declarados entre abril e junho de 2027 — grupo C em `scripts/virar_ano.py`, pode mantê-lo até à data de `MANTEM_ANO_ATE`; passa a 2027 quando houver IAS de 2027 e OE 2027 publicado | `revisao_marcada` de `verificar_datas.py` a partir de 26/11/2026; sem ela, a data da votação (24 de novembro de 2026) dá alerta em 2027; `tests/test_valores_ancora.py` (`test_irs_jovem_*`, 55 × IAS) |
 | `prestacao-social-para-a-inclusao.html` | Janeiro/Fevereiro (nova portaria de actualização da PSI) | Verificação manual/news dre.pt |
 | `prova-escolar.html` | Junho (ano letivo seguinte) | Calendário anual — ver nota abaixo |
 | `bolsa-de-estudo-ensino-superior.html` | Verão (Despacho anual de prazos, ex.: Despacho n.º 7994/2026 para 2026/2027 — a data muda de ano para ano) | Verificação manual/news dges.gov.pt |
@@ -5008,7 +5029,9 @@ criar página, ligação ou ficheiro público com estes dados.
   Apagá-lo parte-os todos. Continua em `scripts/urls_criticas.txt`, com a
   verificação de JSON válido no smoke test.
 - O Step 1d do `pipeline-diario.yml` continua a regenerá-lo todos os dias: é
-  assim que um valor com vigência futura entra em vigor na data certa.
+  assim que um valor com vigência futura entra em vigor na data certa. Desde
+  22/12/2026 regenera também `dados/condicoes.json`, que copia valores dele: até
+  aí o simulador universal ficava com a idade do CSI do ano anterior.
 - `dados/observacoes/` continua, só para uso interno (Fase 1).
 
 ---
@@ -5307,6 +5330,14 @@ O Step 8 (Issues) lê `data/estado_fontes.json` já actualizado:
   de quantos dias esteve bloqueada.
 
 ### `data-expirada`
+
+**Janeiro (2026-12-22)**: a 1 de janeiro todas as datas do ano que acabou passam
+a antigas no mesmo dia (mais de 50 páginas em 2027). Acima de
+`MAX_ISSUES_POR_PAGINA`, `agrupar_alertas()` (`verificar_datas.py`) junta-as numa
+só Issue, `REVER: datas-antigas`, com a lista; `revisao_marcada`,
+`compromisso_futuro` e `carimbo_antigo` têm sempre Issue própria. O passo que
+abre as Issues usa `github.paginate`: `listForRepo` devolve só 30, e as outras
+seriam criadas de novo todos os dias. Testes: `tests/test_issues_datas_expiradas.py`.
 
 Sem ficheiro de estado dedicado — usa directamente `data/alertas_datas.json`
 de hoje (já gerado pela Camada 1). Dedup por página no título já existia

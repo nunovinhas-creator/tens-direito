@@ -42,7 +42,7 @@
   "apoio-extraordinario-renda": {
     "chip": "Habitação",
     "pagina": "apoio-extraordinario-renda.html",
-    "titulo": "Apoio Extraordinário à Renda 2026: o que aconteceu e alternativas"
+    "titulo": "Apoio Extraordinário à Renda 2027: o que aconteceu e alternativas"
   },
   "assistencia-familia-filhos": {
     "chip": "Família e Crianças",
@@ -117,12 +117,12 @@
   "cartao-europeu-estacionamento": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "cartao-europeu-estacionamento.html",
-    "titulo": "Cartão Europeu de Estacionamento 2026: Quem Tem Direito e Como Pedir"
+    "titulo": "Cartão Europeu de Estacionamento 2027: Quem Tem Direito e Como Pedir"
   },
   "certidao-situacao-tributaria": {
     "chip": "Como Pedir",
     "pagina": "certidao-situacao-tributaria.html",
-    "titulo": "Certidão de Situação Tributária 2026 (não dívida às Finanças)"
+    "titulo": "Certidão de Situação Tributária 2027 (não dívida às Finanças)"
   },
   "chave-movel-digital": {
     "chip": "Como Pedir",
@@ -142,7 +142,7 @@
   "como-pedir-niss": {
     "chip": "Como Pedir",
     "pagina": "como-pedir-niss.html",
-    "titulo": "Como pedir o NISS 2026: online, grátis e sem Cartão de Cidadão"
+    "titulo": "Como pedir o NISS 2027: online, grátis e sem Cartão de Cidadão"
   },
   "como-pedir-psu": {
     "chip": "Prestação Social Única",
@@ -172,7 +172,7 @@
   "creche-gratuita": {
     "chip": "Família e Crianças",
     "pagina": "creche-gratuita.html",
-    "titulo": "Creche gratuita 2026: quem tem direito e o que está incluído"
+    "titulo": "Creche gratuita 2027: quem tem direito e o que está incluído"
   },
   "cuidador-informal": {
     "chip": "Idosos, Incapacidade e Cuidadores",
@@ -187,12 +187,12 @@
   "declaracao-situacao-contributiva": {
     "chip": "Como Pedir",
     "pagina": "declaracao-situacao-contributiva.html",
-    "titulo": "Declaração de situação contributiva: certidão de não dívida 2026"
+    "titulo": "Declaração de situação contributiva: certidão de não dívida 2027"
   },
   "deducao-rendas-irs": {
     "chip": "Habitação",
     "pagina": "deducao-rendas-irs.html",
-    "titulo": "Dedução de rendas no IRS 2026: até 900 € por ano"
+    "titulo": "Dedução de rendas no IRS: 900 € em 2026, 1.000 € em 2027"
   },
   "documentos": {
     "chip": "Gerador de documentos",
@@ -342,7 +342,7 @@
   "marcar-atendimento-seguranca-social": {
     "chip": "Como Pedir",
     "pagina": "marcar-atendimento-seguranca-social.html",
-    "titulo": "Marcar atendimento na Segurança Social 2026: SIGA, telefone, balcão"
+    "titulo": "Marcar atendimento na Segurança Social 2027: SIGA, telefone, balcão"
   },
   "noticias": {
     "chip": null,
@@ -352,7 +352,7 @@
   "numero-utente-sns": {
     "chip": "Como Pedir",
     "pagina": "numero-utente-sns.html",
-    "titulo": "Número de utente do SNS: como pedir em 2026"
+    "titulo": "Número de utente do SNS: como pedir em 2027"
   },
   "o-que-muda-em-2027": {
     "chip": null,
@@ -377,17 +377,17 @@
   "p-familia": {
     "chip": "Família e Crianças",
     "pagina": "p/familia.html",
-    "titulo": "Apoios para Família e Crianças em Portugal 2026 — Guia Completo"
+    "titulo": "Apoios para Família e Crianças em Portugal 2027 — Guia Completo"
   },
   "p-habitacao": {
     "chip": "Habitação",
     "pagina": "p/habitacao.html",
-    "titulo": "Apoios à Habitação em Portugal 2026 — Guia Completo"
+    "titulo": "Apoios à Habitação em Portugal 2027 — Guia Completo"
   },
   "p-idosos-incapacidade-cuidadores": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "p/idosos-incapacidade-cuidadores.html",
-    "titulo": "Apoios para Idosos, Incapacidade e Cuidadores 2026: guia completo"
+    "titulo": "Apoios para Idosos, Incapacidade e Cuidadores 2027: guia completo"
   },
   "p-reformas": {
     "chip": "Reformas e Pensões",
@@ -412,7 +412,7 @@
   "passe-sub23": {
     "chip": "Apoios Escolares",
     "pagina": "passe-sub23.html",
-    "titulo": "Passe sub-23 gratuito 2026: como pedir e o que muda quando completas 23 anos"
+    "titulo": "Passe sub-23 gratuito 2027: como pedir e o que muda quando completas 23 anos"
   },
   "pensao-de-sobrevivencia": {
     "chip": "Reformas e Pensões",
@@ -447,7 +447,7 @@
   "porta-65": {
     "chip": "Habitação",
     "pagina": "porta-65.html",
-    "titulo": "Porta 65 Jovem e Porta 65+ 2026: quem tem direito e como pedir"
+    "titulo": "Porta 65 Jovem e Porta 65+ 2027: quem tem direito e como pedir"
   },
   "prestacao-social-para-a-inclusao": {
     "chip": "Idosos, Incapacidade e Cuidadores",
@@ -462,7 +462,7 @@
   "primeiro-direito": {
     "chip": "Habitação",
     "pagina": "primeiro-direito.html",
-    "titulo": "1.º Direito 2026: apoio a quem vive em habitação indigna"
+    "titulo": "1.º Direito 2027: apoio a quem vive em habitação indigna"
   },
   "privacidade": {
     "chip": null,
@@ -627,7 +627,7 @@
   "tarifa-social-energia": {
     "chip": "Habitação",
     "pagina": "tarifa-social-energia.html",
-    "titulo": "Tarifa Social de Energia 2026: luz e gás, quem tem direito"
+    "titulo": "Tarifa Social de Energia 2027: luz e gás, quem tem direito"
   },
   "verificador-apoios": {
     "chip": "Simuladores e calculadoras",
