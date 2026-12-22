@@ -1021,7 +1021,7 @@ def render_pagina_ano(principal: str, ano: str, itens: List[ItemNoticia],
     c = re.sub(r'<meta property="og:description" content="[^"]*">', lit(f'<meta property="og:description" content="{descricao}">'), c, count=1)
     c = c.replace("https://tensdireito.com/noticias.html", url)
     c = c.replace('"name": "Atualidades — Tens Direito"', f'"name": "{titulo}"', 1)
-    c = re.sub(r'"description": "O que mudou nos apoios[^"]*"', lit(f'"description": "{descricao}"'), c, count=1)
+    c = re.sub(r'"description": "Títulos da imprensa[^"]*"', lit(f'"description": "{descricao}"'), c, count=1)
     c = re.sub(
         r"<h1>[^<]*</h1>(\s*)<p>[^<]*</p>",
         lambda m: (f"<h1>Notícias de {ano}</h1>{m.group(1)}<p>Arquivo das notícias de {ano}. "

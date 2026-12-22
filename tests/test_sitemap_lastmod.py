@@ -33,7 +33,7 @@ PIPELINE = (RAIZ / ".github" / "workflows" / "pipeline-diario.yml").read_text(en
 # tipo "sem_data": institucional, sem data editorial (sem dateModified nem
 # "Verificado a") — não há data verdadeira para pôr no lastmod.
 EXCECOES_SEM_LASTMOD = {
-    "index.html": ("pipeline", "o pipeline diário reescreve o dateModified da homepage todos os dias e não escreve no sitemap"),
+    "index.html": ("pipeline", "o pipeline diário reescreve a homepage (notícias e destaque) e não escreve no sitemap"),
     "noticias.html": ("pipeline", "o pipeline diário regenera o arquivo de notícias todos os dias e não escreve no sitemap"),
     "comecar-aqui.html": ("sem_data", "quiz de orientação, institucional, sem data editorial"),
     "sobre.html": ("sem_data", "página institucional, sem data editorial"),

@@ -185,13 +185,11 @@ def test_sincronizar_nav_nunca_toca_nas_zonas_do_pipeline_da_homepage():
     entrada = original
     for zona in _ZONAS_PIPELINE:
         entrada = _trocar_zona(entrada, zona, f"SENTINELA-{zona}")
-    entrada = re.sub(r'id="ultima-revisao-mes">[^<]*<', 'id="ultima-revisao-mes">SENTINELA-MES<', entrada)
     entrada = _trocar_zona(entrada, "BARRA-TOPO", "")  # barra por sincronizar
     saida, motivo = sincronizar_conteudo(entrada, "index.html", CLUSTERS)
     assert saida is not None, motivo
     for zona in _ZONAS_PIPELINE:
         assert f"<!-- {zona}:INICIO -->\nSENTINELA-{zona}\n<!-- {zona}:FIM -->" in saida, zona
-    assert 'id="ultima-revisao-mes">SENTINELA-MES<' in saida
     # fora dos blocos NAV e BARRA-TOPO, a saída é a entrada byte a byte
     assert _sem_zona(_sem_zona(saida, "NAV"), "BARRA-TOPO") == _sem_zona(_sem_zona(entrada, "NAV"), "BARRA-TOPO")
 

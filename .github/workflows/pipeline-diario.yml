@@ -809,15 +809,6 @@ jobs:
               console.log('README sem alterações.');
             }
 
-      # ── Step 6: Actualizar data de verificação no index.html ────────────────
-      - name: Actualizar data de verificação no index.html
-        run: |
-          DATE_MES=$(PYTHONPATH=scripts python3 -c "from datetime import date; from corrida_pipeline import hoje_corrida; meses=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro']; now=date.fromisoformat(hoje_corrida()); print(f'{meses[now.month-1]} {now.year}')")
-          DATE_FULL="${PIPELINE_HOJE:-$(date -u +%Y-%m-%d)}"
-          sed -i "s|id=\"ultima-revisao-mes\">[^<]*<|id=\"ultima-revisao-mes\">${DATE_MES}<|g" index.html
-          sed -i "s|\"dateModified\": \"[0-9-]*\"|\"dateModified\": \"${DATE_FULL}\"|g" index.html
-          echo "Revisão atualizada: ${DATE_MES} (dateModified: ${DATE_FULL})"
-
       # ── Step 6a: Destaque sazonal no index.html ──────────────────────────────
       - name: Destaque sazonal
         run: |

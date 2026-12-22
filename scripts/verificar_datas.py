@@ -77,9 +77,15 @@ AUTO_GERADOS = ["index.html", "noticias.html", "404.html"]
 _RE_ARQUIVO_NOTICIAS_ANO = re.compile(r"^noticias-\d{4}\.html$")
 
 
+# Registo por data (correcoes.html): cada data é a do dia da correcção e nunca
+# envelhece. Fora da vigilância pela mesma via, sem ser gerada pelo pipeline.
+REGISTOS_POR_DATA = ["correcoes.html"]
+
+
 def e_auto_gerado(nome: str) -> bool:
-    """Páginas regeneradas pelo pipeline, fora da vigilância de datas."""
-    return nome in AUTO_GERADOS or bool(_RE_ARQUIVO_NOTICIAS_ANO.match(nome))
+    """Páginas fora da vigilância de datas: as que o pipeline regenera e os
+    registos por data."""
+    return nome in AUTO_GERADOS or nome in REGISTOS_POR_DATA or bool(_RE_ARQUIVO_NOTICIAS_ANO.match(nome))
 
 JANELA = 220  # caracteres de contexto para cada lado da correspondência
 JANELA_LINK = 300  # caracteres a olhar para trás ao detectar se está dentro de um <a>
