@@ -11,8 +11,7 @@ nunca servido) de tudo o que está à espera de um sinal, automático ou manual.
 ## REGRA DE OURO — FICHEIROS AUTO-GERADOS vs MANUAIS
 
 O pipeline automático (`pipeline-diario.yml`) só pode escrever em:
-- `index.html` — só dentro de três zonas marcadas, nunca o resto da página:
-  - data de verificação (`id="ultima-revisao-mes"` + `dateModified` do JSON-LD) — `sed`, Step 6
+- `index.html` — só dentro de duas zonas marcadas, nunca o resto da página:
   - `<!-- DESTAQUE:INICIO/FIM -->` — banner sazonal/evento, Step 6a
   - `<!-- NOTICIA-HOME:INICIO/FIM -->` — card "Últimas notícias", Step 3 (`gerar_noticias.py`)
 - `noticias.html` — notícias dos últimos meses, gerado a partir de `data/noticias.json` (ficheiro inteiro, sem marcadores)
@@ -57,7 +56,7 @@ escrito por `scripts/atualizar_calendario.py`, corrido pelo workflow
 de `index.html` fora do âmbito do pipeline diário; o guardrail próprio de
 `calendario-mensal.yml` permite `index.html` exactamente por causa desta zona
 (ver secção "CALENDÁRIO DE PAGAMENTOS"). O `pipeline-diario.yml` nunca toca em
-`CAL-HOME` (só nas suas 3 zonas), por isso os dois workflows coexistem sem
+`CAL-HOME` (só nas suas zonas), por isso os dois workflows coexistem sem
 colidir — mais o `concurrency: main-writes` partilhado a serializar os pushes.
 O mesmo `atualizar_calendario.py` escreve também `data/calendario_barra.json`
 (as datas da barra do topo das outras páginas, ver Nota 3) — nunca o HTML
@@ -726,6 +725,7 @@ para esses três casos.
 | `fontes.html` | Fontes Oficiais | jun. 2026 |
 | `privacidade.html` | Política de Privacidade | jun. 2026 |
 | `acessibilidade.html` | Acessibilidade | 4 jul. 2026 |
+| `correcoes.html` | Correções | 22 dez. 2026 |
 | `404.html` | Página não encontrada | jun. 2026 |
 
 *Tabela corrigida a 2026-07-02 — faltavam 7 páginas já publicadas (rsi, subsidio-desemprego,
@@ -759,6 +759,7 @@ Antes de qualquer `git commit`, verificar cada ponto:
 - [ ] JSON-LD `FAQPage` + `HowTo` + `BreadcrumbList` presentes
 - [ ] Mexeste numa FAQ visível (ou página nova com FAQ)? Correr `python scripts/sincronizar_faq_jsonld.py --write` no mesmo commit — o `FAQPage` é gerado da FAQ visível; `tests/test_faq_jsonld_coerencia.py` falha se divergirem (ver regra 7 de "REGRAS DE CONTEÚDO")
 - [ ] `"Verificado a [data]"` visível no corpo da página
+- [ ] Corrigiste um valor, um prazo ou uma condição que estava errada (não por a lei ter mudado)? Acrescenta a entrada a `correcoes.html` no mesmo commit — onde, o que estava, o que é correto e a fonte —, avança o `dateModified` da página e corre `sincronizar_sitemap_lastmod.py --write`. Ficam de fora gralhas, diferenças de cêntimos e mudanças da lei
 - [ ] Disclaimer de independência (`Aviso de independência`) presente
 - [ ] `sitemap.xml` actualizado se nova página
 - [ ] Avançaste um `dateModified` ou um "Verificado a" (ou criaste uma página)? Correr `python scripts/sincronizar_sitemap_lastmod.py --write` no mesmo commit — `tests/test_sitemap_lastmod.py` falha se o `<lastmod>` do sitemap divergir da data da página (ver "SITEMAP — LASTMOD")
@@ -1951,6 +1952,20 @@ Decisão tomada página a página na Fase 5, sem alterar nenhum facto:
 | `privacidade.html` | ✅ adicionado | ✅ adicionado | Consistência com as restantes páginas institucionais |
 | `comecar-aqui.html` | já existia | ✅ adicionado | O teste sugere apoios com base nas respostas — é orientação, precisa do aviso |
 
+### O que o site diz de si — só o que cumpre (2026-12-22)
+
+- Nunca «sempre atualizado», «verificadas automaticamente», «com fonte
+  verificada» (nas notícias), «sem fins comerciais» nem «exclusivamente» de
+  fontes oficiais. As notícias são títulos da imprensa, não verificados um a um.
+- **`correcoes.html`**: registo dos erros de facto corrigidos (valor, prazo ou
+  condição), por dia, do mais recente para o mais antigo; cada entrada tem Onde,
+  Estava, Correto e Fonte. Começou a 22/12/2026. Fora da vigilância de datas
+  (`REGISTOS_POR_DATA`, `verificar_datas.py`). Declarada como
+  `correctionsPolicy` na `Organization`. Testes: `tests/test_correcoes.py`.
+- Por fazer: `privacidade.html` diz que não trata dados pessoais e descreve o
+  Google Analytics. Reescrevê-la exige identificar o responsável pelo
+  tratamento (RGPD, art. 13.º) — decisão do Nuno.
+
 `simulador-ase.html`: corrigido o JSON-LD inválido (dois objectos JSON
 no mesmo `<script>`, sem `[...]`) — passou a dois `<script>` separados,
 mesmo padrão usado noutras páginas com múltiplos tipos JSON-LD.
@@ -1964,7 +1979,7 @@ pública — regra permanente registada em "REGRAS DE CONTEÚDO" → "Não
 fazer". Estrutura de 5 blocos mantida: 1) o que é o
 site; 2) quem está por trás — NV Labs (`id="nvlabs"`, sem link
 GitHub); 3) método de verificação (`id="metodo"`, bloco central —
-fontes exclusivamente oficiais, "a redação monitoriza diariamente"
+fontes oficiais, com a excepção das medidas por publicar dita na página, "a redação acompanha todos os dias"
 (nunca "sistema automático"), carimbo "Verificado a", o que o site não
 faz); 4) correcções (email ofuscado + marcador `CONTACTO-EMAIL`);
 5) contacto (`id="contacto"`, só o email ofuscado). Nenhuma pessoa,
@@ -2850,9 +2865,9 @@ e não relacionado com esta secção.
   params) absorve qualquer variante `?pesquisa=...` que o Google tenha
   rastreado. Nenhum script gera este bloco (é escrito à mão em
   `index.html`).
-- Cuidado de manutenção: o `pipeline-diario.yml` (Step 6, `sed`)
-  actualiza o campo `"dateModified"` deste bloco `WebSite` em `index.html`
-  — não mexer na linha sem confirmar que o `sed` continua a apanhá-la.
+- Sem `dateModified`: o pipeline mudava-o todos os dias (e o «última
+  revisão» da homepage todos os meses) sem haver revisão nenhuma. Retirados
+  a 2026-12-22, com o Step 6 — uma data só avança com uma revisão real.
 
 ### CollectionPage + ItemList nas pillar pages
 

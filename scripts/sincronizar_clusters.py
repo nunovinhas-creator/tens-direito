@@ -53,7 +53,7 @@ DOMINIO = "https://tensdireito.com"
 EXCLUIDAS = {
     "index.html", "noticias.html", "comecar-aqui.html",
     "sobre.html", "fontes.html", "privacidade.html", "404.html",
-    "acessibilidade.html",
+    "acessibilidade.html", "correcoes.html",
     # Hub cross-cluster dos simuladores — agrega ferramentas de 3 clusters
     # diferentes (familia, apoios-escolares, idosos-incapacidade-cuidadores),
     # não pertence a nenhum cluster único. Mesma categoria de comecar-aqui.html.
