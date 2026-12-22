@@ -10,9 +10,9 @@
   {
     "nome": "subsidio_desemprego",
     "url": "https://news.google.com/rss/search?q=subs%C3%ADdio+de+desemprego+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
-    "estado": "MORTO",
-    "motivo": "erro_parsing_xml",
-    "n_entradas": 0,
+    "estado": "OK",
+    "motivo": "",
+    "n_entradas": 100,
     "data": "2026-12-22"
   },
   {
@@ -44,7 +44,7 @@
     "url": "https://news.google.com/rss/search?q=cuidador+informal+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 59,
+    "n_entradas": 60,
     "data": "2026-12-22"
   },
   {
@@ -74,9 +74,9 @@
   {
     "nome": "calendario_pagamentos_seg_social",
     "url": "https://news.google.com/rss/search?q=calend%C3%A1rio+pagamentos+seguran%C3%A7a+social+pens%C3%B5es+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
-    "estado": "MORTO",
-    "motivo": "erro_parsing_xml",
-    "n_entradas": 0,
+    "estado": "OK",
+    "motivo": "",
+    "n_entradas": 100,
     "data": "2026-12-22"
   },
   {
@@ -84,7 +84,7 @@
     "url": "https://news.google.com/rss/search?q=apoio+arrendamento+habita%C3%A7%C3%A3o+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 79,
+    "n_entradas": 78,
     "data": "2026-12-22"
   },
   {
