@@ -188,6 +188,28 @@ def test_garantia_infancia_nao_aplicada_quando_valor_base_ja_e_maior(pagina):
     assert r["garantiaAplicada"] is False
 
 
+# ── A Garantia é por criança (2026-12-22) ───────────────────────────────────
+# Decreto Regulamentar n.º 3/2022, arts. 2.º e 6.º, n.º 1, e Guia Prático 4004
+# do ISS, I.P., v1.9, pág. 7: dois filhos de 4 e 7 anos recebem 52,20 € cada um.
+# Até aqui comparava-se a soma do agregado com 127,33 € × filhos: com um bebé e
+# um irmão mais velho, a Garantia do mais velho desaparecia (266,11 € em vez de
+# 318,31 €).
+@pytest.mark.parametrize("idades, total, garantia", [
+    ([48, 84], 254.66, True),        # o exemplo do guia oficial
+    ([24, 100], 318.31, True),       # 190,98 + 127,33
+    ([24, 50, 100], 445.64, True),   # 190,98 + 127,33 + 127,33
+    ([24, 30], 381.96, False),       # dois bebés: o abono já passa os 127,33 €
+    ([215], 127.33, True),           # um mês antes dos 18 anos
+    ([216], 75.13, False),           # aos 18 anos a Garantia acaba (art. 9.º)
+])
+def test_garantia_calculada_por_crianca(pagina, idades, total, garantia):
+    r = _calcular(pagina, {
+        "rendimentoAnual": 0, "numCriancas": len(idades), "idadesMeses": idades, "monoparental": False,
+    })
+    assert round(r["valorTotal"], 2) == total
+    assert r["garantiaAplicada"] is garantia
+
+
 # ── Incoerência resolvida (sessão "Limiar da garantia — cenários",
 # 2026-09-02): o limite da Garantia passou do cenário (a) manutenção
 # (2.495,37€) para o cenário (b) pedidos novos (2.560,25€) — o mesmo
@@ -354,6 +376,29 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     page.wait_for_selector("#resultado.show", timeout=5000)
     texto = page.inner_text("#resultado")
     assert "190,98\u00a0€/mês" in texto  # mesmo exemplo do golden test
+
+
+def test_guia_da_garantia_e_simulador_fazem_a_mesma_conta(pagina_real):
+    """O guia da Garantia dá um exemplo com família monoparental; o simulador
+    tem de mostrar os mesmos valores (já houve duas contas no mesmo site)."""
+    guia = (RAIZ / "garantia-para-a-infancia.html").read_text(encoding="utf-8")
+    exemplo = re.search(r"A mesma criança, numa família monoparental:.*?</p>", guia, re.S)
+    assert exemplo, "o exemplo da família monoparental saiu do guia da Garantia"
+    base, majoracao, total = re.findall(r"\d+,\d\d", exemplo[0])
+
+    page, servidor = pagina_real
+    page.goto(f"{servidor}/simulador-abono.html")
+    page.wait_for_function("document.getElementById('btnCalcularAbono').disabled === false", timeout=5000)
+    page.fill("#rendimento", "0")
+    page.select_option("#monoparental", "sim")
+    page.select_option("#numCriancas", "1")
+    page.fill("#idade1", "96")
+    page.click("#btnCalcularAbono")
+    page.wait_for_selector("#resultado.show", timeout=5000)
+    texto = page.inner_text("#resultado").replace("\u00a0", " ")
+    assert f"{total} €/mês" in texto
+    assert f"Valor mensal: {base} €" in texto
+    assert f"Majoração monoparental (+50%): {majoracao} €" in texto
 
 
 def test_runtime_fetch_com_falha_bloqueia_o_botao_e_nunca_calcula(pagina_real):

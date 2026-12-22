@@ -33,16 +33,20 @@ function calcularAbonoValor(config, input) {
   const { rendimentoAnual, numCriancas, idadesMeses, monoparental } = input;
   const rr = rendimentoAnual / (numCriancas + 1);
   const escalaoObj = getEscalao(config, rr);
-  let valorBase = getValorPorIdade(escalaoObj, idadesMeses);
 
+  // A Garantia para a Infância completa o abono de cada criança, até aos
+  // 18 anos (Decreto Regulamentar n.º 3/2022, arts. 2.º e 6.º, n.º 1). Nunca
+  // comparar a soma do agregado: o abono de um bebé tapava a Garantia dos
+  // irmãos mais velhos.
+  const temGarantia = escalaoObj.id === 1 && rr < config.limiteGarantia;
+  let valorBase = 0;
   let garantiaAplicada = false;
-  if (escalaoObj.id === 1 && rr < config.limiteGarantia) {
-    const minimo = config.garantiaInfancia * numCriancas;
-    if (minimo > valorBase) {
-      valorBase = minimo;
-      garantiaAplicada = true;
-    }
-  }
+  idadesMeses.forEach(idade => {
+    const abono = getValorPorIdade(escalaoObj, [idade]);
+    const completa = temGarantia && idade < 18 * 12 && abono < config.garantiaInfancia;
+    valorBase += completa ? config.garantiaInfancia : abono;
+    if (completa) garantiaAplicada = true;
+  });
 
   const majoracao = monoparental ? valorBase * config.majoracaoMonoparentalFracao : 0;
   const valorTotal = valorBase + majoracao;
