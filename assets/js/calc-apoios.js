@@ -83,6 +83,15 @@ function idadeAnosCompletos(dataNascimentoISO, hojeISO) {
   return Math.floor(idadeMesesTotais(dataNascimentoISO, hojeISO) / 12);
 }
 
+// Quem atinge a idade limite do abono durante o ano escolar (1 de setembro a
+// 31 de agosto) mantém o direito até ao fim desse ano (DL 176/2003, art. 20.º,
+// n.º 3). Conta por isso a idade no último 31 de agosto, antes de esse ano
+// começar.
+function idadeAnosAntesDoAnoEscolar(dataNascimentoISO, hojeISO) {
+  const [ano, mes] = hojeISO.split('-').map(Number);
+  return idadeAnosCompletos(dataNascimentoISO, `${mes >= 9 ? ano : ano - 1}-08-31`);
+}
+
 function compararValores(valorResposta, operador, valorAlvo) {
   switch (operador) {
     case 'eq': return valorResposta === valorAlvo;
@@ -205,6 +214,8 @@ function avaliarCondicao(condicao, respostas, hojeISO) {
     valorResposta = idadeMesesTotais(valorResposta, hojeISO);
   } else if (condicao.unidade_comparacao === 'anos') {
     valorResposta = idadeAnosCompletos(valorResposta, hojeISO);
+  } else if (condicao.unidade_comparacao === 'anos_antes_do_ano_escolar') {
+    valorResposta = idadeAnosAntesDoAnoEscolar(valorResposta, hojeISO);
   }
 
   // PR 12: abaixo de `valor` cumpre; a partir de `valor_exclusao` não cumpre;

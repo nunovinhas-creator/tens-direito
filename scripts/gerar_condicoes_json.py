@@ -44,7 +44,7 @@ TIPOS_CONDICAO_VALIDOS = {"categorica", "limiar", "formula", "limiar_faixa_incer
 FORMULAS_VALIDAS = {"escala_equivalencia_rsi", "psu_valor_positivo"}
 OPERADORES_APOIO_VALIDOS = {"all", "any"}
 OPERADORES_COMPARACAO_VALIDOS = {"eq", "neq", "gte", "lte", "gt", "lt"}
-UNIDADES_IDADE = {"anos", "meses_totais"}
+UNIDADES_IDADE = {"anos", "meses_totais", "anos_antes_do_ano_escolar"}
 # PR 12: para onde leva o link de cada resultado. A página escolhe o texto
 # do link por aqui ("Abrir o simulador dedicado" só para simuladores).
 TIPOS_LINK_VALIDOS = {"simulador", "guia"}
@@ -517,7 +517,7 @@ def _validar_e_resolver_faixa_incerta(condicao: dict, apoio: str, perguntas: dic
 
 def _validar_limiar_de_data(condicao: dict, valor, contexto: str) -> None:
     """PR 12: um limiar sobre um campo de data compara ou uma idade (com
-    unidade_comparacao anos/meses_totais, contra um número) ou a própria
+    unidade_comparacao de UNIDADES_IDADE, contra um número) ou a própria
     data (sem unidade, contra uma data ISO). O motor compara datas ISO como
     strings — correcto só se as duas forem AAAA-MM-DD; uma data noutro
     formato, ou um número sem unidade, daria um resultado errado em

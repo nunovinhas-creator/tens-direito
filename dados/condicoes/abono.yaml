@@ -10,7 +10,13 @@
 #   - até 18 anos se frequenta ensino básico ou equivalente;
 #   - até 21 anos se frequenta ensino secundário ou equivalente;
 #   - até 24 anos se frequenta ensino superior ou equivalente;
-#   - sem limite de idade com deficiência/incapacidade reconhecida.
+#   - com deficiência: até 24 anos sem requisito escolar e até 27 no ensino
+#     superior (art. 11.º, n.º 2, al. e), e n.º 5; Guia Prático 4001 do ISS, v4.82).
+#
+# «Até aos 24» é até FAZER 24 anos, não até à véspera dos 25. Quem faz a
+# idade limite durante o ano escolar (1 de setembro a 31 de agosto) recebe
+# até ao fim desse ano (art. 20.º, n.º 3): por isso a idade é a que se tinha
+# antes de o ano escolar começar (unidade anos_antes_do_ano_escolar, lt).
 #
 # Leitura a confirmar: cada degrau é "idade máxima para esse nível" (um
 # jovem de 17 anos no secundário cumpre o degrau dos 21), não uma banda
@@ -46,8 +52,8 @@ condicoes:
       - id: ate_16_anos
         tipo: limiar
         campo: data_nascimento_crianca
-        operador_comparacao: lte
-        unidade_comparacao: anos
+        operador_comparacao: lt
+        unidade_comparacao: anos_antes_do_ano_escolar
         parametro: abono.idade_limite_sem_requisito_escolar
 
       - id: ensino_basico
@@ -56,8 +62,8 @@ condicoes:
           - id: idade_ate_18
             tipo: limiar
             campo: data_nascimento_crianca
-            operador_comparacao: lte
-            unidade_comparacao: anos
+            operador_comparacao: lt
+            unidade_comparacao: anos_antes_do_ano_escolar
             parametro: abono.idade_limite_ensino_basico
           - id: frequenta_basico
             tipo: categorica
@@ -71,8 +77,8 @@ condicoes:
           - id: idade_ate_21
             tipo: limiar
             campo: data_nascimento_crianca
-            operador_comparacao: lte
-            unidade_comparacao: anos
+            operador_comparacao: lt
+            unidade_comparacao: anos_antes_do_ano_escolar
             parametro: abono.idade_limite_ensino_secundario
           - id: frequenta_secundario
             tipo: categorica
@@ -86,8 +92,8 @@ condicoes:
           - id: idade_ate_24
             tipo: limiar
             campo: data_nascimento_crianca
-            operador_comparacao: lte
-            unidade_comparacao: anos
+            operador_comparacao: lt
+            unidade_comparacao: anos_antes_do_ano_escolar
             parametro: abono.idade_limite_ensino_superior
           - id: frequenta_superior
             tipo: categorica
@@ -95,11 +101,40 @@ condicoes:
             operador_comparacao: eq
             valor_literal: superior_ou_equivalente
 
-      - id: sem_limite_por_deficiencia
-        tipo: categorica
-        campo: tem_deficiencia_ou_incapacidade_reconhecida
-        operador_comparacao: eq
-        valor_literal: sim
+      - id: com_deficiencia
+        operador: all
+        condicoes:
+          - id: idade_ate_24_com_deficiencia
+            tipo: limiar
+            campo: data_nascimento_crianca
+            operador_comparacao: lt
+            unidade_comparacao: anos_antes_do_ano_escolar
+            parametro: abono.idade_limite_deficiencia
+          - id: tem_deficiencia
+            tipo: categorica
+            campo: tem_deficiencia_ou_incapacidade_reconhecida
+            operador_comparacao: eq
+            valor_literal: sim
+
+      - id: com_deficiencia_no_superior
+        operador: all
+        condicoes:
+          - id: idade_ate_27_com_deficiencia
+            tipo: limiar
+            campo: data_nascimento_crianca
+            operador_comparacao: lt
+            unidade_comparacao: anos_antes_do_ano_escolar
+            parametro: abono.idade_limite_deficiencia_ensino_superior
+          - id: frequenta_superior_com_deficiencia
+            tipo: categorica
+            campo: nivel_ensino_frequentado
+            operador_comparacao: eq
+            valor_literal: superior_ou_equivalente
+          - id: tem_deficiencia_no_superior
+            tipo: categorica
+            campo: tem_deficiencia_ou_incapacidade_reconhecida
+            operador_comparacao: eq
+            valor_literal: sim
 
   - id: reside_legalmente
     tipo: categorica

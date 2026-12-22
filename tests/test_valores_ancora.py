@@ -209,6 +209,42 @@ def test_subsidio_desemprego_og_tags_espelham_title_e_description():
     assert _meta_og("subsidio-desemprego.html", "og:description") == _meta_description("subsidio-desemprego.html")
 
 
+def test_cuidador_informal_tabela_desconta_o_apoio_por_dependencia():
+    """Decreto Regulamentar n.º 1/2022, arts. 22.º e 23.º: ao valor de
+    referência descontam-se os rendimentos do cuidador E o apoio por
+    dependência da pessoa cuidada. A tabela só descontava os primeiros."""
+    texto = re.sub(r"<[^>]+>", " ", _ler("cuidador-informal.html"))
+    referencia = round(1.1 * IAS_2026, 2)
+    linhas = re.findall(
+        r"(Subsídio por assistência de terceira pessoa|Complemento por dependência de [12]\.º grau): "
+        r"([\d,]+) €\s+([\d,]+) €",
+        texto,
+    )
+    assert len(linhas) == 3
+    complemento = _ler("complemento-dependencia.html")
+    for nome, *valores in linhas:
+        apoio, subsidio = (float(v.replace(",", ".")) for v in valores)
+        assert subsidio == round(referencia - apoio, 2), nome
+        if nome.startswith("Complemento"):
+            assert f"<strong>{valores[0]} €</strong>" in complemento, nome
+    exemplo = re.search(r"([\d,]+) € − 200 € − ([\d,]+) € =\s+([\d,]+) €/mês", texto)
+    partida, apoio, resultado = (float(v.replace(",", ".")) for v in exemplo.groups())
+    assert partida == referencia
+    assert resultado == round(referencia - 200 - apoio, 2)
+
+
+def test_cuidador_informal_estatuto_e_subsidio_tem_pedidos_diferentes():
+    """Guia Prático 8004 do ISS (v1.25): o estatuto pede-se com o CI 1 e o
+    subsídio, em pedido próprio, com o CI 2. Quem avalia a dependência é a
+    Segurança Social (Decreto Regulamentar n.º 1/2022, art. 7.º, n.º 2),
+    nunca a RNCCI, que só entra no descanso do cuidador."""
+    html = _ler("cuidador-informal.html")
+    assert "CI 2-DGSS" not in html
+    assert html.count("requerimento CI 1") >= 2 and html.count("requerimento CI 2") >= 2
+    linhas_rncci = [linha for linha in html.splitlines() if "RNCCI" in linha]
+    assert all("descanso" in linha for linha in linhas_rncci), linhas_rncci
+
+
 def test_cuidador_informal_meta_description_valor_1_1x_ias():
     desc = _meta_description("cuidador-informal.html")
     assert _valores_eur(desc) == [round(IAS_2026 * 1.1, 2)], desc
