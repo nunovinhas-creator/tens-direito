@@ -68,7 +68,7 @@ def test_falha_de_rede_conta_para_a_maquina_de_estados():
                                "ultima_ok": "2026-10-22"}}
     novo = calcular_novo_estado(anterior, ["igefe_mega"], SLUGS_MONITORIZADOS, hoje="2026-11-02")
     assert novo["igefe_mega"] == {"estado": "BLOQUEADO", "dias_consecutivos_bloqueado": 3,
-                                   "ultima_ok": "2026-10-22"}
+                                   "ultimo_dia_contado": "2026-11-02", "ultima_ok": "2026-10-22"}
 
 
 def test_fontes_dge_retiradas():

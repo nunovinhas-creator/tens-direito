@@ -5396,6 +5396,15 @@ enquanto durar e fechada sozinha quando a fonte volta a OK. MUDOU nunca
 fecha uma Issue `fonte-bloqueada`: as duas só fecham com OK. No mesmo dia
 vale a última leitura.
 
+**Uma 2.ª corrida no mesmo dia não soma** (2026-12-22): os estados BLOQUEADO,
+MUDOU e MORTO (feeds) guardam `ultimo_dia_contado`, e o contador só sobe
+quando `PIPELINE_HOJE` muda (`corrida_pipeline.contar_dia()`). Recuperar e
+voltar a falhar no mesmo dia recomeça em 1.
+
+**Títulos de Issue por slug comparam-se com `===`** (`slugDoTitulo()` no
+Step 8), nunca com `includes()`: `dre_psu` é prefixo de
+`dre_psu_regulamentacao`, e a Issue de um contava como a do outro.
+
 O Step 8 (Issues) lê `data/estado_fontes.json` já actualizado:
 - só cria Issue `fonte-bloqueada` ao **3.º dia consecutivo** de bloqueio
   (`LIMIAR_DIAS_PARA_ISSUE`) — dias 1-2 ficam só no JSON, sem ruído no GitHub;
@@ -5500,6 +5509,22 @@ de bloqueio e ter um modo degradado honesto, não esconder bloqueios.
    (`workflow_dispatch` continua imediato, para não atrasar testes) — scraping
    exactamente às 06:00 UTC todos os dias é um padrão fácil de bloquear.
    **404 e 410 não se repetem** (2026-12-22): a resposta não muda em minutos.
+   **Página nova em cada nova tentativa** (2026-12-22): uma excepção em
+   `page.content()` ou na caixa de pesquisa conta como uma das 3 tentativas,
+   em vez de gastar a fonte do dia. `main()` usa a página que estiver aberta
+   em `context.pages`.
+   **Site em baixo** (`SitesEmBaixo`, 2026-12-22): depois de 2 fontes seguidas
+   do mesmo site sem resposta — rede, timeout ou 5xx; conta também a página
+   que abre quase vazia e onde a âncora nunca chega —, as restantes desse site
+   fazem uma só tentativa, sem esperas, e registam bloqueio com «site em
+   baixo» como 1.º motivo. Uma fonte a que o site responda repõe as 3
+   tentativas. MUDOU, início de sessão e desafio anti-robô não contam. Pior
+   caso do passo (limite de 75 min): ~45 min com o DRE em baixo; ~71 min se
+   todas as fontes responderem devagar sem o conteúdo esperado.
+   **Limite de `itens_lista`** (2026-12-22): 100 nas fontes com
+   `pesquisa_interactiva` (os actos vêm por relevância, um novo pode ser o
+   último), com aviso `limite_itens_lista_atingido` em `avisos.log`; 30 nas
+   outras — subi-lo aí mudava-lhes o hash e abria Issues falsas.
 4. **Fallback Wayback Machine — modo degradado honesto** (`scripts/wayback_fallback.py`,
    módulo puro, sem `requests` nem I/O próprios — `fetch_json` é sempre
    injectado, testado sem rede em `tests/test_scraper_fallback.py`): só

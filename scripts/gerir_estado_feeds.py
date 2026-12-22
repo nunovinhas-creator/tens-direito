@@ -8,7 +8,8 @@ para fontes bloqueadas do scraper). Lê `data/feeds_saude_hoje.json`
 (escrito por `gerar_noticias.py` a cada corrida) e
 `data/estado_feeds.json` (estado da corrida anterior, se existir) e
 calcula o novo estado por feed: `{estado, dias_consecutivos_morto,
-ultima_ok}`.
+ultima_ok}`, mais `ultimo_dia_contado` nos MORTO — uma 2.ª corrida no mesmo
+dia não soma.
 
 Puramente funcional na parte de decisão (`calcular_novo_estado`,
 `feeds_para_issue`, `feeds_recuperados`) — não cria, fecha nem comenta
@@ -26,7 +27,7 @@ import json
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from corrida_pipeline import hoje_corrida
+from corrida_pipeline import contar_dia, hoje_corrida
 
 LIMIAR_DIAS_PARA_ISSUE = 3
 
@@ -55,7 +56,8 @@ def calcular_novo_estado(
         if nome in mortos_hoje:
             novo_estado[nome] = {
                 "estado": "MORTO",
-                "dias_consecutivos_morto": anterior.get("dias_consecutivos_morto", 0) + 1,
+                "dias_consecutivos_morto": contar_dia(anterior, "MORTO", "dias_consecutivos_morto", hoje),
+                "ultimo_dia_contado": hoje,
                 "ultima_ok": ultima_ok,
             }
         else:

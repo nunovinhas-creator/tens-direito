@@ -60,8 +60,11 @@ jobs:
           sleep "$ESPERA"
 
       # ── Step 1: Scrape fontes ────────────────────────────────────────────────
-      # timeout-minutes: um scrape normal leva 2-3 min e, com todas as fontes
-      # bloqueadas (3 tentativas + esperas de 30-120 s), fica abaixo de ~60 min.
+      # timeout-minutes: um scrape normal leva 2-3 min. Pior caso, somando os
+      # tempos de espera: ~71 min se todas as fontes responderem devagar e sem o
+      # conteúdo esperado (3 tentativas + 2 esperas de 30-120 s cada); ~45 min
+      # com o DRE em baixo, porque ao fim de 2 fontes seguidas sem resposta as
+      # restantes do mesmo site fazem uma só tentativa (SitesEmBaixo).
       # Sem limite, um Playwright pendurado prende o job até às 6 h do runner
       # (caso real 2026-11-02, fecho do contexto depois do dge.mec.pt).
       # Exceder o limite falha o job — nunca segue como se tivesse corrido.
@@ -1202,6 +1205,12 @@ jobs:
             // Hora real, só para mostrar — pode já ser do dia seguinte a `hoje`.
             const data_hora = new Date().toISOString().slice(0, 16).replace('T', ' ');
 
+            // Slug a seguir a `prefixo` no título de uma Issue. Comparar sempre
+            // com ===, nunca includes(): 'dre_psu' é prefixo de
+            // 'dre_psu_regulamentacao', e a Issue de um contava como do outro.
+            const slugDoTitulo = (issue, prefixo) =>
+              (issue.title.match(new RegExp(`${prefixo}:? ([a-z0-9_]+)`)) || [])[1];
+
             // Issues de mudanças de fontes
             let mudancas = [];
             try {
@@ -1220,7 +1229,7 @@ jobs:
                 // Dedup por slug, sem a data: uma fonte alterada e ainda não corrigida
                 // não deve gerar uma issue nova todos os dias — só um comentário a avisar
                 // que a mudança persiste.
-                const duplicate = existing_mud.data.find(i => i.title.includes(`Mudança detectada: ${m.slug}`));
+                const duplicate = existing_mud.data.find(i => slugDoTitulo(i, 'Mudança detectada') === m.slug);
                 if (!duplicate) {
                   // Secção do diff — só aparece quando o Step 2 encontrou
                   // itens novos e/ou removidos em conteudo_extraido.itens_lista
@@ -1306,7 +1315,7 @@ jobs:
             for (const [slug, info] of Object.entries(estado_fontes)) {
               if (info.estado !== 'BLOQUEADO' || info.dias_consecutivos_bloqueado < LIMIAR_DIAS_PARA_ISSUE) continue;
               const b = bloqueio_por_slug_hoje[slug];
-              const dup_bl = existing_bl.data.find(i => i.title.includes(`Scraper BLOQUEADO em ${slug}`));
+              const dup_bl = existing_bl.data.find(i => slugDoTitulo(i, 'Scraper BLOQUEADO em') === slug);
               if (!dup_bl) {
                 await github.rest.issues.create({
                   owner: context.repo.owner,
@@ -1349,8 +1358,7 @@ jobs:
             // Fecho automático: qualquer Issue "fonte-bloqueada" aberta cujo slug
             // já esteja OK no estado actual.
             for (const issue of existing_bl.data) {
-              const m = issue.title.match(/Scraper BLOQUEADO em ([a-z0-9_]+)/);
-              const slug = m ? m[1] : null;
+              const slug = slugDoTitulo(issue, 'Scraper BLOQUEADO em');
               if (slug && estado_fontes[slug] && estado_fontes[slug].estado === 'OK') {
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,
@@ -1388,14 +1396,11 @@ jobs:
               state: 'open',
               labels: 'fonte-mudou',
             });
-            // Slug exacto, nunca includes(): 'dre_psu' é prefixo de
-            // 'dre_psu_regulamentacao'.
-            const slugDaIssueMudou = i => (i.title.match(/Fonte sem o conteúdo esperado: ([a-z0-9_]+)/) || [])[1];
 
             for (const [slug, info] of Object.entries(estado_fontes)) {
               if (info.estado !== 'MUDOU' || info.dias_consecutivos_mudou < LIMIAR_DIAS_PARA_ISSUE) continue;
               const r = mudou_por_slug_hoje[slug];
-              const dup_mudou = existing_mudou.data.find(i => slugDaIssueMudou(i) === slug);
+              const dup_mudou = existing_mudou.data.find(i => slugDoTitulo(i, 'Fonte sem o conteúdo esperado') === slug);
               if (!dup_mudou) {
                 await github.rest.issues.create({
                   owner: context.repo.owner,
@@ -1438,7 +1443,7 @@ jobs:
             }
 
             for (const issue of existing_mudou.data) {
-              const slug = slugDaIssueMudou(issue);
+              const slug = slugDoTitulo(issue, 'Fonte sem o conteúdo esperado');
               if (slug && estado_fontes[slug] && estado_fontes[slug].estado === 'OK') {
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,
@@ -1487,7 +1492,7 @@ jobs:
             for (const [nome, info] of Object.entries(estado_feeds)) {
               if (info.estado !== 'MORTO' || info.dias_consecutivos_morto < LIMIAR_DIAS_PARA_ISSUE) continue;
               const s = saude_por_nome_hoje[nome];
-              const dup_feed = existing_feed.data.find(i => i.title.includes(`Feed morto: ${nome}`));
+              const dup_feed = existing_feed.data.find(i => slugDoTitulo(i, 'Feed morto') === nome);
               if (!dup_feed) {
                 await github.rest.issues.create({
                   owner: context.repo.owner,
@@ -1520,8 +1525,7 @@ jobs:
             }
 
             for (const issue of existing_feed.data) {
-              const m = issue.title.match(/Feed morto: ([a-z0-9_]+)/);
-              const nome = m ? m[1] : null;
+              const nome = slugDoTitulo(issue, 'Feed morto');
               if (nome && estado_feeds[nome] && estado_feeds[nome].estado === 'OK') {
                 await github.rest.issues.createComment({
                   owner: context.repo.owner,

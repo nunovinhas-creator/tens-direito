@@ -85,7 +85,8 @@ def _ler_playwright(monkeypatch, slug, html, status=200):
 
     monkeypatch.setattr(sp, "_obter_html", _obter)
     monkeypatch.setattr(sp, "_obter_html_pesquisa", _obter)
-    page = SimpleNamespace(url="https://exemplo.pt/", evaluate=lambda js: "")
+    page = SimpleNamespace(url="https://exemplo.pt/", evaluate=lambda js: "", is_closed=lambda: True)
+    page.context = SimpleNamespace(new_page=lambda: page)
     return sp.scrape_playwright(page, _fonte(slug)), len(pedidos)
 
 
@@ -110,7 +111,8 @@ def test_mudou_tem_estado_contagem_e_ultima_ok_proprios(raiz, monkeypatch):
     for n, dia in enumerate(["2026-03-02", "2026-03-03", "2026-03-04"], 1):
         info, para_issue_bloqueio, estado = dias[dia]
         assert info == {"estado": "MUDOU", "dias_consecutivos_bloqueado": 0,
-                        "dias_consecutivos_mudou": n, "ultima_ok": "2026-03-01"}, dia
+                        "dias_consecutivos_mudou": n, "ultimo_dia_contado": dia,
+                        "ultima_ok": "2026-03-01"}, dia
         assert para_issue_bloqueio == []
         assert gef.fontes_mudou_para_issue(estado) == ([ABONO] if n >= 3 else [])
     assert _bloqueios(raiz) == []
@@ -122,10 +124,11 @@ def test_bloqueado_e_mudou_nunca_partilham_contagem():
     anterior = {ABONO: {"estado": "BLOQUEADO", "dias_consecutivos_bloqueado": 5, "ultima_ok": "2026-02-01"}}
     mudou = gef.calcular_novo_estado(anterior, [], [ABONO], hoje="2026-03-01", slugs_mudou_hoje=[ABONO])
     assert mudou[ABONO] == {"estado": "MUDOU", "dias_consecutivos_bloqueado": 0,
-                            "dias_consecutivos_mudou": 1, "ultima_ok": "2026-02-01"}
+                            "dias_consecutivos_mudou": 1, "ultimo_dia_contado": "2026-03-01",
+                            "ultima_ok": "2026-02-01"}
     bloqueado = gef.calcular_novo_estado(mudou, [ABONO], [ABONO], hoje="2026-03-02")
     assert bloqueado[ABONO] == {"estado": "BLOQUEADO", "dias_consecutivos_bloqueado": 1,
-                                "ultima_ok": "2026-02-01"}
+                                "ultimo_dia_contado": "2026-03-02", "ultima_ok": "2026-02-01"}
 
 
 def test_no_mesmo_dia_vale_a_ultima_leitura(raiz, monkeypatch):

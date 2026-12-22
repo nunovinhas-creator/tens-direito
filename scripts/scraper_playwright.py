@@ -8,11 +8,9 @@ Guarda resultados em data/scraped/[slug]_[YYYY-MM-DD].json
 e data/scraped/[slug]_latest.json.
 
 Modo de uso:
-  python scripts/scraper_playwright.py               # scrape completo
-  python scripts/scraper_playwright.py --mode=detect # só comparação de hashes
+  python scripts/scraper_playwright.py
 """
 
-import argparse
 import hashlib
 import json
 import logging
@@ -24,13 +22,14 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.parse import urlsplit
 
 import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).parent))
 from classificador_resposta import (  # noqa: E402
-    STATUS_DESAPARECIDO, Estado, FonteConfig, classificar_resposta,
+    STATUS_DESAPARECIDO, Classificacao, Estado, FonteConfig, classificar_resposta, texto_util,
 )
 from corrida_pipeline import (  # noqa: E402
     RegistosIlegiveis, dia_do_registo, escrever_json_atomico, hoje_corrida, ler_registos,
@@ -370,6 +369,15 @@ def _fechar_pagina(page) -> None:
     except Exception as exc:
         log.warning("about:blank antes de fechar a página falhou: %s", exc)
     page.close()
+
+
+def _fechar_sem_falhar(page) -> None:
+    """Um fecho que falha nunca gasta a tentativa nem interrompe os grupos seguintes."""
+    try:
+        if not page.is_closed():
+            _fechar_pagina(page)
+    except Exception as exc:
+        log.warning("Fecho da página falhou: %s", exc)
 
 
 def _criar_context(browser, perfil: PerfilBrowser):
@@ -788,7 +796,15 @@ def _texto_limpo(el) -> str:
     return " ".join(el.get_text(separator=" ").split()) if el else ""
 
 
-def _extrair_conteudo(html: str, seletores: dict) -> dict:
+# Itens de lista guardados por fonte. Nas de `pesquisa_interactiva` cada item
+# é um acto do DRE, por ordem de relevância e não de data: um acto novo pode
+# vir no fim, por isso o limite é mais alto e atingi-lo dá aviso. Subi-lo nas
+# outras mudava-lhes o hash (menus com mais de 30 itens) e abria Issues falsas.
+LIMITE_ITENS_LISTA = 30
+LIMITE_ITENS_PESQUISA = 100
+
+
+def _extrair_conteudo(html: str, seletores: dict, limite_lista: int = LIMITE_ITENS_LISTA) -> dict:
     soup = BeautifulSoup(html, "lxml")
     conteudo: dict = {}
 
@@ -808,7 +824,7 @@ def _extrair_conteudo(html: str, seletores: dict) -> dict:
             _texto_limpo(li)
             for li in soup.select(seletores["listas"])
             if len(li.get_text(strip=True)) > 10
-        ][:30]
+        ][:limite_lista]
 
     if "tabelas" in seletores:
         tabelas = []
@@ -836,7 +852,10 @@ def _extrair_conteudo(html: str, seletores: dict) -> dict:
 _STATUS_PERMANENTES = frozenset(range(400, 500)) - {408, 429}
 
 
-def _tentar_goto(page, url: str) -> tuple[bool, int | None]:
+TENTATIVAS_GOTO = 3
+
+
+def _tentar_goto(page, url: str, tentativas: int = TENTATIVAS_GOTO) -> tuple[bool, int | None]:
     """Devolve `(ok, status)`. `status` é o último código HTTP recebido, ou
     None se nenhuma tentativa chegou a ter resposta (falha de rede real).
 
@@ -844,7 +863,7 @@ def _tentar_goto(page, url: str) -> tuple[bool, int | None]:
     `networkidle` pode nunca chegar, e uma página carregada ficava registada
     como falha de rede. A espera pelo conteúdo é feita a seguir (âncora)."""
     status = None
-    for attempt in range(1, 4):
+    for attempt in range(1, tentativas + 1):
         try:
             response = page.goto(url, timeout=30_000, wait_until="domcontentloaded")
             if response is not None:
@@ -856,7 +875,7 @@ def _tentar_goto(page, url: str) -> tuple[bool, int | None]:
                 break
         except Exception as exc:
             log.warning("Erro tentativa %d para %s: %s", attempt, url, exc)
-        if attempt < 3:
+        if attempt < tentativas:
             time.sleep(2 ** attempt)
     return False, status
 
@@ -870,8 +889,49 @@ ESPERA_MIN_S = 30
 ESPERA_MAX_S = 120
 
 
+class SitesEmBaixo:
+    """Falhas seguidas por site, ao longo de uma corrida.
+
+    As 6 fontes do diariodarepublica.pt insistiam cada uma por si com o site
+    em baixo (até 47 dos 75 min do passo). Depois de LIMIAR fontes seguidas do
+    mesmo site sem resposta, as restantes fazem uma só tentativa. Uma fonte
+    a que o site responda volta a pôr a contagem a zero."""
+
+    LIMIAR = 2
+
+    def __init__(self) -> None:
+        self._seguidas: dict[str, int] = {}
+
+    def em_baixo(self, url: str) -> bool:
+        return self._seguidas.get(urlsplit(url).netloc, 0) >= self.LIMIAR
+
+    def registar(self, url: str, *, sem_resposta: bool) -> None:
+        site = urlsplit(url).netloc
+        self._seguidas[site] = self._seguidas.get(site, 0) + 1 if sem_resposta else 0
+
+
+def _erro_de_rede_ou_timeout(exc: Exception) -> bool:
+    """TimeoutError do Playwright ou erro de rede do Chromium (net::ERR_…)."""
+    return type(exc).__name__ == "TimeoutError" or "net::ERR_" in str(exc)
+
+
+def _resposta_de_site_em_baixo(classif, status: int | None, html: str, ancora: str | None) -> bool:
+    """5xx, ou uma página quase vazia em que a espera pela âncora se esgotou
+    (o portal abre, mas os dados não chegam). MUDOU, página de início de
+    sessão ou desafio anti-robô nunca contam: aí o site respondeu."""
+    if status is not None and status >= 500:
+        return True
+    return (
+        classif.estado == Estado.BLOQUEADO
+        and all(m.startswith("texto_util=") for m in classif.motivos)
+        and ancora is not None
+        and ancora.lower() not in texto_util(html).lower()
+    )
+
+
 def _obter_html(page, url: str, url_fallback: str | None, slug: str,
-                 ancora: str | None = None) -> tuple[str, str, int] | None:
+                 ancora: str | None = None,
+                 tentativas_goto: int = TENTATIVAS_GOTO) -> tuple[str, str, int] | None:
     """Navega para `url` (com fallback opcional) e devolve `(url_usado,
     html, status)`. Devolve None só em falha de navegação sem resposta
     HTTP (rede/timeout) — distinto de "conteúdo bloqueado", decidido a
@@ -885,18 +945,18 @@ def _obter_html(page, url: str, url_fallback: str | None, slug: str,
     portal novo seg-social.pt/ptss/pssd é uma SPA que reporta "carregada"
     antes do conteúdo real renderizar."""
     url_usado = url
-    ok, status = _tentar_goto(page, url)
+    ok, status = _tentar_goto(page, url, tentativas_goto)
 
     if not ok and url_fallback:
         log.warning("%s: URL principal falhou — a tentar fallback %s", slug, url_fallback)
         url_usado = url_fallback
-        ok, status = _tentar_goto(page, url_fallback)
+        ok, status = _tentar_goto(page, url_fallback, tentativas_goto)
 
     if not ok:
         if status is not None:
             log.warning("%s: HTTP %s após as tentativas — a classificar a resposta", slug, status)
             return url_usado, page.content(), status
-        log.error("Falhou após 3 tentativas (principal%s): %s",
+        log.error("Falhou após %d tentativa(s) (principal%s): %s", tentativas_goto,
                   " + fallback" if url_fallback else "", url)
         return None
 
@@ -921,7 +981,8 @@ def _obter_html(page, url: str, url_fallback: str | None, slug: str,
 
 
 def _obter_html_pesquisa(page, url: str, pesquisa: dict, slug: str,
-                         ancora: str | None) -> tuple[str, str, int] | None:
+                         ancora: str | None,
+                         tentativas_goto: int = TENTATIVAS_GOTO) -> tuple[str, str, int] | None:
     """Fluxo interactivo para SPAs cuja pesquisa não é accionável por URL.
 
     Caso real (dre_psu, confirmado num runner com browser real a
@@ -936,13 +997,14 @@ def _obter_html_pesquisa(page, url: str, pesquisa: dict, slug: str,
     Qualquer falha de interacção devolve a página no estado em que ficou,
     para a Camada 1 a classificar honestamente — nunca devolve None por
     falha de interacção (None é só para falha de navegação, como em
-    _obter_html)."""
-    ok, status = _tentar_goto(page, url)
+    _obter_html). Se nem a página se conseguir ler, a excepção sobe e
+    scrape_playwright conta-a como uma tentativa falhada."""
+    ok, status = _tentar_goto(page, url, tentativas_goto)
     if not ok:
         if status is not None:
             log.warning("%s: HTTP %s em %s — a classificar a resposta", slug, status, url)
             return page.url, page.content(), status
-        log.error("%s: navegação para %s falhou após 3 tentativas", slug, url)
+        log.error("%s: navegação para %s falhou após %d tentativa(s)", slug, url, tentativas_goto)
         return None
     try:
         page.wait_for_load_state("networkidle", timeout=10_000)
@@ -981,7 +1043,10 @@ def _obter_html_pesquisa(page, url: str, pesquisa: dict, slug: str,
     return page.url, page.content(), status
 
 
-def scrape_playwright(page, fonte: dict) -> dict | None:
+def scrape_playwright(page, fonte: dict, sites: SitesEmBaixo | None = None) -> dict | None:
+    """Lê uma fonte com até TENTATIVAS_BLOQUEIO tentativas; a partir da 2.ª,
+    sempre com página nova (a anterior pode ter caído ou ficado a meio de uma
+    navegação). Quem chama encontra a página em uso em `context.pages`."""
     url = fonte["url"]
     slug = fonte["slug"]
     url_fallback = fonte.get("url_fallback")
@@ -991,41 +1056,71 @@ def scrape_playwright(page, fonte: dict) -> dict | None:
     config = _fonte_config(slug)
     ancora = config.ancora_conteudo[0] if config.ancora_conteudo else None
     pesquisa = fonte.get("pesquisa_interactiva")
-    url_usado, html, classif = url, "", None
+    sites = sites if sites is not None else SitesEmBaixo()
+    em_baixo = sites.em_baixo(url)
+    tentativas = 1 if em_baixo else TENTATIVAS_BLOQUEIO
+    tentativas_goto = 1 if em_baixo else TENTATIVAS_GOTO
+    if em_baixo:
+        log.warning("%s: site em baixo nas fontes anteriores — uma só tentativa", slug)
+    url_usado, html, status, classif, erro = url, "", None, None, None
 
-    for tentativa in range(1, TENTATIVAS_BLOQUEIO + 1):
-        if pesquisa:
-            obtido = _obter_html_pesquisa(page, url, pesquisa, slug, ancora)
+    for tentativa in range(1, tentativas + 1):
+        classif = erro = None
+        try:
+            if tentativa > 1:
+                _fechar_sem_falhar(page)
+                page = page.context.new_page()
+            if pesquisa:
+                obtido = _obter_html_pesquisa(page, url, pesquisa, slug, ancora,
+                                              tentativas_goto=tentativas_goto)
+            else:
+                obtido = _obter_html(page, url, url_fallback, slug, ancora=ancora,
+                                     tentativas_goto=tentativas_goto)
+            if obtido is None:
+                # Falha de navegação (rede/timeout), não de conteúdo bloqueado —
+                # já esgotou as suas próprias tentativas dentro de _tentar_goto,
+                # sem sentido voltar a tentar aqui.
+                sites.registar(url, sem_resposta=True)
+                _registar_falha_rede(slug, url, site_em_baixo=em_baixo)
+                return None
+            url_usado, html, status = obtido
+            classif = classificar_resposta(status_code=status, corpo=html, url_final=page.url, config=config)
+        except Exception as exc:
+            erro = exc
+            log.warning("%s: tentativa %d/%d com erro: %s: %s",
+                        slug, tentativa, tentativas, type(exc).__name__, exc)
         else:
-            obtido = _obter_html(page, url, url_fallback, slug, ancora=ancora)
-        if obtido is None:
-            # Falha de navegação (rede/timeout), não de conteúdo bloqueado —
-            # já esgotou as suas próprias 3 tentativas dentro de _tentar_goto,
-            # sem sentido voltar a tentar aqui.
-            _registar_falha_rede(slug, url)
-            return None
-
-        url_usado, html, status = obtido
-        classif = classificar_resposta(status_code=status, corpo=html, url_final=page.url, config=config)
-
-        if classif.estado == Estado.OK:
-            break
-
-        log.warning("%s: tentativa %d/%d classificada como %s — motivos: %s",
-                    slug, tentativa, TENTATIVAS_BLOQUEIO, classif.estado.value, classif.motivos)
-        if status in STATUS_DESAPARECIDO:
-            break
-        if tentativa < TENTATIVAS_BLOQUEIO:
+            if classif.estado == Estado.OK:
+                break
+            log.warning("%s: tentativa %d/%d classificada como %s — motivos: %s",
+                        slug, tentativa, tentativas, classif.estado.value, classif.motivos)
+            if status in STATUS_DESAPARECIDO:
+                break
+        if tentativa < tentativas:
             espera = random.uniform(ESPERA_MIN_S, ESPERA_MAX_S)
             log.info("%s: a aguardar %.0fs antes da próxima tentativa", slug, espera)
             time.sleep(espera)
 
+    if erro is not None:
+        sem_resposta = _erro_de_rede_ou_timeout(erro)
+        sites.registar(url, sem_resposta=sem_resposta)
+        _registar_erro_inesperado(slug, url, erro, site_em_baixo=em_baixo and sem_resposta)
+        return None
+
+    sem_resposta = classif.estado != Estado.OK and _resposta_de_site_em_baixo(classif, status, html, ancora)
+    sites.registar(url, sem_resposta=sem_resposta)
     if classif.estado != Estado.OK:
+        if em_baixo and sem_resposta:
+            classif = Classificacao(classif.estado, [MOTIVO_SITE_EM_BAIXO, *classif.motivos], classif.chars_uteis)
         return _tratar_nao_ok(slug, url_usado, fonte["seletores"], nota, classif,
                               usar_arquivo=not pesquisa)
 
     _limpar_bloqueio_hoje(slug)
-    conteudo = _extrair_conteudo(html, fonte["seletores"])
+    conteudo = _extrair_conteudo(html, fonte["seletores"],
+                                 LIMITE_ITENS_PESQUISA if pesquisa else LIMITE_ITENS_LISTA)
+    if pesquisa and len(conteudo.get("itens_lista", [])) >= LIMITE_ITENS_PESQUISA:
+        _registar_aviso(slug, f"limite_itens_lista_atingido:{LIMITE_ITENS_PESQUISA} — "
+                              "os actos seguintes não foram lidos")
 
     if fonte.get("titulo_js"):
         try:
@@ -1523,17 +1618,21 @@ def _registar_bloqueio(slug: str, url: str, classif) -> None:
     log.info("Bloqueio registado: %s → %s", slug, BLOQUEIOS_PATH)
 
 
-def _registar_falha_rede(slug: str, url: str) -> None:
+# 1.º motivo do registo quando a fonte só teve uma tentativa (SitesEmBaixo);
+# a causa dessa tentativa vem a seguir.
+MOTIVO_SITE_EM_BAIXO = "site em baixo"
+
+
+def _registar_falha_rede(slug: str, url: str, *, site_em_baixo: bool = False) -> None:
     """Falha de rede em todas as tentativas (timeout, ligação recusada)
     também é cegueira: sem esta entrada, a fonte não aparecia em
     bloqueios.json e gerir_estado_fontes.py marcava-a OK com `ultima_ok`
     de hoje. Caso real (issue #367, 2026-11-02): dge.mec.pt inacessível
     desde 23/10 — `dge_manuais` e `mega_datas` sem um único ficheiro
     diário e, ainda assim, OK."""
-    _registar_bloqueio(
-        slug, url,
-        SimpleNamespace(motivos=["falha de rede em todas as tentativas"], chars_uteis=0),
-    )
+    motivos = [MOTIVO_SITE_EM_BAIXO] if site_em_baixo else []
+    motivos.append("falha de rede em todas as tentativas")
+    _registar_bloqueio(slug, url, SimpleNamespace(motivos=motivos, chars_uteis=0))
 
 
 def _limpar_bloqueio_hoje(slug: str) -> None:
@@ -1832,51 +1931,36 @@ def codigo_saida(resultados: dict) -> int:
     return SAIDA_TODAS_FALHARAM
 
 
-def _registar_erro_inesperado(slug: str, url: str, exc: Exception) -> None:
+def _registar_erro_inesperado(slug: str, url: str, exc: Exception, *, site_em_baixo: bool = False) -> None:
     """Um erro não previsto também é cegueira: sem entrada em
     data/bloqueios.json, gerir_estado_fontes.py marcava a fonte OK com
     `ultima_ok` de hoje (mesma classe de erro da issue #367)."""
-    motivo = f"erro inesperado: {type(exc).__name__}: {exc}"[:300]
+    motivos = [MOTIVO_SITE_EM_BAIXO] if site_em_baixo else []
+    motivos.append(f"erro inesperado: {type(exc).__name__}: {exc}"[:300])
     try:
-        _registar_bloqueio(slug, url, SimpleNamespace(motivos=[motivo], chars_uteis=0))
+        _registar_bloqueio(slug, url, SimpleNamespace(motivos=motivos, chars_uteis=0))
     except Exception:
         log.exception("%s: não foi possível registar o erro em %s", slug, BLOQUEIOS_PATH)
 
 
-def _reabrir_pagina(context, page):
-    """Página nova depois de um erro — a anterior pode ter caído, e todas as
-    fontes seguintes do grupo falhariam com ela. None se nem isso for possível
-    (a fonte seguinte tenta de novo e, se falhar, fica registada)."""
-    try:
-        if page is not None and not page.is_closed():
-            _fechar_pagina(page)
-    except Exception as exc:
-        log.warning("Fecho da página depois de um erro falhou: %s", exc)
-    try:
-        return context.new_page()
-    except Exception as exc:
-        log.warning("Não foi possível abrir uma página nova: %s", exc)
-        return None
+def _fechar_paginas(context) -> None:
+    for page in list(context.pages):
+        _fechar_sem_falhar(page)
 
 
-def _fechar_grupo(page, context, perfil) -> None:
+def _fechar_grupo(context, perfil) -> None:
     """Um fecho que falha nunca interrompe os grupos seguintes."""
-    log.info("A fechar página e contexto (perfil=%s)", perfil)
-    if page is not None:
-        try:
-            if not page.is_closed():
-                _fechar_pagina(page)
-        except Exception as exc:
-            log.warning("Fecho da página falhou (perfil=%s): %s", perfil, exc)
+    log.info("A fechar páginas e contexto (perfil=%s)", perfil)
     if context is not None:
         try:
+            _fechar_paginas(context)
             context.close()
         except Exception as exc:
             log.warning("Fecho do contexto falhou (perfil=%s): %s", perfil, exc)
     log.info("Contexto fechado (perfil=%s)", perfil)
 
 
-def main(mode: str = "scrape"):
+def main() -> int:
     from playwright.sync_api import sync_playwright
 
     resultados = {}
@@ -1907,6 +1991,7 @@ def main(mode: str = "scrape"):
     for fonte in fontes_pw:
         perfil = _perfil_fonte(fonte["slug"])
         grupos.setdefault(perfil, []).append(fonte)
+    sites = SitesEmBaixo()
 
     with sync_playwright() as p:
         browser = p.chromium.launch(
@@ -1921,26 +2006,27 @@ def main(mode: str = "scrape"):
 
         for perfil, fontes_grupo in grupos.items():
             log.info("A abrir contexto do browser (perfil=%s)", perfil)
-            context = page = None
+            context = None
             try:
                 context = _criar_context(browser, perfil)
-                page = context.new_page()
 
                 for fonte in fontes_grupo:
                     print(f"\n{'='*60}")
                     print(f"[Playwright] {fonte['slug']} — {fonte['url']} (perfil={perfil})")
                     print("=" * 60)
                     try:
-                        if page is None or page.is_closed():
-                            page = context.new_page()
-                        r = scrape_playwright(page, fonte)
+                        # scrape_playwright pode ter trocado de página.
+                        page = context.pages[-1] if context.pages else context.new_page()
+                        r = scrape_playwright(page, fonte, sites)
                         _reportar_resultado(resultados, fonte["slug"], r)
+                        if r is None:
+                            _fechar_paginas(context)  # pode ter caído: a fonte seguinte abre outra
                     except Exception as exc:
                         resultados[fonte["slug"]] = f"erro: {exc}"
                         log.exception("Erro inesperado em %s", fonte["slug"])
                         print(f"✗ Erro: {exc}")
                         _registar_erro_inesperado(fonte["slug"], fonte["url"], exc)
-                        page = _reabrir_pagina(context, page)
+                        _fechar_paginas(context)
             except Exception as exc:
                 # O contexto nem abriu: nenhuma fonte do grupo correu.
                 log.exception("Contexto do browser falhou (perfil=%s)", perfil)
@@ -1949,7 +2035,7 @@ def main(mode: str = "scrape"):
                         resultados[fonte["slug"]] = f"erro: {exc}"
                         _registar_erro_inesperado(fonte["slug"], fonte["url"], exc)
             finally:
-                _fechar_grupo(page, context, perfil)
+                _fechar_grupo(context, perfil)
 
         try:
             browser.close()
@@ -1984,7 +2070,4 @@ def main(mode: str = "scrape"):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", default="scrape", choices=["scrape", "detect"])
-    args = parser.parse_args()
-    sys.exit(main(args.mode))
+    sys.exit(main())

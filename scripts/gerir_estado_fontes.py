@@ -10,9 +10,12 @@ e `data/estado_fontes.json` (corrida anterior, se existir) e calcula o novo
 estado por fonte monitorizada:
 
 - `OK`        — `{estado, dias_consecutivos_bloqueado: 0, ultima_ok: hoje}`
-- `BLOQUEADO` — `{estado, dias_consecutivos_bloqueado: n, ultima_ok}`
+- `BLOQUEADO` — `{estado, dias_consecutivos_bloqueado: n,
+                  ultimo_dia_contado, ultima_ok}`
 - `MUDOU`     — `{estado, dias_consecutivos_bloqueado: 0,
-                  dias_consecutivos_mudou: n, ultima_ok}`
+                  dias_consecutivos_mudou: n, ultimo_dia_contado, ultima_ok}`
+
+Uma 2.ª corrida no mesmo dia (`ultimo_dia_contado` igual a hoje) não soma.
 
 As duas contagens nunca se somam: são problemas diferentes (acesso negado
 vs. página que mudou), com Issues diferentes. Só `OK` actualiza `ultima_ok`.
@@ -42,7 +45,7 @@ from pathlib import Path
 from typing import Dict, Iterable, List, Optional
 
 from corrida_pipeline import (
-    RegistosIlegiveis, dia_do_registo, escrever_json_atomico, hoje_corrida, ler_registos,
+    RegistosIlegiveis, contar_dia, dia_do_registo, escrever_json_atomico, hoje_corrida, ler_registos,
 )
 
 LIMIAR_DIAS_PARA_ISSUE = 3
@@ -103,14 +106,17 @@ def calcular_novo_estado(
         if slug in bloqueados_hoje:
             novo_estado[slug] = {
                 "estado": "BLOQUEADO",
-                "dias_consecutivos_bloqueado": anterior.get("dias_consecutivos_bloqueado", 0) + 1,
+                "dias_consecutivos_bloqueado": contar_dia(
+                    anterior, "BLOQUEADO", "dias_consecutivos_bloqueado", hoje),
+                "ultimo_dia_contado": hoje,
                 "ultima_ok": ultima_ok,
             }
         elif slug in mudou_hoje:
             novo_estado[slug] = {
                 "estado": "MUDOU",
                 "dias_consecutivos_bloqueado": 0,
-                "dias_consecutivos_mudou": anterior.get("dias_consecutivos_mudou", 0) + 1,
+                "dias_consecutivos_mudou": contar_dia(anterior, "MUDOU", "dias_consecutivos_mudou", hoje),
+                "ultimo_dia_contado": hoje,
                 "ultima_ok": ultima_ok,
             }
         else:
