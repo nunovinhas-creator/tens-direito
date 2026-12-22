@@ -98,7 +98,7 @@ fact-check feito ainda):
 
 `data/vigilancia_dr.yaml` é a lista do que o site espera ver publicado no DR
 (Portaria do IAS e das pensões de 2027, DL do salário mínimo, OE 2027,
-Garantia Pública, regulamentação da PSU, PSI, acção social no ensino
+regulamentação da PSU, PSI, acção social no ensino
 superior, PAER, licença parental, Fundo de Emergência para a Habitação,
 tarifa social, e as medidas do OE 2027 ainda sem regras: Chave Sénior,
 garantia pública no arrendamento, lista do IVA zero) mais uma rede por tema. Quando sai, chega uma Issue
@@ -109,7 +109,9 @@ fechar um pendente, retirar a regra.
 (decisão do Nuno, 2026-12-09; `dre_smn` já saiu nesse dia, estava cega).
 Condição: o observador abriu em produção as Issues da Portaria do IAS, da
 portaria das pensões e do DL do salário mínimo de 2027, sem falhas de
-leitura. Antes de retirar: passar o gatilho 1b do canal de WhatsApp
+leitura; e `test_cobertura_das_sentinelas_dre` (`tests/test_observador_dr.py`)
+está verde: cada tema das sentinelas tem uma regra do observador. A tabela
+`COBERTURA_DRE` desse teste fica depois de as retirar. Antes de retirar: passar o gatilho 1b do canal de WhatsApp
 (`preparar_canal.py`, `SENTINELAS_DIRIGIDOS`) para os pendentes do
 observador, e decidir o que fazer a `dados/observacoes/dre_*.json` e ao
 estado das fontes. Tudo numa só alteração, com os testes ajustados.
@@ -495,30 +497,19 @@ Correcções/decisões adiadas, já documentadas — sem prazo, sem decisão de
   `dre_habitacao_garantia_portaria` (2026-09-15, mesma secção) cobre o
   cenário "com prorrogação", avisando se uma Portaria alterar o
   protocolo antes disso.
-- **Resultados do DRE possivelmente cortados na primeira página** (PR
-  #460, 2026-12-22): as fontes com `pesquisa_interactiva`
-  (`scripts/scraper_playwright.py`) lêem só a primeira página de
-  resultados do diariodarepublica.pt, que parece mostrar 25 de cada vez,
-  por relevância e não por data. O limite de 100 em `itens_lista` não traz
-  os seguintes, e um acto novo que caia na segunda página não é visto.
-  Indício, não prova: a 22/12/2026 `dre_habitacao_garantia` trouxe
-  exactamente 25 itens, com a Portaria n.º 564/2026/1 em penúltimo lugar.
-  A confirmar num runner (daqui o DRE está inacessível): o total que a
-  página anuncia e se há botão para a página seguinte. Correcções
-  possíveis: percorrer as páginas ou ordenar por data. Se as sentinelas
-  `dre_*` forem retiradas a favor do Observador do DR (ver "Observador do
-  Diário da República" acima), que lê o sumário completo do dia, deixa de
-  ser preciso.
-- **Saúde dos feeds do dia anterior tratada como OK** (PR #460,
-  2026-12-22; já era assim antes): o passo "Notícias diárias" do
-  `pipeline-diario.yml` segue em frente se `gerar_noticias.py` falhar. Se
-  falhar antes de gravar `data/feeds_saude_hoje.json`, fica o ficheiro do
-  dia anterior, e `gerir_estado_feeds.py` só usa a data para escolher os
-  mortos: nenhum registo é de hoje, por isso todos os feeds ficam OK, com
-  `ultima_ok` de hoje, o contador de dias morto volta a zero e as Issues
-  `feed-morto` abertas fecham-se. Correcção prevista: sem registos com a
-  data da corrida, não mexer no estado (o mesmo que já faz com o ficheiro
-  em falta ou vazio), e um teste com o ficheiro do dia anterior.
+- ~~Resultados do DRE possivelmente cortados na primeira página~~ (PR #460)
+  **FECHADO SEM IMPLEMENTAR (2026-12-22, decisão do Nuno):** sem paginação
+  nem ordenação por data. As sentinelas `dre_*` saem no fim de janeiro de
+  2027 e o Observador do DR lê o sumário completo de cada dia. O que faltava
+  era a garantia pública do crédito à habitação, sem regra no observador
+  desde que o pendente foi cumprido: entrou `tema-garantia-publica`, e
+  `test_cobertura_das_sentinelas_dre` passou a condição para retirar as
+  sentinelas (ver "Observador do Diário da República" acima).
+- ~~Saúde dos feeds do dia anterior tratada como OK~~ (PR #460) **FECHADO
+  (2026-12-22):** `gerir_estado_feeds.py` só conta os registos com a data da
+  corrida; sem nenhum, o estado fica intacto. O passo «Notícias diárias»
+  deixou de esconder a falha: o pipeline segue e o último passo do job
+  deixa-o vermelho.
 
 ---
 

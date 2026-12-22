@@ -258,6 +258,16 @@ regras:
              "crédito à habitação", "dedução das rendas", "dedução de rendas", "instituto da habitação"]
     paginas: [p/habitacao.html]
 
+  # Sem `todos`, apanhava as garantias do Estado à Madeira (Despacho n.º
+  # 15529-CX/2025). Só sai quando a página sair: test_cobertura_das_sentinelas_dre.
+  - id: tema-garantia-publica
+    tipo: tema
+    titulo: Garantia pública do crédito à habitação
+    termos: ["garantia pessoal do estado", "garantia pessoal pelo estado", "decreto-lei n.o 44/2024",
+             "portaria n.o 236-a/2024"]
+    todos: ["habitação"]
+    paginas: [garantia-publica-credito-habitacao.html, p/habitacao.html]
+
   - id: tema-escolar
     tipo: tema
     titulo: Apoios escolares e ensino superior

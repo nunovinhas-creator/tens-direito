@@ -455,8 +455,13 @@ jobs:
             console.log(`${mudancas.length} mudança(s) registada(s) em data/mudancas.json`);
 
       # ── Step 3: Notícias diárias ─────────────────────────────────────────────
+      # Uma falha aqui não pára o pipeline (commit, Issues, deploy e smoke
+      # correm na mesma), mas o último passo do job, «Falhar se as notícias
+      # falharam», deixa-o vermelho. Nunca «|| echo»: escondia o erro.
       - name: Notícias diárias
-        run: python scripts/gerar_noticias.py || echo "gerar_noticias.py falhou ou não existe — a continuar"
+        id: noticias
+        continue-on-error: true
+        run: python scripts/gerar_noticias.py
         env:
           PYTHONUNBUFFERED: '1'
 
@@ -1518,7 +1523,7 @@ jobs:
                   owner: context.repo.owner,
                   repo: context.repo.repo,
                   issue_number: dup_feed.number,
-                  body: `🔁 Feed \`${nome}\` continua morto — ${info.dias_consecutivos_morto} dia(s) consecutivos, confirmado em ${hoje}.`,
+                  body: `🔁 Feed \`${nome}\` continua morto — ${info.dias_consecutivos_morto} dia(s) consecutivos, ${s ? 'confirmado' : 'sem leitura dos feeds'} em ${hoje}.`,
                 });
                 console.log(`Issue feed-morto já existe para ${nome}, comentário adicionado.`);
               }
@@ -1964,8 +1969,9 @@ jobs:
       # ── Scrape sem nenhuma fonte lida ───────────────────────────────────────
       # Ver o passo "Scrape fontes oficiais": com o código 2 o pipeline seguiu
       # até aqui para registar estado e Issues; o job nunca acaba verde. Fica
-      # antes do deploy e do smoke (que têm de ser os dois últimos — ver
-      # tests/test_smoke_versao_servida.py) e não os impede: correm com !cancelled().
+      # antes do deploy e do smoke (depois deles só vem «Falhar se as notícias
+      # falharam» — ver tests/test_smoke_versao_servida.py) e não os impede:
+      # correm com !cancelled().
       - name: Falhar se nenhuma fonte foi lida
         if: ${{ !cancelled() && steps.scrape.outputs.todas_falharam == 'true' }}
         run: |
@@ -2014,3 +2020,11 @@ jobs:
         env:
           SHA_DEPLOY: ${{ steps.commit_push.outputs.sha }}
 
+      # ── Notícias falhadas ───────────────────────────────────────────────────
+      # Ver o passo «Notícias diárias». É sempre o último do job. `outcome` é o
+      # resultado antes do continue-on-error; `conclusion` seria «success».
+      - name: Falhar se as notícias falharam
+        if: ${{ !cancelled() && steps.noticias.outcome == 'failure' }}
+        run: |
+          echo "::error::gerar_noticias.py falhou — ver o passo «Notícias diárias»."
+          exit 1

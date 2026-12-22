@@ -493,8 +493,9 @@ no checkout → falha: todos os workflows com smoke fazem checkout com
 regra "nunca gate rígido" passou a valer só para ele; o smoke é o gate.
 
 **Posição no job**: em `pipeline-diario.yml` e `calendario-mensal.yml`,
-`garantir_deploy_pages.sh` + smoke são os dois últimos passos, com
-`if: ${{ !cancelled() && steps.commit_push.outputs.pushed == 'true' }}` —
+`garantir_deploy_pages.sh` + smoke são os dois últimos passos (no pipeline
+diário só vem depois «Falhar se as notícias falharam», que não publica
+nada), com `if: ${{ !cancelled() && steps.commit_push.outputs.pushed == 'true' }}` —
 uma falha do smoke deixa o job vermelho sem saltar as Issues (antes, saltava
 a Issue `canal-rascunho` do dia, cujo estado já estava commitado), e correm
 mesmo que um passo de Issue falhe. `calendario-mensal.yml` subiu
@@ -2194,11 +2195,19 @@ vencedores finais. `data/feeds_saude_hoje.json` — snapshot diário por feed
 (`OK`/`MORTO`; XML malformado conta sempre como `MORTO`, mesmo com HTTP
 200) — consumido por `gerir_estado_feeds.py` (máquina de estados,
 `data/estado_feeds.json`, Issue `feed-morto` só ao 3.º dia consecutivo,
-fecho automático ao recuperar). `data/noticias_candidatos.json` — log
+fecho automático ao recuperar). Só contam os registos com a data da corrida
+(2026-12-22): se em disco está o ficheiro da véspera, o estado fica intacto —
+antes, todos os feeds passavam a OK e as Issues fechavam. `data/noticias_candidatos.json` — log
 auditável dos últimos 14 dias corridos, classifica **todos** os candidatos
 dentro da janela de recência (`vencedor`/`rejeitado_score`/
 `rejeitado_duplicado`/`nao_escolhido`) — para "o sistema viu a notícia X?"
 ter sempre resposta.
+
+**Falha nunca escondida** (2026-12-22): se `gerar_noticias.py` falhar, o
+passo «Notícias diárias» (`continue-on-error`, id `noticias`) deixa o resto
+do pipeline correr — commit, Issues, deploy e smoke — e o último passo do
+job, «Falhar se as notícias falharam», deixa-o vermelho. Nunca voltar a
+`|| echo`. Testes: `tests/test_noticias_workflow.py`.
 
 ### B) "Atualizado recentemente" — retirado (2026-11-13)
 
@@ -4342,7 +4351,11 @@ corta da 2.ª Série os tipos (anúncios, contratos…), os emitentes
 autárquicos (regulamentos municipais não mudam regras nacionais) e os
 sumários de actos de pessoal (designações, mobilidades, concursos…).
 Medido em 14 dias reais (~3.900 actos): 9 correspondências, todas
-relevantes. Pendente cumprido → retirar a regra; falso alarme recorrente →
+relevantes. Pendente cumprido → retirar a regra, ou passá-la a tema se a
+página continuar publicada e nenhum tema a cobrir (foi o que faltou à
+garantia pública do crédito à habitação, sem vigilância até
+`tema-garantia-publica`, 2026-12-22); `test_cobertura_das_sentinelas_dre`
+falha se um tema das sentinelas `dre_*` ficar sem regra. Falso alarme recorrente →
 afinar `excluir`/`ruido_serie2` (e acrescentar o caso a
 `ACTOS_QUE_NAO_PODE_APANHAR` nos testes).
 
@@ -5552,8 +5565,8 @@ de bloqueio e ter um modo degradado honesto, não esconder bloqueios.
    (resultado com `aviso`) aparece como «suspeito» no resumo e não conta como
    leitura (2026-12-22). No `pipeline-diario.yml` só o 2 deixa o pipeline
    seguir (output `todas_falharam` do passo `scrape`); o passo
-   «Falhar se nenhuma fonte foi lida», logo antes do deploy e do smoke
-   (que continuam a ser os dois últimos), deixa o job vermelho. Outro código
+   «Falhar se nenhuma fonte foi lida», logo antes do deploy e do smoke,
+   deixa o job vermelho. Outro código
    (excepção antes de registar, tempo esgotado) pára o pipeline: seguir
    marcaria as fontes OK no `estado_fontes.json`. Falhas parciais ficam
    com a máquina de estados, como antes. Testes:

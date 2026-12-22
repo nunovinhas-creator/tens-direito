@@ -239,7 +239,11 @@ def test_smoke_e_o_ultimo_passo_e_corre_mesmo_depois_de_um_passo_de_issue_falhar
     passos = _passos(nome)
     i_smoke = _i(passos, "smoke_producao.sh")
     i_deploy = _i(passos, "garantir_deploy_pages.sh")
-    assert i_smoke == len(passos) - 1, f"{nome}: o smoke tem de ser o último passo"
+    # No pipeline diário só vem a seguir o passo que assinala notícias falhadas
+    # (tests/test_noticias_workflow.py), que não publica nada.
+    depois = [p.get("name") for p in passos[i_smoke + 1:]]
+    esperado = ["Falhar se as notícias falharam"] if nome == "pipeline-diario.yml" else []
+    assert depois == esperado, f"{nome}: o smoke tem de ser o último passo de publicação"
     assert i_deploy == i_smoke - 1, f"{nome}: o garantir_deploy vem logo antes do smoke"
     for i in (i_deploy, i_smoke):
         cond = passos[i].get("if", "")

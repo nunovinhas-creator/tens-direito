@@ -140,6 +140,11 @@ ACTOS_QUE_TEM_DE_APANHAR = [
           "julho, cria a prestação social única no âmbito do subsistema de solidariedade."), "psu-regulamentacao"),
     (acto("Portaria n.º 394/2026/1", "Estabelece as normas de execução do Decreto-Lei n.º 166/2026, de 13 de agosto, "
           "que institui a prestação social única."), "psu-regulamentacao"),
+    # Sumário de data/dr_observador/registo-2026-12.json (dia 14).
+    (acto("Portaria n.º 564/2026/1", "Procede à segunda alteração à Portaria n.º 236-A/2024/1 , de 27 de setembro, "
+          "que regulamenta as condições da concessão de garantia pessoal pelo Estado para assegurar a realização de "
+          "operações de crédito com vista à aquisição da primeira habitação própria permanente, prorrogando o prazo "
+          "para a celebração dos contratos de crédito abrangidos pela referida garantia."), "tema-garantia-publica"),
 ]
 
 # Ruído real da mesma corrida — nunca pode chegar à Issue.
@@ -242,6 +247,67 @@ def test_temas_cobrem_todos_os_grupos_do_site(regras):
     for c in clusters:
         pillar = c["pillar"].lstrip("/")
         assert pillar in paginas_tema, f"grupo {c['id']} sem tema na vigilância do DR ({pillar})"
+
+
+# ─── Cobertura das sentinelas dre_* ───────────────────────────────────────
+
+def _acto_ref(titulo):
+    return next(a for a, _ in ACTOS_QUE_TEM_DE_APANHAR if a["titulo"] == titulo)
+
+
+# Por sentinela dre_*: um acto do tipo que ela procura e as páginas do tema.
+# Os dois com sumário sintético estão marcados; os outros são actos reais.
+# Quando as sentinelas saírem (fim de janeiro de 2027, ver ROADMAP.md), esta
+# tabela FICA: passa a ser a única garantia de que o tema continua vigiado.
+COBERTURA_DRE = {
+    "dre_psu": (_acto_ref("Decreto-Lei n.º 166/2026"), ["prestacao-social-unica.html"]),
+    "dre_psu_regulamentacao": (_acto_ref("Portaria n.º 394/2026/1"), ["prestacao-social-unica.html"]),
+    "dre_ias": (_acto_ref("Portaria n.º 480-A/2025/1"), ["ias-2027.html", "p/trabalho-rendimento.html"]),
+    "dre_habitacao_paer": (  # sintético
+        acto("Decreto-Lei n.º 2/2027", "Revoga o apoio extraordinário à renda, criado pelo Decreto-Lei n.º "
+             "20-B/2023, de 22 de março."), ["apoio-extraordinario-renda.html"]),
+    "dre_habitacao_garantia": (  # sintético
+        acto("Decreto-Lei n.º 3/2027", "Altera o Decreto-Lei n.º 44/2024, de 10 de julho, que estabelece as condições "
+             "em que o Estado pode prestar garantia pessoal no crédito à habitação própria e permanente."),
+        ["garantia-publica-credito-habitacao.html"]),
+    "dre_habitacao_garantia_portaria": (_acto_ref("Portaria n.º 564/2026/1"),
+                                        ["garantia-publica-credito-habitacao.html"]),
+}
+
+
+def _temas_sem_cobertura(regras, raiz=RAIZ):
+    """Sentinelas cujo acto não é apanhado por nenhuma regra que aponte para
+    uma página do tema. Um tema sem nenhuma página publicada não conta."""
+    falhas = []
+    for slug, (a, paginas) in COBERTURA_DRE.items():
+        existentes = {p for p in paginas if (raiz / p).is_file()}
+        ids = {i for c in o.classificar([a], regras) for i in c["regras"]}
+        if existentes and not any(existentes & set(r.paginas) for r in regras.regras if r.id in ids):
+            falhas.append(slug)
+    return falhas
+
+
+def test_cobertura_das_sentinelas_dre(regras):
+    import scraper_playwright
+    fontes = {f["slug"] for f in scraper_playwright.FONTES_PLAYWRIGHT
+              if f["slug"].startswith("dre_") and "pesquisa_interactiva" in f}
+    assert fontes <= set(COBERTURA_DRE), f"sentinelas sem acto de referência: {fontes - set(COBERTURA_DRE)}"
+    assert _temas_sem_cobertura(regras) == [], (
+        "tema sem regra em data/vigilancia_dr.yaml com a página ainda publicada — um pendente cumprido passa a tema")
+
+
+@pytest.mark.parametrize("retiradas,sem_cobertura", [
+    ({"tema-garantia-publica"}, ["dre_habitacao_garantia", "dre_habitacao_garantia_portaria"]),
+    ({"paer-revogacao"}, ["dre_habitacao_paer"]),
+    ({"psu-regulamentacao", "tema-psu"}, ["dre_psu", "dre_psu_regulamentacao"]),
+    ({"ias-2027", "tema-trabalho-rendimento"}, ["dre_ias"]),
+])
+def test_cobertura_falha_se_a_regra_sair_com_a_pagina_publicada(regras, tmp_path, retiradas, sem_cobertura):
+    sem = o.Regras([r for r in regras.regras if r.id not in retiradas], regras.excluir_serie2_tipos,
+                   regras.excluir_serie2_inicio, regras.excluir_serie2_emissores)
+    assert len(sem.regras) == len(regras.regras) - len(retiradas)
+    assert _temas_sem_cobertura(sem) == sem_cobertura
+    assert _temas_sem_cobertura(sem, raiz=tmp_path) == []  # sem páginas publicadas, nada a exigir
 
 
 def test_regra_invalida_e_recusada(tmp_path):
