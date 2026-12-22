@@ -497,6 +497,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 22 de dezembro de 2026 às 13:28 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 22 de dezembro de 2026 às 13:43 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->
