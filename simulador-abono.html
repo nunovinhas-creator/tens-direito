@@ -342,7 +342,7 @@
       <form id="formAbono" onsubmit="calcularAbono(event)">
         <div class="form-group">
           <label for="rendimento">Rendimento anual bruto do agregado (€)</label>
-          <input type="number" id="rendimento" inputmode="numeric" placeholder="36000" min="0" step="100" required>
+          <input type="text" id="rendimento" inputmode="decimal" placeholder="36000" autocomplete="off" required>
           <small>Soma de todos os rendimentos do agregado familiar (12 meses)</small>
         </div>
 
@@ -444,6 +444,7 @@
   </footer>
 
   <script src="/assets/js/calc-apoios.js"></script>
+  <script src="/assets/js/ler-euros.js"></script>
   <script>
     // ── PARAMETROS_ABONO — carregado em runtime de /dados/parametros.json ───
     // Sessão "Parâmetros YAML + auditoria factual" (2026-07-19, Commit 2): a
@@ -576,7 +577,8 @@
         return;
       }
 
-      const rendimento = parseFloat(document.getElementById('rendimento').value);
+      const rendimento = lerCampoEuros('rendimento');
+      if (rendimento === null) return;
       const numCriancas = parseInt(document.getElementById('numCriancas').value);
       const monoparental = document.getElementById('monoparental').value === 'sim';
 

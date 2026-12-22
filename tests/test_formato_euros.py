@@ -28,10 +28,9 @@ EURO_ANTES_DO_NUMERO = re.compile(r"""€(?:\d|\$\{)|(['"])€\1\s*\+""")
 
 FICHEIROS = encontrar_paginas(RAIZ) + sorted((RAIZ / "assets" / "js").glob("*.js")) + [RAIZ / "scripts" / "pesquisa.js"]
 
-# O da PSU usa toLocaleString, que só põe o ponto a partir de 10.000.
 SIMULADORES = [
     p.name for p in sorted(RAIZ.glob("simulador-*.html"))
-    if "function formatarEuro(" in p.read_text(encoding="utf-8") and p.name != "simulador-psu.html"
+    if "function formatarEuro(" in p.read_text(encoding="utf-8")
 ]
 
 CASOS = [

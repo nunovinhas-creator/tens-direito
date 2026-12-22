@@ -500,6 +500,7 @@
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
 
+  <script src="/assets/js/ler-euros.js"></script>
   <script>
     // ══════════════════════════════════════════════════════════════════════
     // SIMULADOR DO SUBSÍDIO DE DESEMPREGO — 1. CONSTANTES
@@ -697,11 +698,6 @@
     // 4. VALIDAÇÃO
     // ══════════════════════════════════════════════════════════════════════
     var REGEX_INTEIRO = /^\d+$/;
-    var REGEX_DECIMAL = /^\d+([.,]\d+)?$/;
-
-    function normalizarSeparadorDecimal(str) {
-      return str.replace(',', '.');
-    }
 
     // validarInputSubsidioDesemprego: única camada autorizada a decidir
     // "vazio → 0" vs. "inválido → erro" (mesmo padrão de validarInputRSI
@@ -716,11 +712,9 @@
       if (remuneracaoStr === '') {
         erros.push({ campo: 'remuneracao', mensagem: MENSAGENS_SUBSIDIO_DESEMPREGO.erros.remuneracaoObrigatoria });
       } else {
-        var remuneracaoNorm = normalizarSeparadorDecimal(remuneracaoStr);
-        if (!REGEX_DECIMAL.test(remuneracaoNorm)) {
+        remuneracaoNormalizada = lerEuros(remuneracaoStr);
+        if (remuneracaoNormalizada === null) {
           erros.push({ campo: 'remuneracao', mensagem: MENSAGENS_SUBSIDIO_DESEMPREGO.erros.remuneracaoInvalida });
-        } else {
-          remuneracaoNormalizada = parseFloat(remuneracaoNorm);
         }
       }
 

@@ -338,7 +338,7 @@
       <form id="formSubsidioDoenca" onsubmit="calcularSubsidioDoencaFormulario(event)">
         <div class="form-group">
           <label for="salario">Salário bruto mensal (€)</label>
-          <input type="number" id="salario" inputmode="numeric" placeholder="1400" min="0" step="10" required>
+          <input type="text" id="salario" inputmode="decimal" placeholder="1400" autocomplete="off" required>
           <small>Assume salário constante nos 6 meses de referência. A Segurança Social usa os primeiros 6 dos últimos 8 meses ÷ 180 — ver <a href="/baixa-medica-subsidio-doenca.html">guia completo</a> se o teu salário variou.</small>
         </div>
 
@@ -477,6 +477,7 @@
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
 
+  <script src="/assets/js/ler-euros.js"></script>
   <script>
     // ── PARAMETROS_SUBSIDIO_DOENCA — carregado em runtime de /dados/parametros.json ──
     // Sessão "Parâmetros YAML + auditoria factual" (2026-07-19, Commit 1): a
@@ -681,8 +682,11 @@
         return;
       }
 
+      const salario = lerCampoEuros('salario');
+      if (salario === null) return;
+
       const input = {
-        salario: parseFloat(document.getElementById('salario').value) || 0,
+        salario,
         duracaoDias: parseInt(document.getElementById('duracaoDias').value, 10) || 0,
         vinculo: document.getElementById('vinculo').value,
         situacaoEspecial: document.getElementById('situacaoEspecial').value,

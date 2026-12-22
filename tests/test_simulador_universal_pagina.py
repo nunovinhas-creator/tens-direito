@@ -496,6 +496,29 @@ def test_numero_negativo_rejeitado_sem_avancar(pagina):
     assert campo not in depois["respostas"]
 
 
+def test_valor_em_euros_escrito_a_portuguesa(pagina):
+    for _ in range(40):
+        campos = pagina.evaluate("window.simuladorUniversal.camposAtuais")
+        if len(campos) == 1 and "EUR" in (PERGUNTAS[campos[0]].get("unidade") or ""):
+            break
+        _responder_ecra(pagina)
+    else:
+        raise AssertionError("nunca chegou a uma pergunta em euros")
+    campo = campos[0]
+
+    pagina.fill("#campoResposta", "1,234.56")
+    pagina.click("#btnContinuar")
+    assert "em euros" in pagina.inner_text("#erroResposta")
+    assert campo not in _estado(pagina)["respostas"]
+
+    pagina.fill("#campoResposta", "1.200,50")
+    pagina.click("#btnContinuar")
+    pagina.wait_for_function(f"window.simuladorUniversal.respostas['{campo}'] !== undefined")
+    assert _estado(pagina)["respostas"][campo] == 1200.5
+    pagina.click("#btnVoltar")
+    assert pagina.input_value("#campoResposta") == "1200,5"
+
+
 def _ate_ao_ecra_do_agregado(page, respostas_fixas=RESPOSTAS_PADRAO, limite=40):
     for _ in range(limite):
         if page.evaluate("window.simuladorUniversal.camposAtuais") == GRUPO_AGREGADO:

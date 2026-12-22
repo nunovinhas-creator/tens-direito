@@ -339,12 +339,12 @@
           </div>
           <div class="form-group">
             <label for="rendimentoTrabalho">Rendimentos de trabalho mensais do agregado (€)</label>
-            <input type="number" id="rendimentoTrabalho" min="0" step="10" value="0">
+            <input type="text" id="rendimentoTrabalho" inputmode="decimal" autocomplete="off" value="0">
             <small>Já deduzidas as contribuições obrigatórias para a Segurança Social (artigo 28.º/3). Beneficia da Componente de Incentivo ao Trabalho (CIT).</small>
           </div>
           <div class="form-group">
             <label for="outrosRendimentos">Outros rendimentos mensais do agregado (€)</label>
-            <input type="number" id="outrosRendimentos" min="0" step="10" value="0">
+            <input type="text" id="outrosRendimentos" inputmode="decimal" autocomplete="off" value="0">
             <small>Pensões, rendas, outras prestações sociais, etc. — contam sempre na íntegra, sem a CIT.</small>
           </div>
           <div class="form-group">
@@ -371,7 +371,7 @@
             </label>
             <div class="form-group condicional" id="grupoRendaPagaHabitacao">
               <label for="rendaPagaHabitacao">Renda que pagas mensalmente (€)</label>
-              <input type="number" id="rendaPagaHabitacao" min="0" step="10" value="0" disabled>
+              <input type="text" id="rendaPagaHabitacao" inputmode="decimal" autocomplete="off" value="0" disabled>
             </div>
             <div class="aviso-info" id="avisoHabitacaoIndisponivel">
               <!-- ESPERA-LEGAL: verificado_em="2026-11-02" -->
@@ -458,6 +458,7 @@
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
 
+  <script src="/assets/js/ler-euros.js"></script>
   <script>
     // ── IAS 2026 — constante partilhada, mesmo padrão de simulador-rsi.html/
     // simulador-subsidio-desemprego.html: não vive em dados/parametros.json
@@ -701,8 +702,12 @@
       return { adultosEquivalentes, psuBase, cit, habitacao, majoracao, valor, abaixoDoMinimo };
     }
 
+    // Euros à portuguesa: 1234.5 → "1.234,50 €", com espaço que não quebra
+    // antes do €. Nunca toLocaleString, que varia com o navegador, nem "-0,00".
     function formatarEuro(valor) {
-      return valor.toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+      const n = Math.abs(valor) < 0.005 ? 0 : valor;
+      const partes = n.toFixed(2).split('.');
+      return partes[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + partes[1] + '\u00a0€';
     }
 
     document.getElementById('formPSU') && document.getElementById('formPSU').addEventListener('submit', (e) => {
@@ -712,16 +717,17 @@
       const input = {
         numAdultos: parseInt(document.getElementById('numAdultos').value, 10) || 1,
         numMenores: parseInt(document.getElementById('numMenores').value, 10) || 0,
-        rendimentoTrabalho: parseFloat(document.getElementById('rendimentoTrabalho').value) || 0,
-        outrosRendimentos: parseFloat(document.getElementById('outrosRendimentos').value) || 0,
         majoracao: document.getElementById('majoracao').value,
         beneficiarioMajoracao: document.getElementById('beneficiarioMajoracao').value,
         // Artigo 17.º — só tem efeito real quando PARAMETROS_PSU.art17Habitacao.pronto
         // for true (ver calcularHabitacao); enquanto pendente, o checkbox nunca sai
         // do estado disabled/desmarcado, mas lê-se sempre o valor real do DOM.
         recebeApoioHabitacao: !!(checkboxHabitacao && checkboxHabitacao.checked),
-        rendaPagaHabitacao: parseFloat(document.getElementById('rendaPagaHabitacao').value) || 0,
       };
+      for (const campo of ['rendimentoTrabalho', 'outrosRendimentos', 'rendaPagaHabitacao']) {
+        input[campo] = lerCampoEuros(campo);
+        if (input[campo] === null) return;
+      }
       const resultado = calcularPSU(PARAMETROS_PSU, input);
       renderResultado(resultado);
       if (typeof gtag === 'function') {
@@ -738,7 +744,7 @@
         : '';
       div.innerHTML = `
         <div class="resultado-valor">${formatarEuro(r.valor)}<span style="font-size:1rem;font-weight:400;color:var(--muted)">/mês (estimativa)</span></div>
-        <div class="resultado-linha"><span>Adultos equivalentes</span><span>${r.adultosEquivalentes.toFixed(2)}</span></div>
+        <div class="resultado-linha"><span>Adultos equivalentes</span><span>${r.adultosEquivalentes.toFixed(2).replace('.', ',')}</span></div>
         <div class="resultado-linha"><span>PSUbase (Valor de Referência × adultos equivalentes)</span><span>${formatarEuro(r.psuBase)}</span></div>
         <div class="resultado-linha"><span>Componente de Incentivo ao Trabalho (CIT)</span><span>${formatarEuro(r.cit)}</span></div>
         <div class="resultado-linha"><span>Apoios à habitação considerados (art. 17.º)</span><span>${formatarEuro(r.habitacao)}</span></div>

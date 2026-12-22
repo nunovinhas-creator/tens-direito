@@ -520,7 +520,7 @@ def test_producao_real_bypass_do_disabled_nunca_produz_habitacao_no_resultado(pa
     linhas = texto.split("\n")
     idx = next(i for i, linha in enumerate(linhas) if "Apoios à habitação considerados" in linha)
     valor_linha = linhas[idx + 1]
-    assert "0,00 €" in valor_linha, (
+    assert "0,00\u00a0€" in valor_linha, (
         f"mesmo com bypass do disabled, o valor de habitação no resultado tem de continuar "
         f"0,00 € (gate fechado em PARAMETROS_PSU.art17Habitacao.pronto) — resultado real: {texto}"
     )

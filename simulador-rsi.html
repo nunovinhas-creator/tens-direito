@@ -510,6 +510,7 @@
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
 
+  <script src="/assets/js/ler-euros.js"></script>
   <script>
     // ══════════════════════════════════════════════════════════════════════
     // SIMULADOR DO RSI — 1. CONSTANTES
@@ -672,11 +673,6 @@
     // 4. VALIDAÇÃO
     // ══════════════════════════════════════════════════════════════════════
     var REGEX_INTEIRO = /^\d+$/;
-    var REGEX_DECIMAL = /^\d+([.,]\d+)?$/;
-
-    function normalizarSeparadorDecimal(str) {
-      return str.replace(',', '.');
-    }
 
     // validarInputRSI: única camada autorizada a decidir "vazio → 0" vs.
     // "inválido → erro" (Fase 2/3, decisão aprovada — diverge deliberadamente
@@ -724,12 +720,12 @@
           rendimentosNormalizados[campo.chave] = 0;
           return;
         }
-        var normalizado = normalizarSeparadorDecimal(valorBruto);
-        if (!REGEX_DECIMAL.test(normalizado)) {
+        var valor = lerEuros(valorBruto);
+        if (valor === null) {
           erros.push({ campo: campo.chave, mensagem: MENSAGENS_RSI.erros.rendimentoInvalido(campo.rotulo) });
           return;
         }
-        rendimentosNormalizados[campo.chave] = parseFloat(normalizado);
+        rendimentosNormalizados[campo.chave] = valor;
       });
 
       var dataNascimento = (bruto.dataNascimento || '').trim();
