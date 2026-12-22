@@ -719,9 +719,10 @@
  {
   "data": "2026-12-21",
   "serie_I": {
-   "actos": 9,
+   "actos": 10,
    "diarios": [
-    "Diário da República n.º 245/2026, de 21 de dezembro de 2026"
+    "Diário da República n.º 245/2026, de 21 de dezembro de 2026",
+    "Suplemento do Diário da República n.º 245/2026"
    ],
    "lista": [
     {
@@ -777,16 +778,86 @@
      "titulo": "Acórdão do Supremo Tribunal Administrativo n.º 25/2026",
      "sumario": "Uniformiza a Jurisprudência nos seguintes termos: Em caso de anulação de retenções na fonte precedida de reclamação graciosa necessária, quando, formada a presunção de indeferimento tácito, a reclamação vem a ser indeferida e é este indeferimento expresso o objecto de impugnação judicial ou de pronúncia arbitral, os juros indemnizatórios previstos no artigo 43.º, n.º 1 e 3 da LGT são devidos desde a data de formação do indeferimento tácito e não desde a data do indeferimento expresso e são contados até à data do processamento da respectiva nota de crédito.",
      "link": "https://diariodarepublica.pt/dr/detalhe/acordao-supremo-tribunal-administrativo/25-2026-1206654086"
+    },
+    {
+     "tipo": "Declaração de Retificação",
+     "titulo": "Declaração de Retificação n.º 44-A/2026/1",
+     "sumario": "Retifica o Decreto-Lei n.º 203/2026 , de 22 de outubro, que transpõe a Diretiva (UE) 2024/869 , relativa à proteção dos trabalhadores contra riscos ligados à exposição a agentes cancerígenos, mutagénicos ou a substâncias tóxicas para a reprodução durante o trabalho, e a Diretiva 98/24/CE , relativa à proteção da segurança e da saúde dos trabalhadores contra os riscos ligados à exposição a agentes químicos no trabalho.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/44-a-2026-1207010024"
     }
    ]
   },
   "serie_II": {
-   "actos": 284,
+   "actos": 342,
    "diarios": [
     "Diário da República n.º 245/2026, Série II de 2026-12-21"
    ],
-   "sha256_ids": "574bbed44587b6e9f831f43e91643925e1143845956b7ad019e8f3ab4300432c"
+   "sha256_ids": "dbdbffc15cb90d660b400d391c0ec40df6ee74e7b7fc3d83f95381486bb575c3"
   },
   "correspondencias": []
+ },
+ {
+  "data": "2026-12-22",
+  "serie_I": {
+   "actos": 6,
+   "diarios": [
+    "Diário da República n.º 246/2026, de 22 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 311/2026",
+     "sumario": "Recomenda ao Governo o aumento das pensões através da incorporação do suplemento extraordinário.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/311-2026-1207010015"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 312/2026",
+     "sumario": "Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito aos Negócios dos Incêndios Rurais.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/312-2026-1207010016"
+    },
+    {
+     "tipo": "Resolução da Assembleia da República",
+     "titulo": "Resolução da Assembleia da República n.º 313/2026",
+     "sumario": "Suspensão do prazo de funcionamento da Comissão Parlamentar de Inquérito para avaliação da intervenção de Luís Neves enquanto diretor da Polícia Judiciária durante todos os seus mandatos (2018-2026) e eventual responsabilidade de membros do Governo que o nomearam e tutelaram.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/313-2026-1207010017"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 251/2026",
+     "sumario": "Aprova a Estratégia Turismo 2035.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/251-2026-1207010018"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 581/2026/1",
+     "sumario": "Procede à fixação do valor médio de construção a vigorar no ano de 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/581-2026-1207010019"
+    },
+    {
+     "tipo": "Resolução da Assembleia Legislativa da Região Autónoma da Madeira",
+     "titulo": "Resolução da Assembleia Legislativa da Região Autónoma da Madeira n.º 32/2026/M",
+     "sumario": "Apresenta à Assembleia da República a proposta de lei que procede à primeira alteração à Lei n.º 7/2022 , de 10 de janeiro, que proíbe as práticas de bloqueio geográfico e de discriminação nas vendas eletrónicas para os consumidores das Regiões Autónomas.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-legislativa-regiao-autonoma-madeira/32-2026-1207010020"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 269,
+   "diarios": [
+    "Diário da República n.º 246/2026, Série II de 2026-12-22"
+   ],
+   "sha256_ids": "02d1d1faa215f0ffefecaa0f3200a06a489f65481ca082336567020f41e59555"
+  },
+  "correspondencias": [
+   {
+    "titulo": "Resolução da Assembleia da República n.º 311/2026",
+    "serie": "I",
+    "regras": [
+     "tema-reformas"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/311-2026-1207010015"
+   }
+  ]
  }
 ]
