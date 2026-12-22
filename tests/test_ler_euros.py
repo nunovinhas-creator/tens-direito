@@ -42,7 +42,7 @@ SIMULADORES = {
                                  "valorCompra", 340000.50, "9.461,50"),
     "simulador-psu.html": ({"numAdultos": "6"}, "outrosRendimentos", 1034.50, None),
     "simulador-rsi.html": ({"adultos": "6", "dataNascimento": "1980-05-04"}, "outros", 1034.50, "1.034,50"),
-    "simulador-subsidio-desemprego.html": ({"dataNascimento": "1974-03-03", "meses": "60"}, "remuneracao", 1234.56, "41,15"),
+    "simulador-subsidio-desemprego.html": ({"dataNascimento": "1974-03-03", "meses": "60"}, "remuneracao", 1234.56, "48,01"),
 }
 
 

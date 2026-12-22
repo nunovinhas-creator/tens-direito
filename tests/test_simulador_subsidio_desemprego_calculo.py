@@ -17,8 +17,9 @@ apresentação), validação de inputs inválidos (decimais, texto não-
 -numérico, campos obrigatórios vs. opcionais), datas de nascimento e
 precisão numérica (nunca -0,00€ nem resíduos de ponto flutuante).
 
-Os dois casos de regressão obrigatórios (Fase 3, aprovados): "1.200€/mês
-→ 780€/mês" e "52 anos, >24 meses, 20 anos de registo → 780 dias" são
+Os dois casos de regressão obrigatórios: "1.200€/mês com os dois
+subsídios → 910,20€/mês" (até 2026-12-22 era "→ 780€/mês", que esquecia
+os subsídios de férias e de Natal na remuneração de referência) e "52 anos, >24 meses, 20 anos de registo → 780 dias" são
 os exemplos já publicados em subsidio-desemprego.html.
 
 Migração para o padrão OpenFisca (2026-08-24, ver
@@ -147,8 +148,11 @@ def pagina_real(servidor):
         browser.close()
 
 
+# "subsidios": 0 por omissão de propósito — os casos de limites, majoração e
+# arredondamento abaixo foram verificados à mão sobre 12 salários; o efeito
+# dos subsídios de férias e de Natal tem casos próprios (A e A1b–A1e).
 PARAMS_DEFAULT = {
-    "remuneracao": 1200, "idade": 35, "meses": 30, "anosRegisto": 0,
+    "remuneracao": 1200, "subsidios": 0, "idade": 35, "meses": 30, "anosRegisto": 0,
     "diasApresentacao": 0, "vinculo": "conta_outrem", "ambosConjuges": False,
 }
 
@@ -234,7 +238,7 @@ def _duracao(pagina, entrada):
 
 def _validar(pagina, bruto_parcial):
     bruto = {
-        "remuneracao": "1200", "dataNascimento": "1990-01-01", "dataHoje": "2026-07-13",
+        "remuneracao": "1200", "subsidios": "2", "dataNascimento": "1990-01-01", "dataHoje": "2026-07-13",
         "meses": "30", "anosRegisto": "", "diasApresentacao": "",
         "vinculo": "conta_outrem", "ambosConjuges": False,
     }
@@ -254,15 +258,57 @@ def _formatar(pagina, valor):
 
 # ── A. Caso de regressão obrigatório — exemplo publicado no artigo ──────────
 
-def test_a1_caso_de_regressao_1200_por_mes_780_euros(pagina):
-    """1.200€/mês → 780€/mês, exemplo publicado em subsidio-desemprego.html
-    (secção "Como se calcula")."""
-    r = _calcular(pagina, {"remuneracao": 1200})
-    assert r["rrDiaria"] == 40.00
-    assert r["subsidioDiarioBruto"] == 26.00
-    assert r["subsidioMensalBruto"] == 780.00
-    assert r["valorMensal"] == 780.00
-    assert "780" in ARTIGO_HTML
+def test_a1_caso_de_regressao_1200_por_mes_com_os_dois_subsidios(pagina):
+    """1.200€/mês com subsídios de férias e de Natal → 910,20€/mês, exemplo
+    publicado em subsidio-desemprego.html (secção "Como se calcula")."""
+    r = _calcular(pagina, {"remuneracao": 1200, "subsidios": 2})
+    assert r["salariosContados"] == 14
+    assert r["rrDiaria"] == 46.67
+    assert r["subsidioDiarioBruto"] == 30.34
+    assert r["subsidioMensalBruto"] == 910.20
+    assert r["valorMensal"] == 910.20
+    for texto in ("16.800 €", "46,67 €/dia", "30,34 €/dia", "910,20 €/mês"):
+        assert texto in ARTIGO_HTML, f"o exemplo do guia deixou de mostrar {texto}"
+
+
+def test_a1b_exemplo_do_guia_da_seguranca_social(pagina):
+    """Guia Prático 6001 (v4.77, 15/05/2026): 14.000€ em 12 meses com os
+    dois subsídios → RR diária de 38,89€."""
+    r = _calcular(pagina, {"remuneracao": 1000, "subsidios": 2})
+    assert r["rrDiaria"] == 38.89
+
+
+@pytest.mark.parametrize("subsidios,salarios,rr", [(0, 12, 40.00), (1, 13, 43.33), (2, 14, 46.67)])
+def test_a1c_cada_subsidio_conta_um_salario(pagina, subsidios, salarios, rr):
+    r = _calcular(pagina, {"remuneracao": 1200, "subsidios": subsidios})
+    assert r["salariosContados"] == salarios
+    assert r["rrDiaria"] == rr
+
+
+def test_a1d_validacao_dos_subsidios(pagina):
+    """Conta de outrem: só 0, 1 ou 2, e em falta é erro. Independentes não
+    têm subsídios de férias e de Natal: conta sempre 0."""
+    assert _validar(pagina, {"subsidios": "2"})["valoresNormalizados"]["subsidios"] == 2
+    for invalido in ("", "3", "abc", None):
+        v = _validar(pagina, {"subsidios": invalido})
+        assert v["valido"] is False
+        assert any(e["campo"] == "subsidios" for e in v["erros"])
+    for vinculo in ("ti_dependente", "ti_cessacao"):
+        v = _validar(pagina, {"vinculo": vinculo, "subsidios": "2"})
+        assert v["valido"] is True
+        assert v["valoresNormalizados"]["subsidios"] == 0
+
+
+def test_a1e_limiar_de_irs_do_aviso_bate_com_a_conta():
+    """O aviso diz "acima de cerca de 2,3%": é a retenção a partir da qual
+    75% da RR líquida fica abaixo de 65% da RR bruta."""
+    percentagem = _parametros_desemprego_de_producao()["percentagemRR"]["valor"]
+    limiar = 1 - 0.11 - percentagem / 0.75
+    assert f"{limiar * 100:.1f}".replace(".", ",") == "2,3"
+    assert "acima de cerca de 2,3%" in CALCULO_JS
+    assert "acima de cerca de 2,3%" in ARTIGO_HTML
+    # Com a majoração de 10% o limite conta sempre, mesmo sem IRS.
+    assert percentagem * 1.10 > 0.75 * 0.89
 
 
 def test_a2_caso_de_regressao_duracao_52_anos_780_dias(pagina):
@@ -692,7 +738,8 @@ def test_ui_caso_valido_mostra_breakdown_e_duracao(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "780,00" in texto
+    assert "Até 910,20" in texto  # os dois subsídios vêm escolhidos de origem
+    assert "(remuneração × 14) ÷ 360" in texto
     assert "Duração estimada" in texto
     assert "Remuneração de Referência" in texto
 
@@ -704,8 +751,45 @@ def test_ui_inelegivel_nunca_esconde_breakdown(pagina_real):
     pagina_real.click("button[type=submit]")
     assert pagina_real.eval_on_selector("#resultado", "el => el.classList.contains('show')")
     texto = pagina_real.inner_text("#resultado")
-    assert "780,00" in texto
+    assert "910,20" in texto
     assert "prazo de garantia" in texto.lower()
+
+
+def _simular(pagina_real, remuneracao, **campos):
+    pagina_real.fill("#remuneracao", remuneracao)
+    pagina_real.fill("#dataNascimento", "1990-01-01")
+    pagina_real.fill("#meses", "30")
+    for campo, valor in campos.items():
+        if valor is True:
+            pagina_real.check(f"#{campo}")
+        else:
+            pagina_real.select_option(f"#{campo}", valor)
+    pagina_real.click("button[type=submit]")
+    return pagina_real.inner_text("#resultado")
+
+
+def test_ui_independentes_nao_veem_o_campo_dos_subsidios(pagina_real):
+    assert pagina_real.is_visible("#subsidios")
+    texto = _simular(pagina_real, "1200", vinculo="ti_dependente")
+    assert not pagina_real.is_visible("#subsidios")
+    assert "(remuneração × 12) ÷ 360" in texto
+    pagina_real.click("#btnLimpar")
+    assert pagina_real.is_visible("#subsidios")
+
+
+@pytest.mark.parametrize("remuneracao,campos,ate,frase", [
+    ("1200", {}, True, "é provável que recebas menos"),
+    ("1200", {"ambosConjuges": True}, True, "recebes menos do que este valor"),
+    ("5000", {}, True, "já é o máximo legal"),
+    ("5000", {"ambosConjuges": True}, True, "já é o máximo legal"),
+    ("600", {}, False, "não calcula o limite legal de 75%"),
+])
+def test_ui_aviso_do_limite_de_75_muda_com_o_caso(pagina_real, remuneracao, campos, ate, frase):
+    """O simulador não calcula o limite de 75% da RR líquida: o valor só
+    pode aparecer como máximo ("Até"), excepto quando já é o mínimo legal."""
+    texto = _simular(pagina_real, remuneracao, **campos)
+    assert frase in texto
+    assert ("Até " in texto) is ate
 
 
 def test_ui_campo_anos_registo_so_aparece_acima_de_24_meses(pagina_real):
@@ -737,7 +821,7 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     pagina_real.click("button[type=submit]")
     pagina_real.wait_for_selector("#resultado.show", timeout=5000)
     texto = pagina_real.inner_text("#resultado")
-    assert "780,00" in texto  # mesmo exemplo do golden test
+    assert "910,20" in texto  # mesmo exemplo do golden test
 
 
 def test_runtime_fetch_com_falha_bloqueia_o_botao_e_nunca_calcula(servidor):
