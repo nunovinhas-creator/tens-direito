@@ -183,7 +183,8 @@ def test_issue_propria_ao_terceiro_dia(raiz, monkeypatch):
     assert tipo == "create"
     assert issue["labels"] == ["fonte-mudou", "verificar"]
     assert ABONO in issue["title"] and "BLOQUEADO" not in issue["title"]
-    assert "ancoras_nao_encontradas" in issue["body"] and "https://exemplo.pt/" in issue["body"]
+    linhas = issue["body"].splitlines()
+    assert "- `ancoras_nao_encontradas`" in linhas and "**URL:** https://exemplo.pt/" in linhas
     assert "2026-03-01" in issue["body"]  # última leitura com sucesso
 
     aberta = [{"number": 7, "title": issue["title"], "labels": issue["labels"]}]
