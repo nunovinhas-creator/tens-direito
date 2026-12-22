@@ -1,6 +1,6 @@
 """Selectores do iefp_desemprego confinados ao artigo (Issue #371).
 
-Corre sobre o HTML real guardado em tests/fixtures/iefp_desemprego_real.html.
+Corre sobre o HTML real guardado em tests/fixtures/iefp_desemprego_real.html.txt.
 """
 import sys
 from pathlib import Path
@@ -10,7 +10,7 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 
 import scraper_playwright as sp  # noqa: E402
 
-HTML = (RAIZ / "tests" / "fixtures" / "iefp_desemprego_real.html").read_text(encoding="utf-8")
+HTML = (RAIZ / "tests" / "fixtures" / "iefp_desemprego_real.html.txt").read_text(encoding="utf-8")
 
 
 def _fonte():

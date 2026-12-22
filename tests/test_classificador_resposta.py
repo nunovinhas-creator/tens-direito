@@ -170,7 +170,7 @@ def test_iefp_real_com_recaptcha_passivo_e_ok():
     # 87KB, script <script src=".../recaptcha/api.js"> passivo (widget de
     # contacto) — falso positivo confirmado do classificador antigo, que
     # bloqueava só por a substring "recaptcha" aparecer algures na página.
-    html = _fixture("iefp_desemprego_real.html")
+    html = _fixture("iefp_desemprego_real.html.txt")
     c = classificar_resposta(
         status_code=200,
         corpo=html,
@@ -184,7 +184,7 @@ def test_iefp_real_com_recaptcha_passivo_e_ok():
 def test_seg_social_abono_gateway_login_nunca_ok():
     # URL plana redireccionada para o portal de autenticação — shell de
     # 13KB, ~241 chars úteis, sem a âncora "abono de família".
-    html = _fixture("seg_social_abono_real.html")
+    html = _fixture("seg_social_abono_real.html.txt")
     c = classificar_resposta(
         status_code=200,
         corpo=html,
@@ -196,7 +196,7 @@ def test_seg_social_abono_gateway_login_nunca_ok():
 
 
 def test_seg_social_rsi_gateway_login_nunca_ok():
-    html = _fixture("seg_social_rsi_real.html")
+    html = _fixture("seg_social_rsi_real.html.txt")
     c = classificar_resposta(
         status_code=200,
         corpo=html,
@@ -210,7 +210,7 @@ def test_seg_social_rsi_gateway_login_nunca_ok():
 def test_seg_social_abono_portal_deep_link_real_e_ok():
     # Conteúdo real do deep-link do portal novo (Playwright + espera
     # explícita pela âncora) — fica no próprio URL, sem redirect para /home.
-    html = _fixture("seg_social_abono_portal.html")
+    html = _fixture("seg_social_abono_portal.html.txt")
     c = classificar_resposta(
         status_code=200,
         corpo=html,
@@ -225,7 +225,7 @@ def test_seg_social_abono_portal_deep_link_real_e_ok():
 
 
 def test_seg_social_rsi_portal_deep_link_real_e_ok():
-    html = _fixture("seg_social_rsi_portal.html")
+    html = _fixture("seg_social_rsi_portal.html.txt")
     c = classificar_resposta(
         status_code=200,
         corpo=html,
