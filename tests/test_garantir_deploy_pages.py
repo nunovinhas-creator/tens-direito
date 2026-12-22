@@ -41,7 +41,17 @@ echo "$*" >> "$GH_LOG"
 if [ "$1" = "api" ] && [ "$2" = "--method" ]; then
   exit 0
 fi
+if [ "$1" = "workflow" ]; then
+  exit "${GH_DISPATCH_EXIT:-0}"
+fi
 url="$2"
+if [ "$url" = "repos/dono/repo/pages" ]; then
+  [ -n "${GH_FONTE:-}" ] || exit 1
+  echo "$GH_FONTE"
+  exit 0
+fi
+# Só devolve o run se o script pedir o nome certo (GH_NOME).
+case "$*" in *"name==\"${GH_NOME:-pages build and deployment}\""*) ;; *) exit 0 ;; esac
 sha="${url##*head_sha=}"; sha="${sha%%&*}"
 jq -n --argjson runs "$GH_RUNS" --arg sha "$sha" '
   if $runs[$sha] then
@@ -153,6 +163,44 @@ def test_deploy_cancelado_nunca_e_relancado(tmp_path):
     assert not any("rerun" in c for c in chamadas), chamadas
 
 
+# --- publicação por publicar-site.yml (só os ficheiros do site) -------------
+
+DISPATCH = "workflow run publicar-site.yml --ref main --repo dono/repo"
+
+
+def test_fonte_actions_pede_a_publicacao_e_vigia_o_run_certo(tmp_path):
+    # Um push com o GITHUB_TOKEN não dispara `on: push`: sem este pedido o
+    # pipeline diário deixava de publicar.
+    runs = {SHA_PUSH: {"id": 9, "status": "completed", "conclusion": "success"}}
+    res, chamadas = _correr(tmp_path, runs, {
+        "SHA_DEPLOY": SHA_PUSH, "GH_FONTE": "workflow", "GH_NOME": "Publicar site"})
+    assert chamadas.count(DISPATCH) == 1, chamadas
+    assert "Deploy confirmado com sucesso (run 9)" in res.stdout
+
+
+def test_fonte_actions_sem_push_do_workflow_nao_pede_publicacao(tmp_path):
+    # smoke-producao.yml corre num push de uma pessoa: o `on: push` já publicou.
+    runs = {SHA_ANTIGO: {"id": 9, "status": "completed", "conclusion": "success"}}
+    res, chamadas = _correr(tmp_path, runs, {"GH_FONTE": "workflow", "GH_NOME": "Publicar site"})
+    assert DISPATCH not in chamadas
+    assert "Deploy confirmado com sucesso (run 9)" in res.stdout
+
+
+@pytest.mark.parametrize("fonte", ["legacy", ""])
+def test_fonte_antiga_ou_desconhecida_fica_como_antes(tmp_path, fonte):
+    runs = {SHA_PUSH: {"id": 2, "status": "completed", "conclusion": "success"}}
+    res, chamadas = _correr(tmp_path, runs, {"SHA_DEPLOY": SHA_PUSH, "GH_FONTE": fonte})
+    assert DISPATCH not in chamadas
+    assert "Deploy confirmado com sucesso (run 2)" in res.stdout
+
+
+def test_pedido_de_publicacao_falhado_avisa_e_deixa_o_smoke_decidir(tmp_path):
+    res, chamadas = _correr(tmp_path, {}, {
+        "SHA_DEPLOY": SHA_PUSH, "GH_FONTE": "workflow", "GH_NOME": "Publicar site", "GH_DISPATCH_EXIT": "1"})
+    assert res.returncode == 0
+    assert "não foi possível pedir a publicação" in res.stdout
+
+
 def _passos(workflow):
     dados = yaml.safe_load(workflow.read_text(encoding="utf-8"))
     for job in dados.get("jobs", {}).values():
@@ -173,6 +221,12 @@ def test_ha_workflows_com_push_e_deploy():
         "pipeline-diario.yml",
         "shadow-daily.yml",
     }
+
+
+@pytest.mark.parametrize("nome", [*WORKFLOWS_COM_PUSH_E_DEPLOY, "smoke-producao.yml"])
+def test_workflow_pode_saber_quem_publica_e_pedir_a_publicacao(nome):
+    permissoes = yaml.safe_load((WORKFLOWS / nome).read_text(encoding="utf-8"))["permissions"]
+    assert permissoes["pages"] == "read" and permissoes["actions"] == "write"
 
 
 @pytest.mark.parametrize("nome", WORKFLOWS_COM_PUSH_E_DEPLOY)

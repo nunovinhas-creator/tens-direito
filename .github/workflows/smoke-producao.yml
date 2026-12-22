@@ -36,7 +36,9 @@ on:
 # GitHub Pages" poder disparar um rerun via API quando o deploy falha
 # com o erro genérico de infra-estrutura (ver esse step).
 permissions:
+  contents: read
   actions: write
+  pages: read
 
 jobs:
   smoke-test:

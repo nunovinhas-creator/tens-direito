@@ -357,6 +357,7 @@ em `tests/test_pesquisa_hero.py`, que extrai o JS/CSS directamente do
 | `integridade.yml` | push a main, **pull_request para main** (2026-07-17; desde 2026-09-30 também `edited` — mudança de base para main — e `ready_for_review`, sem filtro por job, issue #266), cron semanal, manual | Gitleaks (segredos) + Ruff + pip-audit + validador HTML5 + `verificar_injecao.py` (prompt injection em `data/`/`shadow_history/`) + **suite `pytest` completa** (job `testes-python`, 2026-07-04). Todos os jobs são determinísticos (dependem apenas do checkout) — o canário de URLs oficiais saiu para `canario-urls.yml` a 2026-09-30. `concurrency` com `cancel-in-progress` só em PRs (pushes sucessivos cancelam runs obsoletos; em main/schedule nunca cancela) | ❌ não |
 | `canario-urls.yml` | cron diário `23 7 * * *` + manual (nunca push nem PR — a disponibilidade de um portal não depende do commit) | `scripts/verificar_urls_como_pedir.py`: HEAD (e GET de recurso com cabeçalhos de navegador se HEAD ≥ 400) aos URLs de `data/urls_como_pedir.json`; 404/410/domínio inexistente falham logo, o resto tem 4 tentativas (esperas 15/45/90 s); sem resposta ao fim delas (timeout, 5xx, 403/405) é inconclusivo e só conta como falha ao fim de `DIAS_INCONCLUSIVO_ATE_FALHA` corridas seguidas — contagem em `.canario-estado/`, levada de corrida em corrida pela cache do Actions (dez. 2026: connect timeouts intermitentes em `justica.gov.pt`); os domínios de `SEM_ACESSO_DO_RUNNER` — `justica.gov.pt` e subdomínios, `autenticacao.gov.pt`, que bloqueiam os runners desde o ciberataque de 8/12/2026 mas abrem em Portugal — sem resposta nenhuma ficam só com `::warning::`, nunca falha; uma resposta HTTP de erro deles conta como as outras; entrada órfã faz falhar `tests/test_urls_como_pedir.py`); uma falha abre ou actualiza UMA issue `canario-urls` (atribuída ao Nuno, @menção, status HEAD/GET de cada URL; comentário só quando muda o conjunto de URLs a falhar), fechada sozinha na primeira corrida verde; o job fica vermelho sempre que há falhas | ❌ não — só gere a issue (`issues: write`) |
 | `smoke-producao.yml` | `push` a main + cron `30 6 * * *` (rede de segurança) + manual | `scripts/smoke_producao.sh`: `curl` às páginas críticas em produção (lista em `scripts/urls_criticas.txt`), com retry/backoff; falha se alguma não devolver 200, se um simulador devolver 200 com conteúdo errado/antigo, ou se os HTML que o commit alterou não forem servidos nessa versão (#281, gate rígido — ver secção "SMOKE TEST DE PRODUÇÃO") | ❌ não |
+| `publicar-site.yml` | `push` a main + PR (só monta e verifica) + `workflow_dispatch` (pedido por `garantir_deploy_pages.sh`) | Publica em tensdireito.com só os ficheiros do site — ver secção "PUBLICAÇÃO — SÓ OS FICHEIROS DO SITE" | ❌ não faz push de conteúdo — publica no GitHub Pages (`pages: write`, só no job `publicar`) |
 | `calendario-mensal.yml` | cron `0 6 25 * *` + `0 6 28 * *` (retry) + `30 5 1 * *` (virar mês) + manual | Calendário de pagamentos: se o JSON já tem o mês → injecção + testes + commit confinado; senão → **raspa a fonte pública oficial** (`/ptss/pssd/pagamentos`) e grava o mês; só se o scraper falhar abre Issue `calendario-manual` (ver secção "CALENDÁRIO DE PAGAMENTOS") | ✅ sim (SÓ `data/calendario_pagamentos.json` + `calendario-pagamentos-seguranca-social.html` entre marcadores CAL:* + `index.html` só na zona `CAL-HOME:*` — datas da barra do topo da homepage + `data/calendario_barra.json` — as mesmas datas, para a barra do topo das outras páginas + `calendario/*.ics` — calendários subscrevíveis; guardrail próprio) |
 | `limpar-branches.yml` | `push` a main + cron `0 5 * * *` + manual | Apaga automaticamente branches remotas != `main` já totalmente integradas (via GITHUB_TOKEN do Actions, nunca depende de sessão logada); as que têm commits únicos ficam registadas numa Issue única — ver secção "LIMPEZA AUTOMÁTICA DE BRANCHES" | ❌ não faz push de conteúdo — a única escrita é apagar refs `heads/*` != `main` (`contents: write`) + gerir a Issue (`issues: write`) |
 | `indexnow.yml` | `push` a main com `**.html` alterado + manual (`urls`) | `scripts/enviar_indexnow.py`: envia ao IndexNow (Bing, Yandex, Seznam…) as canónicas das páginas publicadas (raiz, `p/`, `documentos/`) alteradas no commit; `noindex` e canónicas de outro domínio ficam de fora; chave só no ficheiro `<chave>.txt` da raiz (exigido pelo protocolo, público por desenho — nunca escrita no script; não apagar); só 200/202 contam como enviado, o resto deixa o job vermelho. Pushes com GITHUB_TOKEN (pipeline) não o disparam. Testes: `tests/test_indexnow.py` | ❌ não — só lê (`contents: read`) |
@@ -370,6 +371,33 @@ calendário entre marcadores CAL:* + a zona `CAL-HOME:*` do `index.html` +
 `limpar-branches.yml` é uma terceira categoria de escrita, à parte — nunca toca
 em conteúdo do repositório, só apaga refs de branch e gere uma Issue. Os
 restantes só lêem. Isto elimina race conditions entre workflows concorrentes.
+
+---
+
+## PUBLICAÇÃO — SÓ OS FICHEIROS DO SITE (2026-12-22)
+
+O GitHub Pages publicava a raiz do repositório inteira (só a `.github/` ficava
+de fora): `CLAUDE.md`, `HISTORICO.md`, `.claude/`, `data/scraped/` e as cópias
+de teste de páginas da Segurança Social abriam em tensdireito.com.
+
+- **`scripts/montar_site.py`** é a lista do que ENTRA (`PADROES_RAIZ`, `PASTAS`,
+  `FICHEIROS`). Tudo o resto fica de fora, incluindo ficheiros novos. **Página
+  nova que leia um ficheiro de `data/`, `dados/` ou `scripts/`: acrescentá-lo a
+  `FICHEIROS`** — sem isso o script falha no PR («pede X, que não é publicado»),
+  nunca em produção.
+- **`publicar-site.yml`** monta, publica e no fim corre
+  `confirmar_internos_fora.sh` (os internos têm de dar 404). Só publica com a
+  fonte do Pages em «GitHub Actions» (Settings → Pages → Source). Com «Deploy
+  from a branch» monta e verifica, e publica o «pages build and deployment» como
+  antes. Voltar atrás é repor essa opção. O domínio vive nas definições do Pages.
+- **Pushes do `GITHUB_TOKEN`** (pipeline, calendário, shadow) não disparam
+  `on: push`: `garantir_deploy_pages.sh` lê a fonte (`pages: read`), pede a
+  publicação por `workflow_dispatch` e vigia o run «Publicar site». Workflow novo
+  que faça push precisa de `actions: write` + `pages: read` e desse script.
+- **Cópias de páginas de outros sites** guardam-se como `.html.txt`
+  (`tests/fixtures/`), nunca `.html`.
+- O repositório continua público no GitHub: isto fecha o domínio, não o código.
+- Testes: `tests/test_montar_site.py`, `tests/test_garantir_deploy_pages.py`.
 
 ---
 
@@ -740,6 +768,7 @@ Antes de qualquer `git commit`, verificar cada ponto:
 - [ ] Página nova com carimbo "Verificado a … pela redação do Tens Direito"? Correr `python scripts/inserir_reportar_erro.py --write` (idempotente — insere o link "Reportar um erro nesta página" → `/sobre.html#contacto` logo a seguir ao carimbo, entre `<!-- REPORTAR-ERRO:INICIO/FIM -->`; `tests/test_reportar_erro.py` falha se faltar)
 - [ ] Nova página pertence a um cluster? Actualizar `data/clusters.json` e correr `python scripts/sincronizar_clusters.py` (ver secção "SISTEMA DE CLUSTERS") — se tem um simulador próprio, `"simulador": "simulador-x.html"` na entrada (dá a etiqueta «Tem simulador»; a página tem de ligar ao simulador)
 - [ ] A página tem um prazo para o leitor cumprir (ou uma data a não perder)? Acrescenta-o a `data/prazos.json` com a frase exacta da página e corre `python scripts/sincronizar_clusters.py` — ver "FRESCURA DA HOMEPAGE" → C
+- [ ] A página lê um ficheiro de `data/`, `dados/` ou `scripts/`? Acrescentá-lo a `FICHEIROS` em `scripts/montar_site.py` (`python scripts/montar_site.py --verificar`)
 - [ ] Nova página? Correr `python scripts/sincronizar_nav.py` para injectar a nav principal única e a barra do topo (ver secção "NAVEGAÇÃO PRINCIPAL")
 - [ ] Testes de coerência a passar: `pytest tests/test_breadcrumb_coerencia.py tests/test_nav_coerencia.py` (parametrizados sobre as páginas reais — cobrem a página nova automaticamente) — desde 2026-07-04 a suite completa também corre no CI a cada push a `main` (job "Suite de Testes (pytest)" em `integridade.yml`), mas correr localmente primeiro continua a poupar uma volta de CI vermelho
 - [ ] Página nova nasce a passar `pytest tests/test_acessibilidade.py` (axe-core real, WCAG 2.1 AA — ver secção "ACESSIBILIDADE — WCAG 2.1 AA") — parametrizado sobre as páginas reais, cobre a página nova automaticamente; zero tolerância a critical/serious, limiar documentado para moderate/minor
@@ -5670,7 +5699,7 @@ positivo do IEFP documentado na secção anterior.
      nunca por falta de âncora.
 
 Testado com os 5 HTML reais obtidos num runner via `workflow_dispatch`
-temporário (nunca reescritos à mão, `tests/fixtures/*.html`): a página
+temporário (nunca reescritos à mão, `tests/fixtures/*.html.txt`): a página
 real do IEFP (87KB, "subsídio de desemprego" 17×, script recaptcha
 passivo) classifica OK de imediato; a shell de login do portal
 seg-social (13KB, ~241 chars úteis, sem as âncoras) nunca classifica
