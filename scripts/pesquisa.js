@@ -231,7 +231,7 @@ var paginas = [
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/amim-beneficios-fiscais.html',
    titulo: 'Benefícios Fiscais do AMIM 2026',
-   descricao: 'Benefícios fiscais do AMIM 2026: exclusão parcial de rendimento e deduções acrescidas no IRS, isenção de ISV e IUC, IVA reduzido em produtos de apoio.',
+   descricao: 'Benefícios fiscais do AMIM 2026: exclusão parcial de rendimento e deduções acrescidas no IRS, isenção de IUC, IVA reduzido em produtos de apoio e quem tem isenção de ISV.',
    keywords: 'amim benefícios fiscais irs isv iuc iva dedução isenção veículo deficiência 60%',
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/cartao-europeu-estacionamento.html',

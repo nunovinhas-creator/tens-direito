@@ -409,9 +409,10 @@ patrimonio_mobiliario_limite:
 # equivalente. Fonte desta versão: nota de pesquisa sobre o texto
 # consolidado do DRE fornecida pelo Nuno em 27/09/2026 — NÃO relido
 # directamente nesta sessão (diariodarepublica.pt bloqueado). Rever contra
-# o texto consolidado assim que possível. Nota: a página abono-de-familia.html
-# ainda diz "até 16 anos (ou até 24 se estudar)" — simplificação a corrigir
-# em PR de conteúdo à parte.
+# o texto consolidado assim que possível. Confirmada a 2026-12-22 no Guia
+# Prático 4001 do ISS (v4.82, 17/12/2026, págs. 8-9), que põe também um
+# limite com deficiência: 24 anos, 27 no superior. As páginas do abono dizem
+# a escada desde essa data.
 
 idade_limite_sem_requisito_escolar:
   descricao: "Idade limite (anos completos) do abono sem requisito escolar"
