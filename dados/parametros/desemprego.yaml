@@ -95,6 +95,12 @@ percentagem_rr:
       fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202"
       verificado_em: "2026-08-24"
 
+# CORRECÇÃO (2026-12-22): a soma R do art. 28.º inclui os subsídios de
+# férias e de Natal devidos e declarados nos 12 meses, no máximo um de cada
+# (Guia Prático 6001 do ISS, v4.77, de 15/05/2026; exemplo do próprio guia:
+# 14.000 € ÷ 360 = 38,89 €/dia). O simulador usava remuneração × 12, o que
+# dava valores a menos. O número de subsídios é resposta da pessoa (0, 1 ou
+# 2), nunca um parâmetro legal deste ficheiro.
 divisor_rr:
   descricao: "Divisor da Remuneração de Referência (RR = R / divisor) — distinto do prazo de garantia de 360 dias (artigo 22.º), mesmo número, artigo diferente"
   unidade: dias

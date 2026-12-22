@@ -54,7 +54,7 @@
         "name": "Como é calculado o valor do subsídio de desemprego?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A Remuneração de Referência (RR) diária é a remuneração mensal × 12 ÷ 360. O subsídio diário é 65% da RR. Se ambos os cônjuges/unidos de facto estiverem desempregados com filhos a cargo (situações previstas no art. 28.º-A do Decreto-Lei n.º 220/2006, aditado pelo Decreto-Lei n.º 119/2021), este valor diário é majorado em 10% antes da aplicação dos limites legais. O valor mensal final nunca é inferior a 537,13€ (ou 617,70€ se a remuneração era igual ou superior ao salário mínimo de 920€) nem superior a 1.342,83€ — a redação actual do art. 28.º-A não prevê nenhum \"máximo majorado\": o tecto de 1.342,83€ (art. 29.º) aplica-se sempre ao valor final. Ver o guia completo da majoração de 10%."
+          "text": "A Remuneração de Referência (RR) diária é a soma dos salários brutos de 12 meses com os subsídios de férias e de Natal desse período (no máximo, um de cada), a dividir por 360. O subsídio diário é 65% da RR. Se ambos os cônjuges/unidos de facto estiverem desempregados com filhos a cargo (situações previstas no art. 28.º-A do Decreto-Lei n.º 220/2006, aditado pelo Decreto-Lei n.º 119/2021), este valor diário é majorado em 10% antes da aplicação dos limites legais. O valor mensal final nunca é inferior a 537,13€ (ou 617,70€ se a remuneração era igual ou superior ao salário mínimo de 920€) nem superior a 1.342,83€ — a redação actual do art. 28.º-A não prevê nenhum \"máximo majorado\": o tecto de 1.342,83€ (art. 29.º) aplica-se sempre ao valor final. Ver o guia completo da majoração de 10%."
         }
       },
       {
@@ -363,8 +363,18 @@
         <div class="form-group" id="grupoRemuneracao">
           <label for="remuneracao">Remuneração mensal ilíquida habitual (€)</label>
           <input type="text" id="remuneracao" inputmode="decimal" placeholder="1200" autocomplete="off">
-          <small>É o salário bruto, antes dos descontos. Assumimos que este valor se manteve constante durante o período de referência legal (os primeiros 12 dos últimos 14 meses antes do desemprego). Se o teu salário variou, o valor real pode divergir.</small>
+          <small>É o salário bruto, antes dos descontos e sem os subsídios de férias e de Natal. Assumimos que este valor se manteve constante durante o período de referência legal (os primeiros 12 dos últimos 14 meses antes do desemprego). Se o teu salário variou, o valor real pode divergir.</small>
           <p class="erro-campo" id="erroRemuneracao"></p>
+        </div>
+        <div class="form-group" id="grupoSubsidios">
+          <label for="subsidios">Subsídios de férias e de Natal recebidos nesses 12 meses</label>
+          <select id="subsidios">
+            <option value="2" selected>Os dois, por inteiro</option>
+            <option value="1">Só um, por inteiro</option>
+            <option value="0">Nenhum</option>
+          </select>
+          <small>Também contam para o cálculo, mesmo que tenham sido pagos aos poucos, todos os meses. Se só recebeste uma parte (por exemplo, trabalhaste menos de um ano), o valor real fica entre duas destas opções.</small>
+          <p class="erro-campo" id="erroSubsidios"></p>
         </div>
 
         <p class="form-secao-titulo">Idade e tempo de descontos</p>
@@ -423,13 +433,14 @@
 
     <div class="formula-box">
       <h2>Como funciona o cálculo</h2>
-      <code>RR diária = (remuneração mensal × 12) ÷ 360<br>Subsídio diário = RR diária × 65%<br>Subsídio mensal = Subsídio diário × 30, aplicados os limites de IAS</code>
+      <code>RR diária = (12 salários + subsídios de férias e de Natal) ÷ 360<br>Subsídio diário = RR diária × 65%<br>Subsídio mensal = Subsídio diário × 30, aplicados os limites mínimo e máximo</code>
       <ul>
         <li><strong>Mínimo:</strong> 537,13€ (100% IAS), ou 617,70€ (115% IAS) se a remuneração for igual ou superior ao salário mínimo (920€).</li>
         <li><strong>Máximo:</strong> 1.342,83€ (2,5× IAS) — sem excepção. Se ambos os cônjuges/unidos de facto estiverem desempregados com filhos a cargo, o montante diário é majorado em 10% <strong>antes</strong> de aplicar este máximo — nunca existe um "máximo majorado" superior a 1.342,83€. Ver o <a href="/majoracao-subsidio-desemprego.html">guia da majoração de 10%</a>.</li>
         <li><strong>Duração:</strong> entre 150 e 540 dias, conforme a idade e os meses com descontos desde o último desemprego — acresce 30/45/60 dias por cada 5 anos de carreira longa (só no escalão de mais de 24 meses).</li>
         <li><strong>Atraso no requerimento:</strong> acima de 90 dias após o desemprego, a duração é reduzida pelos dias de atraso.</li>
       </ul>
+      <p style="font-size:0.85rem;color:var(--muted)">Fonte: <a href="https://www.seg-social.pt/ptss/pssd/documento/cmc0debv9008agw2ys1kly9so" target="_blank" rel="noopener">Segurança Social — Guia Prático do Subsídio de Desemprego</a>: na remuneração de referência entram, no máximo, um subsídio de férias e um subsídio de Natal · Verificado 22/12/2026</p>
       <p style="font-size:0.85rem;color:var(--muted)">Este simulador não calcula o limite de 75% da remuneração de referência líquida nem a excepção do mínimo absoluto de 349,13€ — ambos dependem da tua retenção de IRS, que varia por caso, e não existe uma taxa única a aplicar sem inventar uma aproximação. Também não calcula o valor do Subsídio Social de Desemprego nem o Subsídio de Desemprego Parcial (acumulação com trabalho a tempo parcial) — ver <a href="/subsidio-desemprego.html">guia completo</a> para o detalhe.</p>
     </div>
 
@@ -439,7 +450,7 @@
       <details>
         <summary>Como é calculado o valor do subsídio de desemprego?</summary>
         <div class="faq-resposta">
-          A Remuneração de Referência (RR) diária é a remuneração mensal × 12 ÷ 360. O subsídio diário é 65% da RR. Se ambos os cônjuges/unidos de facto estiverem desempregados com filhos a cargo (situações previstas no art. 28.º-A do Decreto-Lei n.º 220/2006, aditado pelo Decreto-Lei n.º 119/2021), este valor diário é majorado em 10% antes da aplicação dos limites legais. O valor mensal final nunca é inferior a 537,13€ (ou 617,70€ se a remuneração era igual ou superior ao salário mínimo de 920€) nem superior a 1.342,83€ — a redação actual do art. 28.º-A não prevê nenhum "máximo majorado": o tecto de 1.342,83€ (art. 29.º) aplica-se sempre ao valor final. Ver o <a href="/majoracao-subsidio-desemprego.html">guia completo da majoração de 10%</a>.
+          A Remuneração de Referência (RR) diária é a soma dos salários brutos de 12 meses com os subsídios de férias e de Natal desse período (no máximo, um de cada), a dividir por 360. O subsídio diário é 65% da RR. Se ambos os cônjuges/unidos de facto estiverem desempregados com filhos a cargo (situações previstas no art. 28.º-A do Decreto-Lei n.º 220/2006, aditado pelo Decreto-Lei n.º 119/2021), este valor diário é majorado em 10% antes da aplicação dos limites legais. O valor mensal final nunca é inferior a 537,13€ (ou 617,70€ se a remuneração era igual ou superior ao salário mínimo de 920€) nem superior a 1.342,83€ — a redação actual do art. 28.º-A não prevê nenhum "máximo majorado": o tecto de 1.342,83€ (art. 29.º) aplica-se sempre ao valor final. Ver o <a href="/majoracao-subsidio-desemprego.html">guia completo da majoração de 10%</a>.
         </div>
       </details>
 
@@ -626,6 +637,7 @@
       erros: {
         remuneracaoObrigatoria: 'Indica a tua remuneração mensal ilíquida habitual.',
         remuneracaoInvalida: 'O valor da remuneração não é um número válido.',
+        subsidiosInvalido: 'Indica se recebeste os subsídios de férias e de Natal.',
         dataNascimentoObrigatoria: 'Indica a tua data de nascimento.',
         dataNascimentoFutura: 'A data de nascimento não pode ser no futuro.',
         mesesObrigatorio: 'Indica os meses com registo de remunerações desde o último desemprego.',
@@ -637,8 +649,10 @@
         inelegivel: function (limiarDias, vinculoTexto) {
           return '⚠️ Não cumpres o prazo de garantia do subsídio de desemprego ' + vinculoTexto + ' — precisas de ' + limiarDias + ' dias com registo de remunerações. Podes ter direito ao Subsídio Social de Desemprego (prazo reduzido, sujeito a condição de recursos) — consulta o guia completo do subsídio de desemprego. O cálculo abaixo é apenas uma referência de quanto receberias se cumprisses o prazo.';
         },
-        tectoNaoModelado: 'Este simulador não calcula o limite legal de 75% da remuneração de referência líquida, nem a excepção do mínimo absoluto de 349,13€ — ambos dependem da tua retenção de IRS, que varia por caso. A Segurança Social pode ajustar o valor final com base nestes dois factores.',
-        tectoNaoModeladoComMajoracao: 'Este simulador não calcula o limite legal de 75% da remuneração de referência líquida, nem a excepção do mínimo absoluto de 349,13€ — ambos dependem da tua retenção de IRS, que varia por caso. A majoração de 10% que aplicaste sobe o valor bruto calculado, o que aumenta a probabilidade de o tecto de 75% ser a restrição activa — a Segurança Social pode pagar um valor final inferior ao que este simulador mostra.',
+        tectoNaoModelado: '<strong>Se descontas IRS no salário, é provável que recebas menos.</strong> O subsídio não pode passar de 75% da remuneração de referência líquida (depois do IRS e dos 11% para a Segurança Social). Com uma retenção de IRS acima de cerca de 2,3%, é esse limite que conta. Este simulador não o calcula, porque a retenção varia de pessoa para pessoa; também não calcula a excepção do mínimo absoluto de 349,13€.',
+        tectoNaoModeladoComMajoracao: '<strong>Com a majoração de 10%, recebes menos do que este valor.</strong> O subsídio não pode passar de 75% da remuneração de referência líquida (depois do IRS e dos 11% para a Segurança Social). Com a majoração, esse limite fica sempre abaixo do valor calculado, mesmo sem retenção de IRS. Este simulador não o calcula, porque a retenção varia de pessoa para pessoa; também não calcula a excepção do mínimo absoluto de 349,13€.',
+        tectoNoMaximo: 'Este valor já é o máximo legal. O subsídio também não pode passar de 75% da remuneração de referência líquida (depois do IRS e dos 11% para a Segurança Social): se esse limite for mais baixo, é ele que conta. Este simulador não o calcula, porque a retenção de IRS varia de pessoa para pessoa.',
+        tectoNoMinimo: 'Este simulador não calcula o limite legal de 75% da remuneração de referência líquida, nem a excepção do mínimo absoluto de 349,13€ — ambos dependem da tua retenção de IRS, que varia por caso. A Segurança Social pode ajustar o valor final com base nestes dois factores.',
         atrasoAplicado: function (atraso) {
           return '⚠️ O requerimento foi apresentado ' + atraso + ' dia(s) além do prazo de 90 dias — a duração total foi reduzida por esse atraso.';
         },
@@ -719,6 +733,17 @@
         }
       }
 
+      // Subsídios de férias e de Natal: 0, 1 ou 2 (no máximo um de cada).
+      // Só existem no trabalho por conta de outrem; nos independentes conta 0.
+      var subsidiosNormalizado = 0;
+      if (bruto.vinculo === 'conta_outrem') {
+        if (/^[012]$/.test(bruto.subsidios)) {
+          subsidiosNormalizado = parseInt(bruto.subsidios, 10);
+        } else {
+          erros.push({ campo: 'subsidios', mensagem: MENSAGENS_SUBSIDIO_DESEMPREGO.erros.subsidiosInvalido });
+        }
+      }
+
       var dataNascimento = (bruto.dataNascimento || '').trim();
       if (dataNascimento === '') {
         erros.push({ campo: 'dataNascimento', mensagem: MENSAGENS_SUBSIDIO_DESEMPREGO.erros.dataNascimentoObrigatoria });
@@ -761,6 +786,7 @@
         erros: erros,
         valoresNormalizados: {
           remuneracao: remuneracaoNormalizada,
+          subsidios: subsidiosNormalizado,
           dataNascimento: dataNascimento,
           meses: mesesNormalizado,
           anosRegisto: anosRegistoNormalizado,
@@ -836,7 +862,11 @@
       var diasConvertidos = input.meses * params.diasPorMes.valor;
       var elegivel = diasConvertidos >= limiarGarantiaDias;
 
-      var rrDiaria = arredondarCentimos((input.remuneracao * 12) / params.divisorRR.valor);
+      // Art. 28.º do DL 220/2006: somam-se as remunerações dos 12 meses e os
+      // subsídios de férias e de Natal devidos nesse período (no máximo, um
+      // de cada — guia prático 6001 da Segurança Social, v4.77).
+      var salariosContados = 12 + input.subsidios;
+      var rrDiaria = arredondarCentimos((input.remuneracao * salariosContados) / params.divisorRR.valor);
       var subsidioDiarioBruto = arredondarCentimos(rrDiaria * params.percentagemRR.valor);
       // Majoração de 10% (art. 28.º-A do DL 220/2006) — incide sobre o
       // montante DIÁRIO "calculado nos termos do artigo anterior" (art.
@@ -865,6 +895,7 @@
         elegivel: elegivel,
         limiarGarantiaDias: limiarGarantiaDias,
         diasConvertidos: diasConvertidos,
+        salariosContados: salariosContados,
         rrDiaria: rrDiaria,
         subsidioDiarioBruto: subsidioDiarioBruto,
         majoracaoAplicada: majoracaoAplicada,
@@ -902,6 +933,17 @@
       return html;
     }
 
+    // avisoTecto75: o limite de 75% da RR líquida nunca é calculado (falta a
+    // retenção de IRS), por isso o aviso muda com o caso. 65% da RR bruta só
+    // cabe em 75% da líquida com retenção até ~2,3% (0,65 ÷ 0,75 = 0,8667;
+    // 1 − 0,11 − 0,8667); com a majoração (71,5%) nunca cabe (máx. 66,75%).
+    function avisoTecto75(r) {
+      var avisos = MENSAGENS_SUBSIDIO_DESEMPREGO.avisos;
+      if (r.minimoAplicado) return avisos.tectoNoMinimo;
+      if (r.maximoAplicado) return avisos.tectoNoMaximo;
+      return r.majoracaoAplicada ? avisos.tectoNaoModeladoComMajoracao : avisos.tectoNaoModelado;
+    }
+
     function renderAvisos(r, params) {
       var html = '<div class="avisos-resultado">';
       if (!r.elegivel) {
@@ -911,7 +953,7 @@
       if (r.duracao.atraso > 0) {
         html += '<div class="aviso-teto">' + MENSAGENS_SUBSIDIO_DESEMPREGO.avisos.atrasoAplicado(r.duracao.atraso) + '</div>';
       }
-      html += '<div class="aviso-info">' + (r.majoracaoAplicada ? MENSAGENS_SUBSIDIO_DESEMPREGO.avisos.tectoNaoModeladoComMajoracao : MENSAGENS_SUBSIDIO_DESEMPREGO.avisos.tectoNaoModelado) + '</div>';
+      html += '<div class="aviso-info">' + avisoTecto75(r) + '</div>';
       html += '<div class="aviso-info">' + MENSAGENS_SUBSIDIO_DESEMPREGO.fiabilidade + '</div>';
       html += '</div>';
       return html;
@@ -924,14 +966,20 @@
     // garantia não é cumprido (mesma filosofia de transparência do RSI).
     function renderResultado(r, params) {
       var html = renderDuracao(r, params);
+      // Sem o limite de 75% (ver avisoTecto75), o valor é um máximo, nunca
+      // uma promessa — excepto quando já é o mínimo legal.
+      var prefixo = r.minimoAplicado ? '' : 'Até ';
 
       html += '<div class="resultado-card">';
       html += '<div class="resultado-titulo">Estimativa do subsídio de desemprego</div>';
-      html += '<div class="resultado-valor">' + formatarEuro(r.valorMensal) + '/mês</div>';
+      html += '<div class="resultado-valor">' + prefixo + formatarEuro(r.valorMensal) + '/mês</div>';
+      if (!r.minimoAplicado) {
+        html += '<p style="font-size:0.95rem;margin-bottom:0.75rem">Antes do limite de 75% do valor líquido, explicado abaixo.</p>';
+      }
 
       html += '<div class="resultado-detalhe">';
       html += '<p class="resultado-subtitulo">Remuneração de Referência</p>';
-      html += '<p>RR diária = (remuneração × 12) ÷ 360 = <strong>' + formatarEuro(r.rrDiaria) + '/dia</strong></p>';
+      html += '<p>RR diária = (remuneração × ' + r.salariosContados + ') ÷ 360 = <strong>' + formatarEuro(r.rrDiaria) + '/dia</strong></p>';
       html += '<p>Subsídio diário bruto (65%) = <strong>' + formatarEuro(r.subsidioDiarioBruto) + '/dia</strong></p>';
       if (r.majoracaoAplicada) {
         html += '<p>Majoração de 10% (art. 28.º-A) = <strong>' + formatarEuro(r.subsidioDiarioComMajoracao) + '/dia</strong> — aplicada antes dos limites legais</p>';
@@ -943,10 +991,10 @@
       html += '<tr><td>Mínimo</td><td>' + formatarEuro(r.minimoAplicavel) + '</td><td>' + (r.minimoAplicado ? 'Sim' : 'Não') + '</td></tr>';
       html += '<tr><td>Máximo</td><td>' + formatarEuro(r.maximoAplicavel) + '</td><td>' + (r.maximoAplicado ? 'Sim' : 'Não') + '</td></tr>';
       html += '</tbody></table></div>';
-      html += '<p style="margin-top:0.5rem"><strong>Valor final: ' + formatarEuro(r.valorMensal) + '/mês</strong></p>';
+      html += '<p style="margin-top:0.5rem"><strong>Valor estimado: ' + prefixo.toLowerCase() + formatarEuro(r.valorMensal) + '/mês</strong></p>';
       html += '</div>';
 
-      var textoCopia = 'Simulação subsídio de desemprego: ' + formatarEuro(r.valorMensal) + '/mês, ' + r.duracao.duracaoFinal + ' dias de duração estimada.';
+      var textoCopia = 'Simulação subsídio de desemprego: ' + prefixo.toLowerCase() + formatarEuro(r.valorMensal) + '/mês, ' + r.duracao.duracaoFinal + ' dias de duração estimada.';
       html += '<button type="button" class="btn btn-copiar" onclick="copiarResultadoSubsidioDesemprego(this.dataset.texto)" data-texto="' + textoCopia.replace(/"/g, '&quot;') + '">📋 Copiar resultado</button>';
       html += '</div>';
 
@@ -1013,6 +1061,7 @@
 
       var bruto = {
         remuneracao: document.getElementById('remuneracao').value,
+        subsidios: document.getElementById('subsidios').value,
         dataNascimento: document.getElementById('dataNascimento').value,
         dataHoje: dataDeHojeISO(),
         meses: document.getElementById('meses').value,
@@ -1054,12 +1103,19 @@
     // Guarda de existência (nunca assumida): permite injectar só este
     // <script> numa página sem formulário (testes de unidade das funções
     // puras) sem lançar excepção.
+    function alternarSubsidios() {
+      document.getElementById('grupoSubsidios').hidden = document.getElementById('vinculo').value !== 'conta_outrem';
+    }
+
     var formularioSubsidioDesemprego = document.getElementById('formSubsidioDesemprego');
     if (formularioSubsidioDesemprego) {
       formularioSubsidioDesemprego.addEventListener('submit', calcularSubsidioDesempregoFormulario);
       document.getElementById('meses').addEventListener('input', alternarAnosRegisto);
+      document.getElementById('vinculo').addEventListener('change', alternarSubsidios);
+      alternarSubsidios();
       document.getElementById('btnLimpar').addEventListener('click', function () {
         formularioSubsidioDesemprego.reset();
+        alternarSubsidios();
         document.getElementById('grupoAnosRegisto').classList.remove('show');
         limparResultadoSubsidioDesemprego();
       });
