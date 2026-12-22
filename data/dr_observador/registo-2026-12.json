@@ -843,11 +843,12 @@
    ]
   },
   "serie_II": {
-   "actos": 269,
+   "actos": 316,
    "diarios": [
+    "Diário da República n.º 246/2026, Suplemento, Série II de 2026-12-22",
     "Diário da República n.º 246/2026, Série II de 2026-12-22"
    ],
-   "sha256_ids": "02d1d1faa215f0ffefecaa0f3200a06a489f65481ca082336567020f41e59555"
+   "sha256_ids": "587f955c6988f6813015108505a0f236378899b790161b2cea47c4a6d70c46f5"
   },
   "correspondencias": [
    {
