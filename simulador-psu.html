@@ -175,6 +175,7 @@
     .formula-box { background: #F9FAFB; border-radius: var(--radius); padding: 1.5rem; margin-bottom: 2rem; }
     .formula-box h2 { font-size: 1.1rem; font-weight: 800; color: var(--ink); margin-bottom: 1rem; }
     .formula-box code { display: block; background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; font-size: 0.9rem; margin-bottom: 1rem; overflow-x: auto; }
+    .tabela-wrap { overflow-x: auto; }
     .formula-box table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     .formula-box th, .formula-box td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); }
     .formula-box th { color: var(--teal); font-weight: 700; }
@@ -389,10 +390,12 @@
     <div class="formula-box">
       <h2>Fórmula usada (Decreto-Lei n.º 166/2026)</h2>
       <code>PSUglobal = (PSUbase + CIT) − rendimentos do agregado, com teto de 6×IAS e mínimo de 10 €<br>PSUbase = Valor de Referência (0,5×IAS) × adultos equivalentes (1 / 0,7 / 0,5)</code>
+      <div class="tabela-wrap">
       <table>
         <thead><tr><th>Parâmetro</th><th>Valor</th><th>Fonte</th></tr></thead>
         <tbody id="tabelaParametros"></tbody>
       </table>
+      </div>
     </div>
 
     <section class="faq-section">

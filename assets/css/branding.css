@@ -170,6 +170,9 @@ a.footer-nvlabs:focus-visible {
   /* Quebras de linha sem palavras soltas: títulos equilibrados, seta sempre junto do texto */
   html h1, html main h2 { text-wrap: balance; }
   html .ver-2027 { text-wrap: pretty; }
+  /* Listas com número ou caixa ao lado: o texto pode encolher, para um endereço comprido ou uma tabela não
+     alargarem a página. break-word e não anywhere: anywhere partia palavras a meio dentro das tabelas. */
+  html main li > div:last-child, html main li > span:last-child, html main li > label > span:last-child { min-width: 0; overflow-wrap: break-word; }
   html main h2 { font-size: 1.5rem; letter-spacing: -.025em; line-height: 1.2; color: var(--td-tinta); }
   html main .card { border: 1px solid #D5E3E0; border-radius: 4px; box-shadow: none; }
   html main .card p > strong, html main .card li > strong {

@@ -31,6 +31,10 @@ from test_acessibilidade import (  # noqa: E402
     servidor,  # noqa: F401  (fixture)
 )
 
+# A letra do corpo é a do aparelho, e a dos servidores do GitHub (DejaVu Sans)
+# é bem mais larga do que as habituais: uma página pode passar aqui e falhar
+# lá. É folga útil — num telemóvel com letra maior acontece o mesmo.
+#
 # Telemóvel pequeno, médio e comum; deitado; tablets ao alto e deitado; os
 # dois lados do corte do menu (nav.css); computador.
 LARGURAS = [320, 360, 390, 667, 768, 844, 1024, 1160, 1161, 1280]
@@ -84,6 +88,7 @@ def page(servidor, browser):  # noqa: F811
 def _abrir(page, url, largura):
     page.set_viewport_size({"width": largura, "height": 800})
     page.goto(url, wait_until="load", timeout=30000)
+    page.evaluate("document.fonts.ready.then(() => null)")  # a letra dos títulos, senão mede a de recurso
     page.evaluate("document.querySelectorAll('main details').forEach(d => { d.open = true; })")
 
 
@@ -106,7 +111,7 @@ def test_texto_inteiro_e_tabelas_ao_alcance_do_teclado(servidor, page, pagina): 
     _abrir(page, f"{servidor}/{pagina}", 390)
     partidos = page.evaluate(PARTIDO_JS)
     assert not partidos, f"{pagina}: frase partida (display: flex ou block a meio do texto): {partidos}"
-    # O evento `toggle` dos <details> abertos acima só chega na volta seguinte.
+    # O nav.js só mede as tabelas dos <details> abertos acima no desenho seguinte.
     page.evaluate("() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)))")
     fora = page.evaluate(TABELAS_JS)
     assert not fora, f"{pagina}: tabela que desliza sem se lá chegar pelo teclado (ou o contrário): {fora}"

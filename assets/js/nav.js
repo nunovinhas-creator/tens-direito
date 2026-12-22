@@ -359,14 +359,15 @@ function iniciarImpressao() {
  * Tabelas largas (`.tabela-wrap`): em ecrãs estreitos deslizam dentro da
  * sua caixa. Quem só usa teclado não chegava às colunas escondidas (WCAG
  * 2.1.1). A caixa fica focável só enquanto tem mesmo o que deslizar, para
- * não criar paragens inúteis no Tab; revê-se ao mudar a largura e ao abrir
- * uma pergunta frequente (uma tabela fechada mede zero).
+ * não criar paragens inúteis no Tab. Observa a caixa e a tabela: apanha o
+ * ecrã que muda de largura, a pergunta frequente que se abre (uma tabela
+ * fechada mede zero) e a tabela que um simulador preenche mais tarde.
  */
 function iniciarTabelas() {
-  var caixas = Array.prototype.slice.call(document.querySelectorAll('.tabela-wrap'));
-  if (!caixas.length) return;
+  var caixas = document.querySelectorAll('.tabela-wrap');
+  if (!caixas.length || !window.ResizeObserver) return;
 
-  function rever() {
+  var observador = new ResizeObserver(function () {
     caixas.forEach(function (caixa) {
       if (caixa.scrollWidth > caixa.clientWidth + 1) {
         caixa.setAttribute('tabindex', '0');
@@ -378,10 +379,10 @@ function iniciarTabelas() {
         caixa.removeAttribute('aria-label');
       }
     });
-  }
+  });
 
-  rever();
-  window.addEventListener('resize', rever);
-  // `toggle` não sobe na árvore: só se apanha na fase de captura.
-  document.addEventListener('toggle', rever, true);
+  caixas.forEach(function (caixa) {
+    observador.observe(caixa);
+    if (caixa.firstElementChild) observador.observe(caixa.firstElementChild);
+  });
 }
