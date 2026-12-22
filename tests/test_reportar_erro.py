@@ -33,6 +33,14 @@ def test_link_reportar_erro_logo_a_seguir_ao_carimbo(caminho):
     assert ANCORA_CARIMBO + BLOCO in html, "o link tem de vir imediatamente a seguir ao carimbo canónico"
 
 
+@pytest.mark.parametrize("caminho", COM_CARIMBO, ids=[str(p.relative_to(RAIZ)) for p in COM_CARIMBO])
+def test_link_nunca_parte_uma_frase_ao_meio(caminho):
+    """4 guias diziam «Reportar um erro nesta página em legislação oficial»: o
+    link entrou no meio da frase do carimbo."""
+    depois = caminho.read_text(encoding="utf-8").split(FIM, 1)[1].lstrip()
+    assert depois[0] in "<·.", f"texto colado ao link: {depois[:60]!r}"
+
+
 def test_paginas_sem_carimbo_nao_tem_o_link():
     for p in PAGINAS:
         html = p.read_text(encoding="utf-8")

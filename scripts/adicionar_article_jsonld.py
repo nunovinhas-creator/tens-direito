@@ -14,8 +14,11 @@ Insere um novo bloco `<script type="application/ld+json">` (separado do
 FAQPage/HowTo/BreadcrumbList existentes — Article não se mistura com
 FAQPage no mesmo objecto) com:
   - `headline`  — de `og:title` (já correcto e específico por página)
-  - `author`/`publisher` — `{"@id": ".../sobre.html#nvlabs"}`, mesmo
-    padrão de `adicionar_autoria_artigos.py`
+  - `author` — a NV Labs com nome e endereço, além do `@id`: a Google lê
+    cada página sozinha e pede `author.name`; só com o `@id`, a entidade
+    está definida noutra página (`sobre.html`)
+  - `publisher` — `{"@id": ".../sobre.html#nvlabs"}`, a mesma entidade
+  - `image` — de `og:image`, a imagem de partilha da própria página
   - `datePublished` — de `DATAS_PUBLICACAO` (fonte: tabela "PÁGINAS
     PUBLICADAS" do CLAUDE.md; nem todas têm dia exacto — usa-se
     `AAAA-MM` nesses casos, uma data ISO 8601 parcial válida, nunca um
@@ -33,7 +36,8 @@ página com `"@type": "FAQPage"` em `*.html`/`p/*.html`) — institucionais,
 terem FAQPage. `sobre.html` já tem o seu próprio JSON-LD (`AboutPage`)
 e fica fora desta lista deliberadamente.
 
-Idempotente: não faz nada a um ficheiro que já tenha `"@type": "Article"`.
+Idempotente. Numa página que já tem `Article`, só acerta `author` e
+`image` (`sincronizar_autor_e_imagem`); o resto do bloco fica como está.
 
 Uso:
   python scripts/adicionar_article_jsonld.py            # dry-run
@@ -52,6 +56,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 from sincronizar_clusters import extrair_verificado_em  # noqa: E402
 
 ID_NVLABS = "https://tensdireito.com/sobre.html#nvlabs"
+AUTOR = (
+    f'{{"@type": "Organization", "@id": "{ID_NVLABS}", '
+    f'"name": "NV Labs", "url": "{ID_NVLABS}"}}'
+)
 
 # Fonte: tabela "PÁGINAS PUBLICADAS" do CLAUDE.md (2026-07-04). Só o mês
 # é conhecido para as páginas publicadas em "jun. 2026" sem dia exacto
@@ -150,6 +158,10 @@ DATAS_PUBLICACAO = {
 
 _RE_OG_TITLE = re.compile(r'<meta property="og:title" content="([^"]+)">')
 _RE_OG_URL = re.compile(r'<meta property="og:url" content="([^"]+)">')
+_RE_OG_IMAGE = re.compile(r'<meta property="og:image" content="([^"]+)">')
+_RE_BLOCO_JSONLD = re.compile(r'<script type="application/ld\+json">[\s\S]*?</script>')
+_RE_AUTOR = re.compile(r'(?P<margem>[ \t]*)"author":\s*\{[^{}]*\}')
+_RE_IMAGEM = re.compile(r'\n[ \t]*"image":\s*"[^"]*",')
 
 
 def _fim_do_ultimo_bloco_ldjson(texto: str) -> int | None:
@@ -166,7 +178,8 @@ def construir_article_jsonld(rel_slug: str, texto: str) -> str | None:
 
     m_titulo = _RE_OG_TITLE.search(texto)
     m_url = _RE_OG_URL.search(texto)
-    if not m_titulo or not m_url:
+    m_imagem = _RE_OG_IMAGE.search(texto)
+    if not m_titulo or not m_url or not m_imagem:
         return None
 
     headline = m_titulo.group(1)
@@ -184,7 +197,8 @@ def construir_article_jsonld(rel_slug: str, texto: str) -> str | None:
         '    "@type": "Article",\n'
         f'    "headline": "{headline}",\n'
         f'    "mainEntityOfPage": "{url}",\n'
-        f'    "author": {{"@id": "{ID_NVLABS}"}},\n'
+        f'    "image": "{m_imagem.group(1)}",\n'
+        f'    "author": {AUTOR},\n'
         f'    "publisher": {{"@id": "{ID_NVLABS}"}},\n'
         f'    "datePublished": "{data_publicacao}",\n'
         f'    "dateModified": "{data_modificacao}"\n'
@@ -193,9 +207,30 @@ def construir_article_jsonld(rel_slug: str, texto: str) -> str | None:
     )
 
 
+def sincronizar_autor_e_imagem(texto: str) -> str:
+    """Acerta `author` e `image` no bloco Article que a página já tem."""
+    m_imagem = _RE_OG_IMAGE.search(texto)
+    if not m_imagem:
+        return texto
+
+    def acertar(m: re.Match) -> str:
+        bloco = m.group(0)
+        if '"@type": "Article"' not in bloco:
+            return bloco
+        bloco = _RE_IMAGEM.sub("", bloco)
+        return _RE_AUTOR.sub(
+            lambda a: f'{a["margem"]}"image": "{m_imagem.group(1)}",\n{a["margem"]}"author": {AUTOR}',
+            bloco,
+            count=1,
+        )
+
+    return _RE_BLOCO_JSONLD.sub(acertar, texto)
+
+
 def injetar_article(texto: str, rel_slug: str) -> tuple[str, bool]:
     if '"@type": "Article"' in texto:
-        return texto, False
+        novo = sincronizar_autor_e_imagem(texto)
+        return novo, novo != texto
 
     bloco = construir_article_jsonld(rel_slug, texto)
     if bloco is None:
@@ -214,12 +249,12 @@ def main():
     parser.add_argument("--write", action="store_true", help="Escreve as alterações (por omissão só mostra dry-run)")
     args = parser.parse_args()
 
-    ficheiros = sorted(RAIZ.glob("*.html")) + sorted((RAIZ / "p").glob("*.html"))
+    ficheiros = [f for padrao in ("*.html", "p/*.html", "documentos/*.html") for f in sorted(RAIZ.glob(padrao))]
     alterados = 0
 
     for caminho in ficheiros:
         original = caminho.read_text(encoding="utf-8")
-        if '"@type": "FAQPage"' not in original:
+        if '"@type": "FAQPage"' not in original and '"@type": "Article"' not in original:
             continue
 
         rel = str(caminho.relative_to(RAIZ))
@@ -231,7 +266,7 @@ def main():
 
         alterados += 1
         modo = "write" if args.write else "dry-run"
-        print(f"[{modo}] {rel}: Article JSON-LD adicionado")
+        print(f"[{modo}] {rel}: Article JSON-LD sincronizado")
         if args.write:
             caminho.write_text(novo_texto, encoding="utf-8")
 

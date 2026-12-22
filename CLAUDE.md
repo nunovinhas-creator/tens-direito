@@ -872,7 +872,7 @@ tens-direito/
 │   ├── adicionar_canonicas.py ← insere <link rel="canonical"> auto-referente nas páginas do site (idempotente)
 │   ├── adicionar_og_image.py ← bootstrap: insere o bloco og:image em páginas novas (idempotente)
 │   ├── gerar_og_images.py    ← gera assets/img/og/<slug>.jpg por página (Chromium real, manifest, idempotente)
-│   ├── adicionar_article_jsonld.py ← insere JSON-LD Article (author/publisher/datas) nas páginas de conteúdo com FAQPage (idempotente)
+│   ├── adicionar_article_jsonld.py ← insere JSON-LD Article (author/publisher/image/datas) nas páginas de conteúdo com FAQPage e, onde já existe, acerta `author` e `image` (idempotente)
 │   ├── virar_ano.py          ← viragem de ano dos metadados (relatório + troca por grupo, ver "CANÁRIO DE ANOS EM METADADOS")
 │   ├── projetar_ias.py       ← lista os valores ligados ao IAS e projecta-os para o IAS novo (só leitura)
 │   ├── verificar_datas.py    ← Camada 1: deteção de datas/valores expirados
@@ -4554,8 +4554,10 @@ Central documenta não consumir para autoria.
 um novo bloco `<script type="application/ld+json">` (`Article` — nunca
 misturado no mesmo objecto que o `FAQPage`) com:
 - `headline` — de `og:title` (já correcto e específico por página);
-- `author`/`publisher` — `{"@id": ".../sobre.html#nvlabs"}`, mesmo
-  padrão de `adicionar_autoria_artigos.py`;
+- `author` — a NV Labs com `@type`, `@id`, `name` e `url` (2026-12-22): a
+  Google lê cada página sozinha e pede `author.name`; só com o `@id`, o
+  nome estava noutra página. `publisher` fica só com o `@id`;
+- `image` — a `og:image` da própria página (2026-12-22);
 - `datePublished` — de `DATAS_PUBLICACAO`, um dicionário sourced
   directamente da tabela "PÁGINAS PUBLICADAS" deste ficheiro; onde só o
   mês é conhecido (não o dia), usa-se ISO 8601 parcial (`AAAA-MM`) —
