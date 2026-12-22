@@ -236,6 +236,7 @@
   <script src="/assets/js/nav.js" defer></script>
   <script src="/scripts/pesquisa.js" defer></script>
   <script src="/assets/js/calc-apoios.js" defer></script>
+  <script src="/assets/js/ler-euros.js" defer></script>
   <script src="/assets/js/hoje-lisboa.js" defer></script>
 </head>
 <body>
@@ -606,13 +607,19 @@
           input.type = 'date';
           input.max = hojeISO();
           input.inputMode = '';
+        } else if (eMonetario(def)) {
+          input.type = 'text';
+          input.inputMode = 'decimal';
         } else {
           input.type = 'number';
           input.min = '0';
-          input.step = eMonetario(def) ? '0.01' : '1';
-          input.inputMode = eMonetario(def) ? 'decimal' : 'numeric';
+          input.step = '1';
+          input.inputMode = 'numeric';
         }
       }
+
+      // Resposta já dada, tal como se escreve no campo.
+      const textoDoCampo = (v) => String(v).replace('.', ',');
 
       // `anteriores`: respostas a repor quando se volta a este ecrã.
       function desenharPergunta(campos, anteriores) {
@@ -673,7 +680,7 @@
             input.id = 'campo-' + campo;
             input.autocomplete = 'off';
             prepararInput(input, d);
-            if (campo in anteriores) input.value = String(anteriores[campo]);
+            if (campo in anteriores) input.value = eMonetario(d) ? textoDoCampo(anteriores[campo]) : String(anteriores[campo]);
             const unidade = document.createElement('span');
             unidade.className = 'campo-unidade';
             unidade.textContent = textoUnidade(d.unidade);
@@ -707,7 +714,7 @@
         linha.hidden = false;
         const input = el('campoResposta');
         prepararInput(input, def);
-        if (campo in anteriores) input.value = String(anteriores[campo]);
+        if (campo in anteriores) input.value = eMonetario(def) ? textoDoCampo(anteriores[campo]) : String(anteriores[campo]);
         el('campoUnidade').textContent = def.tipo === 'data' ? '' : textoUnidade(def.unidade);
         input.focus({ preventScroll: true });
       }
@@ -718,6 +725,10 @@
           if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return { erro: 'Indica uma data completa (dia, mês e ano).' };
           if (v > hojeISO()) return { erro: 'A data não pode ser no futuro.' };
           return { valor: v };
+        }
+        if (eMonetario(def)) {
+          const euros = lerEuros(input.value);
+          return euros === null ? { erro: 'Indica o valor em euros, por exemplo 1.234,50.' } : { valor: euros };
         }
         if (input.value === '' || (input.validity && input.validity.badInput)) {
           return { erro: 'Indica um número.' };

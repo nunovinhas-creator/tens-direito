@@ -347,13 +347,13 @@
 
         <div class="form-group">
           <label for="pensoesRequerente">Rendimento anual de pensões — teu (€)</label>
-          <input type="number" id="pensoesRequerente" inputmode="numeric" placeholder="5600" min="0" step="10" value="0">
+          <input type="text" id="pensoesRequerente" inputmode="decimal" placeholder="5600" autocomplete="off" value="0">
           <small>Pensões nacionais ou estrangeiras, valor anual (conta a 100%)</small>
         </div>
 
         <div class="form-group">
           <label for="trabalhoRequerente">Rendimento anual de trabalho — teu (€)</label>
-          <input type="number" id="trabalhoRequerente" inputmode="numeric" placeholder="0" min="0" step="10" value="0">
+          <input type="text" id="trabalhoRequerente" inputmode="decimal" placeholder="0" autocomplete="off" value="0">
           <small>Trabalho dependente ou independente, valor anual bruto</small>
         </div>
 
@@ -361,11 +361,11 @@
           <div class="conjuge-titulo">Rendimentos do cônjuge / unido(a) de facto</div>
           <div class="form-group">
             <label for="pensoesConjuge">Rendimento anual de pensões — cônjuge (€)</label>
-            <input type="number" id="pensoesConjuge" inputmode="numeric" placeholder="0" min="0" step="10" value="0">
+            <input type="text" id="pensoesConjuge" inputmode="decimal" placeholder="0" autocomplete="off" value="0">
           </div>
           <div class="form-group">
             <label for="trabalhoConjuge">Rendimento anual de trabalho — cônjuge (€)</label>
-            <input type="number" id="trabalhoConjuge" inputmode="numeric" placeholder="0" min="0" step="10" value="0">
+            <input type="text" id="trabalhoConjuge" inputmode="decimal" placeholder="0" autocomplete="off" value="0">
           </div>
         </div>
 
@@ -451,6 +451,7 @@
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
 
+  <script src="/assets/js/ler-euros.js"></script>
   <script>
     // ── PARAMETROS_CSI — carregado em runtime de /dados/parametros.json ─────
     // FASE 2 da sessão de dados abertos (2026-07-19): a fonte de verdade
@@ -551,7 +552,11 @@
     function alternarConjuge() {
       const casal = document.getElementById('situacao').value === 'casal';
       document.getElementById('conjugeGrid').classList.toggle('show', casal);
+      // Desligados, os campos escondidos não prendem o formulário.
+      for (const id of ['pensoesConjuge', 'trabalhoConjuge']) document.getElementById(id).disabled = !casal;
     }
+    // Limpar volta a «Isolado»: os campos do cônjuge têm de acompanhar.
+    document.getElementById('formCSI').addEventListener('reset', () => setTimeout(alternarConjuge));
 
     function limparResultado() {
       const resultDiv = document.getElementById('resultado');
@@ -577,11 +582,15 @@
         idadeAnos: parseInt(document.getElementById('idadeAnos').value, 10),
         idadeMeses: parseInt(document.getElementById('idadeMeses').value, 10) || 0,
         situacao: document.getElementById('situacao').value,
-        pensoesRequerente: parseFloat(document.getElementById('pensoesRequerente').value) || 0,
-        trabalhoRequerente: parseFloat(document.getElementById('trabalhoRequerente').value) || 0,
-        pensoesConjuge: parseFloat(document.getElementById('pensoesConjuge').value) || 0,
-        trabalhoConjuge: parseFloat(document.getElementById('trabalhoConjuge').value) || 0,
+        pensoesConjuge: 0,
+        trabalhoConjuge: 0,
       };
+      const camposEuros = ['pensoesRequerente', 'trabalhoRequerente'];
+      if (input.situacao === 'casal') camposEuros.push('pensoesConjuge', 'trabalhoConjuge');
+      for (const campo of camposEuros) {
+        input[campo] = lerCampoEuros(campo);
+        if (input[campo] === null) return;
+      }
 
       const r = calcularCSI(PARAMETROS_CSI, input);
       const resultDiv = document.getElementById('resultado');

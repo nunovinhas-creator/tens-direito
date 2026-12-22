@@ -333,13 +333,13 @@
       <form id="formIMTJovem" onsubmit="calcularIMTJovemFormulario(event)">
         <div class="form-group">
           <label for="valorCompra">Valor de compra da casa (€)</label>
-          <input type="number" id="valorCompra" inputmode="numeric" placeholder="250000" min="1" step="1" required>
+          <input type="text" id="valorCompra" inputmode="decimal" placeholder="250000" autocomplete="off" required>
           <small>O preço acordado na escritura ou no contrato-promessa</small>
         </div>
 
         <div class="form-group">
           <label for="vpt">Valor Patrimonial Tributário — VPT (€, opcional)</label>
-          <input type="number" id="vpt" inputmode="numeric" placeholder="0" min="0" step="1">
+          <input type="text" id="vpt" inputmode="decimal" placeholder="0" autocomplete="off">
           <small>Está na caderneta predial do imóvel. Se for superior ao preço, o imposto é calculado sobre o VPT — este simulador faz o mesmo.</small>
         </div>
 
@@ -437,6 +437,7 @@ Acima de 660.982 € → tabela geral de IMT, sem isenção</code>
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
 
+  <script src="/assets/js/ler-euros.js"></script>
   <script>
     // ── PARAMETROS_IMT_JOVEM — carregado em runtime de /dados/parametros.json ──
     // Mesmo padrão do simulador do CSI (FASE 2 da sessão de dados abertos,
@@ -615,9 +616,14 @@ Acima de 660.982 € → tabela geral de IMT, sem isenção</code>
         return;
       }
 
+      const valorCompra = lerCampoEuros('valorCompra', 1);
+      if (valorCompra === null) return;
+      const vpt = lerCampoEuros('vpt');
+      if (vpt === null) return;
+
       const input = {
-        valorCompra: parseFloat(document.getElementById('valorCompra').value) || 0,
-        vpt: parseFloat(document.getElementById('vpt').value) || 0,
+        valorCompra,
+        vpt,
         temIdade: document.getElementById('chkIdade').checked,
         naoDependente: document.getElementById('chkNaoDependente').checked,
         semPropriedade: document.getElementById('chkSemPropriedade').checked,

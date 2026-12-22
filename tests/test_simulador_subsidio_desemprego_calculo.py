@@ -102,6 +102,7 @@ def pagina():
         browser = p.chromium.launch(executable_path=_CHROMIUM_PATH)
         page = browser.new_page()
         page.set_content("<!DOCTYPE html><html><head></head><body></body></html>")
+        page.add_script_tag(path=str(RAIZ / "assets" / "js" / "ler-euros.js"))
         page.add_script_tag(content=CALCULO_JS)
         yield page
         browser.close()

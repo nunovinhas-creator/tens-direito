@@ -819,6 +819,7 @@ tens-direito/
 │   ├── js/share.js           ← lógica do botão de partilha (vanilla JS)
 │   ├── js/nav.js             ← interacção da nav principal (dropdown, hamburger) — partilhado
 │   ├── js/checklist.js       ← contador do bloco .checklist-final (vanilla JS, sem localStorage)
+│   ├── js/ler-euros.js       ← lê os campos em euros dos simuladores («1.200,50», «1 200»)
 │   ├── css/share.css         ← estilo do botão/mensagens de partilha
 │   ├── css/clusters.css      ← estilo do breadcrumb/pertence/relacionados injectados nos artigos
 │   ├── css/nav.css           ← estilo da nav principal única (todas as páginas)
@@ -1368,10 +1369,13 @@ workflows, `CLAUDE.md` ou outros docs internos.
    conceito usa sempre a mesma palavra em todas as páginas — nunca
    "navegador" numa página e "browser" noutra. Antes de introduzir um
    termo novo, confirmar como o resto do site já lhe chama.
-7. **Euros à portuguesa.** «1.234,50 €»: ponto nos milhares, vírgula nos
-   cêntimos e € depois do número. Nos simuladores, sempre por
-   `formatarEuro()`, nunca `toFixed()` directo no texto.
-   `tests/test_formato_euros.py` falha com o € antes do número.
+7. **Euros à portuguesa, a escrever e a ler.** «1.234,50 €»: ponto nos
+   milhares, vírgula nos cêntimos e € depois do número. Nos simuladores, os
+   resultados passam sempre por `formatarEuro()` e os campos em euros são
+   `type="text" inputmode="decimal"`, lidos por `assets/js/ler-euros.js`:
+   `type="number"` recusa o que não for múltiplo do `step` e lê «1.200» como
+   1,2. `tests/test_formato_euros.py` e `tests/test_ler_euros.py` falham se
+   uma página nova não cumprir.
 
 ### Checklist antes de publicar uma página nova
 
