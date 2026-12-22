@@ -29,7 +29,12 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).parent))
-from classificador_resposta import classificar_resposta, Estado, FonteConfig  # noqa: E402
+from classificador_resposta import (  # noqa: E402
+    STATUS_DESAPARECIDO, Estado, FonteConfig, classificar_resposta,
+)
+from corrida_pipeline import (  # noqa: E402
+    RegistosIlegiveis, dia_do_registo, escrever_json_atomico, hoje_corrida, ler_registos,
+)
 from wayback_fallback import decidir_estado_apos_bloqueio  # noqa: E402
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -40,6 +45,18 @@ SCRAPED_DIR.mkdir(parents=True, exist_ok=True)
 LOG_DIR.mkdir(parents=True, exist_ok=True)
 
 BLOQUEIOS_PATH = BASE_DIR / "data" / "bloqueios.json"
+
+
+def _mudou_path() -> Path:
+    """Registo das fontes MUDOU — ao lado de bloqueios.json, nunca dentro
+    dele: são estados diferentes, com contagem e Issue próprias."""
+    return BLOQUEIOS_PATH.with_name("fontes_mudou.json")
+
+
+def _hoje() -> str:
+    """Dia da corrida (PIPELINE_HOJE no pipeline; a data actual fora dele)."""
+    return hoje_corrida(datetime.now(timezone.utc))
+
 
 # FonteConfig por slug — calibrado com dados reais (2026-06-30)
 # seg_social reais esperados >>500 chars; login page = 23 chars (título apenas)
@@ -996,13 +1013,16 @@ def scrape_playwright(page, fonte: dict) -> dict | None:
 
         log.warning("%s: tentativa %d/%d classificada como %s — motivos: %s",
                     slug, tentativa, TENTATIVAS_BLOQUEIO, classif.estado.value, classif.motivos)
+        if status in STATUS_DESAPARECIDO:
+            break
         if tentativa < TENTATIVAS_BLOQUEIO:
             espera = random.uniform(ESPERA_MIN_S, ESPERA_MAX_S)
             log.info("%s: a aguardar %.0fs antes da próxima tentativa", slug, espera)
             time.sleep(espera)
 
     if classif.estado != Estado.OK:
-        return _tratar_nao_ok(slug, url_usado, fonte["seletores"], nota, classif)
+        return _tratar_nao_ok(slug, url_usado, fonte["seletores"], nota, classif,
+                              usar_arquivo=not pesquisa)
 
     _limpar_bloqueio_hoje(slug)
     conteudo = _extrair_conteudo(html, fonte["seletores"])
@@ -1403,8 +1423,12 @@ def _e_pagina_sem_resultados_dre(conteudo: dict) -> bool:
 
 
 def _registar_aviso(slug: str, motivo: str) -> None:
+    """A linha começa pelo dia da corrida e só depois traz a hora real: o
+    workflow e preparar_canal.py filtram por `startsWith(hoje)`, e um aviso
+    escrito já depois da meia-noite pertence à corrida que o escreveu — nem
+    se perde nela, nem reaparece na seguinte."""
     ts = datetime.now(timezone.utc).isoformat()
-    linha = f"{ts} AVISO slug={slug} motivo={motivo}\n"
+    linha = f"{_hoje()} {ts} AVISO slug={slug} motivo={motivo}\n"
     with open(AVISOS_LOG, "a", encoding="utf-8") as f:
         f.write(linha)
     log.warning("AVISO registado em avisos.log: %s — %s", slug, motivo)
@@ -1451,31 +1475,51 @@ def _detectar_datas_mega(slug: str, html: str, conteudo: dict, ano_detectar: str
         )
 
 
-def _registar_bloqueio(slug: str, url: str, classif) -> None:
-    """Acrescenta entrada a data/bloqueios.json (lida pelo pipeline para abrir Issue)."""
-    entrada = {
+def _registar_no_dia(caminho: Path, slug: str, url: str, classif) -> None:
+    """Acrescenta o registo de hoje desta fonte a `caminho`, em vez do que
+    já lá estivesse da mesma fonte no mesmo dia."""
+    try:
+        registos = ler_registos(caminho)
+    except RegistosIlegiveis as exc:
+        # Nunca perder registos de outras fontes/dias em silêncio: o ficheiro
+        # recomeça do zero, mas fica escrito porquê.
+        _registar_aviso(slug, f"{caminho.stem}_json_malformado_ao_registar:{exc}")
+        registos = []
+    hoje = _hoje()
+    registos = [r for r in registos if not (r["slug"] == slug and dia_do_registo(r) == hoje)]
+    registos.append({
         "slug": slug,
         "url": url,
+        "dia": hoje,
         "data": datetime.now(timezone.utc).isoformat(),
         "motivos": classif.motivos,
         "chars_uteis": classif.chars_uteis,
-    }
-    bloqueios: list = []
-    if BLOQUEIOS_PATH.exists():
-        try:
-            bloqueios = json.loads(BLOQUEIOS_PATH.read_text(encoding="utf-8"))
-        except json.JSONDecodeError as exc:
-            # Nunca perder entradas de outras fontes/dias em silêncio: ficar
-            # com bloqueios=[] e escrever a seguir apagaria o ficheiro
-            # inteiro sem ninguém saber porquê.
-            _registar_aviso(slug, f"bloqueios_json_malformado_ao_registar:{exc}")
-    # Substituir entrada anterior do mesmo slug para o mesmo dia
-    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    bloqueios = [b for b in bloqueios
-                 if not (b.get("slug") == slug and str(b.get("data", ""))[:10] == hoje)]
-    bloqueios.append(entrada)
-    BLOQUEIOS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    BLOQUEIOS_PATH.write_text(json.dumps(bloqueios, ensure_ascii=False, indent=2), encoding="utf-8")
+    })
+    escrever_json_atomico(caminho, registos)
+
+
+def _retirar_do_dia(caminho: Path, slug: str) -> bool:
+    """Retira o registo de hoje desta fonte. True se havia algum."""
+    try:
+        registos = ler_registos(caminho)
+    except RegistosIlegiveis as exc:
+        # Nunca deixar uma fonte presa num estado sem ninguém saber que foi
+        # por causa de um ficheiro ilegível (gerir_estado_fontes.py pára).
+        _registar_aviso(slug, f"{caminho.stem}_json_malformado_ao_limpar:{exc}")
+        return False
+    hoje = _hoje()
+    novo = [r for r in registos if not (r["slug"] == slug and dia_do_registo(r) == hoje)]
+    if len(novo) == len(registos):
+        return False
+    escrever_json_atomico(caminho, novo)
+    return True
+
+
+def _registar_bloqueio(slug: str, url: str, classif) -> None:
+    """Regista o bloqueio de hoje em data/bloqueios.json (lido por
+    gerir_estado_fontes.py e pelo passo das Issues)."""
+    _registar_no_dia(BLOQUEIOS_PATH, slug, url, classif)
+    _retirar_do_dia(_mudou_path(), slug)  # vale a última leitura do dia
     log.info("Bloqueio registado: %s → %s", slug, BLOQUEIOS_PATH)
 
 
@@ -1493,57 +1537,46 @@ def _registar_falha_rede(slug: str, url: str) -> None:
 
 
 def _limpar_bloqueio_hoje(slug: str) -> None:
-    """Remove qualquer entrada de hoje desta fonte em data/bloqueios.json
-    quando ela recupera (OK). Sem isto, uma fonte bloqueada numa corrida
-    e recuperada numa corrida seguinte no mesmo dia (ex.: workflow_dispatch
-    manual repetido) ficava presa em BLOQUEADO na máquina de estados de
-    gerir_estado_fontes.py até ao dia seguinte -- _registar_bloqueio já
-    substituía a entrada de hoje ao registar um NOVO bloqueio, mas nada
-    a removia quando a fonte simplesmente recuperava. Descoberto e
-    corrigido em 2026-07-03 (ver CLAUDE.md "SEG-SOCIAL — ESTRATÉGIA DE
-    FETCH")."""
-    if not BLOQUEIOS_PATH.exists():
-        return
-    try:
-        bloqueios = json.loads(BLOQUEIOS_PATH.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        # A recuperação falha em silêncio sem isto -- nunca deixar uma fonte
-        # presa em BLOQUEADO sem ninguém saber que foi por causa de um
-        # bloqueios.json ilegível, não por continuar de facto bloqueada.
-        _registar_aviso(slug, f"bloqueios_json_malformado_ao_limpar:{exc}")
-        return
-    hoje = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    novo = [b for b in bloqueios if not (b.get("slug") == slug and b.get("data", "")[:10] == hoje)]
-    if len(novo) != len(bloqueios):
-        BLOQUEIOS_PATH.write_text(json.dumps(novo, ensure_ascii=False, indent=2), encoding="utf-8")
+    """Retira os registos de hoje desta fonte (bloqueio ou MUDOU) quando ela
+    recupera (OK). Sem isto, uma fonte bloqueada numa corrida e recuperada
+    noutra do mesmo dia (ex.: workflow_dispatch repetido) ficava presa em
+    BLOQUEADO até ao dia seguinte. Descoberto e corrigido em 2026-07-03 (ver
+    CLAUDE.md "SEG-SOCIAL — ESTRATÉGIA DE FETCH")."""
+    if _retirar_do_dia(BLOQUEIOS_PATH, slug):
         log.info("%s: bloqueio de hoje removido (fonte recuperou)", slug)
+    if _retirar_do_dia(_mudou_path(), slug):
+        log.info("%s: registo MUDOU de hoje removido (fonte recuperou)", slug)
 
 
 def _registar_mudanca_estrutural(slug: str, url: str, classif) -> None:
     """MUDOU: a fonte respondeu (sem sinais reais de bloqueio) mas o
-    conteúdo esperado (ancora_conteudo) desapareceu — revisão manual,
-    nunca disfarçado de BLOQUEADO. Nunca escreve em data/bloqueios.json:
-    não é o mesmo que um dia bloqueado na máquina de estados de
-    gerir_estado_fontes.py. Criação de Issue dedicada para este caso
-    ainda não implementada — ver CLAUDE.md "SEG-SOCIAL — ESTRATÉGIA DE
-    FETCH" (registado para o futuro)."""
+    conteúdo esperado desapareceu (âncora em falta, 404 ou 410) — revisão
+    manual, nunca disfarçado de BLOQUEADO nem de OK. Fica em
+    data/fontes_mudou.json, nunca em data/bloqueios.json: gerir_estado_fontes.py
+    conta os dias à parte e o pipeline abre uma Issue própria ao 3.º."""
     _registar_aviso(slug, f"mudanca_estrutural:motivos={classif.motivos}:chars_uteis={classif.chars_uteis}")
+    _registar_no_dia(_mudou_path(), slug, url, classif)
+    _retirar_do_dia(BLOQUEIOS_PATH, slug)  # vale a última leitura do dia
 
 
-def _tratar_nao_ok(slug: str, url_usado: str, seletores: dict, nota: str, classif) -> dict | None:
-    """Ponto único chamado depois de esgotar TENTATIVAS_BLOQUEIO sem OK.
+def _tratar_nao_ok(slug: str, url_usado: str, seletores: dict, nota: str, classif,
+                   *, usar_arquivo: bool = True) -> dict | None:
+    """Ponto único chamado quando as tentativas acabam sem OK.
     MUDOU nunca tenta o fallback Wayback (a fonte respondeu — só o
     conteúdo esperado desapareceu) nem conta como bloqueio; BLOQUEADO
-    segue o caminho já existente (Wayback, depois bloqueios.json)."""
+    segue o caminho já existente (Wayback, depois bloqueios.json).
+
+    `usar_arquivo=False` nas fontes com `pesquisa_interactiva`: o termo vive
+    num cookie de sessão, por isso o arquivo só tem a página sem pesquisa."""
+    log.warning("%s: %s no fim das tentativas — motivos: %s", slug, classif.estado.value, classif.motivos)
     if classif.estado == Estado.MUDOU:
-        log.warning("%s: MUDOU após %d tentativas — motivos: %s", slug, TENTATIVAS_BLOQUEIO, classif.motivos)
         _registar_mudanca_estrutural(slug, url_usado, classif)
         return None
 
-    log.warning("%s: BLOQUEADO após %d tentativas — motivos: %s", slug, TENTATIVAS_BLOQUEIO, classif.motivos)
-    resultado_arquivo = _tentar_fallback_wayback(slug, url_usado, seletores, nota)
-    if resultado_arquivo is not None:
-        return resultado_arquivo
+    if usar_arquivo:
+        resultado_arquivo = _tentar_fallback_wayback(slug, url_usado, seletores, nota)
+        if resultado_arquivo is not None:
+            return resultado_arquivo
     _registar_bloqueio(slug, url_usado, classif)
     return None
 
@@ -1557,8 +1590,8 @@ def _fetch_json_wayback(url_completo: str) -> dict:
 def _tentar_fallback_wayback(slug: str, url: str, seletores: dict, nota: str) -> dict | None:
     """Só chamado depois de TENTATIVAS_BLOQUEIO tentativas directas
     falharem. Devolve um resultado com `status: "ok_via_arquivo"` se
-    existir snapshot Wayback recente (`wayback_fallback.decidir_estado_apos_bloqueio`),
-    ou None se não houver — o chamador trata então como BLOQUEADO normal.
+    existir snapshot Wayback recente (`wayback_fallback.decidir_estado_apos_bloqueio`)
+    que o classificador aceite como OK, ou None se não houver — o chamador trata então como BLOQUEADO normal.
     Nunca escreve em `data/bloqueios.json`: modo arquivo não é a mesma
     coisa que bloqueado, e não deve contar como dia bloqueado na máquina
     de estados de fontes (`gerir_estado_fontes.py`)."""
@@ -1575,6 +1608,16 @@ def _tentar_fallback_wayback(slug: str, url: str, seletores: dict, nota: str) ->
         resp.raise_for_status()
     except Exception as exc:
         log.warning("%s: snapshot Wayback encontrado mas falhou a obter conteúdo: %s", slug, exc)
+        return None
+
+    # O arquivo guarda o que o robô dele recebeu — que pode ser a mesma
+    # página de "Iniciar sessão" ou de erro que nos bloqueou a nós.
+    classif = classificar_resposta(
+        status_code=resp.status_code, corpo=resp.text, url_final=str(resp.url), config=_fonte_config(slug),
+    )
+    if classif.estado != Estado.OK:
+        log.warning("%s: snapshot Wayback recusado (%s) — motivos: %s — a manter BLOQUEADO",
+                    slug, classif.estado.value, classif.motivos)
         return None
 
     conteudo = _extrair_conteudo(resp.text, seletores)
@@ -1603,7 +1646,7 @@ def _tentar_fallback_wayback(slug: str, url: str, seletores: dict, nota: str) ->
 
 
 def _guardar_resultado(slug: str, resultado: dict) -> None:
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    today = _hoje()
     daily_path = SCRAPED_DIR / f"{slug}_{today}.json"
     latest_path = SCRAPED_DIR / f"{slug}_latest.json"
 
@@ -1709,6 +1752,8 @@ def scrape_http(fonte: dict) -> dict | None:
 
         log.warning("%s: tentativa %d/%d classificada como %s — motivos: %s",
                     slug, tentativa, TENTATIVAS_BLOQUEIO, classif.estado.value, classif.motivos)
+        if resp.status_code in STATUS_DESAPARECIDO:
+            break
         if tentativa < TENTATIVAS_BLOQUEIO:
             espera = random.uniform(ESPERA_MIN_S, ESPERA_MAX_S)
             log.info("%s: a aguardar %.0fs antes da próxima tentativa", slug, espera)
@@ -1752,7 +1797,12 @@ def scrape_http(fonte: dict) -> dict | None:
 # ── Main ───────────────────────────────────────────────────────────────────────
 
 def _reportar_resultado(resultados: dict, slug: str, r: dict | None) -> None:
-    if r:
+    if r and r.get("aviso"):
+        # Conteúdo suspeito: a página respondeu mas não trouxe nada útil. Já
+        # está em bloqueios.json (_guardar_resultado) — não é uma leitura.
+        resultados[slug] = "suspeito"
+        print(f"⚠ Conteúdo suspeito — {r['aviso']}")
+    elif r:
         resultados[slug] = r.get("status", "ok")
         c = r.get("conteudo_extraido", {})
         if r.get("status") == "ok_via_arquivo":
@@ -1766,15 +1816,15 @@ def _reportar_resultado(resultados: dict, slug: str, r: dict | None) -> None:
 
 
 # Código de saída quando nenhuma fonte foi lida, mas cada uma ficou registada
-# em data/bloqueios.json. Distinto de 1 (excepção não apanhada, ex.: o browser
+# em data/bloqueios.json ou data/fontes_mudou.json. Distinto de 1 (excepção não apanhada, ex.: o browser
 # não abriu), em que nada ficou registado: só com 2 o pipeline pode continuar
 # a actualizar o estado das fontes sem as marcar OK por engano.
 SAIDA_TODAS_FALHARAM = 2
 
 
 def codigo_saida(resultados: dict) -> int:
-    """0 se pelo menos uma fonte foi lida (ok ou via arquivo); senão
-    SAIDA_TODAS_FALHARAM. Falhas parciais ficam com a máquina de estados."""
+    """0 se pelo menos uma fonte foi lida (ok ou via arquivo; conteúdo
+    suspeito não conta); senão SAIDA_TODAS_FALHARAM. Falhas parciais ficam com a máquina de estados."""
     if not resultados:
         return 0
     if any(v in ("ok", "ok_via_arquivo") for v in resultados.values()):
@@ -1914,7 +1964,7 @@ def main(mode: str = "scrape"):
             "verificação de nova legislação é feita manualmente em https://dre.pt "
             "quando o validador de conteúdo detecta mudanças nas fontes principais"
         ),
-        "data": datetime.now(timezone.utc).date().isoformat(),
+        "data": _hoje(),
     }
     dre_status_path = SCRAPED_DIR / "dre_status.json"
     dre_status_path.write_text(json.dumps(dre_status, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -1923,7 +1973,7 @@ def main(mode: str = "scrape"):
     print(f"\n{'='*60}")
     print("RESUMO")
     print("=" * 60)
-    icones = {"ok": "✓", "ok_via_arquivo": "⚠"}
+    icones = {"ok": "✓", "ok_via_arquivo": "⚠", "suspeito": "⚠"}
     for slug, estado in resultados.items():
         icone = icones.get(estado, "✗")
         print(f"  {icone} {slug}: {estado}")

@@ -57,6 +57,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from corrida_pipeline import hoje_corrida  # noqa: E402
 from sincronizar_clusters import Cluster, carregar_clusters  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -1179,7 +1180,8 @@ def registar_saude_feeds_hoje(
     do scraper. Consumido por `gerir_estado_feeds.py` (máquina de estados,
     Issue `feed-morto` ao 3.º dia consecutivo) — este ficheiro nunca decide
     nada sozinho, só regista o facto bruto desta corrida."""
-    hoje = hoje or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    # Dia da corrida: gerir_estado_feeds.py e o passo das Issues filtram por ele.
+    hoje = hoje or hoje_corrida()
     dados = [
         {"nome": s.nome, "url": s.url, "estado": s.estado, "motivo": s.motivo, "n_entradas": s.n_entradas, "data": hoje}
         for s in saude

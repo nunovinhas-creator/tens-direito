@@ -25,7 +25,8 @@ o histórico de sessões ("Última revisão: ...") mudou-se todo para
 `HISTORICO.md`, incluindo este carimbo automático.
 """
 import re
-from datetime import datetime, timezone
+
+from corrida_pipeline import hoje_corrida
 
 PADRAO_CARIMBO = r"\*Última revisão automática: \d{4}-\d{2}-\d{2}\*"
 # Remove o carimbo antigo esteja onde estiver: bracketed por "---" dos dois
@@ -51,7 +52,7 @@ def actualizar_revisao(conteudo, data):
 
 
 def main():
-    data = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    data = hoje_corrida()
     with open("HISTORICO.md", encoding="utf-8") as f:
         conteudo = f.read()
 

@@ -23,9 +23,10 @@ do lado do Google News).
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional
+
+from corrida_pipeline import hoje_corrida
 
 LIMIAR_DIAS_PARA_ISSUE = 3
 
@@ -126,7 +127,7 @@ def _todos_os_feeds(saude_hoje: list) -> List[str]:
 
 def main(*, raiz: Optional[Path] = None, hoje: Optional[str] = None) -> Dict[str, dict]:
     raiz = raiz or Path(__file__).resolve().parent.parent
-    hoje = hoje or datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    hoje = hoje or hoje_corrida()
 
     caminho_saude_hoje = raiz / "data" / "feeds_saude_hoje.json"
     caminho_estado = raiz / "data" / "estado_feeds.json"

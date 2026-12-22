@@ -21,7 +21,8 @@ O pipeline automático (`pipeline-diario.yml`) só pode escrever em:
 - `HISTORICO.md` — data de revisão automática
 - `README.md` — estado do repositório
 - `data/scraped/*.json` — dados do scraper
-- `data/estado_fontes.json` — máquina de estados de fontes bloqueadas (ver secção "MÁQUINA DE ESTADOS DE FONTES BLOQUEADAS")
+- `data/bloqueios.json` e `data/fontes_mudou.json` — registos do scraper das fontes que não se conseguiram ler (BLOQUEADO) e das que responderam sem o conteúdo esperado (MUDOU)
+- `data/estado_fontes.json` — máquina de estados das fontes, OK/BLOQUEADO/MUDOU (ver secção "MÁQUINA DE ESTADOS DE FONTES BLOQUEADAS")
 - `data/feeds_saude_hoje.json` — snapshot diário da saúde de cada feed de notícias (Fase 3, ver secção "FRESCURA DA HOMEPAGE")
 - `data/estado_feeds.json` — máquina de estados de feeds mortos, escrito por `gerir_estado_feeds.py` (mesmo padrão de `estado_fontes.json`)
 - `data/noticias_candidatos.json` — log auditável de candidatos/decisões de cada corrida de notícias (últimos 14 dias)
@@ -860,7 +861,8 @@ tens-direito/
 │   ├── limpar_css_morto_nav.py ← inventário/remoção de CSS morto da nav antiga (idempotente, --check p/ CI)
 │   ├── inventario_css_morto.py ← generaliza o script acima a TODO o CSS do site (externo + inline), idempotente, `--check`/`--csv` disponíveis, não wired ao CI (ver "LIMPEZA DE CSS MORTO — SITE INTEIRO")
 │   ├── verificar_injecao.py  ← guardrail: prompt injection em data/ e shadow_history/ (integridade.yml)
-│   ├── gerir_estado_fontes.py ← máquina de estados de fontes bloqueadas (Step 1b do pipeline)
+│   ├── corrida_pipeline.py   ← dia da corrida (PIPELINE_HOJE) + leitura/escrita atómica dos registos do scraper
+│   ├── gerir_estado_fontes.py ← máquina de estados das fontes, OK/BLOQUEADO/MUDOU (Step 1b do pipeline)
 │   ├── wayback_fallback.py   ← fallback Wayback Machine, puro, sem I/O próprio (fetch_json injectado)
 │   ├── pesquisa.js           ← pesquisa interna (JS puro, sem servidor)
 │   └── logs/                 ← logs do scraper
@@ -874,7 +876,8 @@ tens-direito/
 │   ├── scraped/              ← JSONs diários por fonte + *_latest.json
 │   ├── mudancas.json         ← mudanças detectadas pelo pipeline
 │   ├── divergencias.json     ← valores scraped vs publicado
-│   ├── bloqueios.json        ← bloqueios do dia (Camada 1 do scraper), consumido por gerir_estado_fontes.py
+│   ├── bloqueios.json        ← bloqueios (Camada 1 do scraper), consumido por gerir_estado_fontes.py
+│   ├── fontes_mudou.json     ← fontes que responderam sem o conteúdo esperado (criado no 1.º MUDOU), mesmo consumidor
 │   ├── estado_fontes.json    ← máquina de estados por fonte (ver "MÁQUINA DE ESTADOS DE FONTES BLOQUEADAS")
 │   ├── feeds_saude_hoje.json ← snapshot diário da saúde de cada feed de notícias, consumido por gerir_estado_feeds.py
 │   ├── estado_feeds.json     ← máquina de estados por feed de notícias (ver "FRESCURA DA HOMEPAGE")
@@ -5357,12 +5360,41 @@ Higiene de Issues automáticas (Fase 2 do robustecimento do Shadow Mode,
 ### `fonte-bloqueada`
 
 `scripts/gerir_estado_fontes.py` (Step 1b do pipeline, logo a seguir ao
-scrape) lê `data/bloqueios.json` (bloqueios de hoje) e o `data/estado_fontes.json`
-anterior, e recalcula, por fonte monitorizada (as mesmas 7 slugs do step
-"Detectar mudanças" — `SLUGS_MONITORIZADOS`): `{estado, dias_consecutivos_bloqueado,
-ultima_ok}`. Uma fonte que não aparece nos bloqueios de hoje é tratada como
-recuperada — reinicia o contador, mesmo vindo de `BLOQUEADO`. Puramente
-funcional, não cria/fecha nenhuma Issue — só calcula e persiste o estado.
+scrape) lê os registos de hoje em `data/bloqueios.json` e
+`data/fontes_mudou.json` e o `data/estado_fontes.json` anterior, e
+recalcula, por fonte monitorizada (as slugs do step "Detectar mudanças" —
+`SLUGS_MONITORIZADOS`): `{estado, dias_consecutivos_bloqueado, ultima_ok}`.
+Uma fonte sem registo de hoje é tratada como recuperada — reinicia o
+contador, mesmo vindo de `BLOQUEADO`. Puramente funcional, não cria/fecha
+nenhuma Issue — só calcula e persiste o estado.
+
+**Uma fonte sem leitura nunca é OK** (2026-12-22, `tests/test_fontes_sem_leitura.py`):
+- `bloqueios.json` ou `fontes_mudou.json` malformado (JSON inválido, não-lista,
+  registo sem `slug`/`data`) → `gerir_estado_fontes.py` sai com 1 e o pipeline
+  pára ali, sem tocar no estado; corrige-se o ficheiro à mão. As escritas são
+  atómicas (`corrida_pipeline.escrever_json_atomico`: temporário + `os.replace`).
+- **Dia da corrida**: o primeiro passo do workflow fixa `PIPELINE_HOJE` e
+  todos os passos o usam — em Python por `corrida_pipeline.hoje_corrida()`,
+  no JS por `process.env.PIPELINE_HOJE || …`, em bash por `${PIPELINE_HOJE:-…}`;
+  fora do pipeline vale a data actual. O teste falha se um passo novo do
+  workflow recalcular «hoje». Os registos têm `dia` (da corrida) e `data`
+  (hora real); as linhas de `avisos.log` começam pelo dia da corrida, seguido
+  da hora real, para `startsWith(hoje)` as apanhar depois da meia-noite.
+  Ficam de propósito na data real: as datas de pagamento do canal
+  (`preparar_canal.py` — senão dizia «Amanhã» no próprio dia), o Observador
+  do DR (dia de Lisboa) e a hora de escrita do README.
+
+### `fonte-mudou`
+
+`MUDOU`: a fonte respondeu, mas o conteúdo esperado desapareceu (âncora em
+falta, 404 ou 410). Estado próprio em `estado_fontes.json`:
+`{estado: "MUDOU", dias_consecutivos_bloqueado: 0, dias_consecutivos_mudou, ultima_ok}`,
+com `ultima_ok` preservada. As contagens de BLOQUEADO e MUDOU nunca se
+somam — passar de um estado ao outro recomeça em 1. Issue `🧭 Fonte sem o
+conteúdo esperado: <slug>` (label `fonte-mudou`) ao 3.º dia, comentada
+enquanto durar e fechada sozinha quando a fonte volta a OK. MUDOU nunca
+fecha uma Issue `fonte-bloqueada`: as duas só fecham com OK. No mesmo dia
+vale a última leitura.
 
 O Step 8 (Issues) lê `data/estado_fontes.json` já actualizado:
 - só cria Issue `fonte-bloqueada` ao **3.º dia consecutivo** de bloqueio
@@ -5467,6 +5499,7 @@ de bloqueio e ter um modo degradado honesto, não esconder bloqueios.
    antes do scrape" (`sleep $((RANDOM % 1800))`), só em disparos por cron
    (`workflow_dispatch` continua imediato, para não atrasar testes) — scraping
    exactamente às 06:00 UTC todos os dias é um padrão fácil de bloquear.
+   **404 e 410 não se repetem** (2026-12-22): a resposta não muda em minutos.
 4. **Fallback Wayback Machine — modo degradado honesto** (`scripts/wayback_fallback.py`,
    módulo puro, sem `requests` nem I/O próprios — `fetch_json` é sempre
    injectado, testado sem rede em `tests/test_scraper_fallback.py`): só
@@ -5482,11 +5515,17 @@ de bloqueio e ter um modo degradado honesto, não esconder bloqueios.
    anterior), mas fica registado em `data/scraped/avisos.log`
    (`modo_arquivo:snapshot=...:dias=...`) para auditoria. Sem snapshot
    recente, cai no caminho `BLOQUEADO` normal (`_registar_bloqueio`) — nunca
-   finge que a fonte respondeu.
+   finge que a fonte respondeu. **O snapshot passa por `classificar_resposta`**
+   (2026-12-22): se não der OK (ex.: o arquivo guardou a página de «Iniciar
+   sessão»), conta como BLOQUEADO. **Fontes com `pesquisa_interactiva` nunca
+   usam o Wayback**: o termo vive num cookie, o arquivo só tem a página sem
+   pesquisa.
 5. **Nenhuma fonte lida = job vermelho** (2026-12-16): `main()` devolve
    `codigo_saida()` — 0 se pelo menos uma fonte foi lida, 2
    (`SAIDA_TODAS_FALHARAM`) se nenhuma, já todas registadas em
-   `data/bloqueios.json`. No `pipeline-diario.yml` só o 2 deixa o pipeline
+   `data/bloqueios.json` ou `data/fontes_mudou.json`. Conteúdo suspeito
+   (resultado com `aviso`) aparece como «suspeito» no resumo e não conta como
+   leitura (2026-12-22). No `pipeline-diario.yml` só o 2 deixa o pipeline
    seguir (output `todas_falharam` do passo `scrape`); o passo
    «Falhar se nenhuma fonte foi lida», logo antes do deploy e do smoke
    (que continuam a ser os dois últimos), deixa o job vermelho. Outro código
@@ -5574,8 +5613,8 @@ positivo do IEFP documentado na secção anterior.
   não migradas para este sistema mantêm o comportamento anterior a
   esta secção sem qualquer alteração.
 - Nova ordem de decisão em `classificar_resposta()`:
-  1. Status HTTP de bloqueio (401/403/407/429/503) — sempre BLOQUEADO,
-     nem as âncoras o sobrepõem (um WAF pode devolver texto coincidente).
+  1. Status HTTP >= 400 — nunca OK, nem com as âncoras no menu e texto
+     suficiente (2026-12-22): 404 e 410 → MUDOU; os outros → BLOQUEADO.
   2. Âncoras todas presentes + `texto_util >= min_chars_uteis` → **OK**
      de imediato, independentemente de qualquer marcador tipo
      `recaptcha` aparecer noutro ponto da página (script incluído,
@@ -5589,8 +5628,8 @@ positivo do IEFP documentado na secção anterior.
      conteúdo esperado desapareceu (revisão manual), nunca disfarçado
      de BLOQUEADO.
   5. Fontes sem `ancora_conteudo` (`()`, omissão): comportamento
-     idêntico ao anterior a esta secção — nunca ficam `MUDOU` por esta
-     via, só OK/BLOQUEADO como antes.
+     idêntico ao anterior a esta secção — só ficam `MUDOU` por 404/410,
+     nunca por falta de âncora.
 
 Testado com os 5 HTML reais obtidos num runner via `workflow_dispatch`
 temporário (nunca reescritos à mão, `tests/fixtures/*.html`): a página
@@ -5600,7 +5639,7 @@ seg-social (13KB, ~241 chars úteis, sem as âncoras) nunca classifica
 OK; o conteúdo real dos deep-links do portal novo (ver secção
 seguinte) classifica OK. `tests/test_classificador_resposta.py` — 19
 testes (12 pré-existentes inalterados + 7 novos), incluindo a garantia
-de que uma fonte sem âncoras configuradas nunca fica MUDOU.
+de que uma fonte sem âncoras configuradas nunca fica MUDOU numa resposta 200.
 
 ## SEG-SOCIAL — ESTRATÉGIA DE FETCH
 
@@ -5640,15 +5679,10 @@ depois de esgotar `TENTATIVAS_BLOQUEIO`) bifurca por estado — BLOQUEADO
 segue o caminho já existente (fallback Wayback, depois
 `data/bloqueios.json`); MUDOU nunca tenta Wayback (a fonte respondeu,
 só o conteúdo mudou) e nunca escreve em `bloqueios.json` — não conta
-como dia bloqueado na máquina de estados de `gerir_estado_fontes.py` —
-só regista em `avisos.log` via nova `_registar_mudanca_estrutural()`.
-
-**Gap conhecido, não fechado nesta sessão**: MUDOU não cria nenhuma
-Issue — só o log em `avisos.log`. A máquina de estados de
-`fonte-bloqueada` só entende BLOQUEADO/OK; não existe hoje um tipo de
-Issue "conteúdo mudou de forma inesperada" nem um consumidor de
-`avisos.log` para o padrão `mudanca_estrutural:`. Registado para o
-futuro, sem prazo.
+como dia bloqueado. `_registar_mudanca_estrutural()` regista-o em
+`data/fontes_mudou.json` e em `avisos.log`; desde 2026-12-22 tem estado e
+Issue próprios (até aí a fonte ficava OK — ver "MÁQUINA DE ESTADOS DE
+FONTES BLOQUEADAS E ISSUES ÓRFÃS" → `fonte-mudou`).
 
 **Aviso de migração viva**: as URLs planas antigas podem deixar de
 responder de todo, sem aviso, a qualquer momento — o classificador
