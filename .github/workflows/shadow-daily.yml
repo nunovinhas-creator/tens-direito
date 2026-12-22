@@ -20,6 +20,7 @@ on:
 permissions:
   contents: write
   actions: write
+  pages: read
 
 # Mesmo grupo de concorrência de pipeline-diario.yml — o outro workflow
 # que faz `git push` a main. Serializa as duas escritas: nunca correm

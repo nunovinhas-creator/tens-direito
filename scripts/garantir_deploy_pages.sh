@@ -24,8 +24,9 @@
 # intervenção manual antes disso.
 #
 # Requer: gh CLI + jq (ambos pré-instalados nos runners do GitHub
-# Actions), GH_TOKEN no ambiente e permissions: actions: write no
-# workflow que o chama (para poder disparar o rerun via API).
+# Actions), GH_TOKEN no ambiente e, no workflow que o chama, permissions:
+# actions: write (disparar o rerun e a publicação) e pages: read (saber
+# quem publica).
 set -uo pipefail
 
 # Commit a vigiar: SHA_DEPLOY quando o workflow acabou de fazer push (o
@@ -56,7 +57,22 @@ TIMEOUT_ESPERA_S="${TIMEOUT_ESPERA_S:-180}"
 INTERVALO_POLL_S="${INTERVALO_POLL_S:-10}"
 ESPERA_RERUN_S="${ESPERA_RERUN_S:-5}"
 
-echo "A vigiar o deploy do GitHub Pages para ${SHA}..."
+# Quem publica (2026-12-22): o workflow publicar-site.yml, se a fonte do Pages
+# for «GitHub Actions»; senão o «pages build and deployment» do GitHub. Sem
+# resposta da API (precisa de permissions: pages: read) conta como o segundo.
+# Um push feito com o GITHUB_TOKEN (SHA_DEPLOY definido) não dispara `on: push`,
+# por isso a publicação é pedida aqui.
+NOME_RUN="pages build and deployment"
+if [ "$(gh api "repos/${REPO}/pages" --jq .build_type 2>/dev/null || true)" = "workflow" ]; then
+  NOME_RUN="Publicar site"
+  if [ -n "${SHA_DEPLOY+x}" ]; then
+    echo "A pedir a publicação do site..."
+    gh workflow run publicar-site.yml --ref main --repo "$REPO" \
+      || echo "::warning::não foi possível pedir a publicação — o smoke test a seguir confirma a versão servida."
+  fi
+fi
+
+echo "A vigiar o deploy do GitHub Pages (${NOME_RUN}) para ${SHA}..."
 
 for tentativa in $(seq 1 "$MAX_TENTATIVAS"); do
   echo "--- Tentativa ${tentativa}/${MAX_TENTATIVAS} ---"
@@ -67,7 +83,7 @@ for tentativa in $(seq 1 "$MAX_TENTATIVAS"); do
 
   while [ "$decorrido" -lt "$TIMEOUT_ESPERA_S" ]; do
     resultado=$(gh api "repos/${REPO}/actions/runs?head_sha=${SHA}&per_page=20" \
-      --jq '[.workflow_runs[] | select(.name=="pages build and deployment")] | sort_by(.run_number) | last // empty' 2>/dev/null || true)
+      --jq "[.workflow_runs[] | select(.name==\"${NOME_RUN}\")] | sort_by(.run_number) | last // empty" 2>/dev/null || true)
 
     if [ -n "$resultado" ]; then
       run_id=$(echo "$resultado" | jq -r '.id')
@@ -76,7 +92,7 @@ for tentativa in $(seq 1 "$MAX_TENTATIVAS"); do
       echo "run ${run_id}: status=${status} conclusion=${conclusion}"
       [ "$status" = "completed" ] && break
     else
-      echo "Ainda sem run de 'pages build and deployment' para este commit..."
+      echo "Ainda sem run de '${NOME_RUN}' para este commit..."
     fi
 
     sleep "$INTERVALO_POLL_S"

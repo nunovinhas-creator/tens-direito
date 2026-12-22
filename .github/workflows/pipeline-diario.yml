@@ -9,6 +9,7 @@ permissions:
   contents: write
   issues: write
   actions: write
+  pages: read
 
 # Serializa qualquer escrita concorrente em main: este workflow e
 # shadow-daily.yml (o outro que faz `git push`) partilham o mesmo grupo

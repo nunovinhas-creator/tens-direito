@@ -8350,6 +8350,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 *Última revisão: 2026-12-22 (14) — Licença parental promulgada a 21/12/2026 (Decreto da Assembleia da República n.º 122/XVII, nota da Presidência da República), por publicar. `subsidio-parental.html` e `o-que-muda-em-2027.html` passam a dizê-lo, com textos aprovados pelo Nuno; `data-estado-legislativo` continua `aprovado-por-publicar` e `data-rever-ate` em 29/12/2026. Janeiro não é dado como certo: o art. 9.º liga a entrada em vigor à lei do Orçamento do Estado seguinte à publicação, por isso depende de a lei sair antes ou depois do Orçamento de 2027. `o-que-muda-em-2027.html` dizia, sem essa condição, que entrava em vigor com o Orçamento de 2027. Novo: quem começar a licença até 31/12/2026 fica com as regras atuais (art. 8.º). Percentagens e dias das tabelas sem alteração. Issue #331 continua aberta até à publicação.*
 
+*Última revisão: 2026-12-22 (15) — Publicação só dos ficheiros do site. O GitHub Pages publicava a raiz do repositório: abriam em tensdireito.com o `CLAUDE.md`, o `HISTORICO.md`, o `ROADMAP.md`, a `.claude/` e cinco cópias de teste de páginas da Segurança Social e do IEFP, duas delas com logótipo e botão «Iniciar sessão». Novo `scripts/montar_site.py` (lista do que entra: 297 ficheiros; cerca de 2.370 internos de fora), `publicar-site.yml` e `confirmar_internos_fora.sh`; `garantir_deploy_pages.sh` pede a publicação quando o push é do `GITHUB_TOKEN`. Só entra em vigor quando a fonte do Pages mudar para «GitHub Actions» (passo manual do Nuno); até lá publica-se como antes. As cinco cópias passaram a `.html.txt`. O repositório continua público no GitHub.*
+
 ---
 
 *Última revisão automática: 2026-12-22*

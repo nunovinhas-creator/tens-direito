@@ -1,0 +1,100 @@
+name: Publicar site
+
+# Publica em tensdireito.com só os ficheiros do site (scripts/montar_site.py),
+# em vez da raiz do repositório inteira.
+#
+# Só publica quando a fonte do GitHub Pages é «GitHub Actions» (Settings →
+# Pages → Build and deployment → Source). Enquanto for «Deploy from a branch»,
+# este workflow monta e verifica, e quem publica continua a ser o «pages build
+# and deployment» do GitHub. Voltar atrás é repor essa opção.
+#
+# Os pushes feitos com o GITHUB_TOKEN (pipeline diário, calendário, shadow) não
+# disparam `on: push`: scripts/garantir_deploy_pages.sh pede a publicação por
+# workflow_dispatch, que é a excepção a essa regra.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Uma publicação de cada vez, do princípio ao fim: duas em paralelo podiam
+# acabar pela ordem errada e repor a versão antiga.
+concurrency:
+  group: publicar-site-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  montar:
+    name: Montar e verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publicar: ${{ steps.fonte.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Sempre o main actual, nunca o commit que disparou: relançar um run
+          # antigo não pode repor a versão antiga.
+          ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+      - name: Montar só os ficheiros do site
+        run: python3 scripts/montar_site.py --destino _site
+
+      - name: Ver quem publica
+        id: fonte
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          fonte=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type) || fonte=""
+          echo "Fonte do GitHub Pages: ${fonte:-desconhecida}"
+          publicar=false
+          case "$fonte" in
+            workflow) [ "$EVENTO" = "pull_request" ] || publicar=true ;;
+            legacy) echo "::notice::O GitHub Pages ainda publica a raiz do repositório. Para publicar só o site: Settings → Pages → Source → GitHub Actions." ;;
+            *)
+              if [ "$EVENTO" != "pull_request" ]; then
+                echo "::error::Não consegui saber a fonte do GitHub Pages — nada foi publicado."
+                exit 1
+              fi ;;
+          esac
+          echo "publicar=${publicar}" >> "$GITHUB_OUTPUT"
+
+      - name: Guardar o site montado
+        if: steps.fonte.outputs.publicar == 'true'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+
+  publicar:
+    name: Publicar
+    needs: montar
+    if: needs.montar.outputs.publicar == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  confirmar:
+    name: Confirmar que os ficheiros internos não abrem
+    needs: publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash scripts/confirmar_internos_fora.sh
