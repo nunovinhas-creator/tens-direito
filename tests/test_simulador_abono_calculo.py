@@ -334,6 +334,24 @@ def test_coerencia_artigo_simulador_garantia_infancia():
         )
 
 
+# ── Majoração das famílias numerosas no guia do abono ───────────────────────
+# Portaria n.º 60/2026/1, art. 3.º, alínea a), lida no Diário da República. O
+# guia prático 4001 do ISS tem uma gralha no 4.º escalão («9,28 €»), que esteve
+# na página de julho a dezembro de 2026. Em 2027, actualizar com a portaria nova.
+MAJORACAO_DOIS_TITULARES = {1: 64.96, 2: 57.64, 3: 54.35, 4: 39.28}
+
+
+def test_guia_do_abono_tem_as_majoracoes_da_portaria():
+    artigo = (RAIZ / "abono-de-familia.html").read_text(encoding="utf-8")
+    tabela = artigo.split("Famílias numerosas com 2 ou mais crianças", 1)[1].split("</table>", 1)[0]
+    euros = {}
+    for linha in re.findall(r"<tr.*?</tr>", tabela, re.S):
+        if escalao := re.search(r"(\d)\.º escalão", linha):
+            euros[int(escalao[1])] = [float(v.replace(",", ".")) for v in re.findall(r"\d+,\d\d", linha)]
+    base = {e["id"]: e["valores"]["a36"] for e in _parametros_abono_de_producao()["escaloes"]}
+    assert euros == {n: [m, round(base[n] + m, 2)] for n, m in MAJORACAO_DOIS_TITULARES.items()}
+
+
 # ── Runtime real: fetch de /dados/parametros.json (sucesso e falha) ────────
 def _porta_livre() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
