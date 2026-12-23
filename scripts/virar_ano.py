@@ -160,6 +160,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "escaloes-irs-2027.html": ("C", "o ano é o assunto da página"),
     "ias-2027.html": ("C", "o ano é o assunto da página"),
     "o-que-muda-em-2027.html": ("C", "o ano é o assunto da página"),
+    "idade-normal.html": ("C", "o título diz a idade de anos concretos: muda com a portaria, nunca por troca de ano"),
     "salario-minimo-2027.html": ("C", "o ano é o assunto da página"),
     # M — revisão manual
     "rsi.html": ("M", "reescrever como 'RSI passou para a PSU' (decisão 1)"),

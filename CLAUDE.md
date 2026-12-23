@@ -3000,6 +3000,7 @@ Páginas que têm datas que expiram e precisam de revisão manual anual:
 | `abono-de-familia.html` | Janeiro (novo IAS) | Issue automática do scraper |
 | `rsi.html` | Janeiro (novo IAS/RSI) | Issue automática do scraper |
 | `complemento-solidario-idosos.html` | Janeiro (novo valor CSI). A idade normal muda todos os anos por portaria: a página e o simulador dizem a de 2026 e a de 2027 (66 anos e 11 meses, Portaria n.º 476/2025/1); quando sair a de 2028, juntar a entrada ao YAML e trocar os dois anos nas duas páginas | Issue automática do scraper (valor); `test_csi_dados_parametros_json_bate_com_a_pagina_do_artigo` (idade) |
+| `idade-normal.html` | **Dezembro** — a portaria do ano fixa a idade normal de daqui a dois anos (Portaria n.º 583/2026/1: 67 anos em 2028). No mesmo commit: entrada em `idade_minima_meses_totais` (`dados/parametros/csi.yaml`), linha na tabela com as datas de nascimento, title/description, pesquisa, cartão em `fontes.html`; em janeiro, trocar os anos no CSI e no seu simulador | Observador do DR; `test_idade_normal_tabela_bate_com_o_yaml_e_com_as_datas_de_nascimento` |
 | `prestacao-social-unica.html` | Ago 2026 (decreto-lei publicado, já em vigor) + **31 de dezembro de 2026** (produção de efeitos, art. 63.º DL 166/2026) | Ver "IMPACTO DA PSU" |
 | `psu-quando-entra-em-vigor.html` | Idem | Ver "IMPACTO DA PSU" |
 | `psu-quem-tem-direito.html` | Idem | Ver "IMPACTO DA PSU" |
