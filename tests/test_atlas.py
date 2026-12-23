@@ -20,8 +20,8 @@ NOS = {n["id"]: n for n in DADOS["nos"]}
 ARESTAS = {a["id"]: a for a in DADOS["ligacoes"]}
 EVENTOS = {e["id"]: e for e in DADOS["eventos"]}
 AREAS = {"parentalidade", "protecao", "desemprego", "carreira", "incapacidade", "doenca"}
-TIPOS = {"situacao", "prestacao", "direito", "requisito", "instituicao", "diploma"}
-RELACOES = {"GIVES_ACCESS_TO", "REQUIRES", "REGULATED_BY", "ADMINISTERED_BY", "RELATED_TO",
+TIPOS = {"situacao", "prestacao", "direito", "requisito", "instituicao", "valor", "diploma"}
+RELACOES = {"GIVES_ACCESS_TO", "REQUIRES", "CALCULATED_WITH", "REGULATED_BY", "ADMINISTERED_BY", "RELATED_TO",
             "CAN_ACCUMULATE_WITH", "REPLACES", "AMENDED_BY"}
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
          "setembro", "outubro", "novembro", "dezembro"]
@@ -31,6 +31,11 @@ MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "a
 def _texto(pagina):
     sopa = BeautifulSoup((RAIZ / pagina).read_text(encoding="utf-8"), "html.parser")
     return re.sub(r"\s+", " ", sopa.get_text(" "))
+
+
+def _por_extenso(iso):
+    ano, mes, dia = map(int, iso.split("-"))
+    return f"{dia} de {MESES[mes - 1]} de {ano}"
 
 
 def _data(carimbo):
@@ -76,7 +81,7 @@ def test_ligacao_documentada_tem_o_diploma_e_o_artigo_no_guia_citado():
         if not numero or numero.group(0) not in texto:
             falhas.append((a["id"], "diploma"))
         artigo = a.get("artigo")
-        if artigo and not re.search(rf"(artigo|art\.)\s*{re.escape(str(artigo).split(',')[0].rstrip('.º'))}", texto, re.I):
+        if artigo and not re.search(rf"(artigos?|art\.)\s*{re.escape(str(artigo).split(',')[0].rstrip('.º'))}", texto, re.I):
             falhas.append((a["id"], "artigo"))
     assert not falhas
 
@@ -106,14 +111,53 @@ def test_alteracao_publicada_tem_o_diploma_e_a_data_no_site(ev):
 
 @pytest.mark.parametrize("quem,pagina", [
     *[((e["id"], " ".join(filter(None, (e["titulo"], e["resumo"], e["antes"])))), e["pagina"]) for e in EVENTOS.values()],
-    *[((n["id"], n["desc"]), n["pagina"]) for n in NOS.values() if n["pagina"]],
+    *[((n["id"], n["nome"] + ". " + n["desc"]), n["pagina"]) for n in NOS.values() if n["pagina"]],
 ], ids=lambda v: v[0] if isinstance(v, tuple) else "")
 def test_numeros_do_mapa_estao_no_guia(quem, pagina):
-    """Valores, percentagens e idades do mapa: os mesmos do guia para onde ele manda."""
+    """Valores, percentagens, idades, prazos e datas do mapa: os mesmos do guia para onde ele manda."""
     texto = _texto(pagina).replace("\u00a0", " ").replace(" %", "%")
-    for numero in re.findall(r"\d[\d.]*,\d{2} €|\d+%|\d+ anos e \d+ meses|\d+ anos(?! e)", quem[1]):
+    padrao = r"\d[\d.]*,\d{2} €|\d+%|\d+ anos e \d+ meses|\d+ anos(?! e)|\d+ (?:dias|meses)|\d+ de [a-zç]+ de \d{4}"
+    for numero in re.findall(padrao, quem[1]):
         curto = numero.removesuffix(" anos") if numero.endswith(" anos") else numero
-        assert re.search(rf"(?<![\d,]){re.escape(curto)}", texto), f"{quem[0]}: «{numero}» não está em {pagina}"
+        assert re.search(rf"(?<![\d,]){re.escape(curto)}", texto), f"{quem[0]}: «{numero}» não está em {pagina}. Se o guia tem valores novos, falta a alteração em `eventos`."
+
+
+PRESOS = [n for n in NOS.values() if n["pagina"] and n["tipo"] != "diploma"] + [a for a in ARESTAS.values() if a["tipo"] == "CALCULATED_WITH"]
+
+
+@pytest.mark.parametrize("o", PRESOS, ids=lambda o: o["id"])
+def test_texto_do_mapa_preso_a_frase_do_guia(o):
+    """Quando o guia muda (o IAS novo, a PSU em janeiro), a frase sai de lá e o mapa tem de mudar no mesmo PR."""
+    texto = o.get("desc") or o["nota"]
+    assert o.get("frase"), f"falta a `frase` do guia que sustenta «{texto}»"
+    assert o["frase"] in _texto(o["pagina"]), (
+        f"{o['pagina']} já não diz «{o['frase']}». Relê o guia e acerta em data/atlas.json o texto de «{o['id']}» («{texto}») e a `frase`. "
+        "Se houve uma alteração, acrescenta-a a `eventos`.")
+
+
+def _usam_o_ias(dia):
+    return {a["id"]: a["de"] for a in ARESTAS.values() if a["para"] == "ias" and (a["desde"] or "") <= dia}
+
+
+def test_ias_novo_acende_todos_os_apoios_que_o_usam():
+    do_ias = sorted((e for e in EVENTOS.values() if e["de"] == "ias"), key=lambda e: e["data"])
+    for ev in do_ias:
+        usam = _usam_o_ias(ev["efeitos"])
+        assert ev["nos"][0] == "ias", ev["id"]
+        trocados = sorted(set(ev["nos"]) ^ {"ias", *usam.values()}) + sorted(set(ev["arestas"]) ^ set(usam))
+        assert not trocados, f"«{ev['id']}» tem a mais ou a menos: {trocados}"
+    valor = re.search(r"\d+,\d{2} €", do_ias[-1]["titulo"]).group(0)
+    assert valor in NOS["ias"]["desc"], "o texto do IAS tem de dizer o valor mais recente"
+    # a PSU e o complemento por dependência só usam o IAS a partir de 31/12/2026: o de 2027 já lhes chega
+    assert set(_usam_o_ias("2027-01-01").values()) - set(_usam_o_ias("2026-01-01").values()) == {"psu", "complemento-dependencia"}
+
+
+def test_dia_em_que_a_lei_comeca_esta_no_guia():
+    comecam = [e for e in EVENTOS.values() if e.get("comeca")]
+    assert "dl166" in {e["id"] for e in comecam}
+    for e in comecam:
+        assert e["estado"] == "confirmada" and e["efeitos"] > e["data"], e["id"]
+        assert _por_extenso(e["efeitos"]) in _texto(e["pagina"]), e["id"]
 
 
 def test_licenca_parental_no_mapa_acompanha_o_guia():
@@ -194,9 +238,9 @@ def _estado(p):
 
 def test_periodo_conta_as_publicadas_e_separa_as_que_faltam_publicar(abrir):
     p, erros = abrir(ecra=COMPUTADOR)
-    assert _estado(p) == "12 alterações publicadas nos últimos 12 meses · 1 por publicar."
+    assert _estado(p) == "12 alterações nos últimos 12 meses · 1 por publicar."
     p.click('[data-janela="30"]')
-    assert _estado(p) == "1 alteração publicada nos últimos 30 dias · 1 por publicar."
+    assert _estado(p) == "1 alteração nos últimos 30 dias · 1 por publicar."
     p.click('[data-janela="0"]')
     assert p.locator("#atlas-lista [data-ev]").count() == len(EVENTOS)
     assert p.locator("#atlas-lista .por-publicar").all_inner_texts() == [
@@ -207,7 +251,7 @@ def test_periodo_conta_as_publicadas_e_separa_as_que_faltam_publicar(abrir):
 def test_periodo_sem_alteracoes_tem_mensagem_neutra(abrir):
     p, erros = abrir(quando="2026-07-15T12:00:00Z", ecra=COMPUTADOR)
     p.click('[data-janela="30"]')
-    assert _estado(p) == "Sem alterações publicadas nos últimos 30 dias."
+    assert _estado(p) == "Sem alterações nos últimos 30 dias."
     assert p.locator("#atlas-lista").inner_text() == "Este mapa não regista alterações neste período."
     assert p.locator("#atlas-fita").get_attribute("aria-valuetext") == "Sem alterações neste período"
     p.click("#atlas-rever")
@@ -223,19 +267,50 @@ def test_o_futuro_nunca_aparece(abrir):
     assert p.locator("#atlas-ficha [data-ev]").count() == 0
 
 
+LUZ = "(() => { const s = AtlasDireitos.estado, l = '205,239,106'; return s.bandas.length + s.cometas.filter(c => String(c.cor) === l).length })()"
+
+
 def test_so_o_que_foi_publicado_larga_luz(abrir):
     p, erros = abrir(ecra=COMPUTADOR)
-    luz = "(() => { const s = AtlasDireitos.estado, l = '205,239,106'; return s.bandas.length + s.cometas.filter(c => String(c.cor) === l).length })()"
     p.click("#atlas-3d")
     p.click('#atlas-lista [data-ev="parental-2027"]')
-    assert _titulo(p) == "21 de dezembro de 2026" and p.evaluate(luz) == 0
+    assert _titulo(p) == "21 de dezembro de 2026" and p.evaluate(LUZ) == 0
     assert "ainda não está em vigor" in p.locator("#atlas-ficha").inner_text()
     p.click("#atlas-ficha .atlas-fechar")
     p.click('#atlas-lista [data-ev="dl166"]')
-    assert p.evaluate(luz) > 0
+    assert p.evaluate(LUZ) > 0
     ficha = p.locator("#atlas-ficha").inner_text()
     for t in ("Decreto-Lei n.º 166/2026", "Publicação em Diário da República: 13/08/2026", "Produz efeitos a 31/12/2026", "Antes:"):
         assert t in ficha
+    assert not erros
+
+
+def test_a_psu_entra_sozinha_no_dia_em_que_comeca(abrir):
+    """Sem mexer em nada: na véspera não está lá; à meia-noite de Lisboa, é a primeira da lista e acende o mapa."""
+    p, _ = abrir(quando="2026-12-30T23:59:00Z", ecra=COMPUTADOR)
+    assert p.locator('#atlas-lista [data-ev$="-comeca"]').count() == 0
+    p, erros = abrir(quando="2026-12-31T00:01:00Z", ecra=COMPUTADOR)
+    comecam = [e["comeca"] for e in EVENTOS.values() if e.get("comeca")]
+    assert p.locator('#atlas-lista [data-ev$="-comeca"] span b').all_inner_texts() == comecam
+    assert p.locator("#atlas-lista [data-ev]").first.get_attribute("data-ev") == "dl166-comeca"
+    assert _estado(p) == "10 alterações nos últimos 12 meses · 1 por publicar."
+    p.click("#atlas-3d")
+    p.click('#atlas-lista [data-ev="dl166-comeca"]')
+    assert _titulo(p) == "31 de dezembro de 2026" and p.evaluate(LUZ) > 0
+    assert "Publicação em Diário da República: 13/08/2026. Produz efeitos a 31/12/2026." in p.locator("#atlas-ficha").inner_text()
+    p.evaluate("AtlasDireitos.abre('psu')")
+    assert p.locator("#atlas-ficha [data-ev] span b").all_inner_texts() == ["Começa a Prestação Social Única", "Publicada a Prestação Social Única"]
+    assert not erros
+
+
+def test_ias_mostra_os_apoios_onde_entra(abrir):
+    p, erros = abrir(ecra=COMPUTADOR)
+    p.fill("#atlas-pesquisa", "indexante")
+    p.click('#atlas-resultados [data-no="ias"]')
+    assert "Valor de referência" in p.locator("#atlas-ficha").inner_text() and "Entra nas contas de" in p.locator("#atlas-ficha").inner_text()
+    assert set(p.locator("#atlas-ficha .atlas-nos [data-no]").evaluate_all("l => l.map(b => b.dataset.no)")) == set(_usam_o_ias("2027-01-01").values())
+    p.click('#atlas-ficha [data-no="subsidio-desemprego"]')
+    assert "O valor máximo é 2,5 vezes o IAS." in p.locator("#atlas-ficha").inner_text()
     assert not erros
 
 
@@ -299,7 +374,7 @@ def test_ligacao_direta_e_ecra_inteiro(abrir):
     assert p.evaluate("document.getElementById('atlas').getBoundingClientRect().top") > 0 and not erros
 
 
-@pytest.mark.parametrize("no", ["s-desemprego", "s-reforma", "psu", "constituicao"])
+@pytest.mark.parametrize("no", ["s-desemprego", "s-reforma", "psu", "ias", "constituicao"])
 @pytest.mark.parametrize("ecra", [TELEMOVEL, COMPUTADOR], ids=["telemovel", "computador"])
 @pytest.mark.parametrize("vista", ["#atlas-3d", "#atlas-plano"], ids=["3d", "plano"])
 def test_o_que_se_escolhe_cabe_no_ecra(abrir, no, ecra, vista):

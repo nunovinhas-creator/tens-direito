@@ -1,6 +1,6 @@
 /* Atlas dos direitos: dados, câmara, interação e texto. A cena em WebGL2 está em atlas-cena.js; sem ela desenha-se tudo
    aqui, em 2D.
-   Lê-se de fora para dentro: a situação da pessoa, os apoios e as condições. A subir a montanha: quem trata e as leis.
+   Lê-se de fora para dentro: a situação da pessoa, os apoios e as condições. A subir a montanha: quem trata, o IAS e as leis.
    No cume, a Constituição. O verde-lima só marca o que mudou, e só o que já saiu em Diário da República larga luz pelo
    mapa. O céu, a poeira e a câmara são cenário.
    Só lê data/atlas.json: não envia nada e não guarda nada no navegador. */
@@ -30,12 +30,13 @@
     incapacidade: {nome: 'Incapacidade', curto: 'Incapacidade', cor: [196, 184, 255]},
     doenca: {nome: 'Doença', curto: 'Doença', cor: [128, 204, 255]}
   };
-  const ANEL = {situacao: 'situacao', prestacao: 'apoio', direito: 'apoio', requisito: 'condicao', instituicao: 'quem', diploma: 'lei'},
-    TIPOS = {situacao: 'Situação de vida', prestacao: 'Apoio', direito: 'Direito', requisito: 'Condição', instituicao: 'Quem trata', diploma: 'Lei'},
-    GRUPOS = {situacao: 'Situações de vida', apoio: 'Apoios', condicao: 'Condições', quem: 'Quem trata', lei: 'Leis', cume: 'Constituição'},
+  const ANEL = {situacao: 'situacao', prestacao: 'apoio', direito: 'apoio', requisito: 'condicao', instituicao: 'quem', valor: 'quem', diploma: 'lei'},
+    TIPOS = {situacao: 'Situação de vida', prestacao: 'Apoio', direito: 'Direito', requisito: 'Condição', instituicao: 'Quem trata', valor: 'Valor de referência', diploma: 'Lei'},
+    GRUPOS = {situacao: 'Situações de vida', apoio: 'Apoios', condicao: 'Condições', valor: 'Valores de referência', quem: 'Quem trata', lei: 'Leis', cume: 'Constituição'},
     RELACOES = {
       GIVES_ACCESS_TO: ['Pode dar acesso a', 'Pode resultar de'],
       REQUIRES: ['Exige', 'É condição de'],
+      CALCULATED_WITH: ['As contas usam', 'Entra nas contas de'],
       REGULATED_BY: ['Regulado por', 'Regula'],
       ADMINISTERED_BY: ['Quem trata', 'Trata de'],
       CAN_ACCUMULATE_WITH: ['Pode acumular com', 'Pode acumular com'],
@@ -54,7 +55,8 @@
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .toLowerCase(),
-    anel = n => (n.cume ? 'cume' : ANEL[n.tipo]);
+    anel = n => (n.cume ? 'cume' : ANEL[n.tipo]),
+    grupo = n => (n.tipo === 'valor' ? 'valor' : anel(n)); // o IAS está na encosta, mas não é quem trata
   const sorte = (s, n) => {
     let h = 2166136261 ^ n;
     for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
@@ -514,7 +516,7 @@
     const s = new Set([n]);
     vizinhos(n).forEach(v => {
       s.add(v);
-      if (n.tipo === 'situacao' && anel(v) === 'apoio') vizinhos(v, true).forEach(w => s.add(w));
+      if (n.tipo === 'situacao' && anel(v) === 'apoio') vizinhos(v, true).forEach(w => w.tipo !== 'valor' && s.add(w));
     });
     return s;
   }
@@ -765,7 +767,7 @@
       arcos(n.sx, n.sy, r * 0.5, S.t * 0.45, 3, 1.2);
     }
   }
-  const ICONE = {lei: 0, quem: 1, cume: 2, onda: 3};
+  const ICONE = {lei: 0, quem: 1, cume: 2, onda: 3, valor: 4};
   function icone(n, tipo, cor, vida, giro, forca) {
     if (vida < 0.02) return;
     if (!S.gl) return icone2D(n, tipo, cor, vida, giro, forca);
@@ -799,6 +801,7 @@
     g.fill();
     g.stroke();
     g.fillStyle = css(entre(cor, [255, 255, 255], 0.45), 1);
+    if (tipo === 'valor') return [-3.1, 1.1].forEach(y => g.fillRect(n.sx - 4.2 * s, n.sy + y * s, 8.4 * s, 2 * s));
     g.beginPath();
     g.arc(n.sx, n.sy, 2.6 * s, 0, TAU);
     g.fill();
@@ -837,7 +840,7 @@
     S.nos
       .filter(n => anel(n) === 'lei' || anel(n) === 'quem' || n.cume)
       .sort((a, b) => a.d - b.d)
-      .forEach(n => icone(n, anel(n), n.calor > 0.08 ? entre(n.tom, n.cor, Math.min(1, n.calor)) : n.tom, aceso(n) * (1 - 0.86 * n.tapa), n.giro));
+      .forEach(n => icone(n, grupo(n), n.calor > 0.08 ? entre(n.tom, n.cor, Math.min(1, n.calor)) : n.tom, aceso(n) * (1 - 0.86 * n.tapa), n.giro));
     S.ondas.forEach(o => icone(o.n, 'onda', o.cor, o.n.vida, prende((S.t - o.t0) / 0.95, 0, 1), o.f));
   }
   // A montanha fica entre este nó e a câmara?
@@ -1386,7 +1389,7 @@
   const listaDe = (l, meta) => el('ul', {cls: 'atlas-nos'}, ...l.map(x => el('li', {}, botaoNo(x.n || x, meta ? meta(x) : x.meta))));
   const quandoFoi = e =>
     e.estado === 'confirmada'
-      ? 'Publicação em Diário da República: ' + curta(e.data) + (e.efeitos ? '. Produz efeitos a ' + curta(e.efeitos) + '.' : '.')
+      ? 'Publicação em Diário da República: ' + curta(e.publicada || e.data) + (e.efeitos ? '. Produz efeitos a ' + curta(e.efeitos) + '.' : '.')
       : 'Promulgada a ' + curta(e.data) + '. Falta publicar em Diário da República: ainda não está em vigor.';
   function linhaMudanca(e) {
     return el(
@@ -1425,7 +1428,7 @@
       const outro = l.a === n ? l.b : l.a;
       if (l.doc || l.tipo === 'ADMINISTERED_BY')
         junta(RELACOES[l.tipo][l.a === n ? 0 : 1], {n: outro, meta: [l.fonte ? l.fonte + (l.artigo ? ', artigo ' + l.artigo : '') : '', l.nota].filter(Boolean).join('. ')});
-      else junta(GRUPOS[anel(outro)], {n: outro, meta: l.nota});
+      else junta(GRUPOS[grupo(outro)], {n: outro, meta: l.nota});
     });
     const evs = S.eventos.filter(e => e.nos.includes(n) && e.data <= hoje());
     poeFicha(
@@ -1462,8 +1465,8 @@
     poeFicha(
       el('h2', {tabindex: '-1'}, AREAS[a].nome),
       el('p', {cls: 'atlas-mudo'}, 'Tudo o que este mapa tem sobre esta área.'),
-      ...['situacao', 'apoio', 'condicao', 'quem', 'lei'].flatMap(k => {
-        const d = l.filter(n => anel(n) === k);
+      ...['situacao', 'apoio', 'condicao', 'valor', 'quem', 'lei'].flatMap(k => {
+        const d = l.filter(n => grupo(n) === k);
         return d.length ? [el('p', {cls: 'atlas-rotulo'}, GRUPOS[k]), listaDe(d, n => n.desc)] : [];
       })
     );
@@ -1499,7 +1502,7 @@
       n = c.filter(e => e.estado === 'confirmada').length,
       p = c.length - n,
       quando = S.janela === 0 ? 'desde 2021' : S.janela === 365 ? 'nos últimos 12 meses' : 'nos últimos ' + S.janela + ' dias';
-    return (n ? plural(n, 'alteração publicada ', 'alterações publicadas ') : 'Sem alterações publicadas ') + quando + (p ? ' · ' + p + '\u00a0por\u00a0publicar' : '') + '.';
+    return (n ? plural(n, 'alteração ', 'alterações ') : 'Sem alterações ') + quando + (p ? ' · ' + p + '\u00a0por\u00a0publicar' : '') + '.';
   }
   function diz() {
     const que = S.sel ? S.sel.nome : S.area ? AREAS[S.area].nome : S.dia ? longa(S.dia.data) : '';
@@ -1697,12 +1700,13 @@
     $('atlas-legenda').replaceChildren(
       el('button', {type: 'button', cls: 'atlas-fechar', 'aria-label': 'Fechar', on: () => fechaLegenda()}, '×'),
       el('h2', {tabindex: '-1'}, 'Como ler o mapa'),
-      el('p', {}, 'Lê-se de fora para dentro: a tua situação, os apoios e as condições. Na montanha estão quem trata deles e as leis. No cume, a Constituição.'),
+      el('p', {}, 'Lê-se de fora para dentro: a tua situação, os apoios e as condições. Na montanha estão quem trata deles, o Indexante dos Apoios Sociais (IAS) e as leis. No cume, a Constituição.'),
       lista(
         it([roda(4, '#46e6d4'), roda(9, '#46e6d4', '', {'stroke-dasharray': '12 7'})], 'A tua situação. ', 'Começa por aqui.'),
         it([roda(3.6, '', '#d9fff2'), ['path', {d: 'M12 2v20M2 12h20', stroke: '#46e6d4', 'stroke-width': 1.2}]], 'Um apoio. ', 'Os maiores são os principais.'),
         it([roda(5, '#46e6d4'), roda(1.8, '', '#d9fff2')], 'Uma condição ', 'para teres o apoio.'),
         it([roda(7.5, '#46e6d4'), ['path', {d: 'M12 8.4 15.6 12 12 15.6 8.4 12z', fill: '#d9fff2'}]], 'Quem trata ', 'do apoio.'),
+        it([roda(7.5, '#46e6d4'), ['path', {d: 'M8.6 10.3h6.8M8.6 13.7h6.8', stroke: '#d9fff2', 'stroke-width': 1.8}]], 'Um valor de referência. ', 'O IAS entra nas contas de muitos apoios.'),
         it([['path', {d: 'M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z', fill: 'none', stroke: '#46e6d4', 'stroke-width': 1.7}]], 'Uma lei. ', '«DL» quer dizer decreto-lei.')
       ),
       el('h3', {}, 'As linhas'),
@@ -1713,7 +1717,8 @@
       el('h3', {}, 'O que mudou'),
       lista(
         it([roda(8, '#cdef6a'), roda(3, '', '#cdef6a')], 'Anel verde-lima: ', 'mudou no período escolhido. Quanto mais recente, mais brilha.'),
-        it([roda(8, '#e2faf1', '', {'stroke-dasharray': '3 3'}), roda(3, '', '#e2faf1')], 'Anel branco a tracejado: ', 'lei aprovada, por publicar. Ainda não está em vigor.')
+        it([roda(8, '#e2faf1', '', {'stroke-dasharray': '3 3'}), roda(3, '', '#e2faf1')], 'Anel branco a tracejado: ', 'lei aprovada, por publicar. Ainda não está em vigor.'),
+        it([roda(3.4, '', css(MENTA, 1))], 'Ponto na linha do tempo: ', 'dia em que uma lei já publicada começa a aplicar-se. Nesse dia, o mapa volta a mostrá-la.')
       ),
       el('h3', {}, 'As cores'),
       lista(...Object.keys(AREAS).map(a => it([roda(6, '', css(AREAS[a].cor, 1))], AREAS[a].nome, ''))),
@@ -2138,7 +2143,12 @@
       o.b.liga.push(o);
       return o;
     });
-    S.eventos = d.eventos.map(e => Object.assign({}, e, {nos: e.nos.map(i => S.por.get(i)), de: e.de ? S.por.get(e.de) : null}));
+    // uma lei publicada pode só começar a aplicar-se meses depois: nesse dia volta ao mapa, sem mexer nos dados
+    const comecos = d.eventos.filter(e => e.comeca).map(e => Object.assign({}, e, {id: e.id + '-comeca', data: e.efeitos, titulo: e.comeca, publicada: e.data}));
+    S.eventos = d.eventos
+      .concat(comecos)
+      .sort((a, b) => (a.data < b.data) - (a.data > b.data)) // da mais recente para a mais antiga
+      .map(e => Object.assign({}, e, {nos: e.nos.map(i => S.por.get(i)), de: e.de ? S.por.get(e.de) : null}));
     dispoe();
     poe_nos();
     S.lig.forEach(l => {

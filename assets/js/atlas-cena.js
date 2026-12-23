@@ -274,7 +274,7 @@ void main() {
   float s, t = aC.w, K = uTela.z, R; gl_Position = lente(aP.xyz, s);
   vC = vec4(aC.rgb, aX.x); vD = vec4(t, aH.x, aX.y, 0.);
   vR[0] = vR[1] = vR[2] = vec4(0.);
-  if (t < 1.5) { s = clamp(s, .74, 1.7); R = 10. * s + 4.; }
+  if (t < 1.5 || t > 3.5) { s = clamp(s, .74, 1.7); R = 10. * s + 4.; }
   else if (t < 2.5) {
     R = 54. * s + 4.;
     for (int i = 0; i < 3; i++) { // três aros a rodar à volta do cume: a esfera armilar da bandeira
@@ -314,6 +314,9 @@ void main() {
       poe(a, max(traco(dist, 1.6 * K), .10 * exp(-dist * dist / (14. * K * K))) * step(u, 5.35));
       poe(vec3(1.), cheio(length(p - A * cos(fim) - B * sin(fim)) - 2.2 * K));
     }
+  } else if (t > 3.5) { // valor de referência: círculo com dois traços
+    float r = 9.5 * E; vec2 h = vec2(abs(p.x) - 4.2 * E, abs(abs(p.y) - 2.1 * E) - E);
+    poe(noite, cheio(d - r) * .82); poe(c, traco(d - r, 1.5 * K) * .9); poe(claro, cheio(max(h.x, h.y)));
   } else { // onda
     float r = (5. + vD.y * (15. + vD.z * 20.)) * E; poe(c, traco(d - r, (1.7 * (1. - vD.y) + .5) * K) * pow(1. - vD.y, 1.6));
   }

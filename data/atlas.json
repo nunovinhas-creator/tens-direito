@@ -61,6 +61,7 @@
    "area": "desemprego",
    "desc": "Para quem perdeu o emprego sem o querer e tem descontos suficientes.",
    "pagina": "subsidio-desemprego.html",
+   "frase": "quem perdeu o emprego de forma involuntária",
    "peso": 5,
    "estado": "vigente",
    "verificado": "16 de novembro de 2026"
@@ -72,6 +73,7 @@
    "area": "desemprego",
    "desc": "Mais 10% no subsídio de desemprego, com filhos a cargo, quando os dois do casal estão desempregados ou a família é monoparental. É preciso pedir.",
    "pagina": "majoracao-subsidio-desemprego.html",
+   "frase": "ambos os cônjuges/unidos de facto (ou o parente único num agregado monoparental) têm filhos a cargo",
    "peso": 3,
    "estado": "vigente",
    "verificado": "5 de setembro de 2026"
@@ -83,6 +85,7 @@
    "area": "protecao",
    "desc": "Junta 13 apoios que não dependem de descontos. Aplica-se a partir de 31 de dezembro de 2026.",
    "pagina": "prestacao-social-unica.html",
+   "frase": "A PSU só é paga a partir de 31 de dezembro de 2026 (artigo 63.º)",
    "peso": 5,
    "estado": "vigente",
    "verificado": "15/09/2026"
@@ -94,6 +97,7 @@
    "area": "desemprego",
    "desc": "Para quem esgotou o subsídio de desemprego ou não tem descontos suficientes. Quem o recebe a 31 de dezembro de 2026 mantém-no até ao fim do prazo.",
    "pagina": "psu-lista-13-apoios.html",
+   "frase": "sem conversão automática nessa data (artigo 61.º, n.º 2)",
    "peso": 2,
    "estado": "vigente",
    "verificado": "15 de setembro de 2026"
@@ -105,6 +109,7 @@
    "area": "protecao",
    "desc": "Para quem tem rendimentos muito baixos. Passa a Prestação Social Única a partir de 31 de dezembro de 2026.",
    "pagina": "rsi.html",
+   "frase": "só produz efeitos a partir de 31 de dezembro de 2026",
    "peso": 3,
    "estado": "vigente",
    "verificado": "16 de agosto de 2026"
@@ -116,6 +121,7 @@
    "area": "doenca",
    "desc": "Substitui parte do rendimento durante a baixa médica.",
    "pagina": "baixa-medica-subsidio-doenca.html",
+   "frase": "entre 55% e 75% da tua remuneração de referência",
    "peso": 5,
    "estado": "vigente",
    "verificado": "19/07/2026"
@@ -127,6 +133,7 @@
    "area": "parentalidade",
    "desc": "Pago durante a licença por nascimento ou adoção.",
    "pagina": "subsidio-parental.html",
+   "frase": "O subsídio parental substitui o rendimento durante a licença por nascimento",
    "peso": 5,
    "estado": "vigente",
    "verificado": "13 de novembro de 2026"
@@ -138,6 +145,7 @@
    "area": "parentalidade",
    "desc": "Faltas para cuidar de filho doente, com subsídio da Segurança Social.",
    "pagina": "assistencia-familia-filhos.html",
+   "frase": "Podes faltar até 30 dias por ano para cuidar de um filho doente",
    "peso": 3,
    "estado": "vigente",
    "verificado": "11 de julho de 2026"
@@ -149,6 +157,7 @@
    "area": "parentalidade",
    "desc": "Para pais e mães sem descontos suficientes. Quem os recebe a 31 de dezembro de 2026 mantém-nos até ao fim do prazo.",
    "pagina": "psu-lista-13-apoios.html",
+   "frase": "os outros subsídios sociais de parentalidade, até ao termo",
    "peso": 2,
    "estado": "vigente",
    "verificado": "15 de setembro de 2026"
@@ -160,6 +169,7 @@
    "area": "incapacidade",
    "desc": "Para quem descontou e ficou com uma incapacidade permanente para trabalhar.",
    "pagina": "invalidez-relativa-ou-absoluta.html",
+   "frase": "Na invalidez absoluta ficaste incapaz, de forma permanente e definitiva",
    "peso": 4,
    "estado": "vigente",
    "verificado": "5 de setembro de 2026"
@@ -171,6 +181,7 @@
    "area": "incapacidade",
    "desc": "Apoio para pessoas com incapacidade de 60% ou mais.",
    "pagina": "prestacao-social-para-a-inclusao.html",
+   "frase": "Com incapacidade de 60% ou mais",
    "peso": 4,
    "estado": "vigente",
    "verificado": "23 de dezembro de 2026"
@@ -182,6 +193,7 @@
    "area": "incapacidade",
    "desc": "Apoio mensal a quem precisa da ajuda de outra pessoa.",
    "pagina": "complemento-dependencia.html",
+   "frase": "um apoio mensal para pessoas abrangidas pelos regimes previstos na lei que precisam da ajuda de outra pessoa",
    "peso": 3,
    "estado": "vigente",
    "verificado": "14 de novembro de 2026"
@@ -193,6 +205,7 @@
    "area": "incapacidade",
    "desc": "Subsídio de apoio ao cuidador informal principal.",
    "pagina": "cuidador-informal.html",
+   "frase": "Subsídio de apoio ao cuidador informal principal",
    "peso": 3,
    "estado": "vigente",
    "verificado": "29 de junho de 2026"
@@ -204,6 +217,7 @@
    "area": "carreira",
    "desc": "A pensão de reforma de quem descontou para o regime geral da Segurança Social.",
    "pagina": "como-e-calculada.html",
+   "frase": "regras estruturais do regime geral",
    "peso": 5,
    "estado": "vigente",
    "verificado": "4 de setembro de 2026"
@@ -215,6 +229,7 @@
    "area": "carreira",
    "desc": "Reforma a partir dos 60 anos, sem cortes, com 48 anos de descontos (46, se começaste antes dos 17).",
    "pagina": "carreiras-muito-longas.html",
+   "frase": "Com 48 anos de registo de remunerações — ou 46, se começaste a trabalhar antes dos 17 — podes reformar-te aos 60 anos",
    "peso": 3,
    "estado": "vigente",
    "verificado": "4 de setembro de 2026"
@@ -226,6 +241,7 @@
    "area": "desemprego",
    "desc": "Dias de descontos pedidos para o subsídio de desemprego, nos 24 meses antes de ficares sem emprego.",
    "pagina": "subsidio-desemprego.html",
+   "frase": "360 dias de contribuições nos últimos 24 meses",
    "peso": 1,
    "estado": "vigente",
    "verificado": "16 de novembro de 2026"
@@ -237,6 +253,7 @@
    "area": "desemprego",
    "desc": "Prazo para pedir o subsídio de desemprego. Se pedires depois, recebes durante menos tempo.",
    "pagina": "subsidio-desemprego.html",
+   "frase": "os dias de atraso são descontados a este período de concessão",
    "peso": 1,
    "estado": "vigente",
    "verificado": "16 de novembro de 2026"
@@ -248,6 +265,7 @@
    "area": "doenca",
    "desc": "Descontos pedidos para o subsídio de doença.",
    "pagina": "baixa-medica-subsidio-doenca.html",
+   "frase": "pelo menos 6 meses de registo de remunerações",
    "peso": 1,
    "estado": "vigente",
    "verificado": "19/07/2026"
@@ -259,6 +277,7 @@
    "area": "doenca",
    "desc": "A baixa passada pelo médico: Certificado de Incapacidade Temporária (CIT).",
    "pagina": "baixa-medica-subsidio-doenca.html",
+   "frase": "Certificado de Incapacidade Temporária (CIT)",
    "peso": 2,
    "estado": "vigente",
    "verificado": "19/07/2026"
@@ -270,6 +289,7 @@
    "area": "parentalidade",
    "desc": "Descontos pedidos para o subsídio parental.",
    "pagina": "subsidio-parental.html",
+   "frase": "Mínimo de 6 meses de contribuições",
    "peso": 1,
    "estado": "vigente",
    "verificado": "13 de novembro de 2026"
@@ -281,6 +301,7 @@
    "area": "incapacidade",
    "desc": "Anos com descontos: 3 na invalidez absoluta, 5 na relativa.",
    "pagina": "invalidez-relativa-ou-absoluta.html",
+   "frase": "5 anos civis com registo de remunerações para a invalidez relativa, ou 3 anos civis para a invalidez absoluta",
    "peso": 1,
    "estado": "vigente",
    "verificado": "5 de setembro de 2026"
@@ -292,6 +313,7 @@
    "area": "incapacidade",
    "desc": "Grau que consta do Atestado Médico de Incapacidade Multiuso (AMIM).",
    "pagina": "prestacao-social-para-a-inclusao.html",
+   "frase": "igual ou superior a 60%, certificado pelo AMIM",
    "peso": 2,
    "estado": "vigente",
    "verificado": "23 de dezembro de 2026"
@@ -303,6 +325,7 @@
    "area": "incapacidade",
    "desc": "Avaliada pelo Sistema de Verificação de Incapacidades.",
    "pagina": "complemento-dependencia.html",
+   "frase": "a dependência é avaliada e reconhecida pelo Sistema de Verificação de Incapacidades",
    "peso": 1,
    "estado": "vigente",
    "verificado": "14 de novembro de 2026"
@@ -314,6 +337,7 @@
    "area": "carreira",
    "desc": "Os anos em que descontaste.",
    "pagina": "que-anos-contam.html",
+   "frase": "um ano civil só conta sozinho para a carreira contributiva",
    "peso": 5,
    "estado": "vigente",
    "verificado": "4 de setembro de 2026"
@@ -325,6 +349,7 @@
    "area": "carreira",
    "desc": "Dias com descontos para um ano contar sozinho.",
    "pagina": "que-anos-contam.html",
+   "frase": "um ano com menos de 120 dias de descontos não conta sozinho",
    "peso": 1,
    "estado": "vigente",
    "verificado": "4 de setembro de 2026"
@@ -336,9 +361,23 @@
    "area": "carreira",
    "desc": "66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027 e 67 anos em 2028.",
    "pagina": "idade-normal.html",
+   "frase": "66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027 e 67 anos em 2028",
    "peso": 2,
    "estado": "vigente",
    "verificado": "23 de dezembro de 2026"
+  },
+  {
+   "id": "ias",
+   "nome": "Indexante dos Apoios Sociais",
+   "curto": "IAS",
+   "tipo": "valor",
+   "area": "protecao",
+   "desc": "Valor que a lei usa nas contas de muitos apoios. Em 2026 é de 537,13 €. O de 2027 ainda não foi publicado.",
+   "pagina": "ias-2027.html",
+   "frase": "Portaria ainda por publicar",
+   "peso": 3,
+   "estado": "vigente",
+   "verificado": "14 de dezembro de 2026"
   },
   {
    "id": "iss",
@@ -357,6 +396,7 @@
    "area": "desemprego",
    "desc": "Instituto do Emprego e Formação Profissional.",
    "pagina": "subsidio-desemprego.html",
+   "frase": "A inscrição e o acompanhamento são do IEFP",
    "peso": 2,
    "estado": "vigente",
    "verificado": "16 de novembro de 2026"
@@ -368,6 +408,7 @@
    "area": "doenca",
    "desc": "Passa a baixa. Pode ser do Serviço Nacional de Saúde (SNS), do privado ou do setor social.",
    "pagina": "baixa-medica-subsidio-doenca.html",
+   "frase": "Consulta médica (família, urgência, privado ou social)",
    "peso": 2,
    "estado": "vigente",
    "verificado": "19/07/2026"
@@ -379,6 +420,7 @@
    "area": "incapacidade",
    "desc": "Sistema de Verificação de Incapacidades (SVI).",
    "pagina": "complemento-dependencia.html",
+   "frase": "Sistema de Verificação de Incapacidades (SVI)",
    "peso": 2,
    "estado": "vigente",
    "verificado": "14 de novembro de 2026"
@@ -1497,6 +1539,104 @@
    "ate": null
   },
   {
+   "id": "subsidio-desemprego--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "subsidio-desemprego",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": "29.º",
+   "pagina": "subsidio-desemprego.html",
+   "frase": "2,5 × IAS",
+   "nota": "O valor máximo é 2,5 vezes o IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "psu--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "psu",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "7.º",
+   "pagina": "prestacao-social-unica.html",
+   "frase": "Valor de Referência, 50% do IAS",
+   "nota": "As contas partem de 50% do IAS.",
+   "desde": "2026-12-31",
+   "ate": null
+  },
+  {
+   "id": "cuidador--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "cuidador",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto Regulamentar n.º 1/2022",
+   "artigo": null,
+   "pagina": "cuidador-informal.html",
+   "frase": "1,1 × IAS",
+   "nota": "As contas partem de 1,1 vezes o IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "complemento-dependencia--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "complemento-dependencia",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "frase": "a lei liga os valores do complemento a percentagens do IAS",
+   "nota": "A partir de 31 de dezembro de 2026, os valores são uma percentagem do IAS.",
+   "desde": "2026-12-31",
+   "ate": null
+  },
+  {
+   "id": "subsidio-parental--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "subsidio-parental",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "subsidio-parental.html",
+   "frase": "80% × 1/30 × IAS",
+   "nota": "O valor mínimo por dia depende do IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "assistencia-filhos--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "assistencia-filhos",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "assistencia-familia-filhos.html",
+   "frase": "80% de 1/30 do IAS",
+   "nota": "O valor mínimo por dia depende do IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-velhice--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "pensao-velhice",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": "31.º",
+   "pagina": "como-e-calculada.html",
+   "frase": "sempre em múltiplos do IAS",
+   "nota": "A taxa usada nas contas depende do IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
    "id": "constituicao--RELATED_TO--dl220",
    "tipo": "RELATED_TO",
    "de": "constituicao",
@@ -1658,7 +1798,8 @@
    "efeitos": "2026-12-31",
    "estado": "confirmada",
    "titulo": "Publicada a Prestação Social Única",
-   "resumo": "O Decreto-Lei n.º 166/2026 cria a Prestação Social Única. A partir de 31 de dezembro de 2026, quem recebe o Rendimento Social de Inserção passa para ela (artigo 57.º). Os subsídios sociais de desemprego e de parentalidade já atribuídos continuam até ao fim do prazo (artigo 61.º).",
+   "comeca": "Começa a Prestação Social Única",
+   "resumo": "O Decreto-Lei n.º 166/2026 cria a Prestação Social Única. A partir de 31 de dezembro de 2026, quem recebe o Rendimento Social de Inserção passa para ela (artigo 57.º). Os subsídios sociais de desemprego e de parentalidade já atribuídos continuam até ao fim do prazo (artigo 61.º). Os pedidos começam a 1 de janeiro de 2027.",
    "antes": "13 apoios separados, cada um com as suas regras.",
    "fonte": "Decreto-Lei n.º 166/2026",
    "artigo": null,
@@ -1684,6 +1825,7 @@
    "efeitos": "2026-12-31",
    "estado": "confirmada",
    "titulo": "Alterada a regra da majoração no desemprego",
+   "comeca": "Começa a nova regra da majoração no desemprego",
    "resumo": "A partir de 31 de dezembro de 2026, a majoração mantém-se quando o teu cônjuge deixa o subsídio de desemprego e passa a receber a Prestação Social Única.",
    "antes": "Mantinha-se quando o cônjuge passava para o subsídio social de desemprego.",
    "fonte": "Decreto-Lei n.º 166/2026",
@@ -1704,6 +1846,7 @@
    "efeitos": "2026-12-31",
    "estado": "confirmada",
    "titulo": "Alterado o complemento por dependência",
+   "comeca": "Começam as novas regras do complemento por dependência",
    "resumo": "As regras passam a prever também alguns casos de quem recebe a Prestação Social Única. Os valores ficam ligados ao Indexante dos Apoios Sociais (IAS).",
    "antes": null,
    "fonte": "Decreto-Lei n.º 166/2026",
@@ -1780,14 +1923,22 @@
    "fonte": "Portaria n.º 480-A/2025/1",
    "artigo": null,
    "pagina": "ias-2027.html",
-   "de": null,
+   "de": "ias",
    "nos": [
+    "ias",
     "subsidio-desemprego",
-    "assistencia-filhos",
     "cuidador",
-    "complemento-dependencia"
+    "subsidio-parental",
+    "assistencia-filhos",
+    "pensao-velhice"
    ],
-   "arestas": []
+   "arestas": [
+    "subsidio-desemprego--CALCULATED_WITH--ias",
+    "cuidador--CALCULATED_WITH--ias",
+    "subsidio-parental--CALCULATED_WITH--ias",
+    "assistencia-filhos--CALCULATED_WITH--ias",
+    "pensao-velhice--CALCULATED_WITH--ias"
+   ]
   },
   {
    "id": "pensoes-2026",

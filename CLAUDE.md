@@ -2967,8 +2967,8 @@ for piloto.
   aparelho lento perde efeitos aos poucos (`NIVEIS`) e, no fim, passa a 2D. Sem
   canvas nenhum fica o texto do painel, que diz sempre o mesmo que o mapa.
 - **O que cada sítio quer dizer**: de fora para dentro, situações de vida,
-  apoios e condições; na encosta, quem trata e as leis; no cume (`cume: true`),
-  a Constituição. O verde-lima só marca o que mudou.
+  apoios e condições; na encosta, quem trata, o IAS (`tipo: valor`) e as leis;
+  no cume (`cume: true`), a Constituição. O verde-lima só marca o que mudou.
 - Ligação `documentada` (linha cheia): o diploma e o artigo têm de constar do
   guia citado. O resto é `tematica` (tracejado) e não afirma direito nem
   acumulação.
@@ -2981,6 +2981,15 @@ for piloto.
   mapa de onde parte a luz, ou `null`: parte do cume). Primeiro o guia, depois
   o mapa: `tests/test_atlas.py` exige o diploma, a data e os números do mapa no
   guia ou em `fontes.html`.
+- **O mapa muda com os guias**: cada texto tem `frase`, uma frase do guia, tal e
+  qual (como em `data/prazos.json`). Se o guia a perder, o teste falha até o
+  mapa ser acertado no mesmo PR. Nunca trocar só a `frase`: reler o texto.
+- **IAS novo**: alteração `ias-AAAA` com `de: "ias"`, `nos` = `ias` e os apoios
+  com ligação `CALCULATED_WITH` já em vigor nesse dia (o teste diz quais faltam),
+  e o valor novo em `desc` do nó `ias`.
+- **Lei que só começa depois de publicada**: `efeitos` (a data) e `comeca` (o
+  título desse dia). Nesse dia, à hora de Lisboa, o mapa volta a mostrá-la sem
+  ninguém lhe mexer. A PSU entra assim a 31/12/2026.
 - A lei da licença parental está ligada ao guia: quando `subsidio-parental.html`
   passar a `publicado`, o teste obriga a atualizar `parental-2027`.
 - `verificado` é o carimbo do guia à data em que o mapa foi conferido.
