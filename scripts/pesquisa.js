@@ -281,7 +281,7 @@ var paginas = [
    cluster: 'prestacao-social-unica', clusterNome: 'Prestação Social Única', tipo: 'artigo'},
   {url: '/calendario-pagamentos-psu.html',
    titulo: 'Duração e pagamento da PSU 2026',
-   descricao: 'Quanto tempo dura a PSU (12 meses renovável) e quando começa a ser paga — produção de efeitos a 31/12/2026 e conversão oficiosa das prestações extintas.',
+   descricao: 'Quanto tempo dura a PSU (12 meses renovável) e quando começa a ser paga — produção de efeitos a 31/12/2026 e quem passa para a PSU sem pedir.',
    keywords: 'psu duração pagamento 12 meses renovável produção de efeitos conversão rsi',
    cluster: 'prestacao-social-unica', clusterNome: 'Prestação Social Única', tipo: 'artigo'},
   {url: '/simulador-universal.html',
