@@ -11,11 +11,11 @@
   <link rel="shortcut icon" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Atlas dos direitos: mapa de ligações (piloto) — Tens Direito</title>
-  <meta name="description" content="Mapa interativo que mostra como se ligam prestações, condições, instituições e diplomas no desemprego, doença, parentalidade, incapacidade e reforma.">
+  <meta name="description" content="Mapa interativo dos apoios sociais: como se ligam as situações de vida, os apoios, as condições e as leis, e o que mudou nos últimos meses.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://tensdireito.com/atlas.html">
   <meta property="og:title" content="Atlas dos direitos: mapa de ligações (piloto) — Tens Direito">
-  <meta property="og:description" content="Mapa interativo que mostra como se ligam prestações, condições, instituições e diplomas no desemprego, doença, parentalidade, incapacidade e reforma.">
+  <meta property="og:description" content="Mapa interativo dos apoios sociais: como se ligam as situações de vida, os apoios, as condições e as leis, e o que mudou nos últimos meses.">
   <meta property="og:url" content="https://tensdireito.com/atlas.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_PT">
@@ -33,7 +33,6 @@
     footer{background:#0A3B36;color:#fff;text-align:center;padding:1.25rem;font-size:.85rem}
   </style>
   <link rel="stylesheet" href="/assets/css/atlas.css">
-  <script src="/assets/js/atlas.js" defer></script>
   <link rel="stylesheet" href="/assets/css/branding.css">
   <link rel="stylesheet" href="/assets/css/nav.css">
   <script src="/assets/js/nav.js" defer></script>
@@ -137,35 +136,61 @@
 <!-- NAV:FIM -->
   <main id="main-content">
     <section class="atlas" id="atlas" aria-label="Mapa dos direitos">
-      <canvas id="atlas-tela" tabindex="0" role="img" aria-label="Rede de prestações, condições, instituições e diplomas ligados entre si. Setas movem o mapa, mais e menos aproximam. O botão Lista mostra o mesmo em texto."></canvas>
+      <canvas id="atlas-cena" aria-hidden="true"></canvas>
+      <canvas id="atlas-tela" tabindex="0" role="img" aria-label="Mapa em relevo: à volta da montanha estão as situações de vida, os apoios e as condições; na encosta, quem trata deles e as leis. As setas rodam o mapa, mais e menos aproximam. O painel ao lado diz o mesmo em texto."></canvas>
+
       <div class="atlas-topo">
-        <h1>Atlas dos direitos<span>piloto</span></h1>
-        <div class="atlas-fila" role="group" aria-label="Forma de explorar">
-          <button type="button" data-modo="livre" aria-pressed="true">Livre</button>
-          <button type="button" data-modo="area" aria-pressed="false">Por área</button>
-          <button type="button" data-modo="situacao" aria-pressed="false">A minha situação</button>
-          <button type="button" data-modo="alteracoes" aria-pressed="false">Ver alterações</button>
+        <h1>Atlas dos <span class="atlas-traco">direitos</span> <span class="atlas-piloto">piloto</span></h1>
+        <p id="atlas-estado" role="status">A carregar o mapa…</p>
+      </div>
+
+      <div class="atlas-procura">
+        <label class="atlas-so" for="atlas-pesquisa">Procurar no mapa</label>
+        <input type="search" id="atlas-pesquisa" placeholder="Procurar no mapa" autocomplete="off" spellcheck="false">
+        <ul id="atlas-resultados" hidden></ul>
+      </div>
+
+      <div class="atlas-cmd">
+        <div class="atlas-par" role="group" aria-label="Vista">
+          <button type="button" id="atlas-filme" aria-pressed="false">Filme</button><button type="button" id="atlas-3d" aria-pressed="true">3D</button><button type="button" id="atlas-plano" aria-pressed="false">Plano</button>
         </div>
-        <div class="atlas-fila" id="atlas-sub" role="group" aria-label="Escolhe" hidden></div>
-        <div class="atlas-pesquisa">
-          <input type="search" id="atlas-pesquisa" placeholder="Procurar no mapa" aria-label="Procurar no mapa" autocomplete="off">
-          <div class="atlas-resultados" id="atlas-resultados" hidden></div>
+        <button type="button" id="atlas-pausa" class="atlas-icone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg><span>Parar</span></button>
+        <button type="button" id="atlas-centrar" class="atlas-icone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v3M8 12v3M1 8h3M12 8h3M8 4.5A3.5 3.5 0 1 1 8 11.5 3.5 3.5 0 0 1 8 4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Centrar</span></button>
+        <button type="button" id="atlas-ler" class="atlas-icone" aria-expanded="false" aria-controls="atlas-legenda"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1.8-1.1 1.6M8 12.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Como ler</span></button>
+        <button type="button" id="atlas-cheio" class="atlas-icone" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ecrã inteiro</span></button>
+      </div>
+
+      <aside class="atlas-painel" id="atlas-painel" aria-label="O mapa em texto">
+        <button type="button" class="atlas-pega" id="atlas-pega" aria-expanded="false" aria-controls="atlas-corpo"><span id="atlas-pega-texto">O que mudou</span></button>
+        <div class="atlas-corpo" id="atlas-corpo">
+          <div id="atlas-mudancas">
+            <h2 id="atlas-mudancas-titulo">O que mudou</h2>
+            <div class="atlas-periodo" role="group" aria-label="Período das alterações">
+              <button type="button" data-janela="7" aria-pressed="false">7 dias</button><button type="button" data-janela="30" aria-pressed="false">30 dias</button><button type="button" data-janela="365" aria-pressed="true">12 meses</button><button type="button" data-janela="0" aria-pressed="false">Tudo</button>
+            </div>
+            <ol class="atlas-lista" id="atlas-lista"></ol>
+            <details class="atlas-tudo" id="atlas-tudo">
+              <summary>Tudo o que está no mapa</summary>
+              <div id="atlas-tudo-corpo"></div>
+            </details>
+          </div>
+          <div id="atlas-ficha" hidden></div>
+          <div id="atlas-legenda" hidden></div>
+        </div>
+      </aside>
+
+      <div class="atlas-pe">
+        <div class="atlas-escolha">
+          <div class="atlas-par" role="group" aria-label="Explorar por">
+            <button type="button" data-por="situacao" aria-pressed="true">Situação</button><button type="button" data-por="area" aria-pressed="false">Área</button>
+          </div>
+          <div class="atlas-chips" id="atlas-chips" role="group" aria-label="A minha situação"></div>
+        </div>
+        <div class="atlas-tempo">
+          <button type="button" id="atlas-rever"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Rever</span></button>
+          <canvas id="atlas-fita" tabindex="0" role="slider" aria-label="Linha do tempo das alterações" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="A carregar"></canvas>
         </div>
       </div>
-      <div class="atlas-fundo">
-        <p class="atlas-estado" id="atlas-estado" role="status">A carregar o mapa…</p>
-        <div class="atlas-fila" role="group" aria-label="Período das alterações">
-          <button type="button" data-janela="7" aria-pressed="false">7 dias</button>
-          <button type="button" data-janela="30" aria-pressed="true">30 dias</button>
-          <button type="button" data-janela="365" aria-pressed="false">12 meses</button>
-          <button type="button" data-janela="0" aria-pressed="false">Tudo</button>
-        </div>
-        <div class="atlas-fila">
-          <button type="button" class="atlas-acao" id="atlas-lista">Lista</button>
-          <button type="button" class="atlas-acao" id="atlas-pausa">⏸ Parar</button>
-        </div>
-      </div>
-      <aside class="atlas-painel" id="atlas-painel" aria-label="Informação" hidden></aside>
     </section>
     <div class="atlas-notas">
       <noscript><p><strong>O mapa precisa de JavaScript.</strong> Podes consultar os mesmos temas nos <a href="/">guias do Tens Direito</a>.</p></noscript>
@@ -187,5 +212,7 @@
     </a>
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
+  <script src="/assets/js/atlas-cena.js" defer></script>
+  <script src="/assets/js/atlas.js" defer></script>
 </body>
 </html>

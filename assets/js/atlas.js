@@ -1,406 +1,2217 @@
-/* Atlas dos direitos: grafo em canvas, sem bibliotecas. Dados em data/atlas.json. */
+/* Atlas dos direitos: dados, câmara, interação e texto. A cena em WebGL2 está em atlas-cena.js; sem ela desenha-se tudo
+   aqui, em 2D.
+   Lê-se de fora para dentro: a situação da pessoa, os apoios e as condições. A subir a montanha: quem trata e as leis.
+   No cume, a Constituição. O verde-lima só marca o que mudou, e só o que já saiu em Diário da República larga luz pelo
+   mapa. O céu, a poeira e a câmara são cenário.
+   Só lê data/atlas.json: não envia nada e não guarda nada no navegador. */
 (function () {
   'use strict';
-  var raiz = document.getElementById('atlas');
-  var tela = document.getElementById('atlas-tela');
-  var painel = document.getElementById('atlas-painel');
-  var estado = document.getElementById('atlas-estado');
-  var sub = document.getElementById('atlas-sub');
-  var ctx = tela.getContext && tela.getContext('2d');
-  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const CFG = Object.assign({gl: true, forca: false, nivel: null}, window.ATLAS || {}); // para os testes
+  const $ = id => document.getElementById(id),
+    raiz = $('atlas'),
+    tela = $('atlas-tela'),
+    fita = $('atlas-fita'),
+    g = tela.getContext ? tela.getContext('2d') : null,
+    q = g ? fita.getContext('2d') : null,
+    calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TAU = Math.PI * 2,
+    DIA = 864e5,
+    ALT = 250,
+    LIMA = [205, 239, 106],
+    CLARO = [226, 250, 241],
+    MENTA = [120, 240, 200];
 
-  var AREAS = { desemprego: ['Desemprego', '#5EEAD4'], doenca: ['Doença', '#7DD3FC'], parentalidade: ['Parentalidade', '#F9A8D4'],
-    incapacidade: ['Incapacidade', '#C4B5FD'], carreira: ['Carreira e reforma', '#FCD34D'], protecao: ['Proteção social', '#A7F3D0'] };
-  var TIPOS = { prestacao: 'Prestação', direito: 'Direito', requisito: 'Condição', situacao: 'Situação de vida', instituicao: 'Instituição', diploma: 'Diploma' };
-  var RELACOES = { GIVES_ACCESS_TO: ['Pode dar acesso a', 'Pode resultar de'], REQUIRES: ['Exige', 'É condição de'], REGULATED_BY: ['Regulado por', 'Regula'],
-    ADMINISTERED_BY: ['Gerido por', 'Gere'], RELATED_TO: ['Ligado a', 'Ligado a'], CAN_ACCUMULATE_WITH: ['Pode acumular com', 'Pode acumular com'],
-    REPLACES: ['Substitui', 'Substituído por'], AMENDED_BY: ['Alterado por', 'Altera'] };
-  var MARCADOR = '#CDEF6A';
+  // A ordem à volta da montanha põe lado a lado as áreas com mais ligações entre si
+  const AREAS = {
+    parentalidade: {nome: 'Parentalidade', curto: 'Parentalidade', cor: [255, 163, 168]},
+    protecao: {nome: 'Proteção social', curto: 'Proteção social', cor: [126, 242, 160]},
+    desemprego: {nome: 'Desemprego', curto: 'Desemprego', cor: [70, 230, 212]},
+    carreira: {nome: 'Carreira e reforma', curto: 'Reforma', cor: [255, 209, 102]},
+    incapacidade: {nome: 'Incapacidade', curto: 'Incapacidade', cor: [196, 184, 255]},
+    doenca: {nome: 'Doença', curto: 'Doença', cor: [128, 204, 255]}
+  };
+  const ANEL = {situacao: 'situacao', prestacao: 'apoio', direito: 'apoio', requisito: 'condicao', instituicao: 'quem', diploma: 'lei'},
+    TIPOS = {situacao: 'Situação de vida', prestacao: 'Apoio', direito: 'Direito', requisito: 'Condição', instituicao: 'Quem trata', diploma: 'Lei'},
+    GRUPOS = {situacao: 'Situações de vida', apoio: 'Apoios', condicao: 'Condições', quem: 'Quem trata', lei: 'Leis', cume: 'Constituição'},
+    RELACOES = {
+      GIVES_ACCESS_TO: ['Pode dar acesso a', 'Pode resultar de'],
+      REQUIRES: ['Exige', 'É condição de'],
+      REGULATED_BY: ['Regulado por', 'Regula'],
+      ADMINISTERED_BY: ['Quem trata', 'Trata de'],
+      CAN_ACCUMULATE_WITH: ['Pode acumular com', 'Pode acumular com'],
+      REPLACES: ['Substitui', 'Substituído por'],
+      AMENDED_BY: ['Alterado por', 'Altera']
+    };
+  const RAIO = {condicao: 246, apoio: 372, situacao: 500};
 
-  var dados, nos, ligacoes, porId = {};
-  var modo = 'livre', filtro = null, janela = 30, sel = null, visiveis = null, pausado = calmo;
-  var W = 0, H = 0, cam = { x: 0, y: 0, z: 1 }, alvo = { x: 0, y: 0, z: 1 }, yaw = 0, pitch = 0.12, t = 0, anterior = 0, pedido = 0;
-  var poeira = [], brilhos = {};
+  const css = (c, a) => 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')',
+    prende = (x, a, b) => (x < a ? a : x > b ? b : x),
+    mistura = (a, b, k) => a + (b - a) * k,
+    suave = k => k * k * (3 - 2 * k),
+    entre = (a, b, k) => [0, 1, 2].map(i => Math.round(mistura(a[i], b[i], k))),
+    semAcento = s =>
+      s
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase(),
+    anel = n => (n.cume ? 'cume' : ANEL[n.tipo]);
+  const sorte = (s, n) => {
+    let h = 2166136261 ^ n;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+    h ^= h >>> 13;
+    h = Math.imul(h, 1540483477);
+    return ((h ^ (h >>> 15)) >>> 0) / 4294967296;
+  };
 
-  function el(tag, attrs, filhos) {
-    var e = document.createElement(tag);
-    Object.keys(attrs || {}).forEach(function (k) { if (k === 'texto') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); });
-    (filhos || []).forEach(function (f) { if (f) e.appendChild(f); });
-    return e;
+  // ---------------------------------------------------------------- datas
+  const MESES = 'janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' '),
+    partes = iso => iso.split('-').map(Number),
+    curta = iso => iso.split('-').reverse().join('/'),
+    longa = iso => partes(iso)[2] + ' de ' + MESES[partes(iso)[1] - 1] + ' de ' + partes(iso)[0],
+    diaMes = iso => partes(iso)[2] + ' ' + MESES[partes(iso)[1] - 1].slice(0, 3);
+  function hoje() {
+    const h = window.tdHojeLisboa && window.tdHojeLisboa();
+    return h ? h.chave + '-' + String(h.dia).padStart(2, '0') : new Date().toISOString().slice(0, 10);
   }
-  function data(iso) { return iso.split('-').reverse().join('/'); }
-  function acaso(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
 
-  /* Disposição: molas entre nós ligados e repulsão entre todos. As zonas nascem das relações. */
-  function dispor() {
-    var r = acaso(7);
-    nos.forEach(function (n) { n.x = r() * 600 - 300; n.y = r() * 600 - 300; n.z = r() * 300 - 150; n.vx = n.vy = n.vz = 0; n.fase = r() * 6.28; });
-    for (var i = 0; i < 500; i++) {
-      var k = 1 - i / 500;
-      nos.forEach(function (a, ia) {
-        for (var ib = ia + 1; ib < nos.length; ib++) {
-          var b = nos[ib], dx = a.x - b.x, dy = a.y - b.y, dz = a.z - b.z, d2 = dx * dx + dy * dy + dz * dz + 40, f = 1500 / d2;
-          a.vx += dx * f / 10; a.vy += dy * f / 10; a.vz += dz * f / 10; b.vx -= dx * f / 10; b.vy -= dy * f / 10; b.vz -= dz * f / 10;
+  // ---------------------------------------------------------------- estado
+  const S = {
+    nos: [],
+    lig: [],
+    eventos: [],
+    por: new Map(),
+    dias: [], // as alterações do período, juntas por dia, da mais antiga para a mais recente
+    janela: 365,
+    explora: 'situacao',
+    sel: null,
+    area: null,
+    dia: null,
+    sobre: null, // debaixo do rato
+    foco: null, // o que fica aceso; o resto apaga-se
+    brando: null, // o mesmo, mais leve, nos planos do filme
+    cena: null, // o apoio que o filme está a mostrar
+    plano: 0,
+    planoAlvo: 0,
+    filme: !calmo,
+    parado: calmo,
+    t: 40, // relógio da cena, em segundos: pára com o botão
+    W: 0,
+    H: 0,
+    dpr: 1,
+    pe: 110,
+    pega: 0,
+    nivel: CFG.nivel || 0, // 0 é o detalhe todo; sobe quando o aparelho não acompanha
+    gl: false,
+    semGL: false,
+    cometas: [],
+    ondas: [],
+    choques: [],
+    bandas: [],
+    chamada: null,
+    rever: 0,
+    aberta: false, // painel do telemóvel aberto
+    visivel: true,
+    pronto: false,
+    quadros: 0,
+    arranque: 0,
+    acordado: 0, // com o movimento parado, desenha só até esta hora
+    ultToque: 0
+  };
+  const cam = {yaw: 0.3, pitch: 0.4, dist: 950, x: 0, y: 62, z: 0, voo: null, parado: -1e9},
+    tel = () => S.W < 820,
+    escolhido = () => S.sel || S.area || S.dia;
+
+  // ---------------------------------------------------------------- lugar de cada nó
+  const serra = y => 180 * Math.pow(1 - prende(y, 0, ALT - 1) / ALT, 1.24) + 2.5,
+    rugas = (y, a) =>
+      1 +
+      0.16 * Math.sin(3 * a + y * 0.012 + 0.6) * (1 - y / 300) +
+      0.1 * Math.sin(5 * a - y * 0.021 + 2.1) +
+      0.055 * Math.sin(9 * a + y * 0.035) +
+      0.03 * Math.sin(14 * a - y * 0.05 + 1);
+  const vizinhos = (n, soDoc) => n.liga.filter(l => !soDoc || l.doc).map(l => (l.a === n ? l.b : l.a));
+
+  function dispoe() {
+    const apoios = a => S.nos.filter(n => n.area === a && anel(n) === 'apoio'),
+      peso = a => Math.max(1.7, apoios(a).length + 0.6),
+      ordem = Object.keys(AREAS),
+      soma = ordem.reduce((s, a) => s + peso(a), 0),
+      meio = {};
+    let ini = 0;
+    ordem.forEach(a => {
+      const w = (peso(a) / soma) * TAU,
+        l = apoios(a);
+      meio[a] = ini + w / 2;
+      l.forEach((n, i) => {
+        n.a = ini + ((i + 0.5) / l.length) * w;
+      });
+      ini += w;
+    });
+    // condições, leis e quem trata ficam do lado dos apoios a que se ligam
+    const media = l => Math.atan2(l.reduce((s, n) => s + Math.sin(n.a), 0), l.reduce((s, n) => s + Math.cos(n.a), 0));
+    S.nos.forEach(n => {
+      if (n.a != null) return;
+      const v = vizinhos(n).filter(x => anel(x) === 'apoio'),
+        daArea = v.filter(x => x.area === n.area);
+      n.a = n.tipo === 'situacao' || !v.length ? meio[n.area] : media(daArea.length ? daArea : v);
+    });
+    // num anel, dois vizinhos nunca ficam colados
+    const separa = (l, min) => {
+      l.forEach(n => {
+        n.a = n.a0 = ((n.a % TAU) + TAU) % TAU;
+      });
+      for (let k = 0; k < 240; k++) {
+        l.sort((x, y) => x.a - y.a);
+        l.forEach((n, i) => {
+          const m = l[(i + 1) % l.length],
+            d = m.a - n.a + (i === l.length - 1 ? TAU : 0);
+          if (d < min) {
+            n.a -= (min - d) / 4;
+            m.a += (min - d) / 4;
+          }
+          n.a += (n.a0 - n.a) * 0.03;
+        });
+      }
+    };
+    const nos = k => S.nos.filter(n => anel(n) === k);
+    separa(nos('condicao'), 0.42);
+    separa(nos('quem'), 0.9);
+    separa(nos('lei'), 0.62);
+    ['situacao', 'apoio', 'condicao', 'quem', 'lei', 'cume'].forEach((k, ordemAnel) => {
+      nos(k)
+        .sort((x, y) => x.a - y.a)
+        .forEach((n, i) => {
+          const par = i % 2;
+          n.py = {situacao: 0, apoio: par ? 10 : 2, condicao: 2, quem: 62, lei: par ? 118 : 168, cume: ALT + 9}[k];
+          n.r = RAIO[k] || (k === 'cume' ? 0 : serra(n.py) * rugas(n.py, n.a) + 16);
+          n.rp = {situacao: 500, apoio: par ? 414 : 366, condicao: 284, quem: 208, lei: par ? 148 : 100, cume: 0}[k]; // de cima, a montanha fica rasa
+          if (k === 'apoio') n.r += par ? 20 : -16;
+          n.nasce = [1500, 1050, 700, 420, 160, 0][ordemAnel] + i * 36; // a entrada: a luz abre do cume para fora
+        });
+    });
+    S.nos.forEach(n => {
+      n.fase = sorte(n.id, 1);
+      Object.assign(n, {tom: n.cume ? CLARO : AREAS[n.area].cor, vida: 0, foc: 1, calor: 0, cor: LIMA, tapa: 0, rot: 0, giro: n.fase * 6, mud: 0, pend: false});
+    });
+  }
+  function poe_nos() {
+    const pl = suave(S.plano);
+    S.nos.forEach(n => {
+      const r = mistura(n.r, n.rp, pl),
+        o = n.tipo === 'situacao' || anel(n) === 'apoio' ? Math.sin(S.t * 0.5 + n.fase * 40) * 2.6 : 0;
+      n.x = Math.cos(n.a) * r;
+      n.y = (n.py + o) * (1 - pl);
+      n.z = Math.sin(n.a) * r;
+    });
+  }
+
+  // ---------------------------------------------------------------- cena em WebGL2, se o aparelho a tiver
+  const C = window.AtlasCena,
+    PAL = new Float32Array(24);
+  let cena = null;
+  function criaCena() {
+    // a poeira e o chão são verdes, com um tom da área que está desse lado
+    const verdes = [
+      [16, 128, 118],
+      [20, 170, 140],
+      [40, 200, 150],
+      [18, 140, 128]
+    ];
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * TAU,
+        perto = S.nos.filter(n => anel(n) === 'apoio').sort((x, y) => Math.cos(y.a - a) - Math.cos(x.a - a))[0];
+      PAL.set(
+        entre(verdes[k % 4], perto.tom, 0.26).map(x => x / 255),
+        k * 3
+      );
+    }
+    try {
+      cena = C && CFG.gl ? C.cria($('atlas-cena'), {alt: ALT, raio: (y, a) => serra(y) * rugas(y, a), pal: PAL, forca: CFG.forca}) : null;
+    } catch {
+      cena = null;
+    }
+  }
+
+  // ---------------------------------------------------------------- câmara
+  const T = {}; // resultado de uma projeção passageira
+  let cY = 1,
+    sY = 0,
+    cP = 1,
+    sP = 0,
+    F = 900,
+    D = 950,
+    cx = 0,
+    cy = 0;
+  function lente() {
+    const tele = 1 + S.plano * 3,
+      p = mistura(cam.pitch, Math.PI / 2, suave(S.plano));
+    cY = Math.cos(cam.yaw);
+    sY = Math.sin(cam.yaw);
+    cP = Math.cos(p);
+    sP = Math.sin(p);
+    F = 900 * tele;
+    D = cam.dist * tele;
+    const R = palco(),
+      k = cx && !S.parado ? 0.16 : 1;
+    cx += (R.x - cx) * k;
+    cy += (R.y - cy) * k;
+  }
+  // O retângulo que os botões e o painel deixam livre
+  function palco() {
+    if (tel()) {
+      const topo = S.aberta ? 48 : 70,
+        pe = S.aberta ? S.H * 0.56 : S.pe + S.pega + 54,
+        h = Math.max(120, S.H - pe - topo);
+      return {x: S.W / 2, y: topo + h * mistura(0.46, 0.5, S.plano), w: S.W, h: h, topo: topo};
+    }
+    const w = S.W - 340,
+      h = S.H - S.pe - 16 - (S.W < 1420 ? 52 : 0); // nos ecrãs médios, os botões ficam em baixo
+    return {x: w / 2, y: 16 + h * mistura(0.5, 0.53, S.plano), w: w, h: h, topo: 16};
+  }
+  function projeta(n, x, y, z) {
+    x -= cam.x;
+    y -= mistura(cam.y, 0, S.plano);
+    z -= cam.z;
+    const X = x * cY - z * sY,
+      Z = x * sY + z * cY,
+      d = y * sP + Z * cP,
+      s = F / Math.max(60, D - d);
+    n.sx = cx + X * s;
+    n.sy = cy - (y * cP - Z * sP) * s;
+    n.s = s;
+    n.d = d;
+    n.Z = Z + cam.x * sY + cam.z * cY; // à frente (positivo) ou atrás do eixo da montanha
+    return n;
+  }
+  const emPe = () => tel() || palco().h > palco().w, // palco mais alto do que largo: vê-se mais de cima e mais de perto
+    inclina = () => (emPe() ? 0.6 : 0.4);
+  function distBase() {
+    const a = S.aberta;
+    S.aberta = false;
+    const p = palco();
+    S.aberta = a;
+    if (S.planoAlvo) return prende((900 * 2 * (RAIO.situacao + 42)) / Math.min(p.w, p.h), 560, 2600); // de cima, cabe o mapa todo
+    return prende((900 * 1130) / Math.max(Math.min(p.w * (emPe() ? 1.5 : 1), p.h * 1.7), 260), 560, 2100);
+  }
+  // Quem mexe na câmara manda: pára o voo e, por uns segundos, o filme
+  function toma() {
+    cam.voo = null;
+    cam.parado = performance.now() + 9000;
+    S.arranque = -1e9;
+    S.ultToque = performance.now();
+    acorda();
+  }
+  const perto = (a, b) => a + Math.round((b - a) / TAU) * TAU; // o mesmo ângulo, pelo caminho mais curto
+  function voa(o) {
+    S.arranque = Math.min(S.arranque, performance.now() - 2700);
+    const de = {x: cam.x, y: cam.y, z: cam.z, dist: cam.dist, pitch: cam.pitch, yaw: cam.yaw};
+    if (o.yaw != null) o.yaw = perto(o.yaw, cam.yaw);
+    cam.voo = {t0: performance.now(), dur: S.parado ? 1 : 1200, de: de, para: Object.assign({}, de, o)};
+    cam.parado = performance.now() + 5000;
+    acorda();
+  }
+  function centra() {
+    voa({x: 0, y: 62, z: 0, dist: distBase(), pitch: inclina()});
+  }
+  // Põe um grupo de nós à frente da montanha e procura o centro e a distância em que cabem todos no palco, com os nomes
+  let olhar = null;
+  function olha(nos, frente) {
+    olhar = [nos, frente];
+    const l = nos.filter(n => !n.cume),
+      base = distBase();
+    if (!l.length) return voa({x: 0, y: S.planoAlvo ? 0 : 190, z: 0, dist: base * 0.62, pitch: 0.24});
+    const antes = Object.assign({}, cam),
+      plano = S.plano,
+      centro = [cx, cy],
+      deCima = S.planoAlvo,
+      sitio = l.map(n => [Math.cos(n.a) * (deCima ? n.rp : n.r), deCima ? 0 : n.py, Math.sin(n.a) * (deCima ? n.rp : n.r)]),
+      m = k => sitio.reduce((s, p) => s + p[k], 0) / l.length,
+      t = tel(),
+      a = frente ? frente.a : Math.atan2(m(2), m(0));
+    S.plano = deCima;
+    const R = palco(),
+      folga = {x: Math.min(R.w * 0.2, t ? 72 : 100), cima: t ? 16 : S.W < 1420 ? 104 : 78, baixo: t ? 34 : 44};
+    Object.assign(cam, {x: m(0), y: m(1), z: m(2), dist: base, pitch: t ? 0.52 : 0.38, yaw: Math.PI / 2 - a + 0.16});
+    for (let i = 0; i < 14; i++) {
+      lente();
+      cx = R.x;
+      cy = R.y;
+      let x0 = 1e9,
+        x1 = -1e9,
+        y0 = 1e9,
+        y1 = -1e9;
+      sitio.forEach(p => {
+        projeta(T, p[0], p[1], p[2]);
+        x0 = Math.min(x0, T.sx);
+        x1 = Math.max(x1, T.sx);
+        y0 = Math.min(y0, T.sy);
+        y1 = Math.max(y1, T.sy);
+      });
+      const s = F / D,
+        dx = ((x0 + x1) / 2 - R.x) / s,
+        dy = ((y0 + y1) / 2 - (R.topo + (R.h + folga.cima - folga.baixo) / 2)) / s;
+      cam.x += dx * cY + dy * sY * sP;
+      cam.y -= dy * cP;
+      cam.z += -dx * sY + dy * cY * sP;
+      cam.dist = prende(cam.dist * mistura(1, Math.max((x1 - x0) / (R.w - 2 * folga.x), (y1 - y0) / (R.h - folga.cima - folga.baixo)), 0.6), t ? 420 : 440, base * 1.7);
+    }
+    const para = {x: cam.x, y: cam.y, z: cam.z, dist: cam.dist, pitch: cam.pitch, yaw: cam.yaw};
+    Object.assign(cam, antes);
+    S.plano = plano;
+    [cx, cy] = centro;
+    voa(para);
+  }
+
+  // ---------------------------------------------------------------- filme
+  // Planos em sequência; nos de «apoio» e «mudança» a câmara voa até ao nó e a legenda aparece quando chega
+  const PLANOS = {
+      geral: {dur: 9000, dist: 1, pitch: 0, giro: 0.05, y: 62},
+      rasante: {dur: 8000, dist: 0.62, pitch: 0.15, giro: 0.09, y: 78},
+      cume: {dur: 8000, dist: 0.46, pitch: 0.2, giro: -0.1, y: 205},
+      cima: {dur: 7500, dist: 0.9, pitch: 1.1, giro: -0.1, y: 10},
+      no: {dur: 8200, dist: 0.5, pitch: 0.32, giro: 0.035, y: 0}
+    },
+    GUIAO = ['geral', 'mudanca', 'apoio', 'cume', 'apoio', 'mudanca', 'rasante', 'apoio', 'cima', 'apoio'],
+    cine = {i: -1, nome: '', fim: 0, alvo: null, ev: null, tiro: 0, rumo: 0, giro: 0.05, apoio: -1, mud: -1, v: {}};
+  // Mola criticamente amortecida: arranca e pára sem solavancos
+  function amortece(k, alvo, tempo, dt) {
+    const w = 2 / tempo,
+      x = w * dt,
+      e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x),
+      d = cam[k] - alvo,
+      m = ((cine.v[k] || 0) + w * d) * dt;
+    cine.v[k] = ((cine.v[k] || 0) - w * m) * e;
+    cam[k] = alvo + (d + m) * e;
+  }
+  function corta(tm) {
+    const mudancas = S.dias.slice().reverse(),
+      apoios = S.nos.filter(n => anel(n) === 'apoio' && n.peso > 2).sort((a, b) => sorte(a.id, 5) - sorte(b.id, 5));
+    let nome = '';
+    cine.alvo = cine.ev = null;
+    while (!nome) {
+      cine.i = (cine.i + 1) % GUIAO.length;
+      nome = GUIAO[cine.i];
+      if (nome === 'mudanca') {
+        if (!mudancas.length) nome = '';
+        else {
+          const d = mudancas[(cine.mud = (cine.mud + 1) % Math.min(4, mudancas.length))];
+          cine.ev = d.ev[0];
+          cine.alvo = cine.ev.nos[0];
         }
-        a.vx -= a.x * 0.022; a.vy -= a.y * 0.022; a.vz -= a.z * 0.07;
-      });
-      ligacoes.forEach(function (l) {
-        var a = porId[l.de], b = porId[l.para], dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, d = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
-        var f = (d - 85) / d * (l.tipo === 'ADMINISTERED_BY' ? 0.003 : 0.022);
-        a.vx += dx * f; a.vy += dy * f; a.vz += dz * f; b.vx -= dx * f; b.vy -= dy * f; b.vz -= dz * f;
-      });
-      nos.forEach(function (n) {
-        var v = Math.sqrt(n.vx * n.vx + n.vy * n.vy + n.vz * n.vz), lim = 14 * k + 0.5, s = v > lim ? lim / v : 1;
-        n.x += n.vx * s; n.y += n.vy * s; n.z += n.vz * s; n.vx *= 0.5; n.vy *= 0.5; n.vz *= 0.5;
-      });
+      } else if (nome === 'apoio') cine.alvo = apoios[(cine.apoio = (cine.apoio + 1) % apoios.length)];
     }
-    for (var j = 0; j < 110; j++) poeira.push({ x: r(), y: r(), p: r() * 0.6 + 0.1, f: r() * 6.28 });
+    cine.nome = cine.alvo ? 'no' : nome;
+    cine.fim = tm + PLANOS[cine.nome].dur;
+    S.cena = cine.alvo;
+    S.brando = cine.alvo ? luzDe(cine.alvo) : null;
+    cine.tiro = tm + 2200;
+    if (cine.alvo) cine.rumo = perto(Math.PI / 2 - cine.alvo.a + (sorte(cine.alvo.id, cine.i) > 0.5 ? 0.42 : -0.42), cam.yaw);
   }
-
-  /* Ecrã estreito e alto: roda a disposição para usar a altura. */
-  function orientar() {
-    var mx = 0, my = 0;
-    nos.forEach(function (n) { mx = Math.max(mx, Math.abs(n.x)); my = Math.max(my, Math.abs(n.y)); });
-    if ((H > W) !== (my > mx)) nos.forEach(function (n) { var x = n.x; n.x = n.y; n.y = -x; });
-  }
-  function enquadrar(lista) {
-    /* Enquadra o que se vê: a posição já com a perspetiva aplicada. */
-    var cp = Math.cos(0.12), sp = Math.sin(0.12);
-    var xs = lista.map(function (n) { return n.x * 900 / (900 + n.y * sp + n.z * cp); });
-    var ys = lista.map(function (n) { return (n.y * cp - n.z * sp) * 900 / (900 + n.y * sp + n.z * cp); });
-    var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
-    var largo = W >= 900, aberto = !painel.hidden, util = largo && aberto ? W - 384 : W, alto = !largo && aberto ? H * 0.42 - 110 : H - 250;
-    var z = Math.max(0.22, Math.min(1.9, Math.min((util - 90) / (x1 - x0 + 20), Math.max(120, alto) / (y1 - y0 + 20))));
-    alvo.z = z;
-    alvo.x = (x0 + x1) / 2 + (largo && aberto ? 192 / z : 0);
-    alvo.y = (y0 + y1) / 2 + (!largo && aberto ? (H / 2 - (H * 0.42 + 110) / 2) / z : (largo ? 0 : 10 / z));
-  }
-
-  function medir() {
-    raiz.style.height = Math.max(480, window.innerHeight - (raiz.getBoundingClientRect().top + window.scrollY)) + 'px';
-    var r = Math.min(window.devicePixelRatio || 1, 2);
-    W = raiz.clientWidth; H = raiz.clientHeight; tela.width = W * r; tela.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
-  }
-
-  function projetar() {
-    var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cz = cam.z;
-    nos.forEach(function (n) {
-      var deriva = pausado ? 0 : 1;
-      var x = n.x + Math.sin(t * 0.35 + n.fase) * 3 * deriva, y = n.y + Math.cos(t * 0.3 + n.fase) * 3 * deriva;
-      var x1 = x * cy - n.z * sy, z1 = x * sy + n.z * cy, y1 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
-      var p = 900 / (900 + z2);
-      n.sx = W / 2 + (x1 * p - cam.x) * cz; n.sy = H / 2 + (y1 * p - cam.y) * cz; n.p = p; n.r = (3 + n.peso * 1.9) * p * Math.sqrt(cz);
-    });
-  }
-
-  function brilho(cor) {
-    if (brilhos[cor]) return brilhos[cor];
-    var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 64;
-    var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, cor + 'aa'); grad.addColorStop(0.35, cor + '33'); grad.addColorStop(1, cor + '00');
-    g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
-    return (brilhos[cor] = c);
-  }
-
-  function hoje() { return new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Lisbon' }); }
-  function noPeriodo(ev) { return !janela || (Date.parse(hoje()) - Date.parse(ev.data)) / 864e5 <= janela; }
-  function eventos(estadoEv) { return dados.eventos.filter(function (ev) { return ev.estado === estadoEv && noPeriodo(ev); }); }
-
-  function calcularVisiveis() {
-    var s = {}, algum = false;
-    function por(id) { s[id] = true; algum = true; }
-    function vizinhos(id, documentadas) {
-      return ligacoes.filter(function (l) { return (l.de === id || l.para === id) && (!documentadas || l.base === 'documentada'); })
-        .map(function (l) { return l.de === id ? l.para : l.de; });
+  function realiza(tm, ms) {
+    const dt = Math.min(0.05, ms / 1000);
+    if (tm > cine.fim) corta(tm);
+    const P = PLANOS[cine.nome],
+      n = cine.alvo,
+      base = distBase();
+    amortece('x', n ? n.x * 0.86 : 0, 1.4, dt);
+    amortece('y', n ? n.y * 0.7 + 30 : P.y, 1.4, dt);
+    amortece('z', n ? n.z * 0.86 : 0, 1.4, dt);
+    amortece('dist', n ? prende(base * P.dist, tel() ? 520 : 430, tel() ? 700 : 560) : base * P.dist, 1.5, dt);
+    amortece('pitch', (P.pitch || inclina()) + 0.03 * Math.sin(tm / 2700), 1.5, dt);
+    if (n) {
+      cine.rumo += P.giro * dt;
+      amortece('yaw', cine.rumo, 1.7, dt);
+      cine.giro = cine.v.yaw || 0;
+    } else {
+      cine.giro += (P.giro - cine.giro) * (1 - Math.exp(-dt / 0.9));
+      cam.yaw += cine.giro * dt;
+      cine.v.yaw = cine.giro;
     }
-    if (sel) { por(sel.id); vizinhos(sel.id).forEach(por); }
-    else if (modo === 'area' && filtro) nos.forEach(function (n) { if (n.area === filtro) { por(n.id); vizinhos(n.id, true).forEach(por); } });
-    else if (modo === 'situacao' && filtro) { por(filtro); vizinhos(filtro).forEach(function (id) { por(id); if (porId[id].tipo === 'prestacao') vizinhos(id, true).forEach(por); }); }
-    else if (modo === 'alteracoes') eventos('confirmada').concat(eventos('por-publicar')).forEach(function (ev) { ev.nos.forEach(por); });
-    visiveis = algum || modo === 'alteracoes' ? s : null;
-  }
-
-  function forma(n, x, y, r) {
-    ctx.beginPath();
-    var lados = { requisito: 4, instituicao: 4, diploma: 6 }[n.tipo];
-    if (!lados) { ctx.arc(x, y, r, 0, 6.2832); return; }
-    var inicio = n.tipo === 'instituicao' ? Math.PI / 4 : -Math.PI / 2;
-    for (var i = 0; i < lados; i++) ctx[i ? 'lineTo' : 'moveTo'](x + Math.cos(inicio + i * 6.2832 / lados) * r * 1.2, y + Math.sin(inicio + i * 6.2832 / lados) * r * 1.2);
-    ctx.closePath();
-  }
-
-  function desenhar() {
-    ctx.clearRect(0, 0, W, H);
-    projetar();
-    ctx.fillStyle = '#9FD8CF';
-    poeira.forEach(function (d) {
-      ctx.globalAlpha = 0.12 + 0.12 * Math.sin(t * 0.5 + d.f);
-      var x = ((d.x * W - cam.x * d.p * 0.3 - yaw * d.p * 160) % W + W) % W, y = ((d.y * H - cam.y * d.p * 0.3) % H + H) % H;
-      ctx.fillRect(x, y, d.p * 3, d.p * 3);
-    });
-
-    var mudados = {}, ondas = {}, pendentes = {};
-    eventos('confirmada').forEach(function (ev) { ev.nos.forEach(function (id) { mudados[id] = true; }); ev.arestas.forEach(function (id) { ondas[id] = true; }); });
-    eventos('por-publicar').forEach(function (ev) { ev.nos.forEach(function (id) { pendentes[id] = true; }); });
-
-    ligacoes.forEach(function (l, i) {
-      var a = porId[l.de], b = porId[l.para], aceso = !visiveis || (visiveis[a.id] && visiveis[b.id]), doSel = sel && (a === sel || b === sel);
-      var mx = (a.sx + b.sx) / 2 - (b.sy - a.sy) * 0.08, my = (a.sy + b.sy) / 2 + (b.sx - a.sx) * 0.08;
-      var doc = l.base === 'documentada', onda = ondas[l.id];
-      ctx.globalAlpha = (aceso ? (doSel ? 0.9 : doc ? 0.38 : 0.2) : 0.04) * Math.min(1, (a.p + b.p) / 2);
-      ctx.strokeStyle = onda ? MARCADOR : AREAS[a.area][1];
-      ctx.lineWidth = doSel || onda ? 1.8 : doc ? 1.1 : 0.8;
-      ctx.setLineDash(doc ? [] : [3, 5]);
-      ctx.beginPath(); ctx.moveTo(a.sx, a.sy); ctx.quadraticCurveTo(mx, my, b.sx, b.sy); ctx.stroke();
-      if (!aceso || pausado || (!onda && !doc && !doSel)) return;
-      /* Numa alteração, a luz parte do diploma ou da prestação que a origina. */
-      var u = (t * (onda ? 0.45 : 0.09) + i * 0.137) % 1;
-      if (onda && l.tipo === 'AMENDED_BY') u = 1 - u;
-      var px = (1 - u) * (1 - u) * a.sx + 2 * (1 - u) * u * mx + u * u * b.sx, py = (1 - u) * (1 - u) * a.sy + 2 * (1 - u) * u * my + u * u * b.sy;
-      var tam = onda ? 16 : 9;
-      ctx.globalAlpha = onda ? 1 : 0.7;
-      ctx.drawImage(brilho(onda ? MARCADOR : AREAS[a.area][1]), px - tam / 2, py - tam / 2, tam, tam);
-    });
-    ctx.setLineDash([]);
-
-    var ordem = nos.slice().sort(function (a, b) { return a.p - b.p; });
-    ordem.forEach(function (n) {
-      var aceso = !visiveis || visiveis[n.id], cor = n.estado === 'historico' ? '#8A9C99' : AREAS[n.area][1];
-      var pulso = pausado ? 1 : 1 + Math.sin(t * 1.1 + n.fase) * 0.07, r = n.r * pulso, halo = r * (n.tipo === 'situacao' ? 6 : 4.2);
-      ctx.globalAlpha = aceso ? Math.min(1, n.p) : 0.12;
-      ctx.drawImage(brilho(cor), n.sx - halo, n.sy - halo, halo * 2, halo * 2);
-      forma(n, n.sx, n.sy, r);
-      ctx.lineWidth = 2; ctx.strokeStyle = cor; ctx.fillStyle = cor;
-      if (n.tipo === 'situacao' || n.tipo === 'diploma') { ctx.fillStyle = '#062522'; ctx.fill(); ctx.stroke(); } else ctx.fill();
-      if (n.tipo === 'situacao') { ctx.beginPath(); ctx.arc(n.sx, n.sy, r * 0.45, 0, 6.2832); ctx.fillStyle = cor; ctx.fill(); }
-      if (mudados[n.id]) {
-        var f = pausado ? 0.35 : (t * 0.35 + n.fase) % 1;
-        ctx.strokeStyle = MARCADOR; ctx.lineWidth = 2; ctx.globalAlpha = aceso ? 1 : 0.3;
-        ctx.beginPath(); ctx.arc(n.sx, n.sy, r + 4, 0, 6.2832); ctx.stroke();
-        ctx.globalAlpha *= 1 - f; ctx.beginPath(); ctx.arc(n.sx, n.sy, r + 4 + f * 26, 0, 6.2832); ctx.stroke();
+    if (n && cine.tiro && tm > cine.tiro) {
+      cine.tiro = 0;
+      if (cine.ev) {
+        larga(cine.ev);
+        chamaMudanca(cine.ev, n);
+        assinala(cine.ev);
+      } else {
+        percurso(n);
+        chamaApoio(n);
       }
-      if (pendentes[n.id]) {
-        ctx.setLineDash([3, 4]); ctx.strokeStyle = '#EAF3F1'; ctx.lineWidth = 1.4; ctx.globalAlpha = aceso ? 0.9 : 0.25;
-        ctx.beginPath(); ctx.arc(n.sx, n.sy, r + 8, 0, 6.2832); ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+  function descansa() {
+    cine.nome = '';
+    cine.fim = 0;
+    cine.v = {};
+    cine.alvo = cine.ev = null;
+    S.cena = S.brando = null;
+  }
+
+  // ---------------------------------------------------------------- luz que corre
+  function cometa(a, b, cor, forca, fim) {
+    if (S.parado || S.cometas.length > 80) return;
+    const d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
+    S.cometas.push({a: a, b: b, cor: cor, forca: forca, t0: S.t, dur: 0.7 + d / 560, sobe: 26 + d * 0.2, fim: fim});
+  }
+  function onda(n, cor, forca) {
+    n.calor = Math.min(1.3, n.calor + 0.45 + forca * 0.6);
+    n.cor = cor;
+    if (!S.parado) S.ondas.push({n: n, cor: cor, t0: S.t, f: forca});
+  }
+  function choque(n, cor, forca) {
+    S.choques.push({x: n.x, z: n.z, t0: S.t, cor: cor, f: forca});
+    if (S.choques.length > 8) S.choques.shift();
+  }
+  // Da situação ao apoio, e do apoio às condições e às leis: na cor da área, porque nada mudou
+  function percurso(n) {
+    const de = vizinhos(n).filter(x => x.tipo === 'situacao'),
+      para = n.liga.filter(l => l.doc && l.a === n && (l.tipo === 'REQUIRES' || l.tipo === 'REGULATED_BY')).map(l => l.b),
+      segue = () => {
+        onda(n, n.tom, 0.35);
+        para.forEach(x => cometa(n, x, n.tom, 0.35, () => onda(x, n.tom, 0.2)));
+      };
+    if (!de.length || S.parado) segue();
+    de.forEach((x, i) => cometa(x, n, n.tom, 0.45, i ? null : segue));
+  }
+  // Uma alteração publicada desce do cume, passa pela lei que a traz, se estiver no mapa, e chega ao que mudou.
+  // O que ainda não saiu em Diário da República nunca larga luz.
+  function larga(ev) {
+    if (ev.estado !== 'confirmada') return;
+    const cume = S.por.get('constituicao'),
+      chega = de =>
+        ev.nos
+          .filter(n => n !== de)
+          .forEach(n =>
+            cometa(de, n, LIMA, 0.95, () => {
+              onda(n, LIMA, 0.9);
+              choque(n, LIMA, 0.8);
+            })
+          );
+    if (!S.parado) S.bandas.push({t0: S.t, cor: LIMA});
+    if (!ev.de) return chega(cume);
+    cometa(cume, ev.de, LIMA, 0.8, () => {
+      onda(ev.de, LIMA, 0.7);
+      chega(ev.de);
+    });
+  }
+
+  // ---------------------------------------------------------------- legenda junto ao nó
+  function chama(n, cor, tit, sub, num) {
+    S.chamada = {n: n, t0: performance.now(), dur: 5400, cor: cor, tit: tit, sub: sub, num: num};
+    acorda(5600);
+  }
+  const chamaMudanca = (ev, n, mais) =>
+    chama(n, ev.estado === 'confirmada' ? LIMA : CLARO, ev.titulo, ev.fonte + (mais ? ' · mais ' + plural(mais, 'alteração', 'alterações') : ''), ev.estado === 'confirmada' ? curta(ev.data) : 'Por publicar');
+  function chamaApoio(n) {
+    const sai = t => n.liga.filter(l => l.doc && l.a === n && l.tipo === t).map(l => l.b.nome),
+      exige = sai('REQUIRES'),
+      lei = sai('REGULATED_BY');
+    chama(n, n.tom, n.nome, exige.length ? 'Exige' : 'Regulado por', exige[0] || lei[0] || AREAS[n.area].nome);
+  }
+
+  // ---------------------------------------------------------------- o que fica aceso
+  function luzDe(n) {
+    const s = new Set([n]);
+    vizinhos(n).forEach(v => {
+      s.add(v);
+      if (n.tipo === 'situacao' && anel(v) === 'apoio') vizinhos(v, true).forEach(w => s.add(w));
+    });
+    return s;
+  }
+  function foca() {
+    const n = S.sel || S.sobre;
+    if (n) S.foco = luzDe(n);
+    else if (S.area) {
+      S.foco = new Set();
+      S.nos.forEach(x => {
+        if (x.area !== S.area || x.cume) return;
+        S.foco.add(x);
+        vizinhos(x, true).forEach(v => S.foco.add(v));
+      });
+    } else if (S.dia) S.foco = new Set(S.dia.ev.flatMap(e => e.nos.concat(e.de || [])));
+    else S.foco = null;
+    acorda();
+  }
+  function acende(l) {
+    const f = S.foco || S.brando,
+      n = S.sel || S.sobre || (S.foco ? null : S.cena);
+    if (!f) return 1;
+    if (n && (l.a === n || l.b === n)) return 2.4;
+    if (f.has(l.a) && f.has(l.b)) return n && !(S.sel && S.sel.tipo === 'situacao') ? 0.7 : 1.7;
+    return S.foco ? 0.13 : 0.4;
+  }
+
+  // ---------------------------------------------------------------- pintura
+  // Desenhos pequenos que se repetem ficam guardados como imagem, ao tamanho exato
+  const selos = new Map(),
+    letras = new Map(),
+    grosso = cor => cor.map(x => Math.min(255, Math.round(x / 16) * 16));
+  function brilho(cor, r) {
+    const p = r < 14 ? 1 : r < 40 ? 2 : 8;
+    r = Math.max(1, Math.round(r / p)) * p;
+    cor = grosso(cor);
+    const k = cor + '|' + r;
+    let c = selos.get(k);
+    if (c) return c;
+    if (selos.size > 900) selos.clear();
+    c = document.createElement('canvas');
+    c.width = c.height = 2 * Math.ceil(r * S.dpr) + 1;
+    const x = c.getContext('2d'),
+      f = x.createRadialGradient(0, 0, 0, 0, 0, r),
+      w = cor.map(v => Math.min(255, v + 90));
+    x.setTransform(S.dpr, 0, 0, S.dpr, c.width / 2, c.height / 2);
+    f.addColorStop(0, css(w, 1));
+    f.addColorStop(0.13, css(w, 0.95));
+    f.addColorStop(0.2, css(cor, 0.55));
+    f.addColorStop(0.42, css(cor, 0.16));
+    f.addColorStop(1, css(cor, 0));
+    x.fillStyle = f;
+    x.fillRect(-r, -r, 2 * r, 2 * r);
+    selos.set(k, c);
+    return c;
+  }
+  function carimba(c, x, y) {
+    const e = S.dpr;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(c, Math.round(x * e - c.width / 2), Math.round(y * e - c.height / 2));
+    g.setTransform(e, 0, 0, e, 0, 0);
+  }
+  // Cada texto é uma imagem guardada, feita ao tamanho exato do ecrã. «modo»: contorno escuro (nomes), nada, ou luz à volta
+  function letreiro(txt, tam, peso, cor, modo) {
+    const k = txt + '|' + tam + '|' + peso + '|' + cor + '|' + (modo || '');
+    let c = letras.get(k);
+    if (c) return c;
+    if (letras.size > 500) letras.clear();
+    const f = peso + ' ' + tam + 'px "TD Titulos", system-ui, -apple-system, "Segoe UI", sans-serif',
+      e = S.dpr,
+      m = modo === 'luz' ? 14 : 5;
+    c = document.createElement('canvas');
+    let x = c.getContext('2d');
+    x.font = f;
+    c.width = Math.ceil((x.measureText(txt).width + 2 * m) * e);
+    c.height = Math.ceil((tam * 1.5 + 2 * m - 4) * e);
+    c.w = c.width / e;
+    c.h = c.height / e;
+    c.m = m;
+    x = c.getContext('2d');
+    x.scale(e, e);
+    x.font = f;
+    x.lineJoin = 'round';
+    const y = Math.round((c.h / 2 + tam * 0.34) * e) / e;
+    if (!modo) {
+      x.lineWidth = 4;
+      x.strokeStyle = 'rgba(2,20,18,.86)';
+      x.strokeText(txt, m, y);
+    } else if (modo === 'luz') {
+      x.shadowColor = cor;
+      x.shadowBlur = 11 * e;
+    }
+    x.fillStyle = cor;
+    x.fillText(txt, m, y);
+    letras.set(k, c);
+    return c;
+  }
+  // «parte» mostra só o início: o texto a ser escrito
+  function escreve(c, x, y, parte) {
+    const e = S.dpr,
+      w = parte == null ? c.width : Math.round(c.width * prende(parte, 0, 1));
+    if (w < 1) return;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(c, 0, 0, w, c.height, Math.round(x * e), Math.round(y * e), w, c.height);
+    g.setTransform(e, 0, 0, e, 0, 0);
+  }
+  function curva(a, b, sobe, u, o) {
+    const v = 1 - u,
+      mx = (a.x + b.x) / 2,
+      mz = (a.z + b.z) / 2,
+      k = sobe < 0 ? 1 : 1.12,
+      my = (a.y + b.y) / 2 + Math.max(0, sobe) * (1 - S.plano);
+    return projeta(
+      o,
+      v * v * a.x + 2 * u * v * mx * k + u * u * b.x,
+      v * v * a.y + 2 * u * v * my + u * u * b.y,
+      v * v * a.z + 2 * u * v * mz * k + u * u * b.z
+    );
+  }
+  // «n» arcos iguais à volta de um ponto, num só traço
+  function arcos(x, y, r, de, n, l) {
+    g.beginPath();
+    for (let k = 0; k < n; k++) {
+      const w = de + (k * TAU) / n;
+      g.moveTo(x + Math.cos(w) * r, y + Math.sin(w) * r);
+      g.arc(x, y, r, w, w + l);
+    }
+    g.stroke();
+  }
+
+  // ---------------------------------------------------------------- detalhe
+  // A imagem tem sempre a resolução do ecrã, até «denso» píxeis por ponto e «teto» píxeis ao todo. Para aliviar um
+  // aparelho lento tiram-se efeitos. «alvo» é o tempo por imagem, em ms, a partir do qual se desce um degrau
+  const NIVEIS = [
+      {denso: 2, teto: 9e6, poeira: 5200, estrelas: 1300, brilho: 6, simples: 0, alvo: 23},
+      {denso: 1.75, teto: 6e6, poeira: 3200, estrelas: 900, brilho: 6, simples: 0, alvo: 27},
+      {denso: 1.5, teto: 4e6, poeira: 1700, estrelas: 650, brilho: 5, simples: 1, alvo: 36},
+      {denso: 1.5, teto: 3e6, poeira: 900, estrelas: 420, brilho: 4, simples: 1, alvo: 44, calma: true},
+      {denso: 1.25, teto: 2.2e6, poeira: 300, estrelas: 250, brilho: 3, simples: 2, alvo: 70, calma: true}
+    ],
+    NIVEIS_2D = [
+      {estrelas: 170, curvas: 1, alvo: 30},
+      {estrelas: 80, curvas: 2, alvo: 46, calma: true},
+      {estrelas: 0, curvas: 3, alvo: 1e9, calma: true}
+    ],
+    niveis = () => (S.gl ? NIVEIS : NIVEIS_2D),
+    nivel = () => niveis()[Math.min(S.nivel, niveis().length - 1)];
+
+  // ---------------------------------------------------------------- ligações, nós e luz: iguais em WebGL2 e em 2D
+  const MAX_FITAS = 400,
+    MAX_ORBES = 260,
+    FITAS = C ? new Float32Array(C.FITA * MAX_FITAS) : null,
+    ORBES = C ? new Float32Array(C.ORBE * MAX_ORBES) : null,
+    ONDAS = C ? new Float32Array(C.ONDAS * 4) : null,
+    ONDA_COR = C ? new Float32Array(C.ONDAS * 3) : null,
+    BANDAS = C ? new Float32Array(C.BANDAS * 4) : null;
+  let nFitas = 0,
+    nOrbes = 0,
+    nIcones = 0;
+  // modo 0: ligação (com «tracos», só junta temas); 1: cometa; 2: coluna de luz
+  function feixe(a, b, cor, alfa, o) {
+    if (alfa < 0.008) return;
+    if (!S.gl) return feixe2D(a, b, cor, alfa, o);
+    if (nFitas >= MAX_FITAS) return;
+    FITAS.set(
+      [a.x, a.y, a.z, b.x, b.y, b.z, cor[0] / 255, cor[1] / 255, cor[2] / 255, alfa, o.sobe == null ? -1 : o.sobe, o.larg || 1, o.modo || 0, o.fase || 0, o.x0 || 1, o.x1 || 0, o.vel || 0, 0],
+      nFitas++ * C.FITA
+    );
+  }
+  function feixe2D(a, b, cor, alfa, o) {
+    const sobe = o.sobe == null ? -1 : o.sobe,
+      n = 12;
+    g.strokeStyle = css(cor, 1);
+    g.globalAlpha = Math.min(0.9, alfa);
+    if (!o.modo) {
+      g.lineWidth = (o.larg || 1) * 1.05;
+      if (o.x1) g.setLineDash([3, 5]);
+      g.beginPath();
+      g.moveTo(a.sx, a.sy);
+      for (let i = 1; i <= n; i++) {
+        curva(a, b, sobe, i / n, T);
+        g.lineTo(T.sx, T.sy);
       }
-      if (n === sel) { ctx.globalAlpha = 1; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(n.sx, n.sy, r + 6, 0, 6.2832); ctx.stroke(); }
-    });
-    rotulos(ordem);
-  }
-
-  /* Nomes por ordem de importância; um nome que tape outro não aparece até haver espaço. */
-  function rotulos(ordem) {
-    var ocupado = [];
-    function livre(x, y, w, h) {
-      if (ocupado.some(function (o) { return x < o[0] + o[2] && x + w > o[0] && y < o[1] + o[3] && y + h > o[1]; })) return false;
-      ocupado.push([x, y, w, h]); return true;
+      g.stroke();
+      g.setLineDash([]);
+      if (o.x1 || S.parado) return;
+      curva(a, b, sobe, (S.t * o.vel + o.fase) % 1, T);
+      g.globalAlpha = Math.min(1, alfa * 2.2);
+      carimba(brilho(cor, 6), T.sx, T.sy);
+    } else if (o.modo === 1) {
+      const passos = 9;
+      g.lineWidth = o.larg * 0.8;
+      for (let i = 0; i < passos; i++) {
+        const u0 = o.x0 - (o.x1 * (i + 1)) / passos,
+          u1 = o.x0 - (o.x1 * i) / passos;
+        if (u1 <= 0) break;
+        g.globalAlpha = Math.min(1, alfa * Math.pow(1 - i / passos, 1.6));
+        g.beginPath();
+        curva(a, b, sobe, Math.max(0, u0), T);
+        g.moveTo(T.sx, T.sy);
+        curva(a, b, sobe, u1, T);
+        g.lineTo(T.sx, T.sy);
+        g.stroke();
+        if (!i) carimba(brilho(cor, 11), T.sx, T.sy);
+      }
+    } else {
+      projeta(T, b.x, b.y, b.z);
+      const f = g.createLinearGradient(a.sx, a.sy, T.sx, T.sy);
+      f.addColorStop(0, css(cor, 0.8));
+      f.addColorStop(1, css(cor, 0));
+      g.strokeStyle = f;
+      g.lineWidth = o.larg * a.s;
+      g.beginPath();
+      g.moveTo(a.sx, a.sy);
+      g.lineTo(T.sx, T.sy);
+      g.stroke();
     }
-    ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.lineJoin = 'round';
-    function escrever(texto, x, y, fonte, cor, alfa, forcar) {
-      ctx.font = fonte;
-      var w = ctx.measureText(texto).width, tam = parseInt(fonte.match(/(\d+)px/)[1], 10);
-      x = Math.max(w / 2 + 4, Math.min(W - w / 2 - 4, x));
-      if (!livre(x - w / 2 - 3, y - 1, w + 6, tam + 4) && !forcar) return;
-      ctx.globalAlpha = alfa; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(4,26,24,.85)'; ctx.strokeText(texto, x, y); ctx.fillStyle = cor; ctx.fillText(texto, x, y);
+  }
+  // tipo 0 apoio, 1 condição, 2 situação, 3 halo de uma lei ou de quem trata, 4 cume
+  function orbe(n, tam, tipo, vida) {
+    if (vida < 0.008) return;
+    const mud = n.mud * 0.62 * (0.86 + 0.14 * Math.sin(S.t * 2 + n.fase * 9)),
+      calor = Math.max(n.calor, mud),
+      cor = n.calor > mud ? n.cor : LIMA;
+    if (!S.gl) return orbe2D(n, tam, tipo, vida, calor, cor);
+    if (nOrbes >= MAX_ORBES - 60) return;
+    ORBES.set(
+      [n.x, n.y, n.z, tam, n.tom[0] / 255, n.tom[1] / 255, n.tom[2] / 255, tipo, cor[0] / 255, cor[1] / 255, cor[2] / 255, Math.min(1.1, calor), vida, n.fase, 0],
+      nOrbes++ * C.ORBE
+    );
+  }
+  function orbe2D(n, tam, tipo, vida, calor, cor) {
+    const r = tam * prende(n.s, 0.55, 1.9) * 0.5;
+    g.globalAlpha = Math.min(1, vida * (tipo > 2 ? 0.5 : 1));
+    carimba(brilho(n.tom, tipo === 0 ? r * 0.78 : tipo === 4 ? r * 0.42 : r * 0.7), n.sx, n.sy);
+    if (calor > 0.05) {
+      g.globalAlpha = Math.min(1, vida * calor);
+      carimba(brilho(cor, Math.min(60, r * 0.9)), n.sx, n.sy);
     }
-    ordem.slice().sort(function (a, b) { return (b === sel) - (a === sel) || b.peso - a.peso || b.p - a.p; }).forEach(function (n) {
-      if (visiveis && !visiveis[n.id]) return;
-      if (n.sx < 0 || n.sx > W || n.sy < 0 || n.sy > H) return;
-      if (!visiveis && n.peso * cam.z < 2) return;
-      escrever(n.nome, n.sx, n.sy + n.r + 5, (n.peso >= 4 ? '700 13px' : '500 12px') + ' system-ui, sans-serif', '#fff', Math.min(1, n.p), n === sel);
+    g.strokeStyle = css(n.tom, 1);
+    g.globalAlpha = Math.min(1, vida);
+    if (tipo === 1) {
+      g.lineWidth = 1.4;
+      arcos(n.sx, n.sy, r * 0.44, 0, 1, TAU);
+    } else if (tipo === 2) {
+      g.lineWidth = 1.8;
+      arcos(n.sx, n.sy, r * 0.32, 0, 1, TAU);
+      g.lineWidth = 1.2;
+      arcos(n.sx, n.sy, r * 0.5, S.t * 0.45, 3, 1.2);
+    }
+  }
+  const ICONE = {lei: 0, quem: 1, cume: 2, onda: 3};
+  function icone(n, tipo, cor, vida, giro, forca) {
+    if (vida < 0.02) return;
+    if (!S.gl) return icone2D(n, tipo, cor, vida, giro, forca);
+    if (nOrbes + nIcones >= MAX_ORBES) return;
+    ORBES.set([n.x, n.y, n.z, 0, cor[0] / 255, cor[1] / 255, cor[2] / 255, ICONE[tipo], giro, 0, 0, 0, vida, forca || 0, 0], (nOrbes + nIcones++) * C.ORBE);
+  }
+  function icone2D(n, tipo, cor, vida, giro, forca) {
+    const s = prende(n.s, 0.74, 1.7);
+    g.globalAlpha = vida;
+    g.strokeStyle = css(cor, 1);
+    if (tipo === 'onda') {
+      g.globalAlpha = vida * Math.pow(1 - giro, 1.6);
+      g.lineWidth = 1.6;
+      return arcos(n.sx, n.sy, (5 + giro * (15 + forca * 20)) * s, 0, 1, TAU);
+    }
+    if (tipo === 'cume') {
+      g.lineWidth = 1.5;
+      [31, 41, 52].forEach((r, i) => {
+        g.strokeStyle = css([[108, 255, 200], CLARO, [40, 214, 178]][i], 1);
+        g.beginPath();
+        g.ellipse(n.sx, n.sy, r * n.s, r * n.s * (0.3 + 0.12 * i), 0.5 * i + S.t * (i === 1 ? -0.16 : 0.12), 0, 5.35);
+        g.stroke();
+      });
+      return;
+    }
+    const lados = tipo === 'lei' ? 6 : 40;
+    g.lineWidth = 1.6;
+    g.fillStyle = 'rgba(3,30,27,.86)';
+    g.beginPath();
+    for (let i = 0; i <= lados; i++) g[i ? 'lineTo' : 'moveTo'](n.sx + Math.cos(giro + (i / lados) * TAU) * 9.4 * s, n.sy + Math.sin(giro + (i / lados) * TAU) * 9.4 * s);
+    g.fill();
+    g.stroke();
+    g.fillStyle = css(entre(cor, [255, 255, 255], 0.45), 1);
+    g.beginPath();
+    g.arc(n.sx, n.sy, 2.6 * s, 0, TAU);
+    g.fill();
+  }
+  const aceso = n => n.vida * (0.16 + 0.84 * n.foc);
+  function ligacoes() {
+    nFitas = nOrbes = nIcones = 0;
+    S.lig.forEach(l => {
+      const v = Math.min(l.a.vida, l.b.vida) * acende(l) * (S.gl ? 1 : 1 - 0.6 * Math.max(l.a.tapa, l.b.tapa));
+      feixe(l.a, l.b, l.tom, (l.doc ? 0.46 : l.a.cume ? 0.3 : 0.24) * v, {
+        sobe: l.sobe,
+        larg: l.doc ? 1.35 : 0.9,
+        x0: 1.2,
+        x1: l.doc ? 0 : l.tracos,
+        vel: 0.1 + l.fase * 0.07,
+        fase: l.fase
+      });
     });
-    if (visiveis) return;
-    Object.keys(AREAS).forEach(function (a) {
-      var m = nos.filter(function (n) { return n.area === a; });
-      var x = m.reduce(function (s, n) { return s + n.sx; }, 0) / m.length, y = m.reduce(function (s, n) { return s + n.sy; }, 0) / m.length;
-      escrever(AREAS[a][0].toUpperCase(), x, y - 26, '800 11px system-ui, sans-serif', AREAS[a][1], 0.8);
+    S.nos.forEach(n => {
+      if (n.tipo !== 'situacao') return;
+      feixe(n, {x: n.x, y: n.y + 78 * (1 - S.plano), z: n.z}, n.tom, aceso(n) * 0.5 * (1 - S.plano), {modo: 2, larg: 5, fase: n.fase});
+    });
+    S.cometas.forEach(c => {
+      const u = prende((S.t - c.t0) / c.dur, 0, 1);
+      if (u > 0) feixe(c.a, c.b, c.cor, 0.75 + c.forca * 0.6, {modo: 1, sobe: c.sobe, larg: 2.6 + c.forca * 3.6, x0: mistura(u, suave(u), 0.6), x1: 0.34});
+    });
+    S.nos.forEach(n => {
+      const v = aceso(n) * (S.gl ? 1 : 1 - 0.8 * n.tapa),
+        k = anel(n);
+      if (k === 'apoio') orbe(n, (3.3 + n.peso * 0.8) * 10.5, 0, v);
+      else if (k === 'condicao') orbe(n, 25 + n.peso * 1.6, 1, v);
+      else if (k === 'situacao') orbe(n, 56, 2, v * 1.05);
+      else if (k === 'cume') orbe(n, 300, 4, v * (0.9 + n.calor * 0.3));
+      else orbe(n, 58, 3, v * 0.85);
+    });
+    S.nos
+      .filter(n => anel(n) === 'lei' || anel(n) === 'quem' || n.cume)
+      .sort((a, b) => a.d - b.d)
+      .forEach(n => icone(n, anel(n), n.calor > 0.08 ? entre(n.tom, n.cor, Math.min(1, n.calor)) : n.tom, aceso(n) * (1 - 0.86 * n.tapa), n.giro));
+    S.ondas.forEach(o => icone(o.n, 'onda', o.cor, o.n.vida, prende((S.t - o.t0) / 0.95, 0, 1), o.f));
+  }
+  // A montanha fica entre este nó e a câmara?
+  function tapado(n) {
+    const tx = sY * cP * D + cam.x - n.x,
+      ty = sP * D + mistura(cam.y, 0, S.plano) - n.y,
+      tz = cY * cP * D + cam.z - n.z,
+      l = Math.sqrt(tx * tx + ty * ty + tz * tz);
+    for (let k = 1; k <= 14; k++) {
+      const u = (k * 26) / l,
+        y = n.y + ty * u;
+      if (y > ALT) return false;
+      if (y >= 0 && Math.hypot(n.x + tx * u, n.z + tz * u) < serra(y) * 0.92) return true;
+    }
+    return false;
+  }
+  function projetaTudo() {
+    lente();
+    S.nos.forEach(n => {
+      projeta(n, n.x, n.y, n.z);
+      if (!n.cume) n.tapa += ((S.plano < 0.6 && tapado(n) ? 1 : 0) - n.tapa) * (S.parado ? 1 : 0.14);
     });
   }
 
-  function quadro(agora) {
-    pedido = 0;
-    var dt = Math.min(0.05, (agora - anterior) / 1000 || 0); anterior = agora;
-    if (!pausado) { t += dt; yaw = Math.sin(t * 0.09) * 0.16; }
-    var v = calmo ? 1 : 0.09;
-    cam.x += (alvo.x - cam.x) * v; cam.y += (alvo.y - cam.y) * v; cam.z += (alvo.z - cam.z) * v;
-    desenhar();
-    var aMover = Math.abs(alvo.x - cam.x) + Math.abs(alvo.y - cam.y) > 0.3 || Math.abs(alvo.z - cam.z) > 0.002;
-    if (!document.hidden && (!pausado || aMover)) pintar();
+  // ---------------------------------------------------------------- com WebGL2
+  function pintaGL() {
+    projetaTudo();
+    ligacoes();
+    ONDAS.fill(0);
+    S.choques.forEach((c, i) => {
+      ONDAS.set([c.x, c.z, c.t0, c.f], i * 4);
+      ONDA_COR.set([c.cor[0] / 255, c.cor[1] / 255, c.cor[2] / 255], i * 3);
+    });
+    BANDAS.fill(-99);
+    S.bandas.slice(-C.BANDAS).forEach((b, i) => BANDAS.set([b.t0, b.cor[0] / 255, b.cor[1] / 255, b.cor[2] / 255], i * 4));
+    const pl = suave(S.plano),
+      N = nivel();
+    cena.quadro({
+      rot: [cY, sY, cP, sP],
+      len: [F, D, cx, cy],
+      cam: [cam.x, mistura(cam.y, 0, S.plano), cam.z],
+      t: S.t,
+      pl: pl,
+      foco: S.foco ? 0.55 : S.brando ? 0.8 : 1,
+      aneis: ['condicao', 'apoio', 'situacao'].map(k => mistura(RAIO[k], {condicao: 284, apoio: 390, situacao: 500}[k], pl)),
+      ondas: ONDAS,
+      ondaCor: ONDA_COR,
+      bandas: BANDAS,
+      fitas: FITAS,
+      nFitas: nFitas,
+      orbes: ORBES,
+      nOrbes: nOrbes,
+      nIcones: nIcones,
+      poeira: N.poeira,
+      estrelas: N.estrelas,
+      brilho: N.brilho,
+      simples: N.simples
+    });
+    g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    g.globalAlpha = 1;
+    g.clearRect(0, 0, S.W, S.H);
+    porCima();
   }
-  function pintar() { if (ctx && !pedido) pedido = requestAnimationFrame(quadro); }
 
-  /* ---------- painel ---------- */
+  // ---------------------------------------------------------------- sem WebGL2: tudo em 2D
+  const ENCOSTA = [
+      [0, [6, 62, 57]],
+      [0.26, [15, 118, 110]],
+      [0.56, [32, 200, 160]],
+      [0.84, [130, 246, 188]],
+      [1, [232, 255, 240]]
+    ],
+    PTS = 56,
+    CURVAS = [];
+  for (let i = 0; i < 17; i++) {
+    const h = i / 16,
+      y = 3 + Math.pow(h, 0.94) * (ALT - 14),
+      p = new Float32Array(PTS * 2);
+    let k = 0;
+    while (k < ENCOSTA.length - 2 && h > ENCOSTA[k + 1][0]) k++;
+    for (let n = 0; n < PTS; n++) {
+      const a = (n / PTS) * TAU,
+        r = serra(y) * rugas(y, a);
+      p[n * 2] = Math.cos(a) * r;
+      p[n * 2 + 1] = Math.sin(a) * r;
+    }
+    CURVAS.push({y: y, p: p, cor: entre(ENCOSTA[k][1], ENCOSTA[k + 1][1], (h - ENCOSTA[k][0]) / (ENCOSTA[k + 1][0] - ENCOSTA[k][0]))});
+  }
+  let fundo = null;
+  function pintaFundo() {
+    fundo = null;
+    if (S.gl) return;
+    // nebulosas: manchas de cor, feitas em ponto pequeno porque são difusas
+    const c = document.createElement('canvas'),
+      w = (c.width = Math.max(1, (S.W / 4) | 0)),
+      h = (c.height = Math.max(1, (S.H / 4) | 0)),
+      x = c.getContext('2d');
+    x.fillStyle = '#031613';
+    x.fillRect(0, 0, w, h);
+    x.globalCompositeOperation = 'lighter';
+    [
+      [0.16, 0.2, 0.26, '10,120,104'],
+      [0.82, 0.16, 0.22, '16,140,100'],
+      [0.6, 0.66, 0.26, '8,96,92'],
+      [0.1, 0.84, 0.22, '60,120,40'],
+      [0.44, 0.36, 0.2, '20,160,130']
+    ].forEach((m, k) => {
+      for (let i = 0; i < 12; i++) {
+        const a = sorte('n' + k, i) * TAU,
+          d = Math.sqrt(sorte('d' + k, i)) * m[2] * 1.3,
+          X = (m[0] + Math.cos(a) * d) * w,
+          Y = m[1] * h + Math.sin(a) * d * w * 0.55,
+          R = m[2] * w * (0.25 + 0.75 * sorte('r' + k, i)),
+          r = x.createRadialGradient(X, Y, 0, X, Y, R);
+        r.addColorStop(0, 'rgba(' + m[3] + ',.12)');
+        r.addColorStop(0.5, 'rgba(' + m[3] + ',.045)');
+        r.addColorStop(1, 'rgba(' + m[3] + ',0)');
+        x.fillStyle = r;
+        x.fillRect(X - R, Y - R, 2 * R, 2 * R);
+      }
+    });
+    fundo = document.createElement('canvas');
+    fundo.width = tela.width;
+    fundo.height = tela.height;
+    const f = fundo.getContext('2d');
+    f.imageSmoothingQuality = 'high';
+    f.drawImage(c, 0, 0, fundo.width, fundo.height);
+    f.fillStyle = '#c9f5e6';
+    for (let i = 0; i < nivel().estrelas; i++) {
+      f.globalAlpha = 0.12 + 0.5 * sorte('h', i) * sorte('g', i);
+      f.fillRect(sorte('e', i) * fundo.width, sorte('f', i) * fundo.height, S.dpr * (0.6 + sorte('t', i)), S.dpr * (0.6 + sorte('t', i)));
+    }
+  }
+  function anelDoChao(r, cor, a) {
+    g.strokeStyle = css(cor, 1);
+    g.globalAlpha = a;
+    g.beginPath();
+    for (let i = 0; i <= 72; i++) {
+      const w = (i / 72) * TAU;
+      projeta(T, Math.cos(w) * r, 0, Math.sin(w) * r);
+      g[i ? 'lineTo' : 'moveTo'](T.sx, T.sy);
+    }
+    g.stroke();
+  }
+  function pinta2D() {
+    const pl = suave(S.plano),
+      salto = nivel().curvas;
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.globalAlpha = 1;
+    g.drawImage(fundo, 0, 0);
+    g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    g.lineCap = g.lineJoin = 'round';
+    projetaTudo();
+    g.lineWidth = 1.2;
+    anelDoChao(mistura(500, 500, pl), [24, 150, 136], 0.6);
+    anelDoChao(mistura(372, 390, pl), [46, 214, 176], 0.6);
+    anelDoChao(mistura(246, 284, pl), [168, 255, 216], 0.6);
+    // montanha: cada curva de nível tapa as que ficam atrás
+    CURVAS.forEach((c, i) => {
+      if (i % salto && i !== CURVAS.length - 1) return;
+      let luz = 0;
+      S.bandas.forEach(b => {
+        luz = Math.max(luz, Math.exp(-Math.pow((c.y - (((S.t - b.t0) / 1.9) * (ALT + 50) - 20)) / 17, 2)));
+      });
+      g.beginPath();
+      for (let k = 0; k <= PTS; k++) {
+        const j = (k % PTS) * 2;
+        projeta(T, c.p[j], c.y * (1 - pl), c.p[j + 1]);
+        g[k ? 'lineTo' : 'moveTo'](T.sx, T.sy);
+      }
+      g.globalAlpha = 0.5 * (1 - pl);
+      g.fillStyle = '#042420';
+      g.fill();
+      g.globalAlpha = Math.min(1, (i % 4 ? 0.5 : 0.85) * (S.foco ? 0.55 : 1) + luz);
+      g.strokeStyle = css(luz > 0.2 ? LIMA : c.cor, 1);
+      g.lineWidth = i % 4 ? 1 : 1.6;
+      g.stroke();
+    });
+    g.globalCompositeOperation = 'lighter';
+    S.choques.forEach(c => {
+      const u = S.t - c.t0,
+        o = Math.exp(-u * 1.5) * c.f;
+      if (u < 0 || o < 0.03) return;
+      g.lineWidth = 2;
+      g.strokeStyle = css(c.cor, 1);
+      g.globalAlpha = o * 0.7;
+      g.beginPath();
+      for (let i = 0; i <= 40; i++) {
+        const w = (i / 40) * TAU;
+        projeta(T, c.x + Math.cos(w) * u * 250, 0, c.z + Math.sin(w) * u * 250);
+        g[i ? 'lineTo' : 'moveTo'](T.sx, T.sy);
+      }
+      g.stroke();
+    });
+    ligacoes();
+    g.globalCompositeOperation = 'source-over';
+    porCima();
+  }
+
+  // ---------------------------------------------------------------- por cima: anéis do que mudou, mira, nomes e legenda
+  function porCima() {
+    g.lineCap = g.lineJoin = 'round';
+    S.nos.forEach(n => {
+      if (!n.mud && !n.pend) return;
+      const r = {apoio: 11 + n.peso, condicao: 11, situacao: 17, quem: 15, lei: 15, cume: 30}[anel(n)] * prende(n.s, 0.62, 1.5),
+        a = aceso(n) * (1 - 0.75 * n.tapa);
+      if (n.mud) {
+        g.globalAlpha = a * (0.4 + 0.6 * n.mud);
+        g.strokeStyle = css(LIMA, 1);
+        g.lineWidth = 1.2 + n.mud;
+        arcos(n.sx, n.sy, r, 0, 1, TAU);
+      }
+      if (n.pend) {
+        g.globalAlpha = a;
+        g.strokeStyle = css(CLARO, 1);
+        g.lineWidth = 1.7;
+        arcos(n.sx, n.sy, r + (n.mud ? 5 : 1), S.t * 0.25, 9, 0.4);
+      }
+    });
+    if (S.sel) {
+      const n = S.sel,
+        r = {cume: 34, situacao: 25, apoio: 22}[anel(n)] || 21,
+        s = prende(n.s, 0.8, 1.6);
+      g.globalAlpha = 1;
+      g.strokeStyle = '#ffffff';
+      g.lineWidth = 1.8;
+      arcos(n.sx, n.sy, r * s, 0.35 + S.t * 0.6, 4, 0.86);
+      g.lineWidth = 1;
+      g.globalAlpha = 0.7;
+      arcos(n.sx, n.sy, r * s + 7, -S.t * 1.1, 3, 0.7);
+    }
+    nomes();
+    legendaDeCinema();
+    g.globalAlpha = 1;
+  }
+
+  let zonasR = [],
+    zonasDe = -1e9;
+  function zonas(tm) {
+    if (tm - zonasDe > 600) {
+      zonasDe = tm;
+      const o = raiz.getBoundingClientRect();
+      zonasR = ['.atlas-topo h1', '#atlas-estado', '.atlas-cmd', '.atlas-pe', '.atlas-procura', tel() ? '.atlas-painel' : '']
+        .map(s => s && raiz.querySelector(s))
+        .filter(Boolean)
+        .map(e => e.getBoundingClientRect())
+        .filter(r => r.width)
+        .map(r => [r.left - o.left - 6, r.top - o.top - 4, r.width + 12, r.height + 8]);
+    }
+    return zonasR;
+  }
+  const rotulo = n => n.curto || n.nome;
+  // Nomes por ordem de importância; um nome que tape outro não aparece até haver espaço
+  function nomes() {
+    const L = [],
+      p = palco(),
+      t = tel(),
+      f = S.foco || S.brando,
+      amplia = mistura(1, 1.7, S.plano);
+    S.nos.forEach(n => {
+      n.quero = false;
+      if (n.vida < 0.3 || n.sx < 0 || n.sx > p.w || n.sy < 0 || n.sy > S.H) return;
+      const em = f && f.has(n),
+        k = anel(n);
+      let pr = 0;
+      if (n === S.sel || n === S.sobre || n === S.cena) pr = 1000;
+      else if (S.foco && !em) return;
+      else if (em) pr = 420 + n.peso * 14;
+      else if (n.tapa > 0.5) return;
+      else if (S.brando) pr = n.s > 0.9 ? 60 + n.peso * 8 : 0;
+      else if (k === 'situacao') pr = 330;
+      else if (k === 'cume') pr = 320;
+      else if (k === 'apoio') pr = n.s * amplia * (t ? 1.7 : 1.35) > 0.72 + (5 - n.peso) * 0.11 ? 200 + n.peso * 14 + n.mud * 30 : 0;
+      else if (n.s * amplia > (t ? 0.8 : 0.86)) pr = 90 + n.peso * 8;
+      if (pr) L.push([pr + n.d * 0.06 - n.tapa * 60, n]);
+    });
+    L.sort((a, b) => b[0] - a[0]);
+    const R = zonas(performance.now()).slice();
+    if (S.caixa) R.push(S.caixa);
+    S.nos.forEach(n => {
+      if (n.vida < 0.3 || (S.foco && !S.foco.has(n)) || n.tapa > 0.6) return;
+      const m = (n.cume ? 12 : 6) * prende(n.s, 0.8, 1.5);
+      R.push([n.sx - m, n.sy - m, 2 * m, 2 * m]);
+    });
+    const livre = (x, y, w, h) => R.every(r => !(x < r[0] + r[2] && x + w > r[0] && y < r[1] + r[3] && y + h > r[1]));
+    L.forEach(o => {
+      const n = o[1],
+        k = anel(n),
+        grande = n === S.sel || n === S.sobre || n === S.cena,
+        tam = (t ? 12 : 13.5) + (k === 'situacao' || k === 'cume' ? 1 : k === 'apoio' ? 0.5 : -0.5) + (grande ? 1 : 0);
+      if (S.chamada && S.chamada.n === n) return; // a legenda já o diz
+      const c = letreiro(rotulo(n), tam, k === 'condicao' || (k === 'lei' && !grande) ? 600 : 700, k === 'situacao' ? css(entre(n.tom, [255, 255, 255], 0.5), 1) : '#f1faf7'),
+        dy = ({cume: 42, situacao: 17, apoio: 13, condicao: 10}[k] || 14) * prende(n.s, 0.75, 1.5),
+        x0 = n.sx - c.w / 2,
+        lado = l =>
+          k === 'cume'
+            ? [x0, n.sy - dy - c.h + 4]
+            : [
+                [x0, n.sy + dy - 4],
+                [x0, n.sy - dy - c.h + 5],
+                [n.sx + dy - 5, n.sy - c.h / 2],
+                [n.sx - dy + 5 - c.w, n.sy - c.h / 2]
+              ][l],
+        serve = z => z[0] > -4 && z[0] + c.w < p.w + 4 && livre(z[0] + 4, z[1] + 5, c.w - 8, c.h - 10);
+      let l = n.lado || 0,
+        z = lado(l);
+      if (!serve(z)) {
+        const m = k === 'cume' ? undefined : [0, 1, 2, 3].find(i => i !== l && serve(lado(i)));
+        if (m !== undefined) {
+          l = n.lado = m;
+          n.rot = 0;
+          z = lado(l);
+        } else if (!grande) return;
+        else z = [prende(x0, 2, Math.max(2, p.w - c.w - 2)), n.sy + dy - 4]; // o que está escolhido tem sempre o nome inteiro
+      }
+      R.push([z[0] + 4, z[1] + 5, c.w - 8, c.h - 10]);
+      n.quero = true;
+      n.ox = z[0] - n.sx;
+      n.oy = z[1] - n.sy;
+      n.lc = c;
+    });
+    S.nos.forEach(n => {
+      n.rot += ((n.quero ? 1 : 0) - n.rot) * (S.parado ? 1 : 0.2);
+      if (n.rot < 0.04 || !n.lc) return;
+      g.globalAlpha = n.rot * n.vida * (n === S.sel || n === S.sobre ? 1 : f && f.has(n) ? 1 - 0.35 * n.tapa : (1 - 0.7 * n.tapa) * (S.brando ? 0.6 : 1));
+      escreve(n.lc, n.sx + n.ox, n.sy + n.oy);
+    });
+    if (S.foco || S.brando) return;
+    // o que é cada anel, no primeiro sítio livre do lado de quem olha
+    ANEIS.forEach(o => {
+      const c = letreiro(o.nome, t ? 11.5 : 12.5, 600, '#a5dccd'),
+        r = mistura(o.r, o.rp, suave(S.plano)),
+        z = [o.w].concat(VOLTAS).find(w => {
+          const wx = Math.cos(Math.PI / 2 + w) * r,
+            wz = Math.sin(Math.PI / 2 + w) * r;
+          projeta(T, wx * cY + wz * sY, 0, -wx * sY + wz * cY);
+          o.x = T.sx - c.w / 2;
+          o.y = T.sy - c.h / 2;
+          return o.x > 0 && o.x + c.w < p.w && livre(o.x, o.y + 2, c.w, c.h - 4);
+        });
+      if (z === undefined) return;
+      o.w = z;
+      R.push([o.x, o.y, c.w, c.h]);
+      g.globalAlpha = 0.95;
+      escreve(c, o.x, o.y);
+    });
+  }
+  const ANEIS = [
+      {nome: 'A tua situação', r: RAIO.situacao, rp: 500, w: -0.5},
+      {nome: 'Apoios', r: RAIO.apoio, rp: 390, w: -0.55},
+      {nome: 'Condições', r: RAIO.condicao, rp: 284, w: -0.6}
+    ],
+    VOLTAS = [-0.5, 0.5, -0.32, 0.32, -0.7, 0.7, -0.15, 0.15, -0.9, 0.9, -1.1, 1.1];
+
+  // Parte um título em duas linhas, a meio, quando não cabe numa
+  function quebra(txt, cabe) {
+    if (txt.length <= cabe) return [txt];
+    let i = -1;
+    for (let k = 0; k < txt.length; k++) if (txt[k] === ' ' && (i < 0 || Math.abs(k - txt.length / 2) < Math.abs(i - txt.length / 2))) i = k;
+    return i < 0 ? [txt] : [txt.slice(0, i), txt.slice(i + 1)];
+  }
+  // Uma linha sai do nó e escreve o que há para dizer
+  function legendaDeCinema() {
+    const c = S.chamada;
+    S.caixa = null;
+    if (!c) return;
+    const u = performance.now() - c.t0,
+      n = c.n,
+      p = palco(),
+      t = tel();
+    if (u > c.dur || (S.sel && S.sel !== n)) {
+      S.chamada = null;
+      return;
+    }
+    const a = (S.parado ? 1 : Math.min(1, u / 200)) * prende((c.dur - u) / 500, 0, 1),
+      abre = S.parado ? 1 : suave(prende(u / 380, 0, 1)),
+      vai = (de, k) => (S.parado ? 1 : prende((u - de) / (120 + k.w * 1.9), 0, 1)),
+      tt = t ? 14 : 17,
+      tn = t ? 19 : 23,
+      TT = quebra(c.tit, t ? 34 : 46).map(x => letreiro(x, tt, 700, '#ffffff', 'liso')),
+      T2 = letreiro(c.sub, t ? 12 : 13.5, 600, '#bfe9dc', 'liso'),
+      T3 = letreiro(c.num, tn, 800, css(entre(c.cor, [255, 255, 255], 0.18), 1), 'luz'),
+      w = Math.max(...TT.map(x => x.w), T2.w, T3.w - 18, 120) + 10,
+      linha = Math.round(tt * 1.28),
+      cima = tt + 12 + linha * (TT.length - 1), // da linha para cima, o título
+      alto = cima + tn + 30,
+      px = v => Math.round(v * S.dpr) / S.dpr,
+      topo = (t ? 76 : 96) + cima,
+      base = Math.max(topo, p.topo + p.h - alto + cima - 6),
+      // ao lado do nó, se couber; senão por cima dele ou, sem espaço, por baixo
+      lado = n.sx + 40 + w < p.w - 8 ? 1 : n.sx - 40 - w > 8 ? -1 : 0,
+      cimaDele = n.sy - 34 - alto + cima,
+      emCima = lado || cimaDele >= topo,
+      x0 = px(lado ? (lado > 0 ? n.sx + 36 : n.sx - 36 - w) : prende(n.sx - w / 2, 8, Math.max(8, p.w - w - 8))),
+      ey = px(lado ? prende(n.sy - 62, topo, base) : emCima ? cimaDele : Math.min(n.sy + 36 + cima, base)),
+      y0 = ey - cima,
+      l = w * suave(prende((abre - 0.6) / 0.4, 0, 1)),
+      de = (larg, k) => (lado > 0 ? x0 : lado < 0 ? x0 + w - larg : x0 + (k - larg) / 2); // abre do lado do nó
+    S.caixa = [x0 - 6, y0 - 4, w + 12, alto + 8];
+    const f = g.createLinearGradient(x0, 0, x0 + w, 0);
+    f.addColorStop(lado < 0 ? 1 : 0, 'rgba(2,24,21,.94)');
+    f.addColorStop(lado < 0 ? 0 : 1, lado ? 'rgba(2,24,21,.62)' : 'rgba(2,24,21,.94)');
+    g.globalAlpha = a * abre;
+    g.fillStyle = f;
+    g.fillRect(de(w * abre, w), y0, w * abre, alto);
+    g.globalAlpha = a;
+    g.strokeStyle = g.fillStyle = css(c.cor, 1);
+    g.lineWidth = 1.5;
+    g.beginPath();
+    if (lado) {
+      g.moveTo(n.sx + lado * 11, n.sy - 11);
+      g.lineTo(mistura(n.sx + lado * 11, lado > 0 ? x0 : x0 + w, abre), mistura(n.sy - 11, ey, abre));
+    } else {
+      const s = emCima ? -1 : 1;
+      g.moveTo(n.sx, n.sy + 16 * s);
+      g.lineTo(n.sx, mistura(n.sy + 16 * s, emCima ? y0 + alto : y0, abre));
+    }
+    g.stroke();
+    g.fillRect(de(l, w), ey, l, Math.max(1, Math.round(1.5 * S.dpr)) / S.dpr);
+    arcos(n.sx, n.sy, 18 + 9 * (1 - abre), S.t * 1.6, 3, 1.25);
+    TT.forEach((x, i) => escreve(x, x0 + 3, ey - 3 - x.h / 2 - tt / 2 - linha * (TT.length - 1 - i), vai(260 + i * 240, x)));
+    escreve(T2, x0 + 3, ey + 13 - T2.h / 2, vai(620, T2));
+    escreve(T3, x0 + 8 - T3.m, ey + 21 + tn / 2 - T3.h / 2, vai(900, T3));
+  }
+
+  // ---------------------------------------------------------------- linha do tempo
+  let fitaW = 0,
+    fitaH = 0,
+    fitaPor = true;
+  function dominio() {
+    const h = Date.parse(hoje()),
+      todas = S.eventos.filter(e => e.data <= hoje()),
+      ini = S.janela ? h - S.janela * DIA : Math.min(...todas.map(e => Date.parse(e.data))) - 60 * DIA,
+      efeitos = todas.map(e => Date.parse(e.efeitos || e.data)).filter(d => d > h);
+    return {h: h, ini: ini, fim: Math.max(h + (h - ini) * 0.05, ...efeitos.map(d => d + (h - ini) * 0.035)), efeitos: [...new Set(efeitos)]};
+  }
+  function pintaFita() {
+    if (!q || !fitaPor || !S.pronto || !fitaW) return;
+    fitaPor = false;
+    const e = S.dpr,
+      d = dominio(),
+      x = t => 8 + ((t - d.ini) / (d.fim - d.ini)) * (fitaW - 16),
+      h = fitaH - 17,
+      px = v => Math.round(v * e) / e;
+    q.setTransform(e, 0, 0, e, 0, 0);
+    q.clearRect(0, 0, fitaW, fitaH);
+    q.fillStyle = 'rgba(143,217,198,.4)';
+    q.fillRect(0, h, fitaW, 1);
+    // datas por baixo: dias, meses ou anos, conforme o período
+    const dias = (d.fim - d.ini) / DIA,
+      marcas = [],
+      a = new Date(d.ini);
+    a.setUTCHours(0, 0, 0, 0);
+    if (dias < 45) {
+      const passo = dias < 20 ? 2 : 7;
+      for (let t = d.h - Math.ceil((d.h - d.ini) / DIA / passo) * passo * DIA; t < d.fim; t += passo * DIA) marcas.push([t, diaMes(new Date(t).toISOString().slice(0, 10))]);
+    } else if (dias < 500) {
+      const passo = fitaW < 420 ? 2 : 1;
+      for (let i = 1; i < 15; i++) {
+        const t = Date.UTC(a.getUTCFullYear(), a.getUTCMonth() + i, 1),
+          m = new Date(t).getUTCMonth();
+        if (m % passo === 0) marcas.push([t, m ? MESES[m].slice(0, 3) : String(new Date(t).getUTCFullYear())]);
+      }
+    } else for (let y = a.getUTCFullYear() + 1; Date.UTC(y, 0, 1) < d.fim; y++) marcas.push([Date.UTC(y, 0, 1), String(y)]);
+    q.font = '600 11px "TD Titulos", system-ui, sans-serif';
+    q.textBaseline = 'alphabetic';
+    let livre = -1e9;
+    marcas.forEach(m => {
+      const X = x(m[0]),
+        w = q.measureText(m[1]).width;
+      if (m[0] < d.ini || X - w / 2 < Math.max(0, livre) || X + w / 2 > fitaW) return;
+      livre = X + w / 2 + 6;
+      q.fillStyle = 'rgba(143,217,198,.6)';
+      q.fillRect(px(X), h, 1, 4);
+      q.fillStyle = '#a5dccd';
+      q.fillText(m[1], px(X - w / 2), fitaH - 2);
+    });
+    // uma barra por dia com alterações: mais alta quando toca em mais nós
+    const larg = Math.max(3, Math.min(7, fitaW / 90));
+    d.efeitos.forEach(t => {
+      q.fillStyle = css(MENTA, 0.75);
+      q.beginPath();
+      q.arc(x(t), h - 5, 3, 0, TAU);
+      q.fill();
+    });
+    S.dias.forEach(o => {
+      const X = px(x(Date.parse(o.data)) - larg / 2),
+        n = new Set(o.ev.flatMap(v => v.nos)).size,
+        alto = px(h * prende(0.34 + 0.2 * Math.sqrt(n), 0.4, 0.92)),
+        so = o.ev.every(v => v.estado !== 'confirmada');
+      if (so) {
+        q.strokeStyle = css(CLARO, 0.95);
+        q.lineWidth = 1.4;
+        q.setLineDash([2.5, 2.5]);
+        q.strokeRect(X + 0.7, h - alto + 0.7, larg - 1.4, alto - 1.4);
+        q.setLineDash([]);
+      } else {
+        q.fillStyle = css(LIMA, 1);
+        q.fillRect(X, h - alto, larg, alto);
+      }
+    });
+    q.fillStyle = 'rgba(241,250,247,.55)';
+    q.fillRect(px(x(d.h)), 2, 1, h - 2);
+    if (S.dia) {
+      const X = x(Date.parse(S.dia.data));
+      q.fillStyle = 'rgba(241,250,247,.12)';
+      q.fillRect(0, 0, X, h);
+      q.fillStyle = '#ffffff';
+      q.fillRect(px(X) - 1, 0, 2, h + 2);
+      q.beginPath();
+      q.arc(X, 5, 4.5, 0, TAU);
+      q.fill();
+    }
+  }
+  function textoDoDia(d) {
+    return longa(d.data) + ': ' + d.ev.map(e => e.titulo).join('; ');
+  }
+  function acertaFita() {
+    const n = S.dias.length,
+      i = S.dia ? S.dias.indexOf(S.dia) : n - 1;
+    fita.setAttribute('aria-valuemin', n ? 1 : 0);
+    fita.setAttribute('aria-valuemax', n);
+    fita.setAttribute('aria-valuenow', n ? i + 1 : 0);
+    fita.setAttribute('aria-valuetext', n ? textoDoDia(S.dias[i]) : 'Sem alterações neste período');
+    fitaPor = true;
+    acorda();
+  }
+
+  // ---------------------------------------------------------------- texto
+  const el = (tag, o, ...f) => {
+    const n = document.createElement(tag);
+    Object.keys(o || {}).forEach(k => {
+      if (k === 'cls') n.className = o[k];
+      else if (k === 'on') n.addEventListener('click', o[k]);
+      else if (k === 'cor') n.style.setProperty('--c', css(o[k], 1));
+      else if (o[k] != null) n.setAttribute(k, o[k]);
+    });
+    n.append(...f.filter(x => x != null && x !== false));
+    return n;
+  };
+  const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1),
+    plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
   function botaoNo(n, meta) {
-    var b = el('button', { type: 'button', 'class': 'atlas-no', 'data-no': n.id }, [el('span', { texto: n.nome }), el('span', { 'class': 'atlas-meta', texto: meta || TIPOS[n.tipo] })]);
-    b.addEventListener('click', function () { escolher(n, true); });
-    return b;
+    return el('button', {type: 'button', cls: 'atlas-no', cor: n.tom, 'data-no': n.id, on: ev => abre(n, ev.currentTarget)}, el('b', {}, n.nome), meta ? el('small', {}, meta) : null);
   }
-  function blocoEvento(ev) {
-    var quando = ev.estado === 'confirmada' ? 'Publicado a ' + data(ev.data) + (ev.efeitos ? '. Produz efeitos a ' + data(ev.efeitos) + '.' : '.')
-      : 'Promulgado a ' + data(ev.data) + '. Por publicar em Diário da República: ainda não está em vigor.';
-    var nomes = ev.nos.map(function (id) { return porId[id].nome; }).join(', ');
-    return el('div', { 'class': 'atlas-mudanca ' + ev.estado }, [
-      el('p', {}, [el('strong', { texto: ev.titulo })]), el('p', { 'class': 'atlas-meta', texto: quando }), el('p', { texto: ev.resumo }),
-      ev.antes ? el('p', { texto: 'Antes: ' + ev.antes }) : null,
-      el('p', { 'class': 'atlas-meta', texto: 'Fonte: ' + ev.fonte + '. Abrange neste mapa: ' + nomes + '.' }),
-      el('p', {}, [el('a', { href: '/' + ev.pagina, texto: 'Ver no guia' })])]);
+  const listaDe = (l, meta) => el('ul', {cls: 'atlas-nos'}, ...l.map(x => el('li', {}, botaoNo(x.n || x, meta ? meta(x) : x.meta))));
+  const quandoFoi = e =>
+    e.estado === 'confirmada'
+      ? 'Publicação em Diário da República: ' + curta(e.data) + (e.efeitos ? '. Produz efeitos a ' + curta(e.efeitos) + '.' : '.')
+      : 'Promulgada a ' + curta(e.data) + '. Falta publicar em Diário da República: ainda não está em vigor.';
+  function linhaMudanca(e) {
+    return el(
+      'li',
+      {},
+      el(
+        'button',
+        {type: 'button', cls: 'atlas-ev' + (e.estado === 'confirmada' ? '' : ' por-publicar'), 'data-ev': e.id, on: ev => vaiAoDia(S.dias.find(d => d.data === e.data), {ficha: true, volta: ev.currentTarget})},
+        el('time', {datetime: e.data}, el('b', {}, diaMes(e.data)), ' ' + e.data.slice(0, 4)),
+        el('span', {}, el('b', {}, e.titulo), el('small', {}, e.estado === 'confirmada' ? e.fonte : 'Por publicar: ainda não está em vigor'))
+      )
+    );
   }
-  function abrir(filhos) {
-    var fechar = el('button', { type: 'button', 'class': 'atlas-fechar', 'aria-label': 'Fechar e voltar ao mapa', texto: '✕' });
-    fechar.addEventListener('click', limpar);
-    painel.replaceChildren.apply(painel, [fechar].concat(filhos.filter(Boolean)));
-    painel.hidden = false; painel.scrollTop = 0;
+  function blocoMudanca(e) {
+    return el(
+      'div',
+      {cls: 'atlas-mudanca' + (e.estado === 'confirmada' ? '' : ' por-publicar')},
+      el('h3', {}, e.titulo),
+      el('p', {}, e.resumo),
+      e.antes ? el('p', {}, el('b', {}, 'Antes: '), e.antes) : null,
+      el('p', {cls: 'atlas-mudo'}, 'Fonte: ' + e.fonte + (e.artigo ? ', artigo ' + e.artigo : '') + '. ' + quandoFoi(e)),
+      el('p', {}, el('a', {href: '/' + e.pagina}, 'Ver no guia')),
+      el('p', {cls: 'atlas-rotulo'}, 'No mapa'),
+      listaDe(e.nos)
+    );
   }
-  function mostrarNo(n) {
-    var rel = ligacoes.filter(function (l) { return l.de === n.id || l.para === n.id; });
-    var itens = rel.map(function (l) {
-      var sai = l.de === n.id, outro = porId[sai ? l.para : l.de];
-      var meta = RELACOES[l.tipo][sai ? 0 : 1] + ' · ' + (l.base === 'documentada'
-        ? l.fonte + (l.artigo ? ', art. ' + l.artigo : '')
-        : l.tipo === 'RELATED_TO' ? 'ligação de tema, sem efeito legal' : 'sem diploma citado neste mapa') + (l.nota ? '. ' + l.nota : '');
-      return el('li', {}, [botaoNo(outro, meta)]);
+  const fechar = () => el('button', {type: 'button', cls: 'atlas-fechar', 'aria-label': 'Fechar e voltar ao mapa', on: () => limpa(true)}, '×');
+  function poeFicha(...f) {
+    $('atlas-ficha').replaceChildren(fechar(), ...f.filter(Boolean));
+    mostra('ficha');
+  }
+  function fichaNo(n) {
+    const grupos = new Map(),
+      junta = (k, x) => grupos.set(k, (grupos.get(k) || []).concat(x));
+    n.liga.forEach(l => {
+      const outro = l.a === n ? l.b : l.a;
+      if (l.doc || l.tipo === 'ADMINISTERED_BY')
+        junta(RELACOES[l.tipo][l.a === n ? 0 : 1], {n: outro, meta: [l.fonte ? l.fonte + (l.artigo ? ', artigo ' + l.artigo : '') : '', l.nota].filter(Boolean).join('. ')});
+      else junta(GRUPOS[anel(outro)], {n: outro, meta: l.nota});
     });
-    var evs = dados.eventos.filter(function (ev) { return ev.nos.indexOf(n.id) >= 0; });
-    abrir([
-      el('h2', { tabindex: '-1', texto: n.nome }),
-      el('p', { 'class': 'atlas-meta', texto: TIPOS[n.tipo] + ' · ' + AREAS[n.area][0] + (n.estado === 'historico' ? ' · Histórico, já não está em vigor' : '') }),
-      el('p', { texto: n.desc }),
-      n.verificado ? el('p', { 'class': 'atlas-meta', texto: 'Ligações conferidas com o guia verificado a ' + n.verificado + '.' }) : null,
-      n.pagina ? el('p', {}, [el('a', { href: '/' + n.pagina, texto: 'Ler o guia e ver as fontes' })]) : null,
-      el('p', {}, [el('a', { href: n.tipo === 'instituicao' ? 'https://www.seg-social.pt' : 'https://diariodarepublica.pt', target: '_blank', rel: 'noopener',
-        texto: n.tipo === 'instituicao' ? 'Portal da Segurança Social' : 'Diário da República' })]),
-      evs.length ? el('h3', { texto: 'Alterações' }) : null
-    ].concat(evs.map(blocoEvento), [el('h3', { texto: 'Relações (' + rel.length + ')' }), el('ul', {}, itens)]));
+    const evs = S.eventos.filter(e => e.nos.includes(n) && e.data <= hoje());
+    poeFicha(
+      el('h2', {tabindex: '-1'}, n.nome),
+      el('p', {cls: 'atlas-mudo'}, n.cume ? 'No cume do mapa' : TIPOS[n.tipo] + ' · ' + AREAS[n.area].nome + (n.estado === 'historico' ? ' · Já não está em vigor' : '')),
+      el('p', {}, n.desc),
+      n.tipo === 'situacao' ? el('p', {cls: 'atlas-nota'}, 'Estares nesta situação não chega para teres direito. Vê as condições de cada apoio.') : null,
+      n.pagina ? el('p', {}, el('a', {cls: 'atlas-guia', href: '/' + n.pagina}, 'Ler o guia')) : null,
+      ...(evs.length ? [el('p', {cls: 'atlas-rotulo'}, 'O que mudou'), el('ol', {cls: 'atlas-lista'}, ...evs.map(linhaDaFicha))] : []),
+      ...[...grupos].flatMap(o => [el('p', {cls: 'atlas-rotulo'}, o[0]), listaDe(o[1])]),
+      el(
+        'p',
+        {cls: 'atlas-mudo'},
+        n.verificado ? 'Conferido com o guia verificado a ' + n.verificado + '. ' : '',
+        'Confirma em ',
+        el('a', {href: n.tipo === 'diploma' ? 'https://diariodarepublica.pt' : 'https://www.seg-social.pt', target: '_blank', rel: 'noopener'}, n.tipo === 'diploma' ? 'diariodarepublica.pt' : 'seg-social.pt'),
+        '.'
+      )
+    );
   }
-  function mostrarAlteracoes() {
-    var c = eventos('confirmada'), p = eventos('por-publicar');
-    abrir([el('h2', { tabindex: '-1', texto: 'Alterações' }),
-      c.length + p.length ? null : el('p', { texto: 'Este mapa não regista alterações neste período.' }),
-      c.length ? el('h3', { texto: 'Publicadas' }) : null].concat(c.map(blocoEvento), [p.length ? el('h3', { texto: 'Ainda por publicar' }) : null], p.map(blocoEvento)));
-  }
-  function mostrarLista() {
-    var filhos = [el('h2', { tabindex: '-1', texto: 'Tudo o que está no mapa' })];
-    Object.keys(AREAS).forEach(function (a) {
-      filhos.push(el('h3', { texto: AREAS[a][0] }), el('ul', {}, nos.filter(function (n) { return n.area === a; }).map(function (n) { return el('li', {}, [botaoNo(n)]); })));
+  // fora do período escolhido, a alteração continua a abrir
+  const linhaDaFicha = e => {
+    const li = linhaMudanca(e),
+      b = li.firstChild.cloneNode(true);
+    b.addEventListener('click', () => {
+      if (!S.dias.some(d => d.data === e.data)) mudaJanela(0);
+      vaiAoDia(S.dias.find(d => d.data === e.data), {ficha: true});
     });
-    abrir(filhos);
+    li.replaceChildren(b);
+    return li;
+  };
+  function fichaArea(a) {
+    const l = S.nos.filter(n => n.area === a && !n.cume);
+    poeFicha(
+      el('h2', {tabindex: '-1'}, AREAS[a].nome),
+      el('p', {cls: 'atlas-mudo'}, 'Tudo o que este mapa tem sobre esta área.'),
+      ...['situacao', 'apoio', 'condicao', 'quem', 'lei'].flatMap(k => {
+        const d = l.filter(n => anel(n) === k);
+        return d.length ? [el('p', {cls: 'atlas-rotulo'}, GRUPOS[k]), listaDe(d, n => n.desc)] : [];
+      })
+    );
+  }
+  function fichaDia(d) {
+    poeFicha(el('h2', {tabindex: '-1'}, maiuscula(longa(d.data))), ...d.ev.map(blocoMudanca));
+  }
+  function mostra(qual) {
+    ['mudancas', 'ficha', 'legenda'].forEach(k => {
+      $('atlas-' + k).hidden = k !== qual;
+    });
+    $('atlas-ler').setAttribute('aria-expanded', String(qual === 'legenda'));
+    $('atlas-corpo').scrollTop = 0;
+  }
+  function gaveta(sim) {
+    S.aberta = sim;
+    if (!sim && !$('atlas-legenda').hidden) mostra(escolhido() ? 'ficha' : 'mudancas');
+    raiz.classList.toggle('atlas-aberta', sim);
+    $('atlas-pega').setAttribute('aria-expanded', String(sim));
+    zonasDe = -1e9;
+    acertaPega();
+    acorda();
+  }
+  // No telemóvel, a barra do painel diz o que faz: fechado, a última alteração; aberto, voltar ao mapa
+  function acertaPega() {
+    const ult = S.dias[S.dias.length - 1];
+    $('atlas-pega-texto').replaceChildren(
+      ...(S.aberta ? [el('b', {}, 'Voltar ao mapa')] : [el('b', {}, 'O que mudou'), ult ? ' ' + diaMes(ult.data) + ' · ' + ult.ev[0].titulo : ' Nada neste período'])
+    );
+  }
+  function frase() {
+    const c = S.dias.flatMap(d => d.ev),
+      n = c.filter(e => e.estado === 'confirmada').length,
+      p = c.length - n,
+      quando = S.janela === 0 ? 'desde 2021' : S.janela === 365 ? 'nos últimos 12 meses' : 'nos últimos ' + S.janela + ' dias';
+    return (n ? plural(n, 'alteração publicada ', 'alterações publicadas ') : 'Sem alterações publicadas ') + quando + (p ? ' · ' + p + '\u00a0por\u00a0publicar' : '') + '.';
+  }
+  function diz() {
+    const que = S.sel ? S.sel.nome : S.area ? AREAS[S.area].nome : S.dia ? longa(S.dia.data) : '';
+    $('atlas-estado').textContent = que ? (S.rever ? 'A rever: ' : 'A mostrar: ') + que + '.' : frase();
   }
 
-  function escolher(n, foco) {
-    sel = n; atualizar(); mostrarNo(n);
-    if (ctx) enquadrar([n].concat(nos.filter(function (m) { return visiveis[m.id]; })));
-    if (foco) painel.querySelector('h2').focus({ preventScroll: true });
+  // ---------------------------------------------------------------- escolhas
+  let volta = null;
+  function abre(n, de) {
+    paraRever();
+    descansa();
+    S.sel = n;
+    S.area = S.dia = null;
+    S.chamada = null;
+    foca();
+    fichaNo(n);
+    acertaChips();
+    acertaFita();
+    diz();
+    if (tel()) gaveta(true);
+    olha([...luzDe(n)], n);
+    percurso(n);
     history.replaceState(null, '', '#' + n.id);
-    pintar();
+    if (de) {
+      volta = volta || de;
+      $('atlas-ficha').querySelector('h2').focus({preventScroll: true});
+    }
   }
-  function limpar() {
-    sel = null; painel.hidden = true; history.replaceState(null, '', location.pathname);
-    atualizar(); if (ctx) enquadrar(visiveis && Object.keys(visiveis).length ? nos.filter(function (n) { return visiveis[n.id]; }) : nos); pintar();
+  function abreArea(a) {
+    paraRever();
+    descansa();
+    S.area = a;
+    S.sel = S.dia = S.chamada = null;
+    foca();
+    fichaArea(a);
+    acertaChips();
+    acertaFita();
+    diz();
+    if (tel()) gaveta(true);
+    olha(S.nos.filter(n => n.area === a && !n.cume));
+  }
+  function vaiAoDia(d, o) {
+    if (!d) return;
+    if (!o.rever) paraRever();
+    descansa();
+    S.dia = d;
+    S.sel = S.area = null;
+    foca();
+    acertaChips();
+    acertaFita();
+    diz();
+    const nos = [...new Set(d.ev.flatMap(e => e.nos.concat(e.de || [])))];
+    olha(nos);
+    d.ev.forEach(larga);
+    const ev = d.ev[0];
+    if (!tel() || !o.ficha) chamaMudanca(ev, ev.nos[0], d.ev.length - 1);
+    if (o.ficha || (!tel() && !o.rever)) {
+      fichaDia(d);
+      if (tel()) gaveta(true);
+    } else {
+      mostra('mudancas');
+      d.ev.forEach(assinala);
+    }
+    if (o.volta) {
+      volta = volta || o.volta;
+      $('atlas-ficha').querySelector('h2').focus({preventScroll: true});
+    }
+  }
+  // Na lista, a alteração que o mapa está a mostrar
+  function assinala(e) {
+    const b = $('atlas-lista').querySelector('[data-ev="' + e.id + '"]');
+    if (!b || $('atlas-mudancas').hidden) return;
+    b.classList.add('atual');
+    setTimeout(() => b.classList.remove('atual'), 5200);
+  }
+  function limpa(comFoco) {
+    const tinha = escolhido();
+    paraRever();
+    S.sel = S.area = S.dia = S.chamada = null;
+    foca();
+    mostra('mudancas');
+    acertaChips();
+    acertaFita();
+    diz();
+    if (tel()) gaveta(false);
+    if (tinha) centra();
+    history.replaceState(null, '', location.pathname + location.search);
+    if (comFoco) (volta && volta.isConnected && volta.offsetParent ? volta : tel() ? $('atlas-pega') : tela).focus({preventScroll: true});
+    volta = null;
+  }
+  function rever() {
+    if (S.rever) return limpa();
+    if (!S.dias.length) return;
+    limpa();
+    let i = 0;
+    const passo = () => {
+      if (i >= S.dias.length) return limpa();
+      vaiAoDia(S.dias[i++], {rever: true});
+      S.rever = setTimeout(passo, 5000);
+      diz();
+      acertaRever();
+    };
+    passo();
+  }
+  function paraRever() {
+    clearTimeout(S.rever);
+    S.rever = 0;
+    acertaRever();
+  }
+  function acertaRever() {
+    $('atlas-rever').querySelector('span').textContent = S.rever ? 'Parar' : 'Rever';
+    $('atlas-rever')
+      .querySelector('path')
+      .setAttribute('d', S.rever ? 'M4 4h8v8H4z' : 'M4 2.5v11l9-5.5z');
   }
 
-  function atualizar() {
-    calcularVisiveis();
-    var c = eventos('confirmada').length, p = eventos('por-publicar').length;
-    var periodo = janela === 0 ? 'no histórico deste mapa' : janela === 365 ? 'nos últimos 12 meses' : 'nos últimos ' + janela + ' dias';
-    estado.textContent = (c ? c + (c === 1 ? ' alteração publicada ' : ' alterações publicadas ') : 'Sem alterações publicadas ') + periodo
-      + (p ? ' · ' + p + ' por publicar' : '') + '.';
-    pintar();
-  }
-
-  function mudarModo(m) {
-    modo = m; filtro = null; sel = null; painel.hidden = true;
-    document.querySelectorAll('[data-modo]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.modo === m)); });
-    var opcoes = m === 'area' ? Object.keys(AREAS).map(function (a) { return [a, AREAS[a][0]]; })
-      : m === 'situacao' ? nos.filter(function (n) { return n.tipo === 'situacao'; }).map(function (n) { return [n.id, n.nome]; }) : [];
-    sub.replaceChildren.apply(sub, opcoes.map(function (o) {
-      var b = el('button', { type: 'button', 'data-filtro': o[0], 'aria-pressed': 'false', texto: o[1] });
-      b.addEventListener('click', function () {
-        filtro = o[0]; sel = null; painel.hidden = true;
-        sub.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        atualizar();
-        if (ctx) enquadrar(nos.filter(function (n) { return visiveis[n.id]; }));
-        if (!ctx) mostrarLista();
+  // ---------------------------------------------------------------- período
+  function mudaJanela(dias) {
+    S.janela = dias;
+    raiz.querySelectorAll('[data-janela]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.janela) === dias)));
+    const h = hoje(),
+      de = dias ? new Date(Date.parse(h) - dias * DIA).toISOString().slice(0, 10) : '',
+      por = new Map();
+    S.eventos
+      .filter(e => e.data <= h && e.data >= de)
+      .forEach(e => {
+        if (!por.has(e.data)) por.set(e.data, {data: e.data, ev: []});
+        por.get(e.data).ev.push(e);
       });
-      return b;
-    }));
-    sub.hidden = !opcoes.length;
-    atualizar();
-    if (m === 'alteracoes') mostrarAlteracoes();
-    if (ctx) enquadrar(m === 'alteracoes' && Object.keys(visiveis).length ? nos.filter(function (n) { return visiveis[n.id]; }) : nos);
+    S.dias = [...por.values()].sort((a, b) => (a.data < b.data ? -1 : 1));
+    // quanto mais recente, mais brilha
+    const alcance = dias || (Date.parse(h) - Date.parse((S.dias[0] || {data: h}).data)) / DIA || 1;
+    S.nos.forEach(n => {
+      n.mud = 0;
+      n.pend = false;
+    });
+    S.dias.forEach(d =>
+      d.ev.forEach(e =>
+        e.nos.forEach(n => {
+          if (e.estado === 'confirmada') n.mud = Math.max(n.mud, mistura(1, 0.25, Math.min(1, (Date.parse(h) - Date.parse(d.data)) / DIA / alcance)));
+          else n.pend = true;
+        })
+      )
+    );
+    const lista = S.dias
+      .slice()
+      .reverse()
+      .flatMap(d => d.ev)
+      .map(linhaMudanca);
+    $('atlas-lista').replaceChildren(...(lista.length ? lista : [el('li', {cls: 'atlas-mudo'}, 'Este mapa não regista alterações neste período.')]));
+    acertaPega();
+    cine.mud = -1;
+    if (S.dia && !S.dias.includes(S.dia)) S.dia = null;
+    acertaFita();
+    diz();
   }
 
-  /* ---------- gestos e teclado ---------- */
+  // ---------------------------------------------------------------- situação ou área
+  function chips() {
+    const area = S.explora === 'area',
+      itens = area
+        ? Object.keys(AREAS).map(a => [a, AREAS[a].curto, AREAS[a].cor, () => (S.area === a ? limpa() : abreArea(a))])
+        : S.nos.filter(n => n.tipo === 'situacao').map(n => [n.id, rotulo(n), n.tom, () => (S.sel === n ? limpa() : abre(n))]);
+    raiz.querySelectorAll('[data-por]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.por === S.explora)));
+    $('atlas-chips').setAttribute('aria-label', area ? 'Escolhe uma área' : 'Escolhe a tua situação');
+    $('atlas-chips').replaceChildren(...itens.map(i => el('button', {type: 'button', 'data-chip': i[0], 'aria-pressed': 'false', cor: i[2], on: i[3]}, i[1])));
+    acertaChips();
+  }
+  function acertaChips() {
+    const k = S.area || (S.sel && S.sel.id);
+    const c = $('atlas-chips');
+    c.querySelectorAll('button').forEach(b => {
+      b.setAttribute('aria-pressed', String(b.dataset.chip === k));
+      if (b.dataset.chip === k) c.scrollLeft = b.offsetLeft - c.offsetLeft - (c.clientWidth - b.offsetWidth) / 2;
+    });
+  }
+
+  // ---------------------------------------------------------------- como ler
+  function legenda() {
+    const svg = d => {
+        const n = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        n.setAttribute('viewBox', '0 0 24 24');
+        n.setAttribute('aria-hidden', 'true');
+        d.forEach(x => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', x[0]);
+          Object.keys(x[1]).forEach(k => c.setAttribute(k, x[1][k]));
+          n.append(c);
+        });
+        return n;
+      },
+      roda = (r, traco, cheio, mais) => ['circle', Object.assign({cx: 12, cy: 12, r: r, fill: cheio || 'none', stroke: traco || 'none', 'stroke-width': 1.7}, mais)],
+      linha = mais => ['path', Object.assign({d: 'M2 12h20', stroke: '#9fe8d4', 'stroke-width': 2, fill: 'none'}, mais)],
+      it = (d, forte, t) => el('li', {}, svg(d), el('span', {}, el('b', {}, forte), t)),
+      lista = (...x) => el('ul', {cls: 'atlas-leg'}, ...x);
+    $('atlas-legenda').replaceChildren(
+      el('button', {type: 'button', cls: 'atlas-fechar', 'aria-label': 'Fechar', on: () => fechaLegenda()}, '×'),
+      el('h2', {tabindex: '-1'}, 'Como ler o mapa'),
+      el('p', {}, 'Lê-se de fora para dentro: a tua situação, os apoios e as condições. Na montanha estão quem trata deles e as leis. No cume, a Constituição.'),
+      lista(
+        it([roda(4, '#46e6d4'), roda(9, '#46e6d4', '', {'stroke-dasharray': '12 7'})], 'A tua situação. ', 'Começa por aqui.'),
+        it([roda(3.6, '', '#d9fff2'), ['path', {d: 'M12 2v20M2 12h20', stroke: '#46e6d4', 'stroke-width': 1.2}]], 'Um apoio. ', 'Os maiores são os principais.'),
+        it([roda(5, '#46e6d4'), roda(1.8, '', '#d9fff2')], 'Uma condição ', 'para teres o apoio.'),
+        it([roda(7.5, '#46e6d4'), ['path', {d: 'M12 8.4 15.6 12 12 15.6 8.4 12z', fill: '#d9fff2'}]], 'Quem trata ', 'do apoio.'),
+        it([['path', {d: 'M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z', fill: 'none', stroke: '#46e6d4', 'stroke-width': 1.7}]], 'Uma lei. ', '«DL» quer dizer decreto-lei.')
+      ),
+      el('h3', {}, 'As linhas'),
+      lista(
+        it([linha()], 'Linha cheia: ', 'ligação com uma lei citada no nosso guia.'),
+        it([linha({'stroke-dasharray': '3 3'})], 'Linha a tracejado: ', 'junta temas. Não quer dizer que tens direito, nem que podes acumular apoios.')
+      ),
+      el('h3', {}, 'O que mudou'),
+      lista(
+        it([roda(8, '#cdef6a'), roda(3, '', '#cdef6a')], 'Anel verde-lima: ', 'mudou no período escolhido. Quanto mais recente, mais brilha.'),
+        it([roda(8, '#e2faf1', '', {'stroke-dasharray': '3 3'}), roda(3, '', '#e2faf1')], 'Anel branco a tracejado: ', 'lei aprovada, por publicar. Ainda não está em vigor.')
+      ),
+      el('h3', {}, 'As cores'),
+      lista(...Object.keys(AREAS).map(a => it([roda(6, '', css(AREAS[a].cor, 1))], AREAS[a].nome, ''))),
+      el('h3', {}, 'A câmara'),
+      el('p', {}, 'Em «Filme» anda sozinha: se mexeres no mapa, espera uns segundos e continua. Em «3D» e «Plano» só anda contigo.'),
+      el('p', {cls: 'atlas-mudo'}, 'O céu, a poeira e o movimento são cenário. Esta é uma versão piloto: faltam apoios, condições e leis.'),
+      el('p', {}, el('button', {type: 'button', cls: 'atlas-guia', on: emTexto}, 'Ver o mapa em texto'))
+    );
+  }
+  function emTexto() {
+    limpa();
+    if (tel()) gaveta(true);
+    $('atlas-tudo').open = true;
+    $('atlas-corpo').scrollTop = $('atlas-tudo').offsetTop - 8;
+    $('atlas-tudo').querySelector('summary').focus({preventScroll: true});
+  }
+  function fechaLegenda() {
+    mostra(escolhido() ? 'ficha' : 'mudancas');
+    if (tel()) gaveta(false);
+    $('atlas-ler').focus({preventScroll: true});
+  }
+
+  // ---------------------------------------------------------------- comandos
+  function vista(plano, filme) {
+    S.planoAlvo = plano;
+    S.filme = filme;
+    $('atlas-filme').setAttribute('aria-pressed', String(filme));
+    $('atlas-3d').setAttribute('aria-pressed', String(!filme && !plano));
+    $('atlas-plano').setAttribute('aria-pressed', String(!!plano));
+    if (escolhido()) olha(...olhar);
+    acorda(2200);
+  }
+  function pausa(sim) {
+    S.parado = sim;
+    if (sim) {
+      S.cometas = [];
+      S.ondas = [];
+      S.choques = [];
+      S.bandas = [];
+      descansa();
+    }
+    const b = $('atlas-pausa');
+    b.querySelector('span').textContent = sim ? 'Animar' : 'Parar';
+    b.setAttribute('aria-label', sim ? 'Animar o mapa' : 'Parar o movimento');
+    b.querySelector('path').setAttribute('d', sim ? 'M4 2.5v11l9-5.5z' : 'M4 3h3v10H4zM9 3h3v10H9z');
+    raiz.toggleAttribute('data-parado', sim);
+    acorda();
+  }
+  function cheio(sim) {
+    raiz.classList.toggle('atlas-cheio', sim);
+    document.documentElement.classList.toggle('atlas-sem-deslizar', sim);
+    $('atlas-cheio').setAttribute('aria-pressed', String(sim));
+    $('atlas-cheio').querySelector('span').textContent = sim ? 'Sair do ecrã inteiro' : 'Ecrã inteiro';
+    mede();
+  }
+  function comandos() {
+    $('atlas-filme').onclick = () => {
+      if (escolhido()) limpa();
+      if (S.parado) pausa(false);
+      vista(0, true);
+      cam.voo = null;
+      cam.parado = 0;
+    };
+    $('atlas-3d').onclick = () => {
+      vista(0, false);
+      if (!S.foco) centra();
+    };
+    $('atlas-plano').onclick = () => {
+      vista(1, false);
+      if (!S.foco) centra();
+    };
+    $('atlas-pausa').onclick = () => pausa(!S.parado);
+    $('atlas-centrar').onclick = () => (escolhido() ? limpa() : centra());
+    $('atlas-cheio').onclick = () => cheio(!raiz.classList.contains('atlas-cheio'));
+    $('atlas-ler').onclick = () => {
+      if (!$('atlas-legenda').hidden) return fechaLegenda();
+      mostra('legenda');
+      if (tel()) gaveta(true);
+      $('atlas-legenda').querySelector('h2').focus({preventScroll: true});
+    };
+    $('atlas-pega').onclick = () => {
+      if (S.aberta && escolhido()) return limpa(true);
+      if (!S.aberta && !escolhido()) mostra('mudancas');
+      gaveta(!S.aberta);
+    };
+    $('atlas-rever').onclick = rever;
+    raiz.querySelectorAll('[data-janela]').forEach(b => {
+      b.onclick = () => mudaJanela(Number(b.dataset.janela));
+    });
+    raiz.querySelectorAll('[data-por]').forEach(b => {
+      b.onclick = () => {
+        S.explora = b.dataset.por;
+        if (S.area || (S.sel && S.sel.tipo === 'situacao')) limpa();
+        chips();
+      };
+    });
+    const campo = $('atlas-pesquisa'),
+      achados = $('atlas-resultados'),
+      esconde = () => {
+        achados.hidden = true;
+      };
+    campo.oninput = () => {
+      const texto = semAcento(campo.value.trim()),
+        l = texto.length < 2 ? [] : S.nos.filter(n => semAcento(n.nome + ' ' + n.desc).includes(texto)).slice(0, 7);
+      achados.hidden = texto.length < 2;
+      achados.replaceChildren(...(l.length ? l.map(n => el('li', {}, botaoNo(n, TIPOS[n.tipo]))) : [el('li', {cls: 'atlas-mudo'}, 'Sem resultados neste mapa.')]));
+    };
+    achados.addEventListener('click', e => {
+      if (!e.target.closest('button')) return;
+      campo.value = '';
+      volta = campo;
+      esconde();
+    });
+    document.addEventListener('click', e => {
+      if (!e.target.closest('.atlas-procura')) esconde();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if (!achados.hidden) esconde();
+      else if (!$('atlas-legenda').hidden) fechaLegenda();
+      else if (escolhido() || S.aberta) limpa(true);
+      else if (raiz.classList.contains('atlas-cheio')) cheio(false);
+    });
+    if (q) linhaDoTempo();
+  }
+  function linhaDoTempo() {
+    let arrasta = false;
+    const escolhe = e => {
+      const r = fita.getBoundingClientRect(),
+        d = dominio(),
+        t = d.ini + prende((e.clientX - r.left - 8) / (r.width - 16), 0, 1) * (d.fim - d.ini),
+        o = S.dias.slice().sort((a, b) => Math.abs(Date.parse(a.data) - t) - Math.abs(Date.parse(b.data) - t))[0];
+      if (o && o !== S.dia) vaiAoDia(o, {});
+    };
+    fita.addEventListener('pointerdown', e => {
+      if (!S.dias.length) return;
+      arrasta = true;
+      fita.setPointerCapture(e.pointerId);
+      escolhe(e);
+    });
+    fita.addEventListener('pointermove', e => arrasta && escolhe(e));
+    ['pointerup', 'pointercancel'].forEach(k =>
+      fita.addEventListener(k, () => {
+        arrasta = false;
+      })
+    );
+    fita.addEventListener('keydown', e => {
+      const n = S.dias.length,
+        i = S.dia ? S.dias.indexOf(S.dia) : n,
+        j = {ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1, Home: 0, End: n - 1}[e.key];
+      if (j === undefined || !n) return;
+      e.preventDefault();
+      vaiAoDia(S.dias[prende(j, 0, n - 1)], {});
+    });
+  }
+
+  // ---------------------------------------------------------------- gestos
+  const dedos = new Map();
   function gestos() {
-    var dedos = new Map(), andou = 0, dist = 0;
-    function zoom(f) { alvo.z = Math.max(0.3, Math.min(4, alvo.z * f)); pintar(); }
-    tela.addEventListener('pointerdown', function (e) { tela.setPointerCapture(e.pointerId); dedos.set(e.pointerId, [e.clientX, e.clientY]); if (dedos.size === 1) andou = 0; dist = 0; });
-    tela.addEventListener('pointermove', function (e) {
-      var antes = dedos.get(e.pointerId); if (!antes) return;
-      var dx = e.clientX - antes[0], dy = e.clientY - antes[1]; dedos.set(e.pointerId, [e.clientX, e.clientY]); andou += Math.abs(dx) + Math.abs(dy);
-      if (dedos.size === 2) {
-        var p = Array.from(dedos.values()), d = Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]);
-        if (dist) { zoom(d / dist); cam.z = alvo.z; }
-        dist = d; andou += 20;
-      } else { alvo.x -= dx / cam.z; alvo.y -= dy / cam.z; cam.x = alvo.x; cam.y = alvo.y; }
-      pintar();
+    let toque = null,
+      pinca = 0;
+    const lugar = e => {
+        const r = tela.getBoundingClientRect();
+        return {x: e.clientX - r.left, y: e.clientY - r.top};
+      },
+      zoom = f => {
+        cam.dist = prende(cam.dist * f, 300, 3000);
+      },
+      sob = (p, folga) => {
+        let m = null,
+          md = 1e9;
+        S.nos.forEach(n => {
+          if (n.vida < 0.3 || n.tapa > 0.7) return;
+          const d = Math.hypot(n.sx - p.x, n.sy - p.y) - (n.d > 0 ? 2 : 0);
+          if (d < Math.max(folga, (n.cume ? 26 : 12) * n.s) && d < md) {
+            md = d;
+            m = n;
+          }
+        });
+        return m;
+      };
+    tela.addEventListener('pointerdown', e => {
+      tela.setPointerCapture(e.pointerId);
+      dedos.set(e.pointerId, lugar(e));
+      toma();
+      toque = dedos.size === 1 ? Object.assign({mexeu: false}, lugar(e)) : null;
+      pinca = 0;
     });
-    function largar(e) {
-      if (!dedos.delete(e.pointerId) || e.type === 'pointercancel' || andou > 8 || dedos.size) return;
-      var r = tela.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, melhor = null, min = 26;
-      nos.forEach(function (n) { var d = Math.hypot(n.sx - x, n.sy - y) - n.r; if (d < min) { min = d; melhor = n; } });
-      if (melhor) escolher(melhor); else if (sel) limpar();
-    }
-    tela.addEventListener('pointerup', largar); tela.addEventListener('pointercancel', largar);
-    tela.addEventListener('wheel', function (e) { e.preventDefault(); zoom(e.deltaY < 0 ? 1.12 : 0.89); }, { passive: false });
-    tela.addEventListener('keydown', function (e) {
-      var passo = 40 / cam.z;
-      if (e.key === '+' || e.key === '=') zoom(1.2); else if (e.key === '-') zoom(0.83);
-      else if (e.key === 'ArrowLeft') alvo.x -= passo; else if (e.key === 'ArrowRight') alvo.x += passo;
-      else if (e.key === 'ArrowUp') alvo.y -= passo; else if (e.key === 'ArrowDown') alvo.y += passo;
-      else return;
-      e.preventDefault(); pintar();
+    tela.addEventListener('pointermove', e => {
+      const p = lugar(e),
+        d = dedos.get(e.pointerId);
+      if (!d) {
+        if (e.pointerType !== 'mouse') return;
+        const n = escolhido() ? null : sob(p, 13);
+        tela.classList.toggle('toca', !!sob(p, 13));
+        if (n !== S.sobre) {
+          S.sobre = n;
+          foca();
+        }
+        return;
+      }
+      const dx = p.x - d.x,
+        dy = p.y - d.y;
+      if (toque && !toque.mexeu && Math.hypot(p.x - toque.x, p.y - toque.y) < 6) return;
+      d.x = p.x;
+      d.y = p.y;
+      toma();
+      if (dedos.size > 1) {
+        const v = [...dedos.values()],
+          n = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y);
+        if (pinca && n) zoom(pinca / n);
+        pinca = n;
+        return;
+      }
+      if (toque) toque.mexeu = true;
+      tela.classList.add('pega');
+      if (S.plano > 0.5) {
+        const s = F / D;
+        cam.x -= (dx * cY + dy * sY) / s;
+        cam.z -= (-dx * sY + dy * cY) / s;
+      } else {
+        cam.yaw -= dx * 0.0052;
+        cam.pitch = prende(cam.pitch + dy * 0.0042, 0.08, 1.5);
+      }
+    });
+    const solta = e => {
+      if (!dedos.delete(e.pointerId)) return;
+      tela.classList.remove('pega');
+      if (e.type === 'pointerup' && toque && !toque.mexeu) {
+        const n = sob(lugar(e), e.pointerType === 'mouse' ? 13 : 24);
+        S.sobre = null;
+        if (n) abre(n);
+        else if (escolhido()) limpa();
+      }
+      if (!dedos.size) toque = null;
+      pinca = 0;
+    };
+    tela.addEventListener('pointerup', solta);
+    tela.addEventListener('pointercancel', solta);
+    tela.addEventListener('pointerleave', () => {
+      if (!S.sobre || dedos.size) return;
+      S.sobre = null;
+      foca();
+    });
+    tela.addEventListener(
+      'wheel',
+      e => {
+        e.preventDefault();
+        toma();
+        zoom(Math.exp(prende(e.deltaY, -120, 120) * 0.0012));
+      },
+      {passive: false}
+    );
+    tela.addEventListener('dblclick', centra);
+    tela.addEventListener('keydown', e => {
+      const f = {
+        ArrowLeft: () => (cam.yaw += 0.14),
+        ArrowRight: () => (cam.yaw -= 0.14),
+        ArrowUp: () => (cam.pitch = prende(cam.pitch + 0.08, 0.08, 1.5)),
+        ArrowDown: () => (cam.pitch = prende(cam.pitch - 0.08, 0.08, 1.5)),
+        '+': () => zoom(0.88),
+        '-': () => zoom(1.14),
+        Home: centra
+      }[e.key];
+      if (!f) return;
+      e.preventDefault();
+      toma();
+      f();
     });
   }
 
-  function ligarControlos() {
-    document.querySelectorAll('[data-modo]').forEach(function (b) { b.addEventListener('click', function () { mudarModo(b.dataset.modo); }); });
-    document.querySelectorAll('[data-janela]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        janela = Number(b.dataset.janela);
-        document.querySelectorAll('[data-janela]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        atualizar(); if (modo === 'alteracoes') { sel = null; mostrarAlteracoes(); calcularVisiveis(); if (ctx) enquadrar(Object.keys(visiveis).length ? nos.filter(function (n) { return visiveis[n.id]; }) : nos); }
+  // ---------------------------------------------------------------- medidas
+  let larguraAnt = 0;
+  function mede(manter) {
+    const noEcra = raiz.classList.contains('atlas-cheio'),
+      topo = raiz.getBoundingClientRect().top + window.scrollY;
+    raiz.style.height = noEcra ? '' : Math.max(500, window.innerHeight - topo) + 'px';
+    S.W = raiz.clientWidth;
+    S.H = raiz.clientHeight;
+    larguraAnt = window.innerWidth;
+    S.pe = raiz.querySelector('.atlas-pe').offsetHeight;
+    S.pega = $('atlas-pega').offsetHeight;
+    raiz.style.setProperty('--pe', S.pe + 'px');
+    raiz.style.setProperty('--pega', S.pega + 'px');
+    zonasDe = -1e9;
+    if (!g) return;
+    S.dpr = Math.min(window.devicePixelRatio || 1, S.nivel > 2 ? 2 : 3);
+    tela.width = Math.round(S.W * S.dpr);
+    tela.height = Math.round(S.H * S.dpr);
+    if (S.gl) {
+      const n = nivel(),
+        f = Math.min(1, S.dpr > 1.6 ? n.denso / S.dpr : 1, Math.sqrt(n.teto / (tela.width * tela.height)));
+      cena.mede(S.W, S.H, Math.round(tela.width * f), Math.round(tela.height * f));
+    }
+    const r = fita.getBoundingClientRect();
+    fitaW = r.width;
+    fitaH = r.height;
+    fita.width = Math.round(fitaW * S.dpr);
+    fita.height = Math.round(fitaH * S.dpr);
+    fitaPor = true;
+    letras.clear();
+    selos.clear();
+    pintaFundo();
+    if (!manter && S.pronto) {
+      if (escolhido()) olha(...olhar);
+      else {
+        cam.dist = distBase();
+        cam.pitch = inclina();
+      }
+    }
+    acorda();
+  }
+
+  // ---------------------------------------------------------------- ciclo
+  let pedido = 0,
+    ult = 0,
+    lento = 0,
+    espera = 0;
+  function pede() {
+    if (g && !pedido && S.visivel && !document.hidden) pedido = requestAnimationFrame(quadro);
+  }
+  function acorda(ms) {
+    S.acordado = Math.max(S.acordado, performance.now() + (ms || 900));
+    pede();
+  }
+  // A cena em WebGL2 assim que estiver compilada; até lá, e sem ela, 2D
+  function modoDeDesenho() {
+    const gl = !!cena && !S.semGL && !cena.perdida() && cena.pronta();
+    if (gl === S.gl) return;
+    S.gl = gl;
+    raiz.dataset.cena = gl ? 'webgl' : '2d';
+    mede(true);
+  }
+  // O aparelho não acompanha: menos efeitos, a mesma nitidez; em último caso, 2D
+  function adapta(tm) {
+    if (CFG.nivel != null || tm < espera) return;
+    if (lento > nivel().alvo) {
+      espera = tm + 1800;
+      if (S.nivel < niveis().length - 1) S.nivel = Math.min(niveis().length - 1, S.nivel + (lento > nivel().alvo * 1.9 ? 2 : 1));
+      else if (S.gl) {
+        S.semGL = true;
+        S.nivel = 1;
+      } else return;
+      lento = 0;
+      modoDeDesenho();
+      mede(true);
+    }
+  }
+  function entra(u) {
+    cam.pitch = mistura(1.2, inclina(), u);
+    cam.dist = distBase() * mistura(1.8, 1, u);
+    cam.yaw = mistura(-1.1, 0.3, u);
+  }
+  function quadro(tm) {
+    pedido = 0;
+    // 30 imagens por segundo num aparelho lento e, para poupar bateria, no telemóvel ao fim de um minuto sem lhe tocarem
+    const poupa = nivel().calma || (tel() && tm - S.ultToque > 60000);
+    if (tm - ult < (poupa ? 25 : 13)) return pede();
+    modoDeDesenho();
+    if (S.gl && cena.ocupada()) return pede(); // a placa ainda vai nos quadros anteriores
+    const dt = Math.min(400, tm - ult || 16);
+    ult = tm;
+    if (!S.parado) {
+      S.t += Math.min(dt, 100) / 1000;
+      lento = lento ? lento + (Math.min(dt, 250) - lento) * (1 - Math.exp(-dt / 700)) : dt;
+      if (!poupa && tm - S.arranque > 1500) adapta(tm);
+    }
+    S.plano += (S.planoAlvo - S.plano) * (S.parado ? 1 : Math.min(1, dt * 0.0042));
+    if (Math.abs(S.planoAlvo - S.plano) < 0.002) S.plano = S.planoAlvo;
+    const kv = 1 - Math.exp(-dt / 260),
+      kf = S.parado ? 1 : 1 - Math.exp(-dt / 120),
+      desde = tm - S.arranque,
+      f = S.foco || S.brando;
+    S.nos.forEach(n => {
+      n.vida += ((S.parado || desde > n.nasce ? 1 : 0) - n.vida) * (S.parado ? 1 : kv);
+      n.calor *= Math.exp(-dt / 2200);
+      n.foc += ((f && !f.has(n) ? (S.foco ? 0 : 0.5) : 1) - n.foc) * kf;
+      if (!S.parado) n.giro += (dt / 1000) * (0.2 + Math.min(n.calor, 1.2) * 1.2);
+    });
+    poe_nos();
+    const v = cam.voo;
+    if (v) {
+      const u = suave(prende((tm - v.t0) / v.dur, 0, 1));
+      Object.keys(v.para).forEach(k => {
+        cam[k] = mistura(v.de[k], v.para[k], u);
       });
-    });
-    var pausa = document.getElementById('atlas-pausa');
-    function rotulo() { pausa.textContent = pausado ? '▶ Animar' : '⏸ Parar'; }
-    pausa.addEventListener('click', function () { pausado = !pausado; rotulo(); anterior = performance.now(); pintar(); });
-    rotulo();
-    document.getElementById('atlas-lista').addEventListener('click', function () { sel = null; atualizar(); mostrarLista(); painel.querySelector('h2').focus(); });
-    var campo = document.getElementById('atlas-pesquisa'), res = document.getElementById('atlas-resultados');
-    function simples(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
-    campo.addEventListener('input', function () {
-      var q = simples(campo.value.trim());
-      var achados = q.length < 2 ? [] : nos.filter(function (n) { return simples(n.nome + ' ' + n.desc).indexOf(q) >= 0; }).slice(0, 8);
-      res.replaceChildren.apply(res, achados.map(function (n) { var b = botaoNo(n); b.addEventListener('click', function () { res.hidden = true; campo.value = ''; }); return b; }));
-      if (q.length >= 2 && !achados.length) res.replaceChildren(el('p', { 'class': 'atlas-no', texto: 'Sem resultados neste mapa.' }));
-      res.hidden = q.length < 2;
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { res.hidden = true; if (!painel.hidden) limpar(); } });
-    document.addEventListener('visibilitychange', function () { anterior = performance.now(); pintar(); });
+      if (tm - v.t0 > v.dur) cam.voo = null;
+    }
+    if (!S.parado && !v && !dedos.size) {
+      if (desde < 2600) entra(1 - Math.pow(1 - desde / 2600, 3));
+      else if (escolhido()) cam.yaw += Math.cos(S.t * 0.35) * dt * 0.000022;
+      else if (tm > cam.parado && !S.sobre) {
+        if (S.filme && !S.planoAlvo && S.plano < 0.4) realiza(tm, dt);
+      }
+    }
+    if (cine.nome && (escolhido() || S.sobre || tm < cam.parado || S.planoAlvo)) descansa();
+    const chegaram = S.cometas.filter(c => S.t - c.t0 >= c.dur);
+    S.cometas = S.cometas.filter(c => S.t - c.t0 < c.dur);
+    chegaram.forEach(c => c.fim && c.fim());
+    S.choques = S.choques.filter(c => S.t - c.t0 < 3.4);
+    S.bandas = S.bandas.filter(b => S.t - b.t0 < 2.4);
+    S.ondas = S.ondas.filter(o => S.t - o.t0 < 0.95);
+    S.quadros++;
+    if (S.gl) pintaGL();
+    else pinta2D();
+    pintaFita();
+    if (!S.parado || cam.voo || tm < S.acordado) pede();
   }
 
-  fetch('/data/atlas.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
-    dados = d; nos = d.nos; ligacoes = d.ligacoes;
-    nos.forEach(function (n) { porId[n.id] = n; });
-    ligarControlos();
-    if (ctx) {
-      medir(); dispor(); orientar(); enquadrar(nos); cam.x = alvo.x; cam.y = alvo.y; cam.z = calmo ? alvo.z : alvo.z * 0.55; gestos();
-      window.addEventListener('resize', function () { medir(); pintar(); });
-    }
-    atualizar();
-    if (!ctx) mostrarLista();
-    var inicial = porId[location.hash.slice(1)];
-    if (inicial) escolher(inicial);
-    raiz.setAttribute('data-pronto', '1');
-  }).catch(function () { estado.textContent = 'Não foi possível carregar o mapa. Tenta recarregar a página.'; });
+  // ---------------------------------------------------------------- arranque
+  function monta(d) {
+    d.nos.forEach(n => {
+      n.liga = [];
+      S.por.set(n.id, n);
+    });
+    S.nos = d.nos;
+    S.lig = d.ligacoes.map(l => {
+      const o = {id: l.id, tipo: l.tipo, doc: l.base === 'documentada', fonte: l.fonte, artigo: l.artigo, nota: l.nota, a: S.por.get(l.de), b: S.por.get(l.para), fase: sorte(l.id, 2)};
+      o.a.liga.push(o);
+      o.b.liga.push(o);
+      return o;
+    });
+    S.eventos = d.eventos.map(e => Object.assign({}, e, {nos: e.nos.map(i => S.por.get(i)), de: e.de ? S.por.get(e.de) : null}));
+    dispoe();
+    poe_nos();
+    S.lig.forEach(l => {
+      const c = Math.hypot(l.a.x - l.b.x, l.a.y - l.b.y, l.a.z - l.b.z);
+      // a cor é a do apoio ou da situação; entre leis, a da lei
+      const dono = [l.a, l.b].find(n => anel(n) === 'apoio') || (l.a.cume ? l.b : l.a);
+      l.tom = l.a.cume ? entre(l.b.tom, MENTA, 0.6) : dono.tom;
+      l.sobe = 14 + c * 0.09;
+      l.tracos = Math.max(5, Math.round(c / 15));
+    });
+    const tudo = Object.keys(AREAS).flatMap(a => [
+      el('p', {cls: 'atlas-rotulo'}, AREAS[a].nome),
+      listaDe(
+        S.nos.filter(n => n.area === a),
+        n => TIPOS[n.tipo]
+      )
+    ]);
+    $('atlas-tudo-corpo').replaceChildren(...tudo);
+  }
+  fetch('/data/atlas.json')
+    .then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    })
+    .then(d => {
+      monta(d);
+      legenda();
+      chips();
+      comandos();
+      mudaJanela(S.janela);
+      S.pronto = true;
+      if (g) {
+        criaCena();
+        gestos();
+        if (tel()) S.nivel = CFG.nivel == null ? 1 : CFG.nivel;
+        mede();
+        S.arranque = S.ultToque = performance.now();
+        cam.dist = distBase();
+        cam.pitch = inclina();
+        if ('IntersectionObserver' in window)
+          new IntersectionObserver(l => {
+            S.visivel = l[0].isIntersecting;
+            ult = performance.now();
+            pede();
+          }).observe(raiz);
+        document.addEventListener('visibilitychange', () => {
+          ult = performance.now();
+          pede();
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth !== larguraAnt || Math.abs(window.innerHeight - S.H - raiz.offsetTop) > 120) mede();
+        });
+        if (document.fonts && document.fonts.load)
+          Promise.all([document.fonts.load('700 14px "TD Titulos"'), document.fonts.load('600 12px "TD Titulos"')])
+            .then(() => {
+              letras.clear();
+              fitaPor = true;
+              acorda();
+            })
+            .catch(() => {});
+      } else {
+        // sem desenho, fica o texto
+        raiz.classList.add('atlas-sem-mapa');
+        $('atlas-tudo').open = true;
+      }
+      vista(0, S.filme);
+      pausa(S.parado);
+      const inicial = S.por.get(location.hash.slice(1));
+      if (inicial) abre(inicial);
+      raiz.setAttribute('data-pronto', '1');
+      pede();
+    })
+    .catch(e => {
+      $('atlas-estado').textContent = 'Não foi possível carregar o mapa. Tenta recarregar a página.';
+      console.error('Atlas:', e);
+    });
+  window.AtlasDireitos = {estado: S, camara: cam, abre: id => abre(S.por.get(id)), cena: () => cena};
 })();

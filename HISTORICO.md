@@ -8380,6 +8380,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 *Última revisão: 2026-12-23 (12) — Três sobras do #479, encontradas ao reler as páginas em produção. `carreiras-muito-longas.html`: a etiqueta «Não é "antecipação"» contradizia o texto novo e passou a «Sem cortes»; o título da secção ganhou «normal». `p/apoios-escolares.html`: a pergunta sobre os manuais e o material da ASE dizia que os livros eram todos por empréstimo; do 1.º ao 4.º ano ficam com o aluno (o erro já constava da entrada dos manuais em `correcoes.html`). `bolsa-de-merito.html`: «means-tested» passou a português. Carimbos «Verificado a» inalterados. Textos aprovados pelo Nuno.*
 
+*Última revisão: 2026-12-23 (13) — Atlas dos direitos (`atlas.html`, piloto `noindex`, PR #480) refeito a pedido do Nuno com o aspeto da «Visão do Olimpo» do goal-roi, a partir do verde do site: céu, montanha, anéis, câmara «Filme», painel com o que mudou e linha do tempo. Cena em WebGL2 (`assets/js/atlas-cena.js`), 2D quando não há placa gráfica, texto quando não há canvas. `data/atlas.json` passa a 45 nós, 86 ligações e 16 alterações desde 2021, cada uma com o diploma, a data e o guia que já a explicava; a Constituição entra como cume (art. 63.º, n.º 1). Textos do mapa reescritos em linguagem simples. Testado só em navegador simulado, sem placa gráfica: falta ver num telemóvel real. Textos à espera da aprovação do Nuno no PR.*
+
 ---
 
 *Última revisão automática: 2026-12-23*

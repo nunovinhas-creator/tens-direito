@@ -2955,17 +2955,37 @@ por código contra a Google — a validação local é estrutural (JSON real,
 
 ## ATLAS DOS DIREITOS (piloto, `atlas.html`)
 
-Grafo navegável em canvas, sem bibliotecas (`assets/js/atlas.js`,
-`assets/css/atlas.css`), alimentado só por `data/atlas.json` (curado à mão,
-nunca escrito pelo pipeline). `noindex`, fora do sitemap, da pesquisa e da
-navegação enquanto for piloto.
+Mapa navegável dos direitos, com o aspeto da «Visão do Olimpo» (repo
+goal-roi) a partir do verde do site (pedido do Nuno, 2026-12-23). Sem
+bibliotecas. `noindex`, fora do sitemap, da pesquisa e da navegação enquanto
+for piloto.
 
+- **`data/atlas.json`**: única fonte, curada à mão, nunca escrita pelo pipeline.
+- **`assets/js/atlas.js`**: dados, câmara, interação e texto; desenha tudo em 2D
+  quando não há WebGL2. **`assets/js/atlas-cena.js`**: a cena em WebGL2 (céu,
+  montanha, anéis, luz), adaptada de `docs/olimpo-cena.js`; só desenha. Um
+  aparelho lento perde efeitos aos poucos (`NIVEIS`) e, no fim, passa a 2D. Sem
+  canvas nenhum fica o texto do painel, que diz sempre o mesmo que o mapa.
+- **O que cada sítio quer dizer**: de fora para dentro, situações de vida,
+  apoios e condições; na encosta, quem trata e as leis; no cume (`cume: true`),
+  a Constituição. O verde-lima só marca o que mudou.
 - Ligação `documentada` (linha cheia): o diploma e o artigo têm de constar do
-  guia citado (`tests/test_atlas.py`). O resto é `tematica` (tracejado) e não
-  afirma direito nem acumulação.
-- Só um evento `confirmada` (publicado em DR) acende a propagação; `por-publicar`
-  e `detetada` nunca. Sem eventos no período, a mensagem é neutra.
-- `verificado` é o carimbo do guia à data em que o grafo foi conferido.
+  guia citado. O resto é `tematica` (tracejado) e não afirma direito nem
+  acumulação.
+- **Alterações (`eventos`)**: `estado` é `confirmada` (publicada em DR, `data` =
+  dia da publicação), `por-publicar` ou `detetada`. Só as `confirmada` acendem
+  nós e largam luz; as outras ficam a tracejado branco. Com data futura não
+  aparecem. Sem alterações no período, a mensagem é neutra.
+- **Alteração nova**: entrada em `eventos` com `fonte`, `data`, `pagina` (o guia
+  que a explica), `nos` (o primeiro é o que a câmara mostra) e `de` (a lei do
+  mapa de onde parte a luz, ou `null`: parte do cume). Primeiro o guia, depois
+  o mapa: `tests/test_atlas.py` exige o diploma, a data e os números do mapa no
+  guia ou em `fontes.html`.
+- A lei da licença parental está ligada ao guia: quando `subsidio-parental.html`
+  passar a `publicado`, o teste obriga a atualizar `parental-2027`.
+- `verificado` é o carimbo do guia à data em que o mapa foi conferido.
+- **Testes**: o Chromium do CI não tem placa gráfica e desenha em 2D;
+  `window.ATLAS = {forca: true}` obriga ao WebGL2.
 
 ---
 
