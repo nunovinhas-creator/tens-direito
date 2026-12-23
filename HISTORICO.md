@@ -8360,6 +8360,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 *Última revisão: 2026-12-23 (2) — `como-pedir-psu`: seis passagens ainda supunham um pedido aprovado antes de 31/12/2026, impossível com pedidos só a partir de 1/1/2027 (#468). Passam a dizer desde quando a PSU conta: o dia em que o pedido fica completo, com o último documento entregue (art. 30.º, n.os 1 e 2, do DL 166/2026). Sai a pergunta «O que acontece entre o pedido aprovado e 31 de dezembro de 2026?» e entra «A PSU conta desde o dia em que a peço?». Textos aprovados pelo Nuno; data «Verificado a» igual.*
 
+*Última revisão: 2026-12-23 (3) — PSU: quem passa sem pedir, e com que valor. `como-pedir-psu` e `calendario-pagamentos-psu` diziam que quem recebe «RSI ou outro dos 13 apoios» é convertido sem pedido; o artigo 61.º, n.º 2, do DL 166/2026 deixa de fora o subsídio social de desemprego e os de parentalidade. `calendario-pagamentos-psu` e `psu-quando-entra-em-vigor` garantiam que o valor nunca baixava, e `psu-lista-13-apoios` que «ninguém perde»: no RSI a garantia dura até ao fim do período em curso (art. 57.º, n.º 1) e nas pensões de viuvez e de orfandade não existe (n.º 3). Três páginas (`prestacao-social-unica`, `psu-quando-entra-em-vigor`, `psu-quem-tem-direito`) ainda diziam «já podes candidatar-te» — escaparam ao #468 por usarem outro verbo. Confirmado no PDF do diploma (`dados/fontes/`). Textos aprovados pelo Nuno; entrada em `correcoes.html`.*
+
 ---
 
 *Última revisão automática: 2026-12-22*

@@ -1100,7 +1100,7 @@
     "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos:\\s+31/12/2026",
     "tipo": "data_numerica",
     "correspondencia": "31/12/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 13 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º, 61.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 13 de agosto de 2026 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2292,7 +2292,7 @@
     "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
     "tipo": "data_mes_ano",
     "correspondencia": "dezembro de 2026",
-    "frase": "Já podes candidatar-te — o artigo 63.º fixa 31 de dezembro de 2026 como data de produção de efeitos; confirma na Segurança Social Direta se o pagamento já está a ser feito ao teu caso.",
+    "frase": "O artigo 63.º fixa 31 de dezembro de 2026 como data de produção de efeitos; confirma na Segurança Social Direta se o pagamento já está a ser feito ao teu caso.",
     "ordinal": 1
   },
   {
@@ -2300,7 +2300,7 @@
     "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
     "tipo": "prazo_outono",
     "correspondencia": "31 de dezembro de 2026",
-    "frase": "Já podes candidatar-te — o artigo 63.º fixa 31 de dezembro de 2026 como data de produção de efeitos; confirma na Segurança Social Direta se o pagamento já está a ser feito ao teu caso.",
+    "frase": "O artigo 63.º fixa 31 de dezembro de 2026 como data de produção de efeitos; confirma na Segurança Social Direta se o pagamento já está a ser feito ao teu caso.",
     "ordinal": 1
   },
   {
