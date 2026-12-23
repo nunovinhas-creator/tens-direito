@@ -16,7 +16,7 @@ var paginas = [
    cluster: 'familia', clusterNome: 'Família e Crianças', tipo: 'artigo'},
   {url: '/creche-gratuita.html',
    titulo: 'Creche gratuita 2027',
-   descricao: 'Quem tem direito à creche gratuita, os três canais de acesso (rede solidária, rede pública, bolsa de aderentes) e o que a gratuitidade cobre — nunca a caução.',
+   descricao: 'Quem tem direito à creche gratuita, que creches entram e por que ordem, e o que a gratuitidade cobre — nunca a caução.',
    keywords: 'creche gratuita rede solidária acordo bolsa aderentes caução vaga ISS gratuitidade',
    cluster: 'familia', clusterNome: 'Família e Crianças', tipo: 'artigo'},
   {url: '/p/apoios-escolares.html',
