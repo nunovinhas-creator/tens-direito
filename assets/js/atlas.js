@@ -1031,7 +1031,10 @@
     }
     return zonasR;
   }
-  const antigo = n => (n.antigo ? ' (antigo)' : ''), // já não aceita pedidos novos
+  // Um apoio que já não aceita pedidos novos. A marca concorda com o nome: «Subsídios sociais… (antigos)»
+  const varios = n => /^\S+s\s/.test(n.nome),
+    antigo = n => (n.antigo ? (varios(n) ? ' (antigos)' : ' (antigo)') : ''),
+    fechado = n => (varios(n) ? 'Já não aceitam' : 'Já não aceita') + ' pedidos novos',
     rotulo = n => (n.curto || n.nome) + antigo(n);
   // Nomes por ordem de importância; um nome que tape outro não aparece até haver espaço
   function nomes() {
@@ -1415,7 +1418,7 @@
     );
   }
   const subtitulo = n =>
-    n.cume ? 'No cume do mapa' : TIPOS[n.tipo] + ' · ' + AREAS[n.area].nome + (n.antigo ? ' · Já não aceita pedidos novos' : '') + (n.estado === 'historico' ? ' · Já não está em vigor' : '');
+    n.cume ? 'No cume do mapa' : TIPOS[n.tipo] + ' · ' + AREAS[n.area].nome + (n.antigo ? ' · ' + fechado(n) : '') + (n.estado === 'historico' ? ' · Já não está em vigor' : '');
   function fichaNo(n) {
     poeFicha(
       el('h2', {tabindex: '-1'}, n.nome),
@@ -1772,7 +1775,7 @@
       nota = n => {
         const t = n.transicao;
         if (n.tipo === 'diploma') return n.cume ? '' : n.desc;
-        if (n.antigo) return 'Já não aceita pedidos novos';
+        if (n.antigo) return fechado(n);
         if (!t || S.quando >= t.data) return '';
         return t.acaba ? soAte(new Date(Date.parse(t.data) - DIA).toISOString().slice(0, 10)) : 'Começa a ' + curta(t.data);
       },

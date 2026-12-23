@@ -793,7 +793,7 @@ def test_direitos_de_quem_ja_recebe_continuam_ditos(abrir):
         situacao = p.locator("#atlas-ficha").inner_text()
         p.evaluate("AtlasDireitos.abre('social-desemprego')")
         assert not erros
-        return situacao, p.locator("#atlas-ficha").inner_text(), p.locator("#lista-social-desemprego summary").inner_text()
+        return situacao, p.locator("#atlas-ficha").inner_text(), " ".join(p.locator("#lista-social-desemprego summary, #lista-social-parental summary").all_inner_texts())
 
     situacao, ficha, lista = ve("2026-12-30T23:59:00Z")
     assert re.search(r"Subsídio social de desemprego\s+Pedidos novos só até 30/12/2026", situacao) and re.search(r"Prestação Social Única\s+A partir de 31/12/2026", situacao)
@@ -801,7 +801,8 @@ def test_direitos_de_quem_ja_recebe_continuam_ditos(abrir):
     situacao, ficha, lista = ve("2026-12-31T00:01:00Z")
     assert "Subsídio social de desemprego" not in situacao and "Prestação Social Única" in situacao and "A partir de" not in situacao
     assert "já não se pode pedir" in ficha and "Quem já o recebia nesse dia continua a recebê-lo até ao fim do prazo" in ficha
-    assert "Já não aceita pedidos novos" in ficha and "(antigo)" in lista
+    assert "Já não aceita pedidos novos" in ficha and re.search(r"Subsídio social de desemprego \(antigo\)\s+Já não aceita pedidos novos", lista)
+    assert re.search(r"Subsídios sociais de parentalidade \(antigos\)\s+Já não aceitam pedidos novos", lista)
 
 
 def test_pagina_aberta_de_um_dia_para_o_outro(abrir):

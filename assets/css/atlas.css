@@ -135,7 +135,8 @@ html.atlas-sem-deslizar { overflow: hidden; }
 .atlas-texto nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1rem; }
 .atlas-texto nav a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 .9rem; border: 1px solid #0F766E; border-radius: 4px; background: #fff; font-weight: 600; text-decoration: none; }
 .atlas-texto details { border-bottom: 1px solid #d5dedb; }
-.atlas-texto summary { min-height: 48px; padding: .7rem 0; cursor: pointer; }
+.atlas-texto summary { min-height: 48px; margin: 0 -.5rem; padding: .7rem .5rem .7rem 1.55rem; text-indent: -1.05rem; cursor: pointer; } /* o contorno de foco não toca no texto, e as linhas seguintes alinham com a primeira */
+.atlas-texto summary small { text-indent: 0; }
 .atlas-texto summary b { font-weight: 700; color: #0F172A; }
 .atlas-texto small { display: block; font-size: .85rem; color: #5C6770; }
 .atlas-texto details > :not(summary) { margin-left: 1.05rem; }
