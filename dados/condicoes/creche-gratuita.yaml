@@ -14,7 +14,7 @@
 # sem unidade_comparacao cujo valor não seja uma data ISO.
 #
 # Deliberadamente NÃO modelado (ver descrição do PR 12):
-#   - a escada de canais (rede solidária com acordo → rede pública → bolsa
+#   - a escada de canais (rede solidária com acordo e SCML → bolsa
 #     de creches aderentes) e a falta de vaga: é o ISS que a verifica
 #     oficiosamente, sala a sala, na freguesia de residência ou de trabalho
 #     de um dos pais e nas limítrofes (art. 5.º, n.º 1, al. a), na redação

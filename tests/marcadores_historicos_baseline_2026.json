@@ -1164,15 +1164,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
     "correspondencia": "setembro de 2021",
-    "frase": "A alínea a) do n.º 1 do artigo 5.º passou a falar em freguesia de residência ou de trabalho dos pais (em 2022 era concelho) — só a data de 1 de setembro de 2021 se manteve das duas versões; os n.os 3 e 4 (mudança de creche, continuidade) mantêm-se inalterados no texto original de 2022, por isso continuam a falar em concelho.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "creche-gratuita.html",
-    "marcador": "DATAS_PERMANENTES",
-    "tipo": "data_mes_ano",
-    "correspondencia": "setembro de 2021",
-    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, na rede solidária com acordo ou na rede pública.",
+    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, nas creches da rede solidária com acordo e da Santa Casa da Misericórdia de Lisboa.",
     "ordinal": 1
   },
   {
@@ -1196,7 +1188,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
     "correspondencia": "setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 1
   },
   {
@@ -1204,7 +1196,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_mes_ano",
     "correspondencia": "setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 2
   },
   {
@@ -1228,15 +1220,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "prazo_outono",
     "correspondencia": "1 de setembro de 2021",
-    "frase": "A alínea a) do n.º 1 do artigo 5.º passou a falar em freguesia de residência ou de trabalho dos pais (em 2022 era concelho) — só a data de 1 de setembro de 2021 se manteve das duas versões; os n.os 3 e 4 (mudança de creche, continuidade) mantêm-se inalterados no texto original de 2022, por isso continuam a falar em concelho.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "creche-gratuita.html",
-    "marcador": "DATAS_PERMANENTES",
-    "tipo": "prazo_outono",
-    "correspondencia": "1 de setembro de 2021",
-    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, na rede solidária com acordo ou na rede pública.",
+    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, nas creches da rede solidária com acordo e da Santa Casa da Misericórdia de Lisboa.",
     "ordinal": 1
   },
   {
@@ -1260,7 +1244,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "prazo_outono",
     "correspondencia": "1 de setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 1
   },
   {
@@ -1268,7 +1252,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "prazo_outono",
     "correspondencia": "1 de setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 2
   },
   {
@@ -1292,7 +1276,7 @@
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "data_mes_ano",
     "correspondencia": "setembro de 2021",
-    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, na rede solidária com acordo ou na rede pública.",
+    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, nas creches da rede solidária com acordo e da Santa Casa da Misericórdia de Lisboa.",
     "ordinal": 1
   },
   {
@@ -1316,7 +1300,7 @@
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "data_mes_ano",
     "correspondencia": "setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 1
   },
   {
@@ -1324,7 +1308,7 @@
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "data_mes_ano",
     "correspondencia": "setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 2
   },
   {
@@ -1340,7 +1324,7 @@
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "prazo_outono",
     "correspondencia": "1 de setembro de 2021",
-    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, na rede solidária com acordo ou na rede pública.",
+    "frase": "A creche é gratuita para crianças nascidas a partir de 1 de setembro de 2021, nas creches da rede solidária com acordo e da Santa Casa da Misericórdia de Lisboa.",
     "ordinal": 1
   },
   {
@@ -1364,7 +1348,7 @@
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "prazo_outono",
     "correspondencia": "1 de setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 1
   },
   {
@@ -1372,7 +1356,7 @@
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "prazo_outono",
     "correspondencia": "1 de setembro de 2021",
-    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo, da rede pública, ou — só na falta de vaga nas duas anteriores — da bolsa de creches aderentes.",
+    "frase": "Poderá ter direito se tiver nascido a partir de 1 de setembro de 2021, inclusive, e a vaga for numa creche da rede solidária com acordo ou da Santa Casa da Misericórdia de Lisboa ou, só na falta de vaga nessas, da bolsa de creches aderentes.",
     "ordinal": 2
   },
   {
@@ -2085,6 +2069,22 @@
     "tipo": "ano_letivo",
     "correspondencia": "2016/2017",
     "frase": "Desde 2016/2017, todos os alunos do 1.º ao 12.º ano no ensino público recebem os manuais em regime de empréstimo, sem custo e sem candidatura.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "p/familia.html",
+    "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
+    "tipo": "data_mes_ano",
+    "correspondencia": "setembro de 2021",
+    "frase": "Gratuita para crianças nascidas a partir de 1 de setembro de 2021, nas creches da rede solidária com acordo com a Segurança Social e da Santa Casa da Misericórdia de Lisboa.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "p/familia.html",
+    "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
+    "tipo": "prazo_outono",
+    "correspondencia": "1 de setembro de 2021",
+    "frase": "Gratuita para crianças nascidas a partir de 1 de setembro de 2021, nas creches da rede solidária com acordo com a Segurança Social e da Santa Casa da Misericórdia de Lisboa.",
     "ordinal": 1
   },
   {
