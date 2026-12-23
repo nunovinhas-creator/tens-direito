@@ -1119,7 +1119,7 @@
     });
     L.sort((a, b) => b[0] - a[0]);
     const R = zonas(performance.now()).slice();
-    if (S.caixa) R.push(S.caixa);
+    if (S.caixa) R.push(...S.caixa);
     S.nos.forEach(n => {
       if (n.vida < 0.3 || (S.foco && !S.foco.has(n)) || n.tapa > 0.6) return;
       const m = (n.cume ? 12 : 6) * prende(n.s, 0.8, 1.5);
@@ -1233,13 +1233,19 @@
       // ao lado do nó, se couber; senão por cima dele ou, sem espaço, por baixo
       lado = n.sx + 40 + w < p.w - 8 ? 1 : n.sx - 40 - w > 8 ? -1 : 0,
       cimaDele = n.sy - 34 - alto + cima,
-      emCima = lado || cimaDele >= topo,
+      // com vários apoios acesos e sem espaço ao lado, vai para cima ou para baixo de todos, para não tapar a luz
+      ys = !lado && S.dia && S.foco.size > 3 ? [...S.foco].filter(m => !m.cume).map(m => m.sy) : [],
+      cimaDeTodos = ys.length ? Math.min(...ys) - 24 - alto + cima : -1,
+      baixoDeTodos = ys.length ? Math.max(...ys) + 40 + cima : 1e9,
+      livre = cimaDeTodos >= topo ? cimaDeTodos : baixoDeTodos <= base ? baixoDeTodos : 0,
+      emCima = lado || (livre ? livre === cimaDeTodos : cimaDele >= topo),
       x0 = px(lado ? (lado > 0 ? n.sx + 36 : n.sx - 36 - w) : prende(n.sx - w / 2, 8, Math.max(8, p.w - w - 8))),
-      ey = px(lado ? prende(n.sy - 62, topo, base) : emCima ? cimaDele : Math.min(n.sy + 36 + cima, base)),
+      ey = px(lado ? prende(n.sy - 62, topo, base) : livre || (emCima ? cimaDele : Math.min(n.sy + 36 + cima, base))),
       y0 = ey - cima,
       l = w * suave(prende((abre - 0.6) / 0.4, 0, 1)),
       de = (larg, k) => (lado > 0 ? x0 : lado < 0 ? x0 + w - larg : x0 + (k - larg) / 2); // abre do lado do nó
-    S.caixa = [x0 - 6, y0 - 4, w + 12, alto + 8];
+    S.caixa = [[x0 - 6, y0 - 4, w + 12, alto + 8]];
+    if (!lado) S.caixa.push([n.sx - 4, Math.min(n.sy, y0), 8, Math.abs(n.sy - y0)]); // o fio também não passa por cima de nomes
     const f = g.createLinearGradient(x0, 0, x0 + w, 0);
     f.addColorStop(lado < 0 ? 1 : 0, 'rgba(2,24,21,.94)');
     f.addColorStop(lado < 0 ? 0 : 1, lado ? 'rgba(2,24,21,.62)' : 'rgba(2,24,21,.94)');
