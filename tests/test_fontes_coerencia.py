@@ -92,7 +92,6 @@ _MOTIVO_LEVANTAMENTO = "por acrescentar — levantamento de 30/08/2026"
 
 EXCECOES_DIPLOMAS_FONTES: dict[str, str] = {
     "Decreto-Lei n.º 109/2025": _MOTIVO_LEVANTAMENTO,
-    "Decreto-Lei n.º 126-A/2017": _MOTIVO_LEVANTAMENTO,
     "Decreto-Lei n.º 128/2017": _MOTIVO_LEVANTAMENTO,
     "Decreto-Lei n.º 138/2025": _MOTIVO_LEVANTAMENTO,
     "Decreto-Lei n.º 139/2025": _MOTIVO_LEVANTAMENTO,
@@ -128,7 +127,6 @@ EXCECOES_DIPLOMAS_FONTES: dict[str, str] = {
     "Portaria n.º 11/2024": _MOTIVO_LEVANTAMENTO,
     "Portaria n.º 337/2004": _MOTIVO_LEVANTAMENTO,
     "Portaria n.º 480-D/2025/1": _MOTIVO_LEVANTAMENTO,
-    "Portaria n.º 58-A/2026/1": _MOTIVO_LEVANTAMENTO,
 }
 
 _FONTES_HTML = RAIZ / "fontes.html"
