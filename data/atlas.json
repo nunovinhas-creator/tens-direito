@@ -183,8 +183,8 @@
    "transicao": {
     "data": "2026-12-31",
     "acaba": true,
-    "antes": "A partir de 31 de dezembro de 2026 deixa de ser dado a novas pessoas: passa a existir a Prestação Social Única. Quem já o recebe nesse dia continua a recebê-lo até ao fim do prazo. Se o pediste antes e ainda esperas resposta, confirma na Segurança Social.",
-    "depois": "Desde 31 de dezembro de 2026, já não é dado a novas pessoas: existe a Prestação Social Única. Quem já o recebia nesse dia continua a recebê-lo até ao fim do prazo. Depois, se precisar, tem de pedir a Prestação Social Única. Se pediste o subsídio antes e ainda esperas resposta, confirma na Segurança Social.",
+    "antes": "Só se pode pedir até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026 passa a existir a Prestação Social Única. Quem já o recebe nesse dia continua a recebê-lo até ao fim do prazo.",
+    "depois": "Desde 31 de dezembro de 2026 já não se pode pedir: existe a Prestação Social Única. Quem já o recebia nesse dia continua a recebê-lo até ao fim do prazo. Depois, se precisar, tem de pedir a Prestação Social Única. Se o pediste até 30 de dezembro e ainda esperas resposta, confirma na Segurança Social.",
     "frase": "tens de pedir a PSU pelas regras normais"
    },
    "lei": [
@@ -212,8 +212,8 @@
    "transicao": {
     "data": "2026-12-31",
     "acaba": true,
-    "antes": "A partir de 31 de dezembro de 2026 dá lugar à Prestação Social Única. Quem já o recebe passa para ela sem pedir e mantém o valor até ao fim do período em curso.",
-    "depois": "Desde 31 de dezembro de 2026, os pedidos novos são de Prestação Social Única. A lei passa para ela quem já o recebia, sem ser preciso pedir, e garante o valor até ao fim do período que estava em curso.",
+    "antes": "Só se pode pedir até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026 dá lugar à Prestação Social Única. Quem já o recebe passa para ela sem pedir e mantém o valor até ao fim do período em curso.",
+    "depois": "Desde 31 de dezembro de 2026 já não se pode pedir: existe a Prestação Social Única. A lei passa para ela quem já o recebia, sem ser preciso pedir, e garante o valor até ao fim do período que estava em curso.",
     "frase": "só produz efeitos a partir de 31 de dezembro de 2026"
    },
    "lei": [
@@ -291,8 +291,8 @@
    "transicao": {
     "data": "2026-12-31",
     "acaba": true,
-    "antes": "A partir de 31 de dezembro de 2026 deixam de ser dados a novas pessoas: passa a existir a Prestação Social Única. Quem já os recebe nesse dia continua a recebê-los até ao fim do prazo. Se os pediste antes e ainda esperas resposta, confirma na Segurança Social.",
-    "depois": "Desde 31 de dezembro de 2026, já não são dados a novas pessoas: existe a Prestação Social Única. Quem já os recebia nesse dia continua a recebê-los até ao fim do prazo. Depois, se precisar, tem de pedir a Prestação Social Única. Se pediste o subsídio antes e ainda esperas resposta, confirma na Segurança Social.",
+    "antes": "Só se podem pedir até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026 passa a existir a Prestação Social Única. Quem já os recebe nesse dia continua a recebê-los até ao fim do prazo.",
+    "depois": "Desde 31 de dezembro de 2026 já não se podem pedir: existe a Prestação Social Única. Quem já os recebia nesse dia continua a recebê-los até ao fim do prazo. Depois, se precisar, tem de pedir a Prestação Social Única. Se os pediste até 30 de dezembro e ainda esperas resposta, confirma na Segurança Social.",
     "frase": "tens de pedir a PSU pelas regras normais"
    },
    "lei": [

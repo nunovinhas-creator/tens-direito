@@ -119,7 +119,9 @@ def test_alteracao_publicada_tem_o_diploma_e_a_data_no_site(ev):
 @pytest.mark.parametrize("quem,pagina", [
     *[((e["id"], " ".join(filter(None, (e["titulo"], e["resumo"], e["antes"])))), e["pagina"]) for e in EVENTOS.values()],
     *[((n["id"], n["nome"] + ". " + n["desc"]), n["pagina"]) for n in NOS.values() if n["pagina"]],
-    *[((n["id"] + "-passagem", n["transicao"]["antes"] + " " + n["transicao"]["depois"]), "psu-quando-entra-em-vigor.html") for n in NOS.values() if n.get("transicao")],
+    # o último dia dos pedidos é a véspera da mudança: confirma-o a prova da passagem
+    *[((n["id"] + "-passagem", (n["transicao"]["antes"] + " " + n["transicao"]["depois"]).replace("30 de dezembro de 2026", "")), "psu-quando-entra-em-vigor.html")
+      for n in NOS.values() if n.get("transicao")],
 ], ids=lambda v: v[0] if isinstance(v, tuple) else "")
 def test_numeros_do_mapa_estao_no_guia(quem, pagina):
     """Valores, percentagens, idades, prazos e datas do mapa: os mesmos do guia para onde ele manda."""
@@ -267,7 +269,7 @@ def test_publicacao_e_efeitos_nunca_se_confundem():
 
 
 def test_so_os_apoios_que_acabam_tem_prazo_para_pedir():
-    """`ate` numa ligação aparece como «Pedidos novos até…»: só serve para um apoio que a lei fecha a pedidos novos."""
+    """`ate` numa ligação aparece como «Pedidos novos só até…»: só serve para um apoio que a lei fecha a pedidos novos."""
     assert {a["para"] for a in ARESTAS.values() if a["ate"]} == {"social-desemprego", "social-parental"}
 
 
@@ -285,7 +287,7 @@ def test_passagem_para_a_psu_nos_dois_lados_da_data():
         if not t.get("acaba"):
             continue
         assert re.search(r"Quem já os? recebe\b", t["antes"]) and re.search(r"quem já os? recebia\b", t["depois"], re.I), f"{k}: e quem já recebe?"
-        assert re.search(r"a novas pessoas|dá lugar à Prestação Social Única", t["antes"]) and re.search(r"a novas pessoas|pedidos novos", t["depois"]), k
+        assert re.match(rf"Só se podem? pedir até {_por_extenso(vespera)}\.", t["antes"]) and re.search(r"já não se podem? pedir", t["depois"]), k
         troca = ARESTAS[f"psu--REPLACES--{k}"]
         assert troca["desde"] == t["data"] and troca["artigo"].rstrip(".º") in str([x["artigos"] for x in NOS[k]["lei"]]), k
         for a in ARESTAS.values():
@@ -294,10 +296,10 @@ def test_passagem_para_a_psu_nos_dois_lados_da_data():
                 assert ARESTAS[f"{a['de']}--RELATED_TO--psu"]["desde"] == t["data"], a["de"]
     # o rendimento social passa para a PSU (artigo 57.º); os subsídios sociais em curso acabam no fim do prazo (artigo 61.º)
     assert "sem pedir" in com["rsi"]["antes"] and "sem ser preciso pedir" in com["rsi"]["depois"]
-    # um pedido entregue antes e ainda sem resposta: o decreto-lei não o diz, e o mapa não inventa
+    # um pedido entregue a tempo e ainda sem resposta: o decreto-lei não o diz, e o mapa não inventa
     for k in ("social-desemprego", "social-parental"):
         assert "até ao fim do prazo" in com[k]["antes"] and "tem de pedir a Prestação Social Única" in com[k]["depois"]
-        assert all("ainda esperas resposta, confirma na Segurança Social" in com[k][x] for x in ("antes", "depois"))
+        assert "ainda esperas resposta, confirma na Segurança Social" in com[k]["depois"]
 
 
 def test_ias_de_2027_so_entra_com_a_portaria_e_o_guia():
@@ -794,21 +796,21 @@ def test_direitos_de_quem_ja_recebe_continuam_ditos(abrir):
         return situacao, p.locator("#atlas-ficha").inner_text(), p.locator("#lista-social-desemprego summary").inner_text()
 
     situacao, ficha, lista = ve("2026-12-30T23:59:00Z")
-    assert re.search(r"Subsídio social de desemprego\s+Pedidos novos até 30/12/2026", situacao) and re.search(r"Prestação Social Única\s+A partir de 31/12/2026", situacao)
-    assert "A partir de 31 de dezembro de 2026 deixa de ser dado a novas pessoas" in ficha and "Deixa de aceitar pedidos novos a 31/12/2026" in lista
+    assert re.search(r"Subsídio social de desemprego\s+Pedidos novos só até 30/12/2026", situacao) and re.search(r"Prestação Social Única\s+A partir de 31/12/2026", situacao)
+    assert "Só se pode pedir até 30 de dezembro de 2026." in ficha and "Pedidos novos só até 30/12/2026" in lista
     situacao, ficha, lista = ve("2026-12-31T00:01:00Z")
     assert "Subsídio social de desemprego" not in situacao and "Prestação Social Única" in situacao and "A partir de" not in situacao
-    assert "já não é dado a novas pessoas" in ficha and "Quem já o recebia nesse dia continua a recebê-lo até ao fim do prazo" in ficha
+    assert "já não se pode pedir" in ficha and "Quem já o recebia nesse dia continua a recebê-lo até ao fim do prazo" in ficha
     assert "Já não aceita pedidos novos" in ficha and "(antigo)" in lista
 
 
 def test_pagina_aberta_de_um_dia_para_o_outro(abrir):
     p, erros = abrir(quando="2026-12-30T23:58:00Z", ecra=COMPUTADOR)
     p.evaluate("AtlasDireitos.abre('rsi')")
-    assert "A partir de 31 de dezembro de 2026 dá lugar" in p.locator("#atlas-ficha").inner_text()
+    assert "Só se pode pedir até 30 de dezembro de 2026." in p.locator("#atlas-ficha").inner_text()
     p.clock.set_fixed_time("2026-12-31T00:02:00Z")
     p.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
-    assert "Desde 31 de dezembro de 2026, os pedidos novos são de Prestação Social Única" in p.locator("#atlas-ficha").inner_text()
+    assert "Desde 31 de dezembro de 2026 já não se pode pedir" in p.locator("#atlas-ficha").inner_text()
     assert p.locator('#atlas-lista [data-ev="dl166-comeca"]').count() == 1
     assert p.locator("#atlas-texto details").count() == len(NOS) + len(EVENTOS) + sum(1 for e in EVENTOS.values() if e.get("comeca")) and not erros
 

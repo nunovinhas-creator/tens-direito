@@ -1371,7 +1371,8 @@
   }
   // O texto de um nó, igual na ficha e na lista. «titulo» faz os títulos, «lista» as ligações a outros nós e «mudancas» as
   // alterações: no painel abrem no mapa, na lista saltam dentro dela
-  const fase = n => n.transicao && (S.quando < n.transicao.data ? n.transicao.antes : n.transicao.depois),
+  const soAte = dia => 'Pedidos novos só até ' + curta(dia),
+    fase = n => n.transicao && (S.quando < n.transicao.data ? n.transicao.antes : n.transicao.depois),
     aviso = t => el('p', {cls: 'atlas-nota'}, t);
   function corpoDoNo(n, titulo, lista, mudancas) {
     const grupos = new Map(),
@@ -1382,7 +1383,7 @@
     n.liga.forEach(l => {
       const outro = l.a === n ? l.b : l.a,
         fonte = l.artigo ? l.fonte + ', ' + artigos(l.artigo) : l.tipo !== 'REGULATED_BY' && l.fonte, // «Regulado por» já diz a lei
-        prazo = l.desde > S.quando ? 'A partir de ' + curta(l.desde) : l.ate && 'Pedidos novos até ' + curta(l.ate);
+        prazo = l.desde > S.quando ? 'A partir de ' + curta(l.desde) : l.ate && soAte(l.ate);
       junta(l.doc || l.tipo === 'ADMINISTERED_BY' ? RELACOES[l.tipo][l.a === n ? 0 : 1] : GRUPOS[grupo(outro)], {n: outro, id: l.id, meta: [fonte, prazo, l.nota].filter(Boolean).join('. ')});
     });
     return [
@@ -1772,7 +1773,8 @@
         const t = n.transicao;
         if (n.tipo === 'diploma') return n.cume ? '' : n.desc;
         if (n.antigo) return 'Já não aceita pedidos novos';
-        return t && S.quando < t.data ? (t.acaba ? 'Deixa de aceitar pedidos novos a ' : 'Começa a ') + curta(t.data) : '';
+        if (!t || S.quando >= t.data) return '';
+        return t.acaba ? soAte(new Date(Date.parse(t.data) - DIA).toISOString().slice(0, 10)) : 'Começa a ' + curta(t.data);
       },
       areas = ORDEM.map(a => [
         el('h3', {id: 'lista-area-' + a, tabindex: '-1'}, AREAS[a].nome),
