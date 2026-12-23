@@ -140,7 +140,7 @@ def test_psu_vs_abono_familia_sem_alerta_em_2027(mes):
 
 
 @pytest.mark.parametrize("pagina,contexto", [
-    ("como-pedir-psu.html", "pedido aprovado antes dessa data fica a aguardar"),
+    ("como-pedir-psu.html", "a conversão é automática a partir de 31/12/2026"),
     ("calendario-pagamentos-psu.html", "Pagamento a partir de 31/12/2026"),
     ("prestacao-social-unica.html", "mantém-se a prestação actual para todos os 13 apoios"),
     ("psu-lista-13-apoios.html", "com regime transitório garantido até lá"),
