@@ -56,6 +56,14 @@
     "ordinal": 1
   },
   {
+    "pagina": "amim.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "julho de 2022",
+    "frase": "Os atestados eletrónicos emitidos desde 5 de julho de 2022 também se podem ver no Portal SNS 24 e na app SNS 24.",
+    "ordinal": 1
+  },
+  {
     "pagina": "apoio-extraordinario-renda.html",
     "marcador": "\\banterior(?:es)?\\s+a\\b",
     "tipo": "data_mes_ano",

@@ -56,6 +56,30 @@
     "ordinal": 1
   },
   {
+    "pagina": "amim.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "julho de 2022",
+    "frase": "Os atestados eletrónicos emitidos desde 5 de julho de 2022 também se podem ver no Portal SNS 24 e na app SNS 24.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "amim.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "setembro de 2026",
+    "frase": "Desde 16 de setembro de 2026, podes ter o atestado na app gov.pt, se foi emitido e registado em formato eletrónico.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "amim.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "16 de setembro de 2026",
+    "frase": "Desde 16 de setembro de 2026, podes ter o atestado na app gov.pt, se foi emitido e registado em formato eletrónico.",
+    "ordinal": 1
+  },
+  {
     "pagina": "apoio-extraordinario-renda.html",
     "marcador": "\\banterior(?:es)?\\s+a\\b",
     "tipo": "data_mes_ano",
