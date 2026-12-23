@@ -183,6 +183,11 @@ def _titulo(p):
     return p.locator("#atlas-ficha h2").inner_text()
 
 
+def _sossega(p):
+    """Parado, o mapa ainda desenha até `acordado`, para acabar o que estava a meio. Num computador lento demora mais."""
+    p.wait_for_function("!AtlasDireitos.camara.voo && performance.now() > AtlasDireitos.estado.acordado + 600", timeout=30000)
+
+
 def _estado(p):
     return p.locator("#atlas-estado").text_content().replace("\u00a0", " ")
 
@@ -302,8 +307,7 @@ def test_o_que_se_escolhe_cabe_no_ecra(abrir, no, ecra, vista):
     p, _ = abrir(ecra=ecra, reduced_motion="reduce")
     p.click(vista)
     p.evaluate("id => AtlasDireitos.abre(id)", no)
-    p.wait_for_function("!AtlasDireitos.camara.voo && AtlasDireitos.estado.foco")
-    p.wait_for_timeout(150)
+    _sossega(p)
     fora = p.evaluate("""() => {
         const S = AtlasDireitos.estado, t = S.W < 820, larg = t ? S.W : S.W - 340, alto = t ? S.H * .44 : S.H - S.pe;
         return [...S.foco].filter(n => !n.cume && (S.sel.cume ? 0 : n.sx < 4 || n.sx > larg - 4 || n.sy < 4 || n.sy > alto - 4)).map(n => n.id + ' ' + [n.sx, n.sy].map(Math.round));
@@ -342,7 +346,7 @@ def test_so_o_filme_anda_sozinho(abrir):
 
 def test_movimento_reduzido_nao_anima(abrir):
     p, erros = abrir(reduced_motion="reduce")
-    p.wait_for_timeout(1200)
+    _sossega(p)
     um = p.evaluate("document.getElementById('atlas-tela').toDataURL()")
     p.wait_for_timeout(500)
     assert um == p.evaluate("document.getElementById('atlas-tela').toDataURL()")
@@ -353,7 +357,7 @@ def test_movimento_reduzido_nao_anima(abrir):
 def test_parar_para_mesmo(abrir):
     p, _ = abrir(ecra=COMPUTADOR)
     p.click("#atlas-pausa")
-    p.wait_for_timeout(2600)  # ainda desenha um pouco, para acabar o que estava a meio
+    _sossega(p)
     um = p.evaluate("AtlasDireitos.estado.quadros")
     p.wait_for_timeout(500)
     assert p.evaluate("AtlasDireitos.estado.quadros") == um and p.locator("#atlas-pausa").inner_text() == "Animar"
