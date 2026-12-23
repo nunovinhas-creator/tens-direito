@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **22 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **23 de dezembro de 2026**.
 
 ### Páginas publicadas
 
@@ -53,6 +53,7 @@ Actualizado automaticamente a partir do repositório em **22 de dezembro de 2026
 | [`complemento-alojamento-estudantes-deslocados.html`](complemento-alojamento-estudantes-deslocados.html) | Complemento de alojamento para estudantes deslocados 2026/2027 |
 | [`complemento-dependencia.html`](complemento-dependencia.html) | Complemento por dependência 2026: quem tem direito e quanto recebe |
 | [`complemento-solidario-idosos.html`](complemento-solidario-idosos.html) | Complemento Solidário para Idosos (CSI) 2026: valor e como pedir |
+| [`correcoes.html`](correcoes.html) | Correções — Tens Direito |
 | [`creche-gratuita.html`](creche-gratuita.html) | Creche gratuita 2027: quem tem direito e o que está incluído |
 | [`cuidador-informal.html`](cuidador-informal.html) | Cuidador Informal 2026: subsídio, quem tem direito e como pedir |
 | [`decimo-quarto-mes-pensoes.html`](decimo-quarto-mes-pensoes.html) | 14.º mês das pensões 2026: quando é pago e diferença do Natal |
@@ -66,7 +67,7 @@ Actualizado automaticamente a partir do repositório em **22 de dezembro de 2026
 | [`garantia-publica-credito-habitacao.html`](garantia-publica-credito-habitacao.html) | Garantia Pública 2026: crédito habitação jovem até 100% |
 | [`ias-2027.html`](ias-2027.html) | IAS 2027: valor previsto de 555,39 € e o que sobe com ele |
 | [`iban-seguranca-social.html`](iban-seguranca-social.html) | Como alterar o IBAN na Segurança Social |
-| [`idade-normal.html`](idade-normal.html) | Idade Normal de Reforma: porque sobe todos os anos |
+| [`idade-normal.html`](idade-normal.html) | Idade da reforma: 66 anos e 11 meses em 2027, 67 em 2028 |
 | [`idade-pessoal.html`](idade-pessoal.html) | Idade Pessoal de Reforma: carreira longa reduz a idade |
 | [`imt-jovem.html`](imt-jovem.html) | IMT Jovem 2026: isenção até 330.539 € na 1.ª casa |
 | [`index.html`](index.html) | Tens Direito — Apoios Sociais e Direitos em Portugal |
@@ -107,7 +108,7 @@ Actualizado automaticamente a partir do repositório em **22 de dezembro de 2026
 | [`reforma-reino-unido-brexit.html`](reforma-reino-unido-brexit.html) | Reforma e o Reino Unido: o Protocolo pós-Brexit |
 | [`registo-criminal-online.html`](registo-criminal-online.html) | Certificado do Registo Criminal Online 2026: preço, prazo e como pedir |
 | [`renovar-cartao-cidadao.html`](renovar-cartao-cidadao.html) | Renovar o Cartão de Cidadão 2026: desde 16,20 € e prazos |
-| [`rsi.html`](rsi.html) | Rendimento Social de Inserção (RSI) 2026: valor e como pedir |
+| [`rsi.html`](rsi.html) | Rendimento Social de Inserção (RSI) 2026: valor e passagem à PSU |
 | [`salario-minimo-2027.html`](salario-minimo-2027.html) | Salário mínimo 2027: 970 € brutos e quanto fica líquido |
 | [`senha-seguranca-social-direta.html`](senha-seguranca-social-direta.html) | Segurança Social Direta: entrar com senha, pedir ou recuperar |
 | [`simulador-abono.html`](simulador-abono.html) | Simulador de Abono de Família 2026 |
@@ -281,6 +282,7 @@ tens-direito/
 │       ├── integridade.yml
 │       ├── limpar-branches.yml
 │       ├── pipeline-diario.yml
+│       ├── publicar-site.yml
 │       ├── shadow-daily.yml
 │       ├── smoke-producao.yml
 │       ├── validar-conteudo.yml
@@ -345,6 +347,7 @@ tens-direito/
 │   ├── limpar_css_morto_nav.py
 │   ├── migrar_consentimento.py
 │   ├── migrar_noticias.py
+│   ├── montar_site.py
 │   ├── observador_dr.py
 │   ├── orquestrador_datas.py
 │   ├── prazos.py
@@ -424,6 +427,7 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 | `integridade.yml` | — | integridade |
 | `limpar-branches.yml` | — | limpar-branches |
 | `pipeline-diario.yml` | `0 6 * * *` (diário 06:00 UTC) | Pipeline único: scrape + detectar mudanças + notícias + validar + README + push |
+| `publicar-site.yml` | — | publicar-site |
 | `shadow-daily.yml` | — | shadow-daily |
 | `smoke-producao.yml` | — | smoke-producao |
 | `validar-conteudo.yml` | push para main (`**.html`) | Valida GA4, OG tags, JSON-LD, disclaimer, data verificação + HTML5 validator |
@@ -498,6 +502,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 22 de dezembro de 2026 às 18:10 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 23 de dezembro de 2026 às 13:11 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->

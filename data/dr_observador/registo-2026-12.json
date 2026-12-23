@@ -799,9 +799,10 @@
  {
   "data": "2026-12-22",
   "serie_I": {
-   "actos": 6,
+   "actos": 8,
    "diarios": [
-    "Diário da República n.º 246/2026, de 22 de dezembro de 2026"
+    "Diário da República n.º 246/2026, de 22 de dezembro de 2026",
+    "Suplemento do Diário da República n.º 246/2026"
    ],
    "lista": [
     {
@@ -839,6 +840,18 @@
      "titulo": "Resolução da Assembleia Legislativa da Região Autónoma da Madeira n.º 32/2026/M",
      "sumario": "Apresenta à Assembleia da República a proposta de lei que procede à primeira alteração à Lei n.º 7/2022 , de 10 de janeiro, que proíbe as práticas de bloqueio geográfico e de discriminação nas vendas eletrónicas para os consumidores das Regiões Autónomas.",
      "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-legislativa-regiao-autonoma-madeira/32-2026-1207010020"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 251-A/2026",
+     "sumario": "Autoriza a despesa necessária à execução da Estratégia TERRA+, destinada ao financiamento do Programa Bio+Circular.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/251-a-2026-1207303174"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 251-B/2026",
+     "sumario": "Autoriza a aquisição do edifício sede da Caixa Geral de Depósitos, em Leiria, destinado à instalação do futuro novo Palácio da Justiça de Leiria.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/251-b-2026-1207371281"
     }
    ]
   },
@@ -858,6 +871,85 @@
      "tema-reformas"
     ],
     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/311-2026-1207010015"
+   }
+  ]
+ },
+ {
+  "data": "2026-12-23",
+  "serie_I": {
+   "actos": 7,
+   "diarios": [
+    "Diário da República n.º 247/2026, de 23 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 252/2026",
+     "sumario": "Reconhece como serviço público extraordinário o serviço desenvolvido pelas equipas de sapadores florestais e pelas brigadas de sapadores florestais no âmbito das ações de estabilização de emergência, apoio pós-catástrofe e resposta operacional, na sequência da tempestade «Kristin».",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/252-2026-1207368189"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 253/2026",
+     "sumario": "Designa o presidente do conselho superior do Conselho das Finanças Públicas.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/253-2026-1207368190"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 254/2026",
+     "sumario": "Designa dois vogais executivos do conselho de administração da Unidade Local de Saúde de Braga, E. P. E.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/254-2026-1207368191"
+    },
+    {
+     "tipo": "Declaração de Retificação",
+     "titulo": "Declaração de Retificação n.º 45/2026/1",
+     "sumario": "Retifica o Decreto-Lei n.º 205/2026 , de 27 de outubro, que altera o anexo I ao Decreto-Lei n.º 102-D/2020 , de 10 de dezembro, que aprova o Regime Geral da Gestão de Resíduos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/declaracao-retificacao/45-2026-1207368192"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 582/2026/1",
+     "sumario": "Estabelece a lista das jurisdições participantes prevista no n.º 6 do artigo 2.º do Decreto-Lei n.º 64/2016 , de 11 de outubro.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/582-2026-1207368193"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 583/2026/1",
+     "sumario": "Determina a idade normal de acesso à pensão de velhice em 2028.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/583-2026-1207368194"
+    },
+    {
+     "tipo": "Decreto Regulamentar Regional",
+     "titulo": "Decreto Regulamentar Regional n.º 20/2026/M",
+     "sumario": "Altera as orgânicas do Governo Regional, das Secretarias Regionais de Economia, das Finanças, de Inclusão, Trabalho e Juventude, da Direção Regional de Juventude e da Entidade Orçamental, do Tesouro e Finanças.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/20-2026-1207368195"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 254,
+   "diarios": [
+    "Diário da República n.º 247/2026, Suplemento, Série II de 2026-12-23",
+    "Diário da República n.º 247/2026, Série II de 2026-12-23"
+   ],
+   "sha256_ids": "cfbd2bc9f61889919a204651e9946c9ccf1097ed7c20f0134242cf695f0eb4c7"
+  },
+  "correspondencias": [
+   {
+    "titulo": "Portaria n.º 583/2026/1",
+    "serie": "I",
+    "regras": [
+     "tema-reformas"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/portaria/583-2026-1207368194"
+   },
+   {
+    "titulo": "Despacho n.º 15386/2026",
+    "serie": "II",
+    "regras": [
+     "tema-idosos-incapacidade"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/despacho/15386-2026-1207302820"
    }
   ]
  }
