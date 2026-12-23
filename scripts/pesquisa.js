@@ -241,7 +241,7 @@ var paginas = [
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/prestacao-social-para-a-inclusao.html',
    titulo: 'Prestação Social para a Inclusão (PSI) 2026',
-   descricao: 'PSI 2026: componente base 333,64€/mês, complemento até 670€/mês, quem tem direito (AMIM ≥60%), acumulação e como pedir na Segurança Social Direta.',
+   descricao: 'PSI 2026: componente base 333,64€/mês, complemento até 670€/mês, quem tem direito (AMIM ≥60%, também crianças e jovens), trabalho, regra dos 55 anos e como pedir.',
    keywords: 'psi prestação social inclusão deficiência amim 60% componente base complemento majoração valor como pedir',
    cluster: 'idosos-incapacidade-cuidadores', clusterNome: 'Idosos, Incapacidade e Cuidadores', tipo: 'artigo'},
   {url: '/prestacao-social-unica.html',
