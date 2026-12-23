@@ -197,7 +197,7 @@
   "declaracao-situacao-contributiva": {
     "chip": "Como Pedir",
     "pagina": "declaracao-situacao-contributiva.html",
-    "titulo": "Declaração de situação contributiva: certidão de não dívida 2027"
+    "titulo": "Declaração de situação contributiva da Segurança Social 2027"
   },
   "deducao-rendas-irs": {
     "chip": "Habitação",
@@ -462,7 +462,7 @@
   "prestacao-social-para-a-inclusao": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "prestacao-social-para-a-inclusao.html",
-    "titulo": "PSI 2026: valor de 333,64 €, retroativos e quem tem direito"
+    "titulo": "Prestação Social para a Inclusão (PSI) 2026: 333,64 € por mês"
   },
   "prestacao-social-unica": {
     "chip": "Prestação Social Única",
@@ -582,7 +582,7 @@
   "simulador-psu": {
     "chip": "Prestação Social Única",
     "pagina": "simulador-psu.html",
-    "titulo": "Simulador da PSU 2026: calcula o teu valor"
+    "titulo": "Simulador da Prestação Social Única (PSU): quanto vais receber"
   },
   "simulador-rsi": {
     "chip": "Trabalho e Rendimento",

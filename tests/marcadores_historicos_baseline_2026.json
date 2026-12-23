@@ -2072,14 +2072,6 @@
     "ordinal": 1
   },
   {
-    "pagina": "p/apoios-escolares.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "ano_letivo",
-    "correspondencia": "2016/2017",
-    "frase": "Desde 2016/2017, todos os alunos do 1.º ao 12.º ano no ensino público recebem os manuais em regime de empréstimo, sem custo e sem candidatura.",
-    "ordinal": 1
-  },
-  {
     "pagina": "p/familia.html",
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "data_mes_ano",
