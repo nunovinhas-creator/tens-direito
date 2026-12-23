@@ -2953,6 +2953,22 @@ por código contra a Google — a validação local é estrutural (JSON real,
 
 ---
 
+## ATLAS DOS DIREITOS (piloto, `atlas.html`)
+
+Grafo navegável em canvas, sem bibliotecas (`assets/js/atlas.js`,
+`assets/css/atlas.css`), alimentado só por `data/atlas.json` (curado à mão,
+nunca escrito pelo pipeline). `noindex`, fora do sitemap, da pesquisa e da
+navegação enquanto for piloto.
+
+- Ligação `documentada` (linha cheia): o diploma e o artigo têm de constar do
+  guia citado (`tests/test_atlas.py`). O resto é `tematica` (tracejado) e não
+  afirma direito nem acumulação.
+- Só um evento `confirmada` (publicado em DR) acende a propagação; `por-publicar`
+  e `detetada` nunca. Sem eventos no período, a mensagem é neutra.
+- `verificado` é o carimbo do guia à data em que o grafo foi conferido.
+
+---
+
 ## AUTO-ACTUALIZAÇÃO DESTE FICHEIRO
 
 Sempre que houver mudança significativa, actualizar a secção relevante do

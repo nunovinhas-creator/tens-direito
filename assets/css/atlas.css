@@ -1,0 +1,48 @@
+/* Atlas dos direitos (atlas.html). Cores da identidade «Sublinhado»: verde #0F766E, tinta #0A3B36, marcador #CDEF6A. */
+.atlas { position: relative; height: calc(100vh - 110px); height: calc(100svh - 110px); min-height: 480px; overflow: hidden; color: #EAF3F1;
+  background: radial-gradient(ellipse at 50% 42%, #0F4F48 0%, #0A3B36 38%, #041A18 100%); }
+.atlas canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; display: block; }
+.atlas canvas:active { cursor: grabbing; }
+.atlas canvas:focus-visible { outline: 3px solid #CDEF6A; outline-offset: -3px; }
+.atlas [hidden] { display: none !important; }
+.atlas button, .atlas input { font: inherit; }
+
+.atlas-topo { position: absolute; top: .6rem; left: .75rem; right: .75rem; display: flex; flex-direction: column; gap: .4rem; pointer-events: none; }
+.atlas-topo > * { pointer-events: auto; }
+html .atlas h1 { margin: 0; font-size: 1.05rem; line-height: 1.3; color: #fff; }
+.atlas h1 span { display: inline-block; margin-left: .4rem; font: 600 .72rem system-ui, sans-serif; color: #0A3B36; background: #CDEF6A; padding: 0 .35rem; border-radius: 3px; }
+.atlas-fila { display: flex; gap: .3rem; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
+.atlas-fila::-webkit-scrollbar { display: none; }
+.atlas .atlas-fila button, .atlas .atlas-acao { flex: none; min-height: 40px; padding: 0 .8rem; border-radius: 99px; border: 1px solid rgba(201,219,216,.3);
+  background: rgba(4,26,24,.72); color: #EAF3F1; font-size: .85rem; cursor: pointer; }
+.atlas .atlas-fila button[aria-pressed="true"], .atlas .atlas-acao[aria-pressed="true"] { background: #EAF3F1; color: #0A3B36; border-color: #EAF3F1; font-weight: 700; }
+.atlas button:focus-visible, .atlas input:focus-visible, .atlas a:focus-visible { outline: 3px solid #CDEF6A; outline-offset: 1px; }
+.atlas-pesquisa { position: relative; max-width: 22rem; }
+.atlas .atlas-pesquisa input { width: 100%; min-height: 40px; padding: 0 .9rem; border-radius: 99px; border: 1px solid rgba(201,219,216,.3); background: rgba(4,26,24,.72); color: #fff; font-size: 16px; }
+.atlas input::placeholder { color: #B5CCC8; }
+.atlas-resultados { position: absolute; z-index: 4; left: 0; right: 0; max-height: 40vh; overflow: auto; background: #041A18; border-radius: 12px; margin-top: .25rem; }
+
+.atlas-fundo { position: absolute; left: .75rem; right: .75rem; bottom: .6rem; display: flex; flex-direction: column; gap: .4rem; pointer-events: none; }
+.atlas-fundo > * { pointer-events: auto; align-self: flex-start; max-width: 100%; }
+.atlas-estado { margin: 0; background: rgba(4,26,24,.82); padding: .15rem .5rem; border-radius: 6px; font-size: .85rem; color: #EAF3F1; text-shadow: 0 1px 6px #041A18; }
+
+.atlas-painel { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; max-height: 58%; overflow: auto; overscroll-behavior: contain; padding: 1rem 1rem 1.5rem;
+  background: linear-gradient(180deg, rgba(4,26,24,.9), rgba(4,26,24,.98)); border-top: 1px solid rgba(205,239,106,.45); font-size: .92rem; line-height: 1.5; }
+html .atlas-painel h2 { margin: 0 2.8rem .2rem 0; font-size: 1.25rem; color: #fff; }
+html .atlas-painel h3 { margin: 1rem 0 .3rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #9FD8CF; }
+.atlas-painel p { margin: .35rem 0; }
+.atlas-painel ul { margin: 0; padding: 0; list-style: none; }
+.atlas-painel li { padding: .25rem 0; border-bottom: 1px solid rgba(201,219,216,.14); }
+.atlas .atlas-painel a { color: #CDEF6A; }
+.atlas .atlas-no { display: block; width: 100%; text-align: left; min-height: 40px; padding: .2rem .6rem; background: none; border: 0; color: #fff; cursor: pointer; }
+.atlas-no > span:first-child { text-decoration: underline; text-underline-offset: 3px; }
+.atlas .atlas-painel .atlas-no { padding-left: 0; }
+.atlas-meta { display: block; font-size: .8rem; color: #B5CCC8; }
+.atlas .atlas-fechar { position: absolute; top: .5rem; right: .5rem; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(201,219,216,.3); background: none; color: #fff; cursor: pointer; }
+.atlas-mudanca { border-left: 3px solid #CDEF6A; padding-left: .7rem; margin-top: .6rem; }
+.atlas-mudanca.por-publicar { border-left: 3px dashed #EAF3F1; }
+
+@media (min-width: 900px) {
+  .atlas-painel { left: auto; top: 0; width: 24rem; max-height: none; border-top: 0; border-left: 1px solid rgba(205,239,106,.45); }
+  .atlas-topo { right: auto; max-width: calc(100% - 26rem); }
+}
