@@ -2,7 +2,9 @@
    aqui, em 2D.
    Lê-se de fora para dentro: a situação da pessoa, os apoios e as condições. A subir a montanha: quem trata, o IAS e as leis.
    No cume, a Constituição. O verde-lima só marca o que mudou, e só o que já saiu em Diário da República larga luz pelo
-   mapa. O céu, a poeira e a câmara são cenário.
+   mapa. O céu e as estrelas são cenário.
+   Abre parado: a câmara e a luz só andam em resposta a quem usa o mapa, ou com «Animar». A lista por baixo do mapa diz
+   tudo o que ele diz e não precisa de canvas.
    Só lê data/atlas.json: não envia nada e não guarda nada no navegador. */
 (function () {
   'use strict';
@@ -13,7 +15,7 @@
     fita = $('atlas-fita'),
     g = tela.getContext ? tela.getContext('2d') : null,
     q = g ? fita.getContext('2d') : null,
-    calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    menos = window.matchMedia('(prefers-reduced-motion: reduce)'); // a pessoa pediu menos movimento
   const TAU = Math.PI * 2,
     DIA = 864e5,
     ALT = 250,
@@ -30,7 +32,9 @@
     incapacidade: {nome: 'Incapacidade', curto: 'Incapacidade', cor: [196, 184, 255]},
     doenca: {nome: 'Doença', curto: 'Doença', cor: [128, 204, 255]}
   };
-  const ANEL = {situacao: 'situacao', prestacao: 'apoio', direito: 'apoio', requisito: 'condicao', instituicao: 'quem', valor: 'quem', diploma: 'lei'},
+  // nos textos, as áreas seguem a ordem das situações de vida
+  const ORDEM = ['desemprego', 'doenca', 'parentalidade', 'incapacidade', 'carreira', 'protecao'],
+    ANEL = {situacao: 'situacao', prestacao: 'apoio', direito: 'apoio', requisito: 'condicao', instituicao: 'quem', valor: 'quem', diploma: 'lei'},
     TIPOS = {situacao: 'Situação de vida', prestacao: 'Apoio', direito: 'Direito', requisito: 'Condição', instituicao: 'Quem trata', valor: 'Valor de referência', diploma: 'Lei'},
     GRUPOS = {situacao: 'Situações de vida', apoio: 'Apoios', condicao: 'Condições', valor: 'Valores de referência', quem: 'Quem trata', lei: 'Leis', cume: 'Constituição'},
     RELACOES = {
@@ -71,9 +75,14 @@
     curta = iso => iso.split('-').reverse().join('/'),
     longa = iso => partes(iso)[2] + ' de ' + MESES[partes(iso)[1] - 1] + ' de ' + partes(iso)[0],
     diaMes = iso => partes(iso)[2] + ' ' + MESES[partes(iso)[1] - 1].slice(0, 3);
+  // O dia é sempre o de Lisboa, porque é a essa hora que as leis começam a aplicar-se. Se hoje-lisboa.js não chegar, faz-se
+  // aqui a mesma conta: nunca a data do aparelho nem a da hora universal
   function hoje() {
     const h = window.tdHojeLisboa && window.tdHojeLisboa();
-    return h ? h.chave + '-' + String(h.dia).padStart(2, '0') : new Date().toISOString().slice(0, 10);
+    if (h) return h.chave + '-' + String(h.dia).padStart(2, '0');
+    const p = {};
+    new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/Lisbon', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date()).forEach(x => (p[x.type] = x.value));
+    return p.year + '-' + p.month + '-' + p.day;
   }
 
   // ---------------------------------------------------------------- estado
@@ -82,21 +91,23 @@
     lig: [],
     eventos: [],
     por: new Map(),
+    leis: {},
+    quando: '', // o dia de Lisboa com que o mapa foi montado
     dias: [], // as alterações do período, juntas por dia, da mais antiga para a mais recente
     janela: 365,
     explora: 'situacao',
     sel: null,
     area: null,
     dia: null,
+    visita: null, // número da paragem da visita guiada
     sobre: null, // debaixo do rato
     foco: null, // o que fica aceso; o resto apaga-se
-    brando: null, // o mesmo, mais leve, nos planos do filme
-    cena: null, // o apoio que o filme está a mostrar
     plano: 0,
     planoAlvo: 0,
-    filme: !calmo,
-    parado: calmo,
-    t: 40, // relógio da cena, em segundos: pára com o botão
+    calmo: menos.matches, // sem voos nem luz a correr
+    parado: true, // «Animar» desliga isto
+    ritmo: 0, // velocidade do relógio da cena: 0 parado, 1 a andar
+    t: 40, // relógio da cena, em segundos
     W: 0,
     H: 0,
     dpr: 1,
@@ -104,7 +115,6 @@
     pega: 0,
     nivel: CFG.nivel || 0, // 0 é o detalhe todo; sobe quando o aparelho não acompanha
     gl: false,
-    semGL: false,
     cometas: [],
     ondas: [],
     choques: [],
@@ -115,13 +125,12 @@
     visivel: true,
     pronto: false,
     quadros: 0,
-    arranque: 0,
-    acordado: 0, // com o movimento parado, desenha só até esta hora
+    acordado: 0, // desenha só até esta hora; depois fica a última imagem
     ultToque: 0
   };
-  const cam = {yaw: 0.3, pitch: 0.4, dist: 950, x: 0, y: 62, z: 0, voo: null, parado: -1e9},
+  const cam = {yaw: 0.3, pitch: 0.4, dist: 950, x: 0, y: 62, z: 0, voo: null},
     tel = () => S.W < 820,
-    escolhido = () => S.sel || S.area || S.dia;
+    escolhido = () => S.sel || S.area || S.dia || S.visita !== null;
 
   // ---------------------------------------------------------------- lugar de cada nó
   const serra = y => 180 * Math.pow(1 - prende(y, 0, ALT - 1) / ALT, 1.24) + 2.5,
@@ -179,7 +188,7 @@
     separa(nos('condicao'), 0.42);
     separa(nos('quem'), 0.9);
     separa(nos('lei'), 0.62);
-    ['situacao', 'apoio', 'condicao', 'quem', 'lei', 'cume'].forEach((k, ordemAnel) => {
+    ['situacao', 'apoio', 'condicao', 'quem', 'lei', 'cume'].forEach(k => {
       nos(k)
         .sort((x, y) => x.a - y.a)
         .forEach((n, i) => {
@@ -188,12 +197,11 @@
           n.r = RAIO[k] || (k === 'cume' ? 0 : serra(n.py) * rugas(n.py, n.a) + 16);
           n.rp = {situacao: 500, apoio: par ? 414 : 366, condicao: 284, quem: 208, lei: par ? 148 : 100, cume: 0}[k]; // de cima, a montanha fica rasa
           if (k === 'apoio') n.r += par ? 20 : -16;
-          n.nasce = [1500, 1050, 700, 420, 160, 0][ordemAnel] + i * 36; // a entrada: a luz abre do cume para fora
         });
     });
     S.nos.forEach(n => {
       n.fase = sorte(n.id, 1);
-      Object.assign(n, {tom: n.cume ? CLARO : AREAS[n.area].cor, vida: 0, foc: 1, calor: 0, cor: LIMA, tapa: 0, rot: 0, giro: n.fase * 6, mud: 0, pend: false});
+      Object.assign(n, {tom: n.cume ? CLARO : AREAS[n.area].cor, foc: 1, calor: 0, cor: LIMA, tapa: 0, rot: 0, giro: n.fase * 6, mud: 0, pend: false});
     });
   }
   function poe_nos() {
@@ -228,7 +236,7 @@
       );
     }
     try {
-      cena = C && CFG.gl ? C.cria($('atlas-cena'), {alt: ALT, raio: (y, a) => serra(y) * rugas(y, a), pal: PAL, forca: CFG.forca}) : null;
+      cena = C && CFG.gl ? C.cria($('atlas-cena'), {alt: ALT, raio: (y, a) => serra(y) * rugas(y, a), pal: PAL, forca: CFG.forca, perdeu: () => acorda()}) : null;
     } catch {
       cena = null;
     }
@@ -254,14 +262,14 @@
     F = 900 * tele;
     D = cam.dist * tele;
     const R = palco(),
-      k = cx && !S.parado ? 0.16 : 1;
+      k = cx && !S.calmo ? 0.16 : 1;
     cx += (R.x - cx) * k;
     cy += (R.y - cy) * k;
   }
   // O retângulo que os botões e o painel deixam livre
   function palco() {
     if (tel()) {
-      const topo = S.aberta ? 48 : 70,
+      const topo = S.aberta ? 48 : 84,
         pe = S.aberta ? S.H * 0.56 : S.pe + S.pega + 54,
         h = Math.max(120, S.H - pe - topo);
       return {x: S.W / 2, y: topo + h * mistura(0.46, 0.5, S.plano), w: S.W, h: h, topo: topo};
@@ -295,23 +303,21 @@
     if (S.planoAlvo) return prende((900 * 2 * (RAIO.situacao + 42)) / Math.min(p.w, p.h), 560, 2600); // de cima, cabe o mapa todo
     return prende((900 * 1130) / Math.max(Math.min(p.w * (emPe() ? 1.5 : 1), p.h * 1.7), 260), 560, 2100);
   }
-  // Quem mexe na câmara manda: pára o voo e, por uns segundos, o filme
+  // Quem mexe na câmara manda: pára o voo
   function toma() {
     cam.voo = null;
-    cam.parado = performance.now() + 9000;
-    S.arranque = -1e9;
     S.ultToque = performance.now();
     acorda();
   }
   const perto = (a, b) => a + Math.round((b - a) / TAU) * TAU; // o mesmo ângulo, pelo caminho mais curto
   function voa(o) {
-    S.arranque = Math.min(S.arranque, performance.now() - 2700);
     const de = {x: cam.x, y: cam.y, z: cam.z, dist: cam.dist, pitch: cam.pitch, yaw: cam.yaw};
     if (o.yaw != null) o.yaw = perto(o.yaw, cam.yaw);
-    cam.voo = {t0: performance.now(), dur: S.parado ? 1 : 1200, de: de, para: Object.assign({}, de, o)};
-    cam.parado = performance.now() + 5000;
+    cam.voo = {t0: performance.now(), dur: S.calmo ? 1 : 900, de: de, para: Object.assign({}, cam.voo ? cam.voo.para : de, o)};
     acorda();
   }
+  // f < 1 aproxima. Cliques seguidos somam-se
+  const zoom = f => voa({dist: prende((cam.voo ? cam.voo.para.dist : cam.dist) * f, 300, 3000)});
   function centra() {
     voa({x: 0, y: 62, z: 0, dist: distBase(), pitch: inclina()});
   }
@@ -332,7 +338,7 @@
       a = frente ? frente.a : Math.atan2(m(2), m(0));
     S.plano = deCima;
     const R = palco(),
-      folga = {x: Math.min(R.w * 0.2, t ? 72 : 100), cima: t ? 16 : S.W < 1420 ? 104 : 78, baixo: t ? 34 : 44};
+      folga = {x: Math.min(R.w * 0.2, t ? 72 : 100), cima: t ? 16 : 124, baixo: t ? 34 : 44};
     Object.assign(cam, {x: m(0), y: m(1), z: m(2), dist: base, pitch: t ? 0.52 : 0.38, yaw: Math.PI / 2 - a + 0.16});
     for (let i = 0; i < 14; i++) {
       lente();
@@ -364,101 +370,17 @@
     voa(para);
   }
 
-  // ---------------------------------------------------------------- filme
-  // Planos em sequência; nos de «apoio» e «mudança» a câmara voa até ao nó e a legenda aparece quando chega
-  const PLANOS = {
-      geral: {dur: 9000, dist: 1, pitch: 0, giro: 0.05, y: 62},
-      rasante: {dur: 8000, dist: 0.62, pitch: 0.15, giro: 0.09, y: 78},
-      cume: {dur: 8000, dist: 0.46, pitch: 0.2, giro: -0.1, y: 205},
-      cima: {dur: 7500, dist: 0.9, pitch: 1.1, giro: -0.1, y: 10},
-      no: {dur: 8200, dist: 0.5, pitch: 0.32, giro: 0.035, y: 0}
-    },
-    GUIAO = ['geral', 'mudanca', 'apoio', 'cume', 'apoio', 'mudanca', 'rasante', 'apoio', 'cima', 'apoio'],
-    cine = {i: -1, nome: '', fim: 0, alvo: null, ev: null, tiro: 0, rumo: 0, giro: 0.05, apoio: -1, mud: -1, v: {}};
-  // Mola criticamente amortecida: arranca e pára sem solavancos
-  function amortece(k, alvo, tempo, dt) {
-    const w = 2 / tempo,
-      x = w * dt,
-      e = 1 / (1 + x + 0.48 * x * x + 0.235 * x * x * x),
-      d = cam[k] - alvo,
-      m = ((cine.v[k] || 0) + w * d) * dt;
-    cine.v[k] = ((cine.v[k] || 0) - w * m) * e;
-    cam[k] = alvo + (d + m) * e;
-  }
-  function corta(tm) {
-    const mudancas = S.dias.slice().reverse(),
-      apoios = S.nos.filter(n => anel(n) === 'apoio' && n.peso > 2).sort((a, b) => sorte(a.id, 5) - sorte(b.id, 5));
-    let nome = '';
-    cine.alvo = cine.ev = null;
-    while (!nome) {
-      cine.i = (cine.i + 1) % GUIAO.length;
-      nome = GUIAO[cine.i];
-      if (nome === 'mudanca') {
-        if (!mudancas.length) nome = '';
-        else {
-          const d = mudancas[(cine.mud = (cine.mud + 1) % Math.min(4, mudancas.length))];
-          cine.ev = d.ev[0];
-          cine.alvo = cine.ev.nos[0];
-        }
-      } else if (nome === 'apoio') cine.alvo = apoios[(cine.apoio = (cine.apoio + 1) % apoios.length)];
-    }
-    cine.nome = cine.alvo ? 'no' : nome;
-    cine.fim = tm + PLANOS[cine.nome].dur;
-    S.cena = cine.alvo;
-    S.brando = cine.alvo ? luzDe(cine.alvo) : null;
-    cine.tiro = tm + 2200;
-    if (cine.alvo) cine.rumo = perto(Math.PI / 2 - cine.alvo.a + (sorte(cine.alvo.id, cine.i) > 0.5 ? 0.42 : -0.42), cam.yaw);
-  }
-  function realiza(tm, ms) {
-    const dt = Math.min(0.05, ms / 1000);
-    if (tm > cine.fim) corta(tm);
-    const P = PLANOS[cine.nome],
-      n = cine.alvo,
-      base = distBase();
-    amortece('x', n ? n.x * 0.86 : 0, 1.4, dt);
-    amortece('y', n ? n.y * 0.7 + 30 : P.y, 1.4, dt);
-    amortece('z', n ? n.z * 0.86 : 0, 1.4, dt);
-    amortece('dist', n ? prende(base * P.dist, tel() ? 520 : 430, tel() ? 700 : 560) : base * P.dist, 1.5, dt);
-    amortece('pitch', (P.pitch || inclina()) + 0.03 * Math.sin(tm / 2700), 1.5, dt);
-    if (n) {
-      cine.rumo += P.giro * dt;
-      amortece('yaw', cine.rumo, 1.7, dt);
-      cine.giro = cine.v.yaw || 0;
-    } else {
-      cine.giro += (P.giro - cine.giro) * (1 - Math.exp(-dt / 0.9));
-      cam.yaw += cine.giro * dt;
-      cine.v.yaw = cine.giro;
-    }
-    if (n && cine.tiro && tm > cine.tiro) {
-      cine.tiro = 0;
-      if (cine.ev) {
-        larga(cine.ev);
-        chamaMudanca(cine.ev, n);
-        assinala(cine.ev);
-      } else {
-        percurso(n);
-        chamaApoio(n);
-      }
-    }
-  }
-  function descansa() {
-    cine.nome = '';
-    cine.fim = 0;
-    cine.v = {};
-    cine.alvo = cine.ev = null;
-    S.cena = S.brando = null;
-  }
-
   // ---------------------------------------------------------------- luz que corre
   function cometa(a, b, cor, forca, fim) {
-    if (S.parado || S.cometas.length > 80) return;
+    if (S.calmo || S.cometas.length > 80) return;
     const d = Math.hypot(b.x - a.x, b.y - a.y, b.z - a.z);
     S.cometas.push({a: a, b: b, cor: cor, forca: forca, t0: S.t, dur: 0.7 + d / 560, sobe: 26 + d * 0.2, fim: fim});
   }
   function onda(n, cor, forca) {
+    if (S.calmo) return;
     n.calor = Math.min(1.3, n.calor + 0.45 + forca * 0.6);
     n.cor = cor;
-    if (!S.parado) S.ondas.push({n: n, cor: cor, t0: S.t, f: forca});
+    S.ondas.push({n: n, cor: cor, t0: S.t, f: forca});
   }
   function choque(n, cor, forca) {
     S.choques.push({x: n.x, z: n.z, t0: S.t, cor: cor, f: forca});
@@ -472,7 +394,7 @@
         onda(n, n.tom, 0.35);
         para.forEach(x => cometa(n, x, n.tom, 0.35, () => onda(x, n.tom, 0.2)));
       };
-    if (!de.length || S.parado) segue();
+    if (!de.length) segue();
     de.forEach((x, i) => cometa(x, n, n.tom, 0.45, i ? null : segue));
   }
   // Uma alteração publicada desce do cume, passa pela lei que a traz, se estiver no mapa, e chega ao que mudou.
@@ -485,11 +407,11 @@
           .filter(n => n !== de)
           .forEach(n =>
             cometa(de, n, LIMA, 0.95, () => {
-              onda(n, LIMA, 0.9);
-              choque(n, LIMA, 0.8);
+              onda(n, LIMA, 0.55);
+              choque(n, LIMA, 0.4);
             })
           );
-    if (!S.parado) S.bandas.push({t0: S.t, cor: LIMA});
+    if (!S.calmo) S.bandas.push({t0: S.t, cor: LIMA});
     if (!ev.de) return chega(cume);
     cometa(cume, ev.de, LIMA, 0.8, () => {
       onda(ev.de, LIMA, 0.7);
@@ -499,17 +421,14 @@
 
   // ---------------------------------------------------------------- legenda junto ao nó
   function chama(n, cor, tit, sub, num) {
-    S.chamada = {n: n, t0: performance.now(), dur: 5400, cor: cor, tit: tit, sub: sub, num: num};
-    acorda(5600);
+    const dur = 5400;
+    S.chamada = {n: n, t0: performance.now(), dur: dur, cor: cor, tit: tit, sub: sub, num: num};
+    acorda(1800);
+    clearTimeout(S.sai);
+    S.sai = setTimeout(() => acorda(700), dur - 500); // enquanto se lê, nada se desenha
   }
   const chamaMudanca = (ev, n, mais) =>
     chama(n, ev.estado === 'confirmada' ? LIMA : CLARO, ev.titulo, ev.fonte + (mais ? ' · mais ' + plural(mais, 'alteração', 'alterações') : ''), ev.estado === 'confirmada' ? curta(ev.data) : 'Por publicar');
-  function chamaApoio(n) {
-    const sai = t => n.liga.filter(l => l.doc && l.a === n && l.tipo === t).map(l => l.b.nome),
-      exige = sai('REQUIRES'),
-      lei = sai('REGULATED_BY');
-    chama(n, n.tom, n.nome, exige.length ? 'Exige' : 'Regulado por', exige[0] || lei[0] || AREAS[n.area].nome);
-  }
 
   // ---------------------------------------------------------------- o que fica aceso
   function luzDe(n) {
@@ -531,22 +450,34 @@
         vizinhos(x, true).forEach(v => S.foco.add(v));
       });
     } else if (S.dia) S.foco = new Set(S.dia.ev.flatMap(e => e.nos.concat(e.de || [])));
+    else if (S.visita !== null) S.foco = new Set(S.nos.filter(PARAGENS[S.visita].quais));
     else S.foco = null;
     acorda();
   }
   function acende(l) {
-    const f = S.foco || S.brando,
-      n = S.sel || S.sobre || (S.foco ? null : S.cena);
+    const f = S.foco,
+      n = S.sel || S.sobre;
     if (!f) return 1;
     if (n && (l.a === n || l.b === n)) return 2.4;
-    if (f.has(l.a) && f.has(l.b)) return n && !(S.sel && S.sel.tipo === 'situacao') ? 0.7 : 1.7;
-    return S.foco ? 0.13 : 0.4;
+    if (f.has(l.a) && f.has(l.b)) return n && n.tipo !== 'situacao' ? 0.7 : 1.7;
+    return 0.13;
   }
 
   // ---------------------------------------------------------------- pintura
-  // Desenhos pequenos que se repetem ficam guardados como imagem, ao tamanho exato
+  // Desenhos pequenos que se repetem ficam guardados como imagem, ao tamanho exato. Cada guarda recomeça quando passa de
+  // 6 milhões de píxeis (24 MB)
   const selos = new Map(),
     letras = new Map(),
+    esvazia = m => {
+      m.clear();
+      m.px = 0;
+    },
+    guarda = (m, k, c) => {
+      if ((m.px || 0) + c.width * c.height > 6e6) esvazia(m);
+      m.px = (m.px || 0) + c.width * c.height;
+      m.set(k, c);
+      return c;
+    },
     grosso = cor => cor.map(x => Math.min(255, Math.round(x / 16) * 16));
   function brilho(cor, r) {
     const p = r < 14 ? 1 : r < 40 ? 2 : 8;
@@ -555,7 +486,6 @@
     const k = cor + '|' + r;
     let c = selos.get(k);
     if (c) return c;
-    if (selos.size > 900) selos.clear();
     c = document.createElement('canvas');
     c.width = c.height = 2 * Math.ceil(r * S.dpr) + 1;
     const x = c.getContext('2d'),
@@ -569,8 +499,7 @@
     f.addColorStop(1, css(cor, 0));
     x.fillStyle = f;
     x.fillRect(-r, -r, 2 * r, 2 * r);
-    selos.set(k, c);
-    return c;
+    return guarda(selos, k, c);
   }
   function carimba(c, x, y) {
     const e = S.dpr;
@@ -583,7 +512,6 @@
     const k = txt + '|' + tam + '|' + peso + '|' + cor + '|' + (modo || '');
     let c = letras.get(k);
     if (c) return c;
-    if (letras.size > 500) letras.clear();
     const f = peso + ' ' + tam + 'px "TD Titulos", system-ui, -apple-system, "Segoe UI", sans-serif',
       e = S.dpr,
       m = modo === 'luz' ? 14 : 5;
@@ -610,8 +538,7 @@
     }
     x.fillStyle = cor;
     x.fillText(txt, m, y);
-    letras.set(k, c);
-    return c;
+    return guarda(letras, k, c);
   }
   // «parte» mostra só o início: o texto a ser escrito
   function escreve(c, x, y, parte) {
@@ -650,15 +577,15 @@
   // A imagem tem sempre a resolução do ecrã, até «denso» píxeis por ponto e «teto» píxeis ao todo. Para aliviar um
   // aparelho lento tiram-se efeitos. «alvo» é o tempo por imagem, em ms, a partir do qual se desce um degrau
   const NIVEIS = [
-      {denso: 2, teto: 9e6, poeira: 5200, estrelas: 1300, brilho: 6, simples: 0, alvo: 23},
-      {denso: 1.75, teto: 6e6, poeira: 3200, estrelas: 900, brilho: 6, simples: 0, alvo: 27},
-      {denso: 1.5, teto: 4e6, poeira: 1700, estrelas: 650, brilho: 5, simples: 1, alvo: 36},
-      {denso: 1.5, teto: 3e6, poeira: 900, estrelas: 420, brilho: 4, simples: 1, alvo: 44, calma: true},
-      {denso: 1.25, teto: 2.2e6, poeira: 300, estrelas: 250, brilho: 3, simples: 2, alvo: 70, calma: true}
+      {denso: 2, teto: 9e6, poeira: 900, estrelas: 520, brilho: 5, simples: 0, alvo: 23},
+      {denso: 1.75, teto: 6e6, poeira: 600, estrelas: 420, brilho: 5, simples: 0, alvo: 27},
+      {denso: 1.5, teto: 4e6, poeira: 300, estrelas: 320, brilho: 4, simples: 1, alvo: 36},
+      {denso: 1.5, teto: 3e6, poeira: 0, estrelas: 220, brilho: 3, simples: 1, alvo: 44, calma: true},
+      {denso: 1.25, teto: 2.2e6, poeira: 0, estrelas: 140, brilho: 3, simples: 2, alvo: 70, calma: true}
     ],
     NIVEIS_2D = [
-      {estrelas: 170, curvas: 1, alvo: 30},
-      {estrelas: 80, curvas: 2, alvo: 46, calma: true},
+      {estrelas: 110, curvas: 1, alvo: 30},
+      {estrelas: 60, curvas: 2, alvo: 46, calma: true},
       {estrelas: 0, curvas: 3, alvo: 1e9, calma: true}
     ],
     niveis = () => (S.gl ? NIVEIS : NIVEIS_2D),
@@ -806,11 +733,11 @@
     g.arc(n.sx, n.sy, 2.6 * s, 0, TAU);
     g.fill();
   }
-  const aceso = n => n.vida * (0.16 + 0.84 * n.foc);
+  const aceso = n => 0.16 + 0.84 * n.foc;
   function ligacoes() {
     nFitas = nOrbes = nIcones = 0;
     S.lig.forEach(l => {
-      const v = Math.min(l.a.vida, l.b.vida) * acende(l) * (S.gl ? 1 : 1 - 0.6 * Math.max(l.a.tapa, l.b.tapa));
+      const v = acende(l) * (S.gl ? 1 : 1 - 0.6 * Math.max(l.a.tapa, l.b.tapa));
       feixe(l.a, l.b, l.tom, (l.doc ? 0.46 : l.a.cume ? 0.3 : 0.24) * v, {
         sobe: l.sobe,
         larg: l.doc ? 1.35 : 0.9,
@@ -822,7 +749,7 @@
     });
     S.nos.forEach(n => {
       if (n.tipo !== 'situacao') return;
-      feixe(n, {x: n.x, y: n.y + 78 * (1 - S.plano), z: n.z}, n.tom, aceso(n) * 0.5 * (1 - S.plano), {modo: 2, larg: 5, fase: n.fase});
+      feixe(n, {x: n.x, y: n.y + 78 * (1 - S.plano), z: n.z}, n.tom, aceso(n) * 0.26 * (1 - S.plano), {modo: 2, larg: 4, fase: n.fase});
     });
     S.cometas.forEach(c => {
       const u = prende((S.t - c.t0) / c.dur, 0, 1);
@@ -841,7 +768,7 @@
       .filter(n => anel(n) === 'lei' || anel(n) === 'quem' || n.cume)
       .sort((a, b) => a.d - b.d)
       .forEach(n => icone(n, grupo(n), n.calor > 0.08 ? entre(n.tom, n.cor, Math.min(1, n.calor)) : n.tom, aceso(n) * (1 - 0.86 * n.tapa), n.giro));
-    S.ondas.forEach(o => icone(o.n, 'onda', o.cor, o.n.vida, prende((S.t - o.t0) / 0.95, 0, 1), o.f));
+    S.ondas.forEach(o => icone(o.n, 'onda', o.cor, 1, prende((S.t - o.t0) / 0.95, 0, 1), o.f));
   }
   // A montanha fica entre este nó e a câmara?
   function tapado(n) {
@@ -857,11 +784,22 @@
     }
     return false;
   }
+  // Leva um valor até ao alvo, no mesmo tempo com 30 ou com 120 imagens por segundo. Perto do alvo fica nele: é o que
+  // deixa o desenho parar com tudo no sítio
+  let passou = 16, // desde a imagem anterior, em ms
+    mexe = false; // há transições a meio
+  function chega(v, alvo, ms) {
+    if (S.calmo || !S.quadros) return alvo;
+    v += (alvo - v) * (1 - Math.exp(-passou / ms));
+    if (Math.abs(alvo - v) < 0.02) return alvo;
+    mexe = true;
+    return v;
+  }
   function projetaTudo() {
     lente();
     S.nos.forEach(n => {
       projeta(n, n.x, n.y, n.z);
-      if (!n.cume) n.tapa += ((S.plano < 0.6 && tapado(n) ? 1 : 0) - n.tapa) * (S.parado ? 1 : 0.14);
+      if (!n.cume) n.tapa = chega(n.tapa, S.plano < 0.6 && tapado(n) ? 1 : 0, 110);
     });
   }
 
@@ -883,8 +821,9 @@
       len: [F, D, cx, cy],
       cam: [cam.x, mistura(cam.y, 0, S.plano), cam.z],
       t: S.t,
+      anda: S.parado ? 0 : 1, // a luz só corre pelas linhas com o mapa animado
       pl: pl,
-      foco: S.foco ? 0.55 : S.brando ? 0.8 : 1,
+      foco: S.foco ? 0.55 : 1,
       aneis: ['condicao', 'apoio', 'situacao'].map(k => mistura(RAIO[k], {condicao: 284, apoio: 390, situacao: 500}[k], pl)),
       ondas: ONDAS,
       ondaCor: ONDA_COR,
@@ -955,8 +894,8 @@
           Y = m[1] * h + Math.sin(a) * d * w * 0.55,
           R = m[2] * w * (0.25 + 0.75 * sorte('r' + k, i)),
           r = x.createRadialGradient(X, Y, 0, X, Y, R);
-        r.addColorStop(0, 'rgba(' + m[3] + ',.12)');
-        r.addColorStop(0.5, 'rgba(' + m[3] + ',.045)');
+        r.addColorStop(0, 'rgba(' + m[3] + ',.08)');
+        r.addColorStop(0.5, 'rgba(' + m[3] + ',.03)');
         r.addColorStop(1, 'rgba(' + m[3] + ',0)');
         x.fillStyle = r;
         x.fillRect(X - R, Y - R, 2 * R, 2 * R);
@@ -1083,7 +1022,7 @@
     if (tm - zonasDe > 600) {
       zonasDe = tm;
       const o = raiz.getBoundingClientRect();
-      zonasR = ['.atlas-topo h1', '#atlas-estado', '.atlas-cmd', '.atlas-pe', '.atlas-procura', tel() ? '.atlas-painel' : '']
+      zonasR = ['.atlas-topo h1', '#atlas-estado', '.atlas-entrada', '.atlas-cmd', '.atlas-zoom', '.atlas-pe', '.atlas-procura', tel() ? '.atlas-painel' : '']
         .map(s => s && raiz.querySelector(s))
         .filter(Boolean)
         .map(e => e.getBoundingClientRect())
@@ -1092,25 +1031,25 @@
     }
     return zonasR;
   }
-  const rotulo = n => n.curto || n.nome;
+  const antigo = n => (n.antigo ? ' (antigo)' : ''), // já não aceita pedidos novos
+    rotulo = n => (n.curto || n.nome) + antigo(n);
   // Nomes por ordem de importância; um nome que tape outro não aparece até haver espaço
   function nomes() {
     const L = [],
       p = palco(),
       t = tel(),
-      f = S.foco || S.brando,
+      f = S.foco,
       amplia = mistura(1, 1.7, S.plano);
     S.nos.forEach(n => {
       n.quero = false;
-      if (n.vida < 0.3 || n.sx < 0 || n.sx > p.w || n.sy < 0 || n.sy > S.H) return;
+      if (n.sx < 0 || n.sx > p.w || n.sy < 0 || n.sy > S.H) return;
       const em = f && f.has(n),
         k = anel(n);
       let pr = 0;
-      if (n === S.sel || n === S.sobre || n === S.cena) pr = 1000;
-      else if (S.foco && !em) return;
+      if (n === S.sel || n === S.sobre) pr = 1000;
+      else if (f && !em) return;
       else if (em) pr = 420 + n.peso * 14;
       else if (n.tapa > 0.5) return;
-      else if (S.brando) pr = n.s > 0.9 ? 60 + n.peso * 8 : 0;
       else if (k === 'situacao') pr = 330;
       else if (k === 'cume') pr = 320;
       else if (k === 'apoio') pr = n.s * amplia * (t ? 1.7 : 1.35) > 0.72 + (5 - n.peso) * 0.11 ? 200 + n.peso * 14 + n.mud * 30 : 0;
@@ -1121,7 +1060,7 @@
     const R = zonas(performance.now()).slice();
     if (S.caixa) R.push(...S.caixa);
     S.nos.forEach(n => {
-      if (n.vida < 0.3 || (S.foco && !S.foco.has(n)) || n.tapa > 0.6) return;
+      if ((f && !f.has(n)) || n.tapa > 0.6) return;
       const m = (n.cume ? 12 : 6) * prende(n.s, 0.8, 1.5);
       R.push([n.sx - m, n.sy - m, 2 * m, 2 * m]);
     });
@@ -1129,7 +1068,7 @@
     L.forEach(o => {
       const n = o[1],
         k = anel(n),
-        grande = n === S.sel || n === S.sobre || n === S.cena,
+        grande = n === S.sel || n === S.sobre,
         tam = (t ? 12 : 13.5) + (k === 'situacao' || k === 'cume' ? 1 : k === 'apoio' ? 0.5 : -0.5) + (grande ? 1 : 0);
       if (S.chamada && S.chamada.n === n) return; // a legenda já o diz
       const c = letreiro(rotulo(n), tam, k === 'condicao' || (k === 'lei' && !grande) ? 600 : 700, k === 'situacao' ? css(entre(n.tom, [255, 255, 255], 0.5), 1) : '#f1faf7'),
@@ -1163,12 +1102,12 @@
       n.lc = c;
     });
     S.nos.forEach(n => {
-      n.rot += ((n.quero ? 1 : 0) - n.rot) * (S.parado ? 1 : 0.2);
-      if (n.rot < 0.04 || !n.lc) return;
-      g.globalAlpha = n.rot * n.vida * (n === S.sel || n === S.sobre ? 1 : f && f.has(n) ? 1 - 0.35 * n.tapa : (1 - 0.7 * n.tapa) * (S.brando ? 0.6 : 1));
+      n.rot = chega(n.rot, n.quero ? 1 : 0, 75);
+      if (!n.rot || !n.lc) return;
+      g.globalAlpha = n.rot * (n === S.sel || n === S.sobre ? 1 : 1 - (f && f.has(n) ? 0.35 : 0.7) * n.tapa);
       escreve(n.lc, n.sx + n.ox, n.sy + n.oy);
     });
-    if (S.foco || S.brando) return;
+    if (f && S.visita === null) return;
     // o que é cada anel, no primeiro sítio livre do lado de quem olha
     ANEIS.forEach(o => {
       const c = letreiro(o.nome, t ? 11.5 : 12.5, 600, '#a5dccd'),
@@ -1215,9 +1154,9 @@
       S.chamada = null;
       return;
     }
-    const a = (S.parado ? 1 : Math.min(1, u / 200)) * prende((c.dur - u) / 500, 0, 1),
-      abre = S.parado ? 1 : suave(prende(u / 380, 0, 1)),
-      vai = (de, k) => (S.parado ? 1 : prende((u - de) / (120 + k.w * 1.9), 0, 1)),
+    const a = (S.calmo ? 1 : Math.min(1, u / 200)) * prende((c.dur - u) / 500, 0, 1),
+      abre = S.calmo ? 1 : suave(prende(u / 380, 0, 1)),
+      vai = (de, k) => (S.calmo ? 1 : prende((u - de) / (120 + k.w * 1.9), 0, 1)),
       tt = t ? 14 : 17,
       tn = t ? 19 : 23,
       TT = quebra(c.tit, t ? 34 : 46).map(x => letreiro(x, tt, 700, '#ffffff', 'liso')),
@@ -1228,7 +1167,7 @@
       cima = tt + 12 + linha * (TT.length - 1), // da linha para cima, o título
       alto = cima + tn + 30,
       px = v => Math.round(v * S.dpr) / S.dpr,
-      topo = (t ? 76 : 96) + cima,
+      topo = (t ? 90 : 140) + cima,
       base = Math.max(topo, p.topo + p.h - alto + cima - 6),
       // ao lado do nó, se couber; senão por cima dele ou, sem espaço, por baixo
       lado = n.sx + 40 + w < p.w - 8 ? 1 : n.sx - 40 - w > 8 ? -1 : 0,
@@ -1277,8 +1216,8 @@
     fitaH = 0,
     fitaPor = true;
   function dominio() {
-    const h = Date.parse(hoje()),
-      todas = S.eventos.filter(e => e.data <= hoje()),
+    const h = Date.parse(S.quando),
+      todas = S.eventos.filter(e => e.data <= S.quando),
       ini = S.janela ? h - S.janela * DIA : Math.min(...todas.map(e => Date.parse(e.data))) - 60 * DIA,
       efeitos = todas.map(e => Date.parse(e.efeitos || e.data)).filter(d => d > h);
     return {h: h, ini: ini, fim: Math.max(h + (h - ini) * 0.05, ...efeitos.map(d => d + (h - ini) * 0.035)), efeitos: [...new Set(efeitos)]};
@@ -1388,11 +1327,14 @@
     return n;
   };
   const maiuscula = s => s.charAt(0).toUpperCase() + s.slice(1),
+    artigos = x => (/ [ea] /.test(x) ? 'artigos ' : 'artigo ') + x,
+    carimbo = v => (v.includes('/') ? longa(v.split('/').reverse().join('-')) : v), // os guias escrevem a data das duas formas
     plural = (n, um, varios) => n + ' ' + (n === 1 ? um : varios);
   function botaoNo(n, meta) {
-    return el('button', {type: 'button', cls: 'atlas-no', cor: n.tom, 'data-no': n.id, on: ev => abre(n, ev.currentTarget)}, el('b', {}, n.nome), meta ? el('small', {}, meta) : null);
+    return el('button', {type: 'button', cls: 'atlas-no', cor: n.tom, 'data-no': n.id, on: ev => abre(n, ev.currentTarget)}, el('b', {}, n.nome + antigo(n)), meta ? el('small', {}, meta) : null);
   }
-  const listaDe = (l, meta) => el('ul', {cls: 'atlas-nos'}, ...l.map(x => el('li', {}, botaoNo(x.n || x, meta ? meta(x) : x.meta))));
+  // Uma lista de nós. No painel, cada um abre no mapa
+  const listaDe = (l, nome, meta) => el('ul', {cls: 'atlas-nos', 'aria-label': nome}, ...l.map(x => el('li', {'data-lig': x.id}, botaoNo(x.n || x, meta ? meta(x) : x.meta))));
   const quandoFoi = e =>
     e.estado === 'confirmada'
       ? 'Publicação em Diário da República: ' + curta(e.publicada || e.data) + (e.efeitos ? '. Produz efeitos a ' + curta(e.efeitos) + '.' : '.')
@@ -1409,17 +1351,17 @@
       )
     );
   }
-  function blocoMudanca(e) {
+  function blocoMudanca(e, lista) {
     return el(
       'div',
       {cls: 'atlas-mudanca' + (e.estado === 'confirmada' ? '' : ' por-publicar')},
       el('h3', {}, e.titulo),
       el('p', {}, e.resumo),
       e.antes ? el('p', {}, el('b', {}, 'Antes: '), e.antes) : null,
-      el('p', {cls: 'atlas-mudo'}, 'Fonte: ' + e.fonte + (e.artigo ? ', artigo ' + e.artigo : '') + '. ' + quandoFoi(e)),
+      el('p', {cls: 'atlas-mudo'}, 'Fonte: ' + e.fonte + (e.artigo ? ', ' + artigos(e.artigo) : '') + '. ' + quandoFoi(e)),
       el('p', {}, el('a', {href: '/' + e.pagina}, 'Ver no guia')),
       el('p', {cls: 'atlas-rotulo'}, 'No mapa'),
-      listaDe(e.nos)
+      lista(e.nos.map(n => ({n: n})), 'O que esta alteração muda')
     );
   }
   const fechar = () => el('button', {type: 'button', cls: 'atlas-fechar', 'aria-label': 'Fechar e voltar ao mapa', on: () => limpa(true)}, '×');
@@ -1427,32 +1369,57 @@
     $('atlas-ficha').replaceChildren(fechar(), ...f.filter(Boolean));
     mostra('ficha');
   }
-  function fichaNo(n) {
+  // O texto de um nó, igual na ficha e na lista. «titulo» faz os títulos, «lista» as ligações a outros nós e «mudancas» as
+  // alterações: no painel abrem no mapa, na lista saltam dentro dela
+  const fase = n => n.transicao && (S.quando < n.transicao.data ? n.transicao.antes : n.transicao.depois),
+    aviso = t => el('p', {cls: 'atlas-nota'}, t);
+  function corpoDoNo(n, titulo, lista, mudancas) {
     const grupos = new Map(),
-      junta = (k, x) => grupos.set(k, (grupos.get(k) || []).concat(x));
+      junta = (k, x) => grupos.set(k, (grupos.get(k) || []).concat(x)),
+      exige = RELACOES.REQUIRES[0],
+      apoio = anel(n) === 'apoio',
+      evs = S.eventos.filter(e => e.nos.includes(n) && e.data <= S.quando);
     n.liga.forEach(l => {
-      const outro = l.a === n ? l.b : l.a;
-      if (l.doc || l.tipo === 'ADMINISTERED_BY')
-        junta(RELACOES[l.tipo][l.a === n ? 0 : 1], {n: outro, meta: [l.fonte ? l.fonte + (l.artigo ? ', artigo ' + l.artigo : '') : '', l.nota].filter(Boolean).join('. ')});
-      else junta(GRUPOS[grupo(outro)], {n: outro, meta: l.nota});
+      const outro = l.a === n ? l.b : l.a,
+        fonte = l.artigo ? l.fonte + ', ' + artigos(l.artigo) : l.tipo !== 'REGULATED_BY' && l.fonte, // «Regulado por» já diz a lei
+        prazo = l.desde > S.quando ? 'A partir de ' + curta(l.desde) : l.ate && 'Pedidos novos até ' + curta(l.ate);
+      junta(l.doc || l.tipo === 'ADMINISTERED_BY' ? RELACOES[l.tipo][l.a === n ? 0 : 1] : GRUPOS[grupo(outro)], {n: outro, id: l.id, meta: [fonte, prazo, l.nota].filter(Boolean).join('. ')});
     });
-    const evs = S.eventos.filter(e => e.nos.includes(n) && e.data <= hoje());
+    return [
+      el('p', {}, n.desc),
+      fase(n) && aviso(fase(n)),
+      n.tipo === 'situacao' && aviso('Estares nesta situação não chega para teres direito. Vê as condições de cada apoio.'),
+      n.pagina && el('p', {}, el('a', {cls: 'atlas-guia', href: '/' + n.pagina, 'aria-label': 'Ler o guia: ' + n.nome}, 'Ler o guia')),
+      ...(evs.length ? [titulo('O que mudou'), mudancas(evs)] : []),
+      ...[...grupos].flatMap(o => [titulo(o[0]), lista(o[1], o[0]), apoio && o[0] === exige && aviso('Estas são as condições principais. A lei pode pedir mais: lê o guia antes de pedires.')]),
+      apoio && !grupos.has(exige) && aviso('Este apoio também tem condições que o mapa não mostra. Lê o guia antes de pedires.'),
+      fontesDoNo(n)
+    ].filter(Boolean);
+  }
+  // A lei e o guia com que o texto foi conferido, com as datas
+  function fontesDoNo(n) {
+    const fora = (url, t) => el('a', {href: url, target: '_blank', rel: 'noopener'}, t),
+      leis = (n.lei || []).flatMap((x, i) => [i ? '; ' : 'Lei: ', fora(S.leis[x.id].url, S.leis[x.id].nome), ', ' + artigos(x.artigos)]),
+      sua = S.leis[n.id];
+    return el(
+      'p',
+      {cls: 'atlas-mudo'},
+      ...leis,
+      leis.length ? '. Lei verificada a ' + longa(n.lei.map(x => S.leis[x.id].lida).sort()[0]) + '. ' : '',
+      n.verificado ? 'Guia verificado a ' + carimbo(n.verificado) + '. ' : '',
+      ...(n.tipo === 'diploma'
+        ? ['Lê o texto em ', fora(sua ? sua.url : 'https://diariodarepublica.pt', 'diariodarepublica.pt')]
+        : ['Confirma o teu caso em ', fora('https://www.seg-social.pt', 'seg-social.pt')]),
+      '.'
+    );
+  }
+  const subtitulo = n =>
+    n.cume ? 'No cume do mapa' : TIPOS[n.tipo] + ' · ' + AREAS[n.area].nome + (n.antigo ? ' · Já não aceita pedidos novos' : '') + (n.estado === 'historico' ? ' · Já não está em vigor' : '');
+  function fichaNo(n) {
     poeFicha(
       el('h2', {tabindex: '-1'}, n.nome),
-      el('p', {cls: 'atlas-mudo'}, n.cume ? 'No cume do mapa' : TIPOS[n.tipo] + ' · ' + AREAS[n.area].nome + (n.estado === 'historico' ? ' · Já não está em vigor' : '')),
-      el('p', {}, n.desc),
-      n.tipo === 'situacao' ? el('p', {cls: 'atlas-nota'}, 'Estares nesta situação não chega para teres direito. Vê as condições de cada apoio.') : null,
-      n.pagina ? el('p', {}, el('a', {cls: 'atlas-guia', href: '/' + n.pagina}, 'Ler o guia')) : null,
-      ...(evs.length ? [el('p', {cls: 'atlas-rotulo'}, 'O que mudou'), el('ol', {cls: 'atlas-lista'}, ...evs.map(linhaDaFicha))] : []),
-      ...[...grupos].flatMap(o => [el('p', {cls: 'atlas-rotulo'}, o[0]), listaDe(o[1])]),
-      el(
-        'p',
-        {cls: 'atlas-mudo'},
-        n.verificado ? 'Conferido com o guia verificado a ' + n.verificado + '. ' : '',
-        'Confirma em ',
-        el('a', {href: n.tipo === 'diploma' ? 'https://diariodarepublica.pt' : 'https://www.seg-social.pt', target: '_blank', rel: 'noopener'}, n.tipo === 'diploma' ? 'diariodarepublica.pt' : 'seg-social.pt'),
-        '.'
-      )
+      el('p', {cls: 'atlas-mudo'}, subtitulo(n)),
+      ...corpoDoNo(n, t => el('h3', {cls: 'atlas-rotulo'}, t), listaDe, evs => el('ol', {cls: 'atlas-lista'}, ...evs.map(linhaDaFicha)))
     );
   }
   // fora do período escolhido, a alteração continua a abrir
@@ -1461,7 +1428,7 @@
       b = li.firstChild.cloneNode(true);
     b.addEventListener('click', () => {
       if (!S.dias.some(d => d.data === e.data)) mudaJanela(0);
-      vaiAoDia(S.dias.find(d => d.data === e.data), {ficha: true});
+      vaiAoDia(S.dias.find(d => d.data === e.data), {ficha: true, volta: b});
     });
     li.replaceChildren(b);
     return li;
@@ -1473,12 +1440,12 @@
       el('p', {cls: 'atlas-mudo'}, 'Tudo o que este mapa tem sobre esta área.'),
       ...['situacao', 'apoio', 'condicao', 'valor', 'quem', 'lei'].flatMap(k => {
         const d = l.filter(n => grupo(n) === k);
-        return d.length ? [el('p', {cls: 'atlas-rotulo'}, GRUPOS[k]), listaDe(d, n => n.desc)] : [];
+        return d.length ? [el('h3', {cls: 'atlas-rotulo'}, GRUPOS[k]), listaDe(d, GRUPOS[k], n => n.desc)] : [];
       })
     );
   }
   function fichaDia(d) {
-    poeFicha(el('h2', {tabindex: '-1'}, maiuscula(longa(d.data))), ...d.ev.map(blocoMudanca));
+    poeFicha(el('h2', {tabindex: '-1'}, maiuscula(longa(d.data))), ...d.ev.map(e => blocoMudanca(e, listaDe)));
   }
   function mostra(qual) {
     ['mudancas', 'ficha', 'legenda'].forEach(k => {
@@ -1492,10 +1459,15 @@
     if (!sim && !$('atlas-legenda').hidden) mostra(escolhido() ? 'ficha' : 'mudancas');
     raiz.classList.toggle('atlas-aberta', sim);
     $('atlas-pega').setAttribute('aria-expanded', String(sim));
+    acertaTapado();
     zonasDe = -1e9;
     acertaPega();
     acorda();
   }
+  // No telemóvel, o painel aberto tapa a barra de baixo: enquanto a tapa, o teclado e a leitura em voz alta saltam-na
+  const acertaTapado = () => {
+    raiz.querySelector('.atlas-pe').inert = !!g && S.aberta && tel();
+  };
   // No telemóvel, a barra do painel diz o que faz: fechado, a última alteração; aberto, voltar ao mapa
   function acertaPega() {
     const ult = S.dias[S.dias.length - 1];
@@ -1507,22 +1479,26 @@
     const c = S.dias.flatMap(d => d.ev),
       n = c.filter(e => e.estado === 'confirmada').length,
       p = c.length - n,
-      quando = S.janela === 0 ? 'desde 2021' : S.janela === 365 ? 'nos últimos 12 meses' : 'nos últimos ' + S.janela + ' dias';
+      quando = S.janela === 0 ? 'desde ' + S.eventos[S.eventos.length - 1].data.slice(0, 4) : S.janela === 365 ? 'nos últimos 12 meses' : 'nos últimos ' + S.janela + ' dias';
     return (n ? plural(n, 'alteração ', 'alterações ') : 'Sem alterações ') + quando + (p ? ' · ' + p + '\u00a0por\u00a0publicar' : '') + '.';
   }
   function diz() {
-    const que = S.sel ? S.sel.nome : S.area ? AREAS[S.area].nome : S.dia ? longa(S.dia.data) : '';
+    const que = S.sel ? S.sel.nome : S.area ? AREAS[S.area].nome : S.dia ? longa(S.dia.data) : S.visita !== null ? 'visita guiada, passo ' + (S.visita + 1) + ' de ' + PARAGENS.length : '';
     $('atlas-estado').textContent = que ? (S.rever ? 'A rever: ' : 'A mostrar: ') + que + '.' : frase();
   }
 
   // ---------------------------------------------------------------- escolhas
+  // Ao abrir uma ficha a partir de um botão, o foco vai para o título dela; ao fechar, volta a esse botão
   let volta = null;
+  const veioDe = de => {
+      if (de && !$('atlas-ficha').contains(de)) volta = de;
+    },
+    focaTitulo = de => de && $('atlas-ficha').querySelector('h2').focus({preventScroll: true});
   function abre(n, de) {
     paraRever();
-    descansa();
+    veioDe(de);
     S.sel = n;
-    S.area = S.dia = null;
-    S.chamada = null;
+    S.area = S.dia = S.visita = S.chamada = null;
     foca();
     fichaNo(n);
     acertaChips();
@@ -1532,16 +1508,13 @@
     olha([...luzDe(n)], n);
     percurso(n);
     history.replaceState(null, '', '#' + n.id);
-    if (de) {
-      volta = volta || de;
-      $('atlas-ficha').querySelector('h2').focus({preventScroll: true});
-    }
+    focaTitulo(de);
   }
-  function abreArea(a) {
+  function abreArea(a, de) {
     paraRever();
-    descansa();
+    veioDe(de);
     S.area = a;
-    S.sel = S.dia = S.chamada = null;
+    S.sel = S.dia = S.visita = S.chamada = null;
     foca();
     fichaArea(a);
     acertaChips();
@@ -1549,13 +1522,14 @@
     diz();
     if (tel()) gaveta(true);
     olha(S.nos.filter(n => n.area === a && !n.cume));
+    focaTitulo(de);
   }
   function vaiAoDia(d, o) {
     if (!d) return;
     if (!o.rever) paraRever();
-    descansa();
+    veioDe(o.volta);
     S.dia = d;
-    S.sel = S.area = null;
+    S.sel = S.area = S.visita = null;
     foca();
     acertaChips();
     acertaFita();
@@ -1572,10 +1546,7 @@
       mostra('mudancas');
       d.ev.forEach(assinala);
     }
-    if (o.volta) {
-      volta = volta || o.volta;
-      $('atlas-ficha').querySelector('h2').focus({preventScroll: true});
-    }
+    focaTitulo(o.volta);
   }
   // Na lista, a alteração que o mapa está a mostrar
   function assinala(e) {
@@ -1587,7 +1558,7 @@
   function limpa(comFoco) {
     const tinha = escolhido();
     paraRever();
-    S.sel = S.area = S.dia = S.chamada = null;
+    S.sel = S.area = S.dia = S.visita = S.chamada = null;
     foca();
     mostra('mudancas');
     acertaChips();
@@ -1625,11 +1596,64 @@
       .setAttribute('d', S.rever ? 'M4 4h8v8H4z' : 'M4 2.5v11l9-5.5z');
   }
 
+  // ---------------------------------------------------------------- visita guiada
+  // Seis paragens, ao ritmo de quem vê: nada avança sozinho. O texto está no painel e o mapa só o acompanha
+  const PARAGENS = [
+    {
+      nome: 'A tua situação',
+      quais: n => n.tipo === 'situacao',
+      texto: () => 'No anel de fora estão as situações de vida: ' + S.nos.filter(n => n.tipo === 'situacao').map(n => '«' + rotulo(n) + '»').join(', ') + '. É por aí que se começa: no fim da visita, escolhe a tua nos botões por baixo do mapa.'
+    },
+    {
+      nome: 'Os apoios',
+      quais: n => anel(n) === 'apoio',
+      texto: () => 'No anel do meio estão os apoios ligados a cada situação. Estares numa situação não chega para teres direito: cada apoio tem as suas condições.'
+    },
+    {
+      nome: 'As condições',
+      quais: n => anel(n) === 'condicao',
+      texto: () => 'No anel de dentro estão as condições principais, como os dias de descontos, a idade ou um atestado. A lei pode pedir mais. Por isso, lê o guia de cada apoio antes de o pedires.'
+    },
+    {
+      nome: 'Quem trata, o IAS e as leis',
+      quais: n => ['quem', 'lei'].includes(anel(n)),
+      texto: () => 'Na encosta da montanha estão os serviços que tratam dos apoios, o Indexante dos Apoios Sociais (IAS), que entra nas contas de muitos deles, e as leis.'
+    },
+    {nome: 'A Constituição', quais: n => n.cume, texto: () => 'No cume está a Constituição. ' + S.por.get('constituicao').desc},
+    {
+      nome: 'O que mudou',
+      quais: n => n.mud || n.pend,
+      texto: () => 'O anel verde-lima marca o que mudou no período escolhido. O anel branco a tracejado é uma lei aprovada que ainda não está em vigor. As datas estão na lista «O que mudou».'
+    }
+  ];
+  function paragem(i, de) {
+    const P = PARAGENS[i],
+      ultima = i === PARAGENS.length - 1,
+      vai = (k, t, cls) => el('button', {type: 'button', cls: cls, on: ev => (k === null ? limpa(true) : paragem(k, ev.currentTarget))}, t);
+    paraRever();
+    veioDe(de);
+    S.visita = i;
+    S.sel = S.area = S.dia = S.chamada = null;
+    foca();
+    poeFicha(
+      el('h2', {tabindex: '-1'}, P.nome),
+      el('p', {cls: 'atlas-mudo'}, 'Visita guiada · passo ' + (i + 1) + ' de ' + PARAGENS.length),
+      el('p', {}, P.texto()),
+      el('div', {cls: 'atlas-passos'}, i ? vai(i - 1, 'Anterior', 'atlas-passo') : null, vai(ultima ? null : i + 1, ultima ? 'Terminar' : 'Seguinte', 'atlas-guia'))
+    );
+    acertaChips();
+    acertaFita();
+    diz();
+    if (tel()) gaveta(true);
+    olha([...S.foco]);
+    focaTitulo(de);
+  }
+
   // ---------------------------------------------------------------- período
   function mudaJanela(dias) {
     S.janela = dias;
     raiz.querySelectorAll('[data-janela]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.janela) === dias)));
-    const h = hoje(),
+    const h = S.quando,
       de = dias ? new Date(Date.parse(h) - dias * DIA).toISOString().slice(0, 10) : '',
       por = new Map();
     S.eventos
@@ -1660,7 +1684,6 @@
       .map(linhaMudanca);
     $('atlas-lista').replaceChildren(...(lista.length ? lista : [el('li', {cls: 'atlas-mudo'}, 'Este mapa não regista alterações neste período.')]));
     acertaPega();
-    cine.mud = -1;
     if (S.dia && !S.dias.includes(S.dia)) S.dia = null;
     acertaFita();
     diz();
@@ -1670,11 +1693,11 @@
   function chips() {
     const area = S.explora === 'area',
       itens = area
-        ? Object.keys(AREAS).map(a => [a, AREAS[a].curto, AREAS[a].cor, () => (S.area === a ? limpa() : abreArea(a))])
-        : S.nos.filter(n => n.tipo === 'situacao').map(n => [n.id, rotulo(n), n.tom, () => (S.sel === n ? limpa() : abre(n))]);
+        ? ORDEM.map(a => [a, AREAS[a].curto, AREAS[a].cor, de => (S.area === a ? limpa() : abreArea(a, de))])
+        : S.nos.filter(n => n.tipo === 'situacao').map(n => [n.id, rotulo(n), n.tom, de => (S.sel === n ? limpa() : abre(n, de))]);
     raiz.querySelectorAll('[data-por]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.por === S.explora)));
     $('atlas-chips').setAttribute('aria-label', area ? 'Escolhe uma área' : 'Escolhe a tua situação');
-    $('atlas-chips').replaceChildren(...itens.map(i => el('button', {type: 'button', 'data-chip': i[0], 'aria-pressed': 'false', cor: i[2], on: i[3]}, i[1])));
+    $('atlas-chips').replaceChildren(...itens.map(i => el('button', {type: 'button', 'data-chip': i[0], 'aria-pressed': 'false', cor: i[2], on: ev => i[3](ev.currentTarget)}, i[1])));
     acertaChips();
   }
   function acertaChips() {
@@ -1727,19 +1750,75 @@
         it([roda(3.4, '', css(MENTA, 1))], 'Ponto na linha do tempo: ', 'dia em que uma lei já publicada começa a aplicar-se. Nesse dia, o mapa volta a mostrá-la.')
       ),
       el('h3', {}, 'As cores'),
-      lista(...Object.keys(AREAS).map(a => it([roda(6, '', css(AREAS[a].cor, 1))], AREAS[a].nome, ''))),
-      el('h3', {}, 'A câmara'),
-      el('p', {}, 'Em «Filme» anda sozinha: se mexeres no mapa, espera uns segundos e continua. Em «3D» e «Plano» só anda contigo.'),
-      el('p', {cls: 'atlas-mudo'}, 'O céu, a poeira e o movimento são cenário. Esta é uma versão piloto: faltam apoios, condições e leis.'),
-      el('p', {}, el('button', {type: 'button', cls: 'atlas-guia', on: emTexto}, 'Ver o mapa em texto'))
+      lista(...ORDEM.map(a => it([roda(6, '', css(AREAS[a].cor, 1))], AREAS[a].nome, ''))),
+      el('h3', {}, 'Os botões'),
+      el('p', {}, '«3D» mostra a montanha e «De cima» mostra o mapa raso. Arrasta para rodar. «Aproximar» e «Afastar» mudam a distância; no computador, também Ctrl com a roda do rato. O mapa está parado: «Animar» põe a luz a correr pelas linhas.'),
+      el('p', {cls: 'atlas-mudo'}, 'O céu e as estrelas são cenário. Esta é uma versão piloto: faltam apoios, condições e leis.'),
+      el('p', {}, el('button', {type: 'button', cls: 'atlas-guia', on: verLista}, 'Ver em lista'))
     );
   }
-  function emTexto() {
-    limpa();
-    if (tel()) gaveta(true);
-    $('atlas-tudo').open = true;
-    $('atlas-corpo').scrollTop = $('atlas-tudo').offsetTop - 8;
-    $('atlas-tudo').querySelector('summary').focus({preventScroll: true});
+
+  // ---------------------------------------------------------------- lista
+  // Tudo o que o mapa diz, em texto e sem canvas: cada nó com o mesmo corpo da ficha, e as ligações a saltar dentro da lista
+  function fazLista() {
+    const salta = (id, t) => el('a', {href: '#' + id}, t),
+      ligacoes = (l, nome) => el('ul', {'aria-label': nome}, ...l.map(x => el('li', {'data-lig': x.id}, salta('lista-' + x.n.id, x.n.nome + antigo(x.n)), x.meta ? el('small', {}, x.meta) : null))),
+      titulo = t => el('p', {cls: 'atlas-rotulo'}, t),
+      mudancas = evs => el('ul', {'aria-label': 'O que mudou'}, ...evs.map(e => el('li', {}, salta('lista-ev-' + e.id, e.titulo), el('small', {}, quandoFoi(e))))),
+      dobra = (id, nome, nota, ...corpo) => el('details', {id: 'lista-' + id}, el('summary', {}, el('b', {}, nome), nota ? el('small', {}, nota) : null), ...corpo),
+      noMapa = n => g && el('p', {}, el('button', {type: 'button', 'data-mapa': n.id, 'aria-label': 'Ver no mapa: ' + n.nome}, 'Ver no mapa')),
+      // o que importa saber antes de abrir: que lei é, ou o dia em que um apoio começa ou acaba
+      nota = n => {
+        const t = n.transicao;
+        if (n.tipo === 'diploma') return n.cume ? '' : n.desc;
+        if (n.antigo) return 'Já não aceita pedidos novos';
+        return t && S.quando < t.data ? (t.acaba ? 'Deixa de aceitar pedidos novos a ' : 'Começa a ') + curta(t.data) : '';
+      },
+      areas = ORDEM.map(a => [
+        el('h3', {id: 'lista-area-' + a, tabindex: '-1'}, AREAS[a].nome),
+        ...['situacao', 'apoio', 'condicao', 'valor', 'quem', 'lei', 'cume'].flatMap(k => {
+          const l = S.nos.filter(n => n.area === a && grupo(n) === k);
+          return l.length ? [el('h4', {}, GRUPOS[k]), ...l.map(n => dobra(n.id, n.nome + antigo(n), nota(n), ...corpoDoNo(n, titulo, ligacoes, mudancas), noMapa(n)))] : [];
+        })
+      ]),
+      evs = S.eventos.filter(e => e.data <= S.quando);
+    $('atlas-texto-corpo').replaceChildren(
+      el('nav', {'aria-label': 'Partes da lista'}, ...ORDEM.map(a => salta('lista-area-' + a, AREAS[a].nome)), salta('lista-mudancas', 'O que mudou'), g ? salta('atlas', 'Voltar ao mapa') : ''),
+      ...areas.flat(),
+      el('h3', {id: 'lista-mudancas', tabindex: '-1'}, 'O que mudou'),
+      ...evs.map(e => dobra('ev-' + e.id, e.titulo, longa(e.data), blocoMudanca(e, ligacoes)))
+    );
+    $('atlas-texto').hidden = false;
+  }
+  // Leva o ecrã e o foco a um sítio da lista, e abre-o
+  function vaiA(id) {
+    const e = $(id);
+    if (e.tagName === 'DETAILS') e.open = true;
+    e.scrollIntoView();
+    (e.tagName === 'DETAILS' ? e.firstChild : id === 'atlas' ? tela : e).focus({preventScroll: true});
+  }
+  function verLista() {
+    const n = S.sel;
+    cheio(false);
+    if (S.aberta) gaveta(false);
+    vaiA(n ? 'lista-' + n.id : 'atlas-texto-titulo');
+  }
+  function gestosDaLista() {
+    $('atlas-ver-lista').onclick = e => {
+      e.preventDefault();
+      verLista();
+    };
+    $('atlas-texto').addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]'),
+        b = e.target.closest('[data-mapa]');
+      if (a) {
+        e.preventDefault();
+        vaiA(a.getAttribute('href').slice(1));
+      } else if (b) {
+        raiz.scrollIntoView();
+        abre(S.por.get(b.dataset.mapa), b);
+      }
+    });
   }
   function fechaLegenda() {
     mostra(escolhido() ? 'ficha' : 'mudancas');
@@ -1748,55 +1827,39 @@
   }
 
   // ---------------------------------------------------------------- comandos
-  function vista(plano, filme) {
+  function vista(plano) {
     S.planoAlvo = plano;
-    S.filme = filme;
-    $('atlas-filme').setAttribute('aria-pressed', String(filme));
-    $('atlas-3d').setAttribute('aria-pressed', String(!filme && !plano));
+    raiz.classList.toggle('atlas-raso', !!plano);
+    $('atlas-3d').setAttribute('aria-pressed', String(!plano));
     $('atlas-plano').setAttribute('aria-pressed', String(!!plano));
     if (escolhido()) olha(...olhar);
+    else centra();
     acorda(2200);
   }
-  function pausa(sim) {
-    S.parado = sim;
-    if (sim) {
-      S.cometas = [];
-      S.ondas = [];
-      S.choques = [];
-      S.bandas = [];
-      descansa();
-    }
+  // Com o mapa animado, a luz corre pelas linhas e as marcas dos anéis rodam. A câmara nunca anda sozinha
+  function anima(sim) {
+    S.parado = !sim;
     const b = $('atlas-pausa');
-    b.querySelector('span').textContent = sim ? 'Animar' : 'Parar';
-    b.setAttribute('aria-label', sim ? 'Animar o mapa' : 'Parar o movimento');
-    b.querySelector('path').setAttribute('d', sim ? 'M4 2.5v11l9-5.5z' : 'M4 3h3v10H4zM9 3h3v10H9z');
-    raiz.toggleAttribute('data-parado', sim);
+    b.querySelector('span').textContent = sim ? 'Parar' : 'Animar';
+    b.setAttribute('aria-label', sim ? 'Parar o movimento' : 'Animar o mapa');
+    b.querySelector('path').setAttribute('d', sim ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M4 2.5v11l9-5.5z');
     acorda();
   }
   function cheio(sim) {
+    if (sim === raiz.classList.contains('atlas-cheio')) return;
     raiz.classList.toggle('atlas-cheio', sim);
     document.documentElement.classList.toggle('atlas-sem-deslizar', sim);
     $('atlas-cheio').setAttribute('aria-pressed', String(sim));
     $('atlas-cheio').querySelector('span').textContent = sim ? 'Sair do ecrã inteiro' : 'Ecrã inteiro';
-    mede();
+    if (g) mede();
   }
   function comandos() {
-    $('atlas-filme').onclick = () => {
-      if (escolhido()) limpa();
-      if (S.parado) pausa(false);
-      vista(0, true);
-      cam.voo = null;
-      cam.parado = 0;
-    };
-    $('atlas-3d').onclick = () => {
-      vista(0, false);
-      if (!S.foco) centra();
-    };
-    $('atlas-plano').onclick = () => {
-      vista(1, false);
-      if (!S.foco) centra();
-    };
-    $('atlas-pausa').onclick = () => pausa(!S.parado);
+    $('atlas-visita').onclick = e => paragem(0, e.currentTarget);
+    $('atlas-3d').onclick = () => vista(0);
+    $('atlas-plano').onclick = () => vista(1);
+    $('atlas-pausa').onclick = () => anima(S.parado);
+    $('atlas-perto').onclick = () => zoom(0.72);
+    $('atlas-longe').onclick = () => zoom(1.39);
     $('atlas-centrar').onclick = () => (escolhido() ? limpa() : centra());
     $('atlas-cheio').onclick = () => cheio(!raiz.classList.contains('atlas-cheio'));
     $('atlas-ler').onclick = () => {
@@ -1830,7 +1893,15 @@
       const texto = semAcento(campo.value.trim()),
         l = texto.length < 2 ? [] : S.nos.filter(n => semAcento(n.nome + ' ' + n.desc).includes(texto)).slice(0, 7);
       achados.hidden = texto.length < 2;
+      $('atlas-achados').textContent = achados.hidden ? '' : l.length ? plural(l.length, 'resultado', 'resultados') : 'Sem resultados neste mapa';
       achados.replaceChildren(...(l.length ? l.map(n => el('li', {}, botaoNo(n, TIPOS[n.tipo]))) : [el('li', {cls: 'atlas-mudo'}, 'Sem resultados neste mapa.')]));
+    };
+    campo.onkeydown = e => {
+      const b = !achados.hidden && achados.querySelector('button');
+      if (!b || !['Enter', 'ArrowDown'].includes(e.key)) return;
+      e.preventDefault();
+      if (e.key === 'Enter') b.click();
+      else b.focus();
     };
     achados.addEventListener('click', e => {
       if (!e.target.closest('button')) return;
@@ -1890,14 +1961,14 @@
         const r = tela.getBoundingClientRect();
         return {x: e.clientX - r.left, y: e.clientY - r.top};
       },
-      zoom = f => {
+      aproxima = f => {
         cam.dist = prende(cam.dist * f, 300, 3000);
       },
       sob = (p, folga) => {
         let m = null,
           md = 1e9;
         S.nos.forEach(n => {
-          if (n.vida < 0.3 || n.tapa > 0.7) return;
+          if (n.tapa > 0.7) return;
           const d = Math.hypot(n.sx - p.x, n.sy - p.y) - (n.d > 0 ? 2 : 0);
           if (d < Math.max(folga, (n.cume ? 26 : 12) * n.s) && d < md) {
             md = d;
@@ -1935,7 +2006,7 @@
       if (dedos.size > 1) {
         const v = [...dedos.values()],
           n = Math.hypot(v[0].x - v[1].x, v[0].y - v[1].y);
-        if (pinca && n) zoom(pinca / n);
+        if (pinca && n) aproxima(pinca / n);
         pinca = n;
         return;
       }
@@ -1969,12 +2040,15 @@
       S.sobre = null;
       foca();
     });
+    // A roda do rato continua a deslizar a página: o mapa ocupa o ecrã e não pode prender quem quer ler a lista por baixo.
+    // Aproxima no ecrã inteiro e com Ctrl, que é também o que enviam dois dedos no painel tátil de um portátil
     tela.addEventListener(
       'wheel',
       e => {
+        if (!e.ctrlKey && !e.metaKey && !raiz.classList.contains('atlas-cheio')) return;
         e.preventDefault();
         toma();
-        zoom(Math.exp(prende(e.deltaY, -120, 120) * 0.0012));
+        aproxima(Math.exp(prende(e.deltaY, -120, 120) * 0.0012));
       },
       {passive: false}
     );
@@ -1985,10 +2059,10 @@
         ArrowRight: () => (cam.yaw -= 0.14),
         ArrowUp: () => (cam.pitch = prende(cam.pitch + 0.08, 0.08, 1.5)),
         ArrowDown: () => (cam.pitch = prende(cam.pitch - 0.08, 0.08, 1.5)),
-        '+': () => zoom(0.88),
-        '-': () => zoom(1.14),
+        '+': () => aproxima(0.88),
+        '-': () => aproxima(1.14),
         Home: centra
-      }[e.key];
+      }[e.key === '=' ? '+' : e.key];
       if (!f) return;
       e.preventDefault();
       toma();
@@ -2009,8 +2083,8 @@
     S.pega = $('atlas-pega').offsetHeight;
     raiz.style.setProperty('--pe', S.pe + 'px');
     raiz.style.setProperty('--pega', S.pega + 'px');
+    acertaTapado();
     zonasDe = -1e9;
-    if (!g) return;
     S.dpr = Math.min(window.devicePixelRatio || 1, S.nivel > 2 ? 2 : 3);
     tela.width = Math.round(S.W * S.dpr);
     tela.height = Math.round(S.H * S.dpr);
@@ -2027,8 +2101,8 @@
     fita.width = Math.round(fitaW * S.dpr);
     fita.height = Math.round(fitaH * S.dpr);
     fitaPor = true;
-    letras.clear();
-    selos.clear();
+    esvazia(letras);
+    esvazia(selos);
     pintaFundo();
     if (!manter && S.pronto) {
       if (escolhido()) olha(...olhar);
@@ -2041,70 +2115,75 @@
   }
 
   // ---------------------------------------------------------------- ciclo
+  // Só se desenha enquanto há alguma coisa a mudar: um toque, um voo, uma luz a correr ou o mapa animado. Depois fica a
+  // última imagem e o ciclo pára. Com a página escondida ou o mapa fora do ecrã, também
   let pedido = 0,
     ult = 0,
+    seguidas = 0, // imagens sem parar; a seguir a uma pausa recomeça, para a espera não passar por lentidão do aparelho
     lento = 0,
     espera = 0;
   function pede() {
-    if (g && !pedido && S.visivel && !document.hidden) pedido = requestAnimationFrame(quadro);
+    if (!S.visivel || document.hidden) seguidas = 0;
+    else if (g && !pedido) pedido = requestAnimationFrame(quadro);
   }
   function acorda(ms) {
     S.acordado = Math.max(S.acordado, performance.now() + (ms || 900));
     pede();
   }
+  // Fica em 2D e devolve a memória da placa gráfica
+  function largaCena() {
+    cena.larga();
+    cena = null;
+  }
   // A cena em WebGL2 assim que estiver compilada; até lá, e sem ela, 2D
   function modoDeDesenho() {
-    const gl = !!cena && !S.semGL && !cena.perdida() && cena.pronta();
+    if (cena && cena.perdida()) largaCena();
+    const gl = !!cena && cena.pronta();
     if (gl === S.gl) return;
     S.gl = gl;
     raiz.dataset.cena = gl ? 'webgl' : '2d';
+    lento = 0; // as primeiras imagens da cena não contam para medir o aparelho
+    espera = performance.now() + 1200;
     mede(true);
   }
   // O aparelho não acompanha: menos efeitos, a mesma nitidez; em último caso, 2D
   function adapta(tm) {
-    if (CFG.nivel != null || tm < espera) return;
-    if (lento > nivel().alvo) {
-      espera = tm + 1800;
-      if (S.nivel < niveis().length - 1) S.nivel = Math.min(niveis().length - 1, S.nivel + (lento > nivel().alvo * 1.9 ? 2 : 1));
-      else if (S.gl) {
-        S.semGL = true;
-        S.nivel = 1;
-      } else return;
-      lento = 0;
-      modoDeDesenho();
-      mede(true);
-    }
-  }
-  function entra(u) {
-    cam.pitch = mistura(1.2, inclina(), u);
-    cam.dist = distBase() * mistura(1.8, 1, u);
-    cam.yaw = mistura(-1.1, 0.3, u);
+    if (CFG.nivel != null || tm < espera || lento <= nivel().alvo) return;
+    espera = tm + 1800;
+    if (S.nivel < niveis().length - 1) S.nivel = Math.min(niveis().length - 1, S.nivel + (lento > nivel().alvo * 1.9 ? 2 : 1));
+    else if (S.gl) {
+      largaCena();
+      S.nivel = 1;
+    } else return;
+    lento = 0;
+    modoDeDesenho();
+    mede(true);
   }
   function quadro(tm) {
     pedido = 0;
-    // 30 imagens por segundo num aparelho lento e, para poupar bateria, no telemóvel ao fim de um minuto sem lhe tocarem
-    const poupa = nivel().calma || (tel() && tm - S.ultToque > 60000);
-    if (tm - ult < (poupa ? 25 : 13)) return pede();
+    // 30 imagens por segundo num aparelho lento e, para poupar bateria, no telemóvel ao fim de um minuto sem lhe tocarem.
+    // Entre duas imagens passam pelo menos 30 ms: dá 30 por segundo em ecrãs de 60, 90 e 120 Hz (com 25 ms, um de 120 Hz fazia 40)
+    const descanso = tel() && tm - S.ultToque > 60000,
+      poupa = nivel().calma || descanso;
+    if (tm - ult < (poupa ? 30 : 13)) return pede();
     modoDeDesenho();
-    if (S.gl && cena.ocupada()) return pede(); // a placa ainda vai nos quadros anteriores
-    const dt = Math.min(400, tm - ult || 16);
+    if (S.gl && cena.ocupada()) return pede(); // a placa ainda vai nas imagens anteriores
+    const dt = seguidas ? Math.min(400, tm - ult) : 16;
     ult = tm;
-    if (!S.parado) {
-      S.t += Math.min(dt, 100) / 1000;
-      lento = lento ? lento + (Math.min(dt, 250) - lento) * (1 - Math.exp(-dt / 700)) : dt;
-      if (!poupa && tm - S.arranque > 1500) adapta(tm);
-    }
-    S.plano += (S.planoAlvo - S.plano) * (S.parado ? 1 : Math.min(1, dt * 0.0042));
-    if (Math.abs(S.planoAlvo - S.plano) < 0.002) S.plano = S.planoAlvo;
-    const kv = 1 - Math.exp(-dt / 260),
-      kf = S.parado ? 1 : 1 - Math.exp(-dt / 120),
-      desde = tm - S.arranque,
-      f = S.foco || S.brando;
+    if (seguidas > 1) lento = lento ? lento + (Math.min(dt, 250) - lento) * (1 - Math.exp(-dt / 700)) : dt;
+    if (seguidas > 12 && (nivel().calma || !descanso)) adapta(tm);
+    // o relógio da cena anda com o mapa animado ou enquanto houver luz a chegar; arranca e pára devagar
+    const corre = !S.parado || S.cometas.length || S.ondas.length || S.choques.length || S.bandas.length;
+    S.ritmo += ((corre ? 1 : 0) - S.ritmo) * (S.calmo ? 1 : 1 - Math.exp(-dt / 220));
+    if (!corre && S.ritmo < 0.02) S.ritmo = 0;
+    S.t += (Math.min(dt, 100) / 1000) * S.ritmo;
+    passou = dt;
+    mexe = false;
+    S.plano = chega(S.plano, S.planoAlvo, 240);
     S.nos.forEach(n => {
-      n.vida += ((S.parado || desde > n.nasce ? 1 : 0) - n.vida) * (S.parado ? 1 : kv);
-      n.calor *= Math.exp(-dt / 2200);
-      n.foc += ((f && !f.has(n) ? (S.foco ? 0 : 0.5) : 1) - n.foc) * kf;
-      if (!S.parado) n.giro += (dt / 1000) * (0.2 + Math.min(n.calor, 1.2) * 1.2);
+      n.calor = n.calor < 0.03 ? 0 : n.calor * Math.exp(-dt / 900);
+      n.foc = chega(n.foc, S.foco && !S.foco.has(n) ? 0 : 1, 120);
+      n.giro += (dt / 1000) * S.ritmo * (0.2 + Math.min(n.calor, 1.2) * 1.2);
     });
     poe_nos();
     const v = cam.voo;
@@ -2115,40 +2194,45 @@
       });
       if (tm - v.t0 > v.dur) cam.voo = null;
     }
-    if (!S.parado && !v && !dedos.size) {
-      if (desde < 2600) entra(1 - Math.pow(1 - desde / 2600, 3));
-      else if (escolhido()) cam.yaw += Math.cos(S.t * 0.35) * dt * 0.000022;
-      else if (tm > cam.parado && !S.sobre) {
-        if (S.filme && !S.planoAlvo && S.plano < 0.4) realiza(tm, dt);
-      }
-    }
-    if (cine.nome && (escolhido() || S.sobre || tm < cam.parado || S.planoAlvo)) descansa();
     const chegaram = S.cometas.filter(c => S.t - c.t0 >= c.dur);
     S.cometas = S.cometas.filter(c => S.t - c.t0 < c.dur);
     chegaram.forEach(c => c.fim && c.fim());
     S.choques = S.choques.filter(c => S.t - c.t0 < 3.4);
     S.bandas = S.bandas.filter(b => S.t - b.t0 < 2.4);
     S.ondas = S.ondas.filter(o => S.t - o.t0 < 0.95);
-    S.quadros++;
     if (S.gl) pintaGL();
     else pinta2D();
     pintaFita();
-    if (!S.parado || cam.voo || tm < S.acordado) pede();
+    S.quadros++;
+    seguidas++;
+    if (S.ritmo || mexe || cam.voo || tm < S.acordado || S.nos.some(n => n.calor)) return pede();
+    seguidas = 0;
+    if (cena && !S.gl) setTimeout(pede, 100); // os programas da cena ainda estão a compilar
   }
 
   // ---------------------------------------------------------------- arranque
-  function monta(d) {
+  // Monta o mapa no dia de hoje, em Lisboa. Uma ligação com «ate» desaparece no dia seguinte; com «desde», diz a partir de quando
+  // vale. Um apoio com «transicao» mostra o texto de antes ou o de depois e, se acaba, deixa de aparecer como aberto a pedidos
+  let dados = '';
+  function monta() {
+    const d = JSON.parse(dados);
+    S.quando = hoje();
+    S.leis = d.leis;
+    S.por.clear();
     d.nos.forEach(n => {
       n.liga = [];
+      n.antigo = !!n.transicao && !!n.transicao.acaba && S.quando >= n.transicao.data;
       S.por.set(n.id, n);
     });
     S.nos = d.nos;
-    S.lig = d.ligacoes.map(l => {
-      const o = {id: l.id, tipo: l.tipo, doc: l.base === 'documentada', fonte: l.fonte, artigo: l.artigo, nota: l.nota, a: S.por.get(l.de), b: S.por.get(l.para), fase: sorte(l.id, 2)};
-      o.a.liga.push(o);
-      o.b.liga.push(o);
-      return o;
-    });
+    S.lig = d.ligacoes
+      .filter(l => !l.ate || l.ate >= S.quando)
+      .map(l => {
+        const o = {id: l.id, tipo: l.tipo, doc: l.base === 'documentada', fonte: l.fonte, artigo: l.artigo, nota: l.nota, desde: l.desde, ate: l.ate, a: S.por.get(l.de), b: S.por.get(l.para), fase: sorte(l.id, 2)};
+        o.a.liga.push(o);
+        o.b.liga.push(o);
+        return o;
+      });
     // uma lei publicada pode só começar a aplicar-se meses depois: nesse dia volta ao mapa, sem mexer nos dados
     const comecos = d.eventos.filter(e => e.comeca).map(e => Object.assign({}, e, {id: e.id + '-comeca', data: e.efeitos, titulo: e.comeca, publicada: e.data}));
     S.eventos = d.eventos
@@ -2165,70 +2249,90 @@
       l.sobe = 14 + c * 0.09;
       l.tracos = Math.max(5, Math.round(c / 15));
     });
-    const tudo = Object.keys(AREAS).flatMap(a => [
-      el('p', {cls: 'atlas-rotulo'}, AREAS[a].nome),
-      listaDe(
-        S.nos.filter(n => n.area === a),
-        n => TIPOS[n.tipo]
-      )
-    ]);
-    $('atlas-tudo-corpo').replaceChildren(...tudo);
+    // dados de ensaio nunca se confundem com os oficiais
+    if (d.ensaio && !raiz.querySelector('.atlas-ensaio')) raiz.querySelector('.atlas-topo').append(el('p', {cls: 'atlas-ensaio'}, 'Ensaio: dados de teste, sem valor oficial.'));
+    fazLista();
+    chips();
+    mudaJanela(S.janela);
+  }
+  // A página ficou aberta de um dia para o outro
+  function mudouODia() {
+    if (hoje() === S.quando) return;
+    const n = S.sel && S.sel.id;
+    limpa();
+    monta();
+    if (n) abre(S.por.get(n));
   }
   fetch('/data/atlas.json')
     .then(r => {
       if (!r.ok) throw new Error(r.status);
-      return r.json();
+      return r.text();
     })
-    .then(d => {
-      monta(d);
+    .then(t => {
+      dados = t;
+      monta();
       legenda();
-      chips();
       comandos();
-      mudaJanela(S.janela);
-      S.pronto = true;
+      gestosDaLista();
+      anima(false);
       if (g) {
         criaCena();
         gestos();
+        S.W = raiz.clientWidth;
         if (tel()) S.nivel = CFG.nivel == null ? 1 : CFG.nivel;
         mede();
-        S.arranque = S.ultToque = performance.now();
+        S.ultToque = performance.now();
         cam.dist = distBase();
         cam.pitch = inclina();
+        S.pronto = true;
         if ('IntersectionObserver' in window)
           new IntersectionObserver(l => {
             S.visivel = l[0].isIntersecting;
-            ult = performance.now();
             pede();
           }).observe(raiz);
         document.addEventListener('visibilitychange', () => {
-          ult = performance.now();
-          pede();
+          if (document.hidden) {
+            paraRever();
+            return pede();
+          }
+          mudouODia();
+          acorda();
         });
+        let aMedir = 0;
         window.addEventListener('resize', () => {
-          if (window.innerWidth !== larguraAnt || Math.abs(window.innerHeight - S.H - raiz.offsetTop) > 120) mede();
+          clearTimeout(aMedir); // só no fim: a cada medida refazem-se as imagens da placa gráfica
+          aMedir = setTimeout(() => {
+            if (window.innerWidth !== larguraAnt || Math.abs(window.innerHeight - S.H - raiz.offsetTop) > 120) mede();
+          }, 150);
+        });
+        menos.addEventListener('change', () => {
+          S.calmo = menos.matches;
+          if (S.calmo) {
+            S.cometas = [];
+            S.ondas = [];
+            S.choques = [];
+            S.bandas = [];
+            anima(false);
+          }
         });
         if (document.fonts && document.fonts.load)
           Promise.all([document.fonts.load('700 14px "TD Titulos"'), document.fonts.load('600 12px "TD Titulos"')])
             .then(() => {
-              letras.clear();
+              esvazia(letras);
               fitaPor = true;
               acorda();
             })
             .catch(() => {});
-      } else {
-        // sem desenho, fica o texto
-        raiz.classList.add('atlas-sem-mapa');
-        $('atlas-tudo').open = true;
-      }
-      vista(0, S.filme);
-      pausa(S.parado);
-      const inicial = S.por.get(location.hash.slice(1));
+      } else raiz.classList.add('atlas-sem-mapa'); // sem desenho, fica o texto
+      const pedida = location.hash.slice(1),
+        inicial = S.por.get(pedida);
       if (inicial) abre(inicial);
+      else if (/^lista-/.test(pedida) && $(pedida)) vaiA(pedida);
       raiz.setAttribute('data-pronto', '1');
       pede();
     })
     .catch(e => {
-      $('atlas-estado').textContent = 'Não foi possível carregar o mapa. Tenta recarregar a página.';
+      $('atlas-estado').replaceChildren('Não foi possível carregar o mapa. Recarrega a página ou lê os ', el('a', {href: '/#guias-de-apoios'}, 'guias por tema'), '.');
       console.error('Atlas:', e);
     });
   window.AtlasDireitos = {estado: S, camara: cam, abre: id => abre(S.por.get(id)), cena: () => cena};
