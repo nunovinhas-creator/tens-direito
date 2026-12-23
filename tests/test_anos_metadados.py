@@ -139,10 +139,6 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
         ('As regras do regime geral (DL 187/2007).',),
     ),
-    ("idade-normal.html", 2007): (
-        "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("esperança média de vida (art. 20.º, DL 187/2007). A idade de cada ano é fixada por",),
-    ),
     ("idade-pessoal.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
         ("60 anos (art. 20.º, n.º 8, DL 187/2007).",),

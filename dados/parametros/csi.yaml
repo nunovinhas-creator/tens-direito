@@ -72,6 +72,11 @@ idade_minima_meses_totais:
       referencia_legal: "Portaria n.º 476/2025/1, de 29 de dezembro, nos termos do art. 20.º n.º 3 do Decreto-Lei n.º 187/2007, de 10 de maio (idade normal de acesso à pensão de velhice em 2027: 66 anos e 11 meses)"
       fonte_url: "https://diariodarepublica.pt"
       verificado_em: "2026-11-13"
+    - vigencia_inicio: "2028-01-01"
+      valor: 804
+      referencia_legal: "Portaria n.º 583/2026/1, de 23 de dezembro, nos termos do art. 20.º n.º 3 do Decreto-Lei n.º 187/2007, de 10 de maio (idade normal de acesso à pensão de velhice em 2028: 67 anos)"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/583-2026-1207368194"
+      verificado_em: "2026-12-23"
 
 # Sessão de 27/09/2026 (série "simulador universal", PR 2). Fonte
 # encontrada: formulário oficial "CSI 1 — Requerimento" do ISS, I.P.

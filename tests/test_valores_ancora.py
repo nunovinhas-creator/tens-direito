@@ -699,6 +699,38 @@ import yaml  # noqa: E402
 PARAMETROS_DIR = BASE_DIR / "dados" / "parametros"
 
 
+def test_idade_normal_tabela_bate_com_o_yaml_e_com_as_datas_de_nascimento():
+    """A tabela de idade-normal.html diz a idade de cada ano (a mesma de
+    dados/parametros/csi.yaml) e quem lá chega nesse ano. As datas de
+    nascimento são recalculadas aqui a partir das idades. Portaria nova em
+    dezembro: entrada no YAML e linha na tabela, no mesmo commit."""
+    entradas = yaml.safe_load((Path(__file__).parent.parent / "dados/parametros/csi.yaml").read_text(encoding="utf-8"))
+    idades = {int(v["vigencia_inicio"][:4]): v["valor"] for v in entradas["idade_minima_meses_totais"]["valores"]}
+    html = _ler("idade-normal.html")
+    linhas = re.findall(r"<tr><td>(\d{4})</td><td[^>]*><strong>([^<]+)</strong></td><td>([^<]+)</td></tr>", html)
+    assert {int(ano) for ano, _, _ in linhas} == set(idades)
+    meses = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto",
+             "setembro", "outubro", "novembro", "dezembro"]
+
+    def ano_de_acesso(nascimento: int) -> int | None:
+        """1.º ano em que quem nasceu nesse mês (ano × 12 + mês) tem a idade do ano."""
+        return next((a for a in sorted(idades) if (nascimento + idades[a]) // 12 <= a), None)
+
+    primeiro = min(idades)
+    for ano, idade, nascidos in linhas:
+        anos, resto = divmod(idades[int(ano)], 12)
+        assert idade == (f"{anos} anos e {resto} meses" if resto else f"{anos} anos")
+        de, ate = re.fullmatch(r"(.+) e (.+)", nascidos).groups()
+        ate_mes, ate_ano = ate.split(" de ")
+        de_mes, _, de_ano = de.partition(" de ")
+        inicio = int(de_ano or ate_ano) * 12 + meses.index(de_mes)
+        fim = int(ate_ano) * 12 + meses.index(ate_mes)
+        assert all(ano_de_acesso(m) == int(ano) for m in range(inicio, fim + 1)), ano
+        assert ano_de_acesso(fim + 1) != int(ano), ano
+        if int(ano) != primeiro:
+            assert ano_de_acesso(inicio - 1) != int(ano), ano
+
+
 def test_csi_dados_parametros_json_bate_com_a_pagina_do_artigo():
     """dados/parametros.json (consumido em runtime por simulador-csi.html)
     tem de continuar a bater com os valores já fact-checked e

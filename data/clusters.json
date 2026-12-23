@@ -145,7 +145,7 @@
       "icone": "🧓",
       "pillar": "/p/reformas.html",
       "paginas": [
-        {"slug": "idade-normal.html", "titulo": "Idade normal de reforma", "tipo": "artigo", "destaque": true, "emoji": "🧓", "desc": "Porque sobe todos os anos, e onde vês a idade do teu ano.", "grupo": "acesso"},
+        {"slug": "idade-normal.html", "titulo": "Idade normal de reforma", "tipo": "artigo", "destaque": true, "emoji": "🧓", "desc": "A idade de cada ano, até 2028, e que ano conta para ti.", "grupo": "acesso"},
         {"slug": "idade-pessoal.html", "titulo": "Idade pessoal de reforma", "tipo": "artigo", "destaque": false, "grupo": "acesso"},
         {"slug": "carreiras-muito-longas.html", "titulo": "Carreiras muito longas", "tipo": "artigo", "destaque": false, "grupo": "acesso"},
         {"slug": "outras-antecipacoes.html", "titulo": "Outras antecipações da reforma", "tipo": "artigo", "destaque": false, "grupo": "acesso"},
