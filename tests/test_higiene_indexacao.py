@@ -195,6 +195,37 @@ def test_pagina_de_conteudo_tem_article_jsonld_valido(caminho):
     assert artigo["mainEntityOfPage"] == _ficheiro_para_url(rel)
 
 
+_PAGINAS_ARTICLE = [p for p in PAGINAS if '"@type": "Article"' in p.read_text(encoding="utf-8")]
+
+
+@pytest.mark.parametrize(
+    "caminho", _PAGINAS_ARTICLE, ids=[str(p.relative_to(RAIZ)) for p in _PAGINAS_ARTICLE]
+)
+def test_article_diz_quem_assina_e_tem_imagem(caminho):
+    """A Google lê cada página sozinha: com só o `@id`, o nome do autor fica
+    noutra página. Sem isto: `adicionar_article_jsonld.py --write`."""
+    html = caminho.read_text(encoding="utf-8")
+    blocos = re.findall(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
+    artigo = next(d for d in map(json.loads, blocos) if isinstance(d, dict) and d.get("@type") == "Article")
+    assert artigo["author"] == {
+        "@type": "Organization",
+        "@id": f"{DOMINIO}/sobre.html#nvlabs",
+        "name": "NV Labs",
+        "url": f"{DOMINIO}/sobre.html#nvlabs",
+    }
+    og_image = re.search(r'<meta property="og:image" content="([^"]+)">', html).group(1)
+    assert artigo["image"] == og_image
+    assert (RAIZ / og_image.removeprefix(f"{DOMINIO}/")).is_file()
+
+
+def test_sincronizar_article_e_idempotente():
+    from adicionar_article_jsonld import sincronizar_autor_e_imagem
+
+    for caminho in _PAGINAS_ARTICLE:
+        html = caminho.read_text(encoding="utf-8")
+        assert sincronizar_autor_e_imagem(html) == html, caminho.name
+
+
 # ── Passo 4a: páginas órfãs ─────────────────────────────────────────────────
 
 _RE_HREF_INTERNO = re.compile(r'href="(/[a-zA-Z0-9_\-/]*\.html)"')
