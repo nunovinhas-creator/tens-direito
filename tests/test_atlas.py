@@ -335,7 +335,9 @@ def navegador():
     with sync_api.sync_playwright() as p:
         b = p.chromium.launch(
             executable_path=exe[-1] if exe else None,
-            args=["--use-angle=swiftshader", "--use-gl=angle", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"],
+            # Só isto. «--use-angle=swiftshader» passa todo o desenho da página, e não só o WebGL, para uma placa simulada: no CI,
+            # estes testes chegaram a demorar onze minutos e a suite passou do limite
+            args=["--enable-unsafe-swiftshader"],
         )
         yield b
         b.close()
@@ -560,7 +562,8 @@ def test_o_que_se_escolhe_cabe_no_ecra(abrir, no, ecra, vista):
     p, _ = abrir(ecra=ecra, reduced_motion="reduce")
     p.click(vista)
     p.evaluate("id => AtlasDireitos.abre(id)", no)
-    _sossega(p)
+    # com movimento reduzido não há voo: duas imagens depois, está tudo no sítio
+    p.wait_for_function("n => AtlasDireitos.estado.quadros > n + 1 && !AtlasDireitos.camara.voo", arg=_quadros(p))
     fora = p.evaluate("""() => {
         const S = AtlasDireitos.estado, t = S.W < 820, larg = t ? S.W : S.W - 340, alto = t ? S.H * .44 : S.H - S.pe;
         return [...S.foco].filter(n => !n.cume && (S.sel.cume ? 0 : n.sx < 4 || n.sx > larg - 4 || n.sy < 4 || n.sy > alto - 4)).map(n => n.id + ' ' + [n.sx, n.sy].map(Math.round));
