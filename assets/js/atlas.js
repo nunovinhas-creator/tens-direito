@@ -2005,8 +2005,10 @@
     tela.height = Math.round(S.H * S.dpr);
     if (S.gl) {
       const n = nivel(),
-        f = Math.min(1, S.dpr > 1.6 ? n.denso / S.dpr : 1, Math.sqrt(n.teto / (tela.width * tela.height)));
-      cena.mede(S.W, S.H, Math.round(tela.width * f), Math.round(tela.height * f));
+        alto = S.H - (tel() ? S.pe + S.pega : 0), // no telemóvel, o que fica debaixo dos botões não se desenha
+        f = Math.min(1, S.dpr > 1.6 ? n.denso / S.dpr : 1, Math.sqrt(n.teto / (S.W * alto * S.dpr * S.dpr)));
+      $('atlas-cena').style.height = alto + 'px';
+      cena.mede(S.W, alto, Math.round(S.W * S.dpr * f), Math.round(alto * S.dpr * f));
     }
     const r = fita.getBoundingClientRect();
     fitaW = r.width;
