@@ -161,4 +161,5 @@ html.atlas-sem-deslizar { overflow: hidden; }
   #atlas-fita { height: 44px; }
 }
 @media (max-width: 349.98px) { #atlas-centrar { display: none; } }
+@media (min-width: 480px) and (max-width: 819.98px) { .atlas-cmd { justify-content: flex-start; gap: 8px; } }
 @media (prefers-reduced-motion: reduce) { .atlas *, .atlas *::before { animation: none !important; transition: none !important; } }
