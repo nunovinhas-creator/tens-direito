@@ -15,6 +15,7 @@
 /simulador-imt-jovem.html
 /simulador-universal.html
 /sitemap.xml
+/atlas.html
 /abono-de-familia.html
 /rsi.html
 /subsidio-desemprego.html

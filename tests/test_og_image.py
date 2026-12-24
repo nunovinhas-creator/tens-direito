@@ -37,6 +37,7 @@ from gerar_noticias import PADRAO_ARQUIVO_ANO  # noqa: E402
 from gerar_og_images import (  # noqa: E402
     DIR_OG,
     DOMINIO,
+    FUNDOS,
     LARGURA,
     ALTURA,
     MANIFEST,
@@ -120,3 +121,8 @@ def test_sem_imagens_orfas():
     slugs_validos = {slug_imagem(p) for p in PAGINAS}
     orfas = [f.name for f in DIR_OG.glob("*.jpg") if f.stem not in slugs_validos]
     assert orfas == [], f"imagens sem página correspondente: {orfas}"
+
+
+def test_fundos_proprios_sao_de_paginas_e_ficheiros_que_existem():
+    for pagina, imagem in FUNDOS.items():
+        assert pagina in PAGINAS and imagem.is_file(), pagina

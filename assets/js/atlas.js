@@ -2382,7 +2382,7 @@
       lista(...ORDEM.map(a => it([roda(6, '', css(AREAS[a].cor, 1))], AREAS[a].nome, ''))),
       el('h3', {}, 'Para te moveres'),
       el('p', {}, 'Arrasta para rodar. Os botões mais e menos aproximam e afastam; no computador, também Ctrl com a roda do rato. «Parar» pára o movimento. «Mapa plano» mostra tudo de frente, sem relevo.'),
-      el('p', {cls: 'atlas-mudo'}, 'Esta é uma versão piloto: faltam apoios, condições e leis.'),
+      el('p', {cls: 'atlas-mudo'}, 'O mapa não tem tudo: faltam apoios, condições e leis.'),
       el('p', {}, el('button', {type: 'button', cls: 'atlas-guia', on: verLista}, 'Ver em lista'))
     );
   }

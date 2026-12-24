@@ -726,6 +726,7 @@ para esses três casos.
 | `privacidade.html` | Política de Privacidade | jun. 2026 |
 | `acessibilidade.html` | Acessibilidade | 4 jul. 2026 |
 | `correcoes.html` | Correções | 22 dez. 2026 |
+| `atlas.html` | Atlas dos direitos: mapa dos apoios sociais em Portugal | 24 dez. 2026 |
 | `404.html` | Página não encontrada | jun. 2026 |
 
 *Tabela corrigida a 2026-07-02 — faltavam 7 páginas já publicadas (rsi, subsidio-desemprego,
@@ -1506,7 +1507,8 @@ entre marcadores** — nunca fetch de JSON no browser, nunca SSG.
    `id`, `nome`, `descricao_curta`, `icone`, `pillar` (URL da página
    agregadora), `paginas[]` (`slug`/`titulo`/`tipo`/`destaque`) e
    `relacionados[]` (ids de outros clusters, usados como 2.º nível nas
-   sugestões de "relacionados").
+   sugestões de "relacionados"). Opcional, no cluster ou na página: `atlas`
+   (o nó do Atlas dos direitos para onde ela manda — ver essa secção).
 2. **`scripts/sincronizar_clusters.py`** — idempotente, `--dry-run`
    disponível. Injecta HTML só entre estes marcadores; se um marcador
    não existir numa página que devia tê-lo, reporta e não altera nada:
@@ -1599,8 +1601,9 @@ SEO/integridade (JSON-LD, links, sitemap, pesquisa) — ver secção
 Nav única em todas as páginas do site, gerada a partir de `data/clusters.json`
 e injectada entre `<!-- NAV:INICIO -->` / `<!-- NAV:FIM -->` por
 `scripts/sincronizar_nav.py`. Estrutura: **Logo | Apoios ▾ (um item por
-cluster de `data/clusters.json`, pelos pillars) | Começa aqui | Notícias
-| Pesquisa**. "Guias" saiu
+cluster de `data/clusters.json`, pelos pillars, e no fim o Atlas dos direitos)
+| Começa aqui | Notícias | Pesquisa**. A linha do menu está cheia: mais um
+item não cabe. "Guias" saiu
 (redundante com "Apoios ▾"), os simuladores saíram da nav (vivem nos
 clusters e na homepage), "Sobre" ficou só no footer (já estava em
 todas as páginas).
@@ -2320,7 +2323,8 @@ computador, 13580px → ~3800px no telemóvel. Ordem: barra do topo e banner
 de destaque → hero (pesquisa, um só botão «Descobre a que tens direito»,
 selos com «Como verificamos →») → «Escolhe o teu tema» (`#guias-de-apoios`,
 `CLUSTERS:HOME`, cartões `.tema-card` só com ícone, nome e contagem; uma
-coluna no telemóvel) → «Simuladores» (`#simuladores-home`, 5 cartões
+coluna no telemóvel) → «Atlas dos direitos» (`.atlas-banda`, faixa escura com
+uma fotografia da rede; 2026-12-24) → «Simuladores» (`#simuladores-home`, 5 cartões
 `.sim-card` escritos à mão: PSU, abono, subsídio de desemprego, baixa
 médica, CSI; os restantes em `/simuladores.html`) → «Datas a não perder» →
 «Últimas notícias» (cartões compactos, sem o resumo — o resumo do feed só
@@ -2953,14 +2957,25 @@ por código contra a Google — a validação local é estrutural (JSON real,
 
 ---
 
-## ATLAS DOS DIREITOS (piloto, `atlas.html`)
+## ATLAS DOS DIREITOS (`atlas.html`)
 
 Mapa navegável dos direitos: uma rede viva de luz, em três dimensões, à volta da
 Constituição (nova direção pedida pelo Nuno a 2026-12-24; antes, a «Visão do
 Olimpo» do repo goal-roi). O mapa ocupa tudo e o resto é texto pousado sobre
-ele, sem caixas nem barras. Sem bibliotecas. `noindex`, fora do sitemap, da
-pesquisa e da navegação enquanto for piloto.
+ele, sem caixas nem barras. Sem bibliotecas. Aberto ao Google e ligado ao resto
+do site a 2026-12-24, a pedido do Nuno. Não tem todos os apoios, e a página di-lo.
 
+- **Entradas no site**: último item de «Apoios ▾» e linha própria no menu do
+  telemóvel (`sincronizar_nav.py`), a faixa `.atlas-banda` da página inicial e uma
+  ligação no fim dos guias e das listas de tema. Esta vem do campo `atlas` de
+  `data/clusters.json` (na página ou no tema): o nó que se abre, em
+  `/atlas.html#<nó>`. Todo o guia que é `pagina` de um nó tem de lhe ligar
+  (`test_guia_liga_de_volta_ao_mapa`).
+- **Data à vista**: o «Verificado a» da página é o `revisto` do JSON. Avança-se
+  nos dois quando os textos do mapa são relidos na lei.
+- **`assets/img/atlas-rede.webp`**: fotografia da rede sem nomes, para a página
+  inicial e para a imagem de partilha (`FUNDOS`, em `gerar_og_images.py`). Se o
+  desenho mudar muito, fotografa-se outra vez.
 - **`data/atlas.json`**: única fonte, curada à mão, nunca escrita pelo pipeline.
 - **`assets/js/atlas-rede.js`** dá a cada nó um lugar na rede (`dispoe()`) e tece
   os fios (`tece()`), sempre iguais para os mesmos dados: nunca `Math.random()`.

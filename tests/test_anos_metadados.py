@@ -145,7 +145,7 @@ EXCECOES_ANOS_HISTORICOS: dict[tuple[str, int], tuple[str, tuple[str, ...]]] = {
     ),
     ("carreiras-muito-longas.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",
-        ("sustentabilidade (art. 21.º-A, DL 187/2007).",),
+        ("factor de sustentabilidade (DL 187/2007).",),
     ),
     ("como-e-calculada.html", 2007): (
         "Decreto-Lei n.º 187/2007 — número do diploma, não uma data de vigência",

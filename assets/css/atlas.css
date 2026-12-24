@@ -41,7 +41,6 @@ html .atlas-pagina .nav-toggle { color: #F1FAF7; }
 .atlas-topo::before { content: ""; position: absolute; z-index: -1; inset: -70px -120px -70px -100px; background: radial-gradient(closest-side, rgba(2, 15, 13, .82), rgba(2, 15, 13, 0)); }
 html .atlas h1 { margin: 0; font-size: 1.62rem; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: #fff; }
 .atlas-traco { color: #0A3B36; padding: .04em .2em .1em; margin-left: -.04em; }
-.atlas-piloto { font: 500 .8rem/1 var(--letra); letter-spacing: 0; color: var(--mudo); }
 .atlas-topo p { margin: 6px 0 0; color: #CDE9E1; }
 .atlas[data-pronto] #atlas-estado { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .atlas #atlas-dica { width: fit-content; transition: opacity .5s, visibility 0s .5s; }

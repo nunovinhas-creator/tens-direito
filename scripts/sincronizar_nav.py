@@ -132,6 +132,7 @@ def render_nav(clusters: List[Cluster]) -> str:
           <button class="nav-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navApoiosDropdownMenu">Apoios</button>
           <div class="nav-dropdown-menu" id="navApoiosDropdownMenu" role="menu">
 {render_dropdown_apoios(clusters)}
+            <a href="/atlas.html" class="nav-atlas" role="menuitem">🗺️ Atlas dos direitos</a>
           </div>
         </div>
         <a href="/comecar-aqui.html">Começa aqui</a>
@@ -180,6 +181,7 @@ def render_nav(clusters: List[Cluster]) -> str:
         <summary><span aria-hidden="true">📋</span> Apoios</summary>
 {render_mobile_apoios(clusters)}
       </details>
+      <a href="/atlas.html">🗺️ Atlas dos direitos</a>
       <a href="/noticias.html">Notícias</a>
     </div>
   </div>"""

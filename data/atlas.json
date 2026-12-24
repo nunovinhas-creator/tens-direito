@@ -1,5 +1,5 @@
 {
- "aviso": "Versão piloto, com cobertura parcial. Não é uma representação completa da lei.",
+ "aviso": "O mapa não tem tudo: faltam apoios, condições e leis.",
  "revisto": "2026-12-23",
  "leis": {
   "dl220": {
@@ -418,8 +418,8 @@
     }
    ],
    "pagina": "carreiras-muito-longas.html",
-   "verificado": "4 de setembro de 2026",
-   "frase": "Com 48 anos de registo de remunerações — ou 46, se começaste a trabalhar antes dos 17 — podes reformar-te aos 60 anos",
+   "verificado": "24 de dezembro de 2026",
+   "frase": "Com 48 anos de registo de remunerações — ou 46, se começaste a descontar antes dos 17 — podes reformar-te aos 60 anos",
    "peso": 3,
    "estado": "vigente"
   },
@@ -428,7 +428,7 @@
    "nome": "360 dias em 24 meses",
    "tipo": "requisito",
    "area": "desemprego",
-   "desc": "Dias de trabalho por conta de outrem, com descontos, nos 24 meses antes de ficares sem emprego. Contam também os dias com subsídio de doença ou parental e, se for preciso, pode contar trabalho independente com descontos. Os dias já usados noutro subsídio de desemprego não contam.",
+   "desc": "Dias de trabalho por conta de outrem, com descontos, nos 24 meses antes de ficares sem emprego. Contam também os dias com subsídio de doença ou parental e, se for preciso, os de trabalho independente, quando esses descontos incluem a proteção no desemprego. Os dias já usados noutro subsídio de desemprego não contam.",
    "lei": [
     {
      "id": "dl220",

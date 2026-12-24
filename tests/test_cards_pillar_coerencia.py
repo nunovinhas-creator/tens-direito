@@ -68,7 +68,8 @@ def _extrair_pillar_lista(html: str) -> Set[str]:
     ini, fim = MARCADOR_PILLAR_LISTA
     m = re.search(rf"<!-- {ini} -->([\s\S]*?)<!-- {fim} -->", html)
     assert m, "marcador PILLAR-LISTA não encontrado ou vazio"
-    return set(re.findall(r'<li><a href="/([^"]+)"', m.group(1)))
+    # A ligação ao Atlas dos direitos, no fim da lista, não é uma página do tema: não tem card
+    return {h for h in re.findall(r'<li><a href="/([^"]+)"', m.group(1)) if not h.startswith("atlas.html#")}
 
 
 def _bloco_balanceado(html: str, tag_abertura: "re.Match[str]") -> str:

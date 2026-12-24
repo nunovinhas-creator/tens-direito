@@ -464,6 +464,39 @@ def test_render_relacionados_omite_cabecalho_sem_itens(tmp_path):
     assert "/noticias.html" in html
 
 
+# ── Ligação ao Atlas dos direitos (`atlas` em clusters.json) ─────────────
+
+def test_so_as_paginas_com_no_ligam_ao_atlas(tmp_path):
+    from sincronizar_clusters import render_pillar_lista, render_relacionados
+
+    dados = json.loads(json.dumps(_CLUSTERS_TESTE))
+    dados["clusters"][0]["atlas"] = "s-desemprego"
+    dados["clusters"][0]["paginas"][0]["atlas"] = "rsi"
+    (tmp_path / "clusters.json").write_text(json.dumps(dados), encoding="utf-8")
+    clusters = carregar_clusters(tmp_path / "clusters.json")
+    a, b = clusters
+
+    assert '<a href="/atlas.html#rsi">🗺️ Ver este tema no Atlas dos direitos →</a>' in render_relacionados(clusters, a, "artigo-1.html")
+    assert "/atlas.html" not in render_relacionados(clusters, a, "artigo-2.html")
+    # Na página de tema, o último item da lista, com o nome que o nó tem no mapa
+    ultimo = render_pillar_lista(a, {}).splitlines()[-1].strip()
+    assert ultimo == '<li><a href="/atlas.html#s-desemprego">«Fiquei desempregado» no Atlas dos direitos</a> <span class="badge">Mapa</span></li>'
+    assert "/atlas.html" not in render_pillar_lista(b, {})
+
+
+def test_no_que_nao_existe_no_atlas_e_reportado(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "atlas.json").write_text(json.dumps({"nos": [{"id": "rsi", "nome": "RSI"}]}), encoding="utf-8")
+    dados = json.loads(json.dumps(_CLUSTERS_TESTE))
+    dados["clusters"][0]["paginas"][0]["atlas"] = "rsi"
+    dados["clusters"][0]["paginas"][1]["atlas"] = "nao-existe"
+    (tmp_path / "clusters.json").write_text(json.dumps(dados), encoding="utf-8")
+
+    problemas = [x for x in validar_consistencia(carregar_clusters(tmp_path / "clusters.json"), tmp_path) if "data/atlas.json" in x]
+
+    assert problemas == ["'artigo-2.html' liga ao nó 'nao-existe', que não existe em data/atlas.json"]
+
+
 # ── Referência a clusters.css ────────────────────────────────────────────
 
 def test_injeta_referencia_clusters_css_num_artigo_membro(tmp_path):
