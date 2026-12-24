@@ -2955,41 +2955,53 @@ por código contra a Google — a validação local é estrutural (JSON real,
 
 ## ATLAS DOS DIREITOS (piloto, `atlas.html`)
 
-Mapa navegável dos direitos, com o aspeto da «Visão do Olimpo» (repo
-goal-roi) a partir do verde do site (pedido do Nuno, 2026-12-23). Sem
-bibliotecas. `noindex`, fora do sitemap, da pesquisa e da navegação enquanto
-for piloto.
+Mapa navegável dos direitos: uma rede viva de luz, em três dimensões, à volta da
+Constituição (nova direção pedida pelo Nuno a 2026-12-24; antes, a «Visão do
+Olimpo» do repo goal-roi). O mapa ocupa tudo e o resto é texto pousado sobre
+ele, sem caixas nem barras. Sem bibliotecas. `noindex`, fora do sitemap, da
+pesquisa e da navegação enquanto for piloto.
 
 - **`data/atlas.json`**: única fonte, curada à mão, nunca escrita pelo pipeline.
-- **`assets/js/atlas.js`**: dados, câmara, interação e texto; desenha tudo em 2D
-  quando não há WebGL2. **`assets/js/atlas-cena.js`**: a cena em WebGL2 (céu,
-  montanha, anéis, luz), adaptada de `docs/olimpo-cena.js`; só desenha. Um
-  aparelho lento perde efeitos aos poucos (`NIVEIS`) e, no fim, passa a 2D e
-  devolve a memória da placa gráfica. No modo leve, 30 imagens por segundo em
-  ecrãs de 60, 90 e 120 Hz.
-- **Abre parado e assim fica**: «Animar» põe a luz a correr, «Visita guiada» tem
-  seis passos (`PARAGENS`) que só avançam com um botão, e a câmara nunca anda
-  sozinha. Sem nada a mudar, não se desenha.
+- **`assets/js/atlas-rede.js`** dá a cada nó um lugar na rede (`dispoe()`) e tece
+  os fios (`tece()`), sempre iguais para os mesmos dados: nunca `Math.random()`.
+  **`assets/js/atlas-cena.js`** só desenha, em WebGL2. **`assets/js/atlas.js`**
+  tem o resto: datas, câmara, nomes, fichas, lista e o desenho em 2D para quem
+  não tem placa gráfica. Um aparelho lento perde fios aos poucos (`NIVEIS`),
+  passa a 2D, devolve a memória da placa e, no fim, pára.
+- **Um nó novo em `atlas.json` arruma-se sozinho** na sua área: não há lugares
+  para escrever à mão.
+- **Abre vivo**: a rede nasce do centro, respira e a câmara balança devagar.
+  «Parar» deixa tudo onde está. Quem pede menos movimento ao aparelho vê-a feita
+  e parada. No telemóvel, metade das imagens quando só anda a luz e nenhuma ao
+  fim de três minutos sem lhe tocarem. «Visita guiada» tem seis passos
+  (`PARAGENS`) que só avançam com um botão.
+- **Escolher um nó junta à volta dele tudo a que está ligado** (`constela()`), com
+  os nomes todos à vista e fora do que está escrito por cima. Também se escolhe
+  uma área, pelo nome dela no mapa, e uma ligação, tocando no fio: a ficha diz o
+  que a relação quer dizer (`SENTIDO`), a lei e o artigo, ou que só junta temas.
 - **Lista por baixo do mapa** (`#atlas-texto`, `fazLista()`): a outra porta de
   entrada, com todos os nós, ligações e alterações. O texto é o mesmo da ficha
   (`corpoDoNo()`), nunca escrito duas vezes. Sem canvas, é o que fica. Por isso a
   roda do rato e o dedo deslizam a página por cima do mapa: aproxima-se com os
   botões, com Ctrl e no ecrã inteiro.
-- **O que cada sítio quer dizer**: de fora para dentro, situações de vida,
-  apoios e condições; na encosta, quem trata, o IAS (`tipo: valor`) e as leis;
-  no cume (`cume: true`), a Constituição. O verde-lima só marca o que mudou.
-- Ligação `documentada` (linha cheia): o diploma e o artigo têm de constar do
-  guia citado. O resto é `tematica` (tracejado) e não afirma direito nem
-  acumulação.
+- **O que cada sítio quer dizer**: no centro (`cume: true`), a Constituição, uma
+  esfera; à volta dela, as leis, quem trata e o IAS (`tipo: valor`); depois, os
+  apoios e as condições; nas pontas, as situações de vida, cujo nome aparece
+  sempre. Cada área tem a sua cor. O verde-lima só marca o que mudou (e o nome do
+  site).
+- Ligação `documentada` (fios contínuos, com luz a correr das leis para as
+  pessoas): o diploma e o artigo têm de constar do guia citado. O resto é
+  `tematica` (grãos soltos) e não afirma direito nem acumulação.
 - **Alterações (`eventos`)**: `estado` é `confirmada` (publicada em DR, `data` =
   dia da publicação), `por-publicar` ou `detetada`. Só as `confirmada` acendem
   nós e largam luz; as outras ficam a tracejado branco. Com data futura não
-  aparecem. Sem alterações no período, a mensagem é neutra.
+  aparecem. Sem alterações no período, a mensagem é neutra. O painel «O que
+  mudou» abre fechado, para o mapa ter o ecrã todo.
 - **Alteração nova**: entrada em `eventos` com `fonte`, `data`, `pagina` (o guia
   que a explica), `nos` (o primeiro é o que a câmara mostra) e `de` (a lei do
-  mapa de onde parte a luz, ou `null`: parte do cume). Primeiro o guia, depois
-  o mapa: `tests/test_atlas.py` exige o diploma, a data e os números do mapa no
-  guia ou em `fontes.html`.
+  mapa de onde parte a luz, ou `null`: parte da Constituição). Primeiro o guia,
+  depois o mapa: `tests/test_atlas.py` exige o diploma, a data e os números do mapa
+  no guia ou em `fontes.html`.
 - **O mapa muda com os guias**: cada apoio, condição e valor, e cada ligação com
   lei (menos «Regulado por»), tem `frase`, uma frase do guia, tal e qual (como em
   `data/prazos.json`). Se o guia a perder, o
@@ -3017,8 +3029,9 @@ for piloto.
   passar a `publicado`, o teste obriga a atualizar `parental-2027`.
 - `verificado` é o carimbo do guia à data em que o mapa foi conferido.
 - **Testes**: o Chromium do CI não tem placa gráfica e desenha em 2D;
-  `window.ATLAS = {forca: true}` obriga ao WebGL2. `RELOGIO` dá um relógio que só
-  anda quando se manda, para contar imagens por segundo.
+  `window.ATLAS = {forca: true}` obriga ao WebGL2 e `{parado: true}` abre o mapa
+  parado, que é como correm os testes que não tratam do movimento. `RELOGIO` dá um
+  relógio que só anda quando se manda, para contar imagens por segundo.
 
 ---
 
