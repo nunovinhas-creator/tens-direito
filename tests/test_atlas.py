@@ -737,7 +737,7 @@ def test_comandos_dentro_do_ecra_e_sem_se_taparem(abrir, largura, altura):
 
 def test_abre_vivo_e_para_quando_se_pede(abrir):
     """A rede nasce, respira e a câmara balança devagar. «Parar» deixa tudo onde está e o mapa deixa de desenhar."""
-    p, erros = abrir(antes="window.ATLAS = {gl: false}" + RELOGIO + SEM_TINTA, ecra=COMPUTADOR)
+    p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 2}" + RELOGIO + SEM_TINTA, ecra=COMPUTADOR)
     assert p.evaluate("passa(500, 50)") > 5 and p.evaluate("AtlasDireitos.estado.entra") < 2, "a rede ainda está a nascer"
     p.evaluate("passa(12000, 25)")
     assert p.locator("#atlas-pausa").get_attribute("aria-label") == "Parar o movimento"
@@ -1052,13 +1052,52 @@ def test_aparelho_lento_passa_a_2d_e_devolve_a_memoria(abrir):
     assert p.evaluate("AtlasDireitos.estado.parado") and not erros, "nem em 2D acompanha: fica parado"
 
 
+def test_sem_placa_grafica_a_rede_quieta_tem_os_fios_todos(abrir):
+    """A mexer, dois fios por ligação. Quieta, um retrato com todos, feito aos poucos; e só a luz continua a andar por cima."""
+    p, erros = abrir(antes="window.ATLAS = {gl: false}" + RELOGIO + """;(o => {
+        window.tracos = window.noRetrato = 0;
+        CanvasRenderingContext2D.prototype.stroke = function (...a) { tracos++; noRetrato += this.canvas.className === 'atlas-folha'; return o.apply(this, a); };
+    })(CanvasRenderingContext2D.prototype.stroke);""", ecra=COMPUTADOR)
+    retrato = "document.querySelectorAll('.atlas-folha')[2]"
+    luz = f"(c => {{ const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 1; i < d.length; i += 40) s += d[i]; return s / (d.length / 40); }})({retrato})"
+    p.evaluate("passa(9000, 50)")
+    assert p.evaluate(f"{retrato}.style.opacity || '0'") == "0", "enquanto nasce, não há retrato"
+    p.evaluate("passa(4000, 16)")
+    assert p.evaluate("noRetrato") > 3500, "o retrato leva os fios todos, os ramos e o tecido"
+    assert p.evaluate(f"{retrato}.style.opacity") == "1"
+    parada = p.evaluate(luz)
+    assert parada > 25
+    p.evaluate("tracos = 0")
+    imagens = p.evaluate("passa(1000, 1000 / 60)")
+    assert 28 <= imagens <= 31 and p.evaluate("tracos") / imagens < 160, "em repouso só se desenha a luz, a esfera e os nós"
+    p.evaluate("AtlasDireitos.abre('s-doenca')")
+    p.evaluate("passa(100, 16)")
+    assert p.evaluate(f"{retrato}.style.opacity") == "0", "o retrato antigo sai logo que alguma coisa se mexe"
+    p.evaluate("passa(6000, 16)")
+    assert p.evaluate(f"{retrato}.style.opacity") == "1" and p.evaluate(luz) != parada and not erros
+
+
+def test_um_soluco_nao_tira_fios_a_ninguem(abrir):
+    """Só um aparelho lento de forma continuada desce de nível. Antes, uma imagem de um quarto de segundo bastava, e para sempre."""
+    p, erros = abrir(antes="window.ATLAS = {gl: false}" + RELOGIO + SEM_TINTA, ecra=COMPUTADOR)
+    p.evaluate("passa(16000, 16)")
+    for _ in range(5):
+        p.evaluate("passa(400, 400)")
+        p.evaluate("passa(1500, 16)")
+    assert p.evaluate("AtlasDireitos.estado.nivel") == 0
+    p.evaluate("passa(8000, 120)")
+    assert p.evaluate("AtlasDireitos.estado.nivel") == 1 and p.evaluate("document.querySelectorAll('.atlas-folha')[2].style.opacity") == "0" and not erros
+
+
 def test_placa_grafica_perdida_nao_deixa_o_mapa_em_branco(abrir):
     p, _ = abrir(antes="window.ATLAS = {forca: true, nivel: 4, parado: true}", ecra={"width": 480, "height": 640})
     p.wait_for_function("document.getElementById('atlas').dataset.cena === 'webgl'", timeout=60000)
     _sossega(p)  # parado, ninguém está a desenhar para dar por isso
     p.evaluate("document.getElementById('atlas-cena').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()")
     p.wait_for_function("document.getElementById('atlas').dataset.cena === '2d'", timeout=30000)
-    assert p.evaluate("(c => c.getContext('2d').getImageData(c.width / 2, c.height / 2, 1, 1).data[3])(document.getElementById('atlas-tela'))") > 0
+    _sossega(p)
+    assert p.locator(".atlas-folha").count() == 3, "o fundo volta à página"
+    assert p.evaluate("(c => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.filter((v, i) => i % 4 === 3 && v).length)(document.getElementById('atlas-tela'))") > 5000
 
 
 def test_escondida_ou_fora_do_ecra_nao_desenha(abrir):

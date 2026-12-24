@@ -2967,7 +2967,12 @@ pesquisa e da navegação enquanto for piloto.
   **`assets/js/atlas-cena.js`** só desenha, em WebGL2. **`assets/js/atlas.js`**
   tem o resto: datas, câmara, nomes, fichas, lista e o desenho em 2D para quem
   não tem placa gráfica. Um aparelho lento perde fios aos poucos (`NIVEIS`),
-  passa a 2D, devolve a memória da placa e, no fim, pára.
+  passa a 2D, devolve a memória da placa e, no fim, pára. Só conta a lentidão
+  continuada (o tempo mediano de cada segundo): um soluço não tira fios.
+- **Sem placa gráfica** (muitos computadores de serviço), a mexer desenham-se dois
+  fios por ligação; assim que a rede pára, faz-se dela um retrato com os fios
+  todos (`faz()`), uns quantos por imagem, e só a luz, a esfera e os nós andam
+  por cima. Em 2D a câmara não balança: qualquer mudança refaz o retrato.
 - **Um nó novo em `atlas.json` arruma-se sozinho** na sua área: não há lugares
   para escrever à mão.
 - **Abre vivo**: a rede nasce do centro, respira e a câmara balança devagar.
