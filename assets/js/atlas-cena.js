@@ -1,14 +1,14 @@
-/* Atlas dos direitos: a cena em WebGL2. Céu, montanha, chão com anéis e ligações, tudo a partir do verde do site. O que é
-   só enfeite fica ténue, para se lerem os nomes e as ligações. Só desenha: o que mostra, as cores das áreas e a câmara vêm de atlas.js. Sem WebGL2, ou
-   sem placa gráfica, devolve null e atlas.js desenha em 2D. */
+/* Atlas dos direitos: a cena em WebGL2. Desenha o que atlas-rede.js teceu: milhares de fios de luz, as células dos nós, a
+   esfera armilar no centro e a poeira, com profundidade de campo como numa lente. Só desenha: os lugares, o que está aceso
+   e a câmara vêm de atlas.js, a cada imagem. Sem WebGL2, ou sem placa gráfica, devolve null e atlas.js desenha em 2D. */
 (function () {
   'use strict';
-  const FITA = 18, // números por fita: A(3) B(3) cor(3) alfa | sobe largura modo fase | x0 x1 velocidade reserva (na ligação, x1 é o número de traços)
-    ORBE = 15, // números por orbe: lugar(3) tamanho | cor(3) tipo | cor da alteração(3) calor | vida fase reserva
-    PASSOS = 22, // troços de cada fita
-    ANEIS = 3, // condições, apoios e situações
-    ONDAS = 8,
-    BANDAS = 4;
+  const REDE = window.AtlasRede,
+    CELULA = 16, // números por célula: lugar(3) raio | cor(3) tipo | cor da alteração(3) calor | vida fase escolhida reserva
+    COMETA = 15, // números por cometa: A(3) B(3) meio(3) | cor(3) força | avanço cauda
+    AREAS = 6,
+    PASSOS = 26, // troços de cada cometa
+    EIXO = 32; // pontos guardados da linha do meio de cada ligação
 
   // ---------------------------------------------------------------- shaders
   const COMUM = `#version 300 es
@@ -18,39 +18,34 @@ uniform vec4 uRot;   // cos e sen do rumo, cos e sen da inclinação
 uniform vec4 uLen;   // distância focal, distância da câmara, centro do palco
 uniform vec4 uTela;  // largura, altura, píxeis por ponto, relógio em segundos
 uniform vec3 uCam;
-uniform float uPl;   // 0 em 3D, 1 em plano
-uniform vec3 uPal[8];
+uniform vec4 uModo;  // cos e sen da volta do mapa (deitado ou ao alto), 0 em relevo e 1 em plano, amplitude do movimento
+uniform vec4 uFoco;  // distância focada, abertura, entrada (segundos desde que a rede começou a nascer), -
 const float TAU = 6.2831853;
-// Escritas por extenso para darem o mesmo em todas as placas: pow() com base negativa e smoothstep() com os limites
-// trocados não têm resultado definido, e no Windows (Direct3D) podem sair manchas
 float quad(float x) { return x * x; }
+// Escrita por extenso para dar o mesmo em todas as placas: smoothstep() com os limites trocados não tem resultado definido
 float passa(float a, float b, float x) { float t = clamp((x - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
-float angulo(float y, float x) { return atan(y, abs(x) + abs(y) < 1e-6 ? 1e-6 : x); }
-vec3 mundo(float a) { // a cor de cada lado do mapa: verde, com um tom da área que lá está
-  float t = fract(a / TAU) * 8.;
-  int i = int(t);
-  return mix(uPal[i & 7], uPal[(i + 1) & 7], passa(0., 1., fract(t)));
-}
-vec3 altura(float h) { // a cor da encosta, do sopé ao cume: tinta, verde do site, menta e quase branco
-  vec3 c = mix(vec3(.01, .20, .19), vec3(.03, .46, .42), passa(0., .26, h));
-  c = mix(c, vec3(.05, .80, .62), passa(.26, .56, h));
-  c = mix(c, vec3(.42, .98, .70), passa(.56, .84, h));
-  return mix(c, vec3(.90, 1., .92), passa(.84, 1., h));
-}
 float sorte(uint n, uint k) {
   n = (n ^ 61u) ^ (n >> 16); n += k * 374761393u; n = (n ^ (n >> 13)) * 1274126177u; n ^= n >> 16;
   return float(n & 0xffffffu) / 16777215.;
 }
 `;
   const LENTE = `
-vec4 lente(vec3 p, out float s) { // a mesma projeção de atlas.js
+vec3 vive(vec3 p) { // a rede respira toda junta: é o mesmo movimento de atlas.js
+  float T = uTela.w; vec3 q = p * .0062;
+  return p + uModo.w * vec3(sin(q.y * 1.7 + T * .31) + sin(q.z * 2.3 - T * .23 + 1.7), sin(q.z * 1.9 + T * .27 + .6) + sin(q.x * 2.1 + T * .19 + 4.1),
+    sin(q.x * 1.6 - T * .25 + 2.2) + sin(q.y * 2.2 + T * .21 + .9));
+}
+vec3 volta(vec3 p) { return vec3(p.x * uModo.x - p.y * uModo.y, p.x * uModo.y + p.y * uModo.x, p.z * (1. - uModo.z)); }
+vec3 olho(vec3 p) { // no referencial da câmara: direita, cima e distância
   p -= uCam;
   float X = p.x * uRot.x - p.z * uRot.y, Z = p.x * uRot.y + p.z * uRot.x;
-  float w = max(60., uLen.y - (p.y * uRot.w + Z * uRot.z));
-  s = uLen.x / w;
-  vec2 t = vec2(uLen.z + X * s, uLen.w - (p.y * uRot.z - Z * uRot.w) * s);
-  return vec4((t.x / uTela.x * 2. - 1.) * w, (1. - t.y / uTela.y * 2.) * w, clamp((w - uLen.y) / 900., -1., 1.) * w, w);
+  return vec3(X, p.y * uRot.z - Z * uRot.w, uLen.y - (p.y * uRot.w + Z * uRot.z));
 }
+vec2 ecra(vec3 e) { float s = uLen.x / max(e.z, 30.); return vec2(uLen.z + e.x * s, uLen.w - e.y * s); } // em pontos
+vec4 corta(vec2 t) { return vec4(t.x / uTela.x * 2. - 1., 1. - t.y / uTela.y * 2., 0., 1.); }
+float desfoca(float w) { return min(uFoco.y * abs(1. - uFoco.x / max(w, 30.)), uFoco.y * 3.2); } // raio da mancha, em pontos
+float nevoa(float w) { return exp(-max(0., w - uLen.y + 120.) * .00115) * passa(70., 300., w); }
+vec3 vira(vec3 v, vec4 g) { return v * g.w + cross(g.xyz, v) + g.xyz * dot(g.xyz, v) / max(1. + g.w, .15); } // com a ligação, quando os nós mudam de sítio
 `;
   const RUIDO = `
 uniform sampler2D uRuido;
@@ -64,261 +59,197 @@ float n3(vec3 p) {
   const TELA_CHEIA = `out vec2 vP;
 void main() { vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); vP = p; gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
 
-  const CEU = `${RUIDO}
+  // O fundo: tinta verde quase preta, com a luz do centro e manchas muito largas
+  const FUNDO = `${RUIDO}
+uniform vec4 uCentro; // onde está o centro da rede no ecrã, em pontos, e a força da luz
 in vec2 vP; out vec4 o;
-float nuvem(vec3 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * n3(p); p = p * 2.03 + vec3(11.7, 3.1, 7.9); a *= .5; } return s; }
 void main() {
-  vec2 v = vec2(vP.x * uTela.x - uLen.z, uLen.w - (1. - vP.y) * uTela.y) / 640.;
-  vec3 d = normalize(vec3(uRot.x, 0., -uRot.y) * v.x + vec3(-uRot.y * uRot.w, uRot.z, -uRot.x * uRot.w) * v.y - vec3(uRot.y * uRot.z, uRot.w, uRot.x * uRot.z));
-  float t = uTela.w * .014;
-  vec3 q = d * 1.9 + vec3(0., t, 0.);
-  float w = nuvem(q + nuvem(q * 1.4 - t) * 1.7);
-  float a = passa(.36, .80, w), b = passa(.40, .82, nuvem(q * 1.15 + vec3(5.2, 1.3 - t, 8.1) + w)), c = passa(.50, .88, nuvem(q * .95 + vec3(-3.7, 9.2, 2.4) + w * 1.5));
-  vec3 cor = vec3(.003, .018, .017) + a * a * vec3(.0, .20, .19) + b * b * vec3(.02, .30, .20) + c * c * vec3(.14, .26, .07);
-  cor *= .62 + .62 * passa(-.55, .5, d.y);
+  vec2 t = vec2(vP.x * uTela.x, (1. - vP.y) * uTela.y), q = (t - uCentro.xy) / uCentro.z;
+  float d = length(q), T = uTela.w * .012;
+  vec2 m = t / uCentro.z * 1.5 + vec2(uRot.y, uRot.w) * 1.4;
+  float a = n2(m * 1.1 + T) * .6 + n2(m * 2.6 - T + 9.) * .4, b = n2(m * .8 + 31. + a * 1.6 - T);
+  vec3 cor = vec3(.0030, .0150, .0138);
+  cor += vec3(.006, .056, .049) * exp(-d * d * 1.7) * (.5 + .9 * a) * uCentro.w;
+  cor += vec3(.004, .030, .030) * quad(passa(.42, .86, b)) * (.55 + .45 * exp(-d));
+  cor += vec3(.014, .026, .006) * quad(passa(.58, .95, a * .5 + b * .5)) * .7;
   o = vec4(cor, 1.);
 }`;
 
-  const FUNDO = `uniform sampler2D uTex; in vec2 vP; out vec4 o; void main() { o = vec4(textureLod(uTex, vP, 0.).rgb, 1.); }`;
+  const FIO_V = `${LENTE}
+layout(location = 0) in vec3 aO; layout(location = 1) in float aU; layout(location = 2) in vec4 aT; layout(location = 3) in uvec4 aI; layout(location = 4) in vec4 aX;
+uniform sampler2D uNos, uLig;
+uniform vec3 uCor[${AREAS}];
+out vec3 vC; out vec4 vA, vB; flat out vec4 vL, vF;
+// vA: lado, avanço, meia largura (píxeis), píxeis por unidade de avanço | vB: alfa, nascido, desfocado, -
+// vL: antes, depois, avanço da onda, sentido | vF: tipo, acaso, comprimento, fase da ligação
+void main() {
+  int tipo = int(aI.w), i = int(aI.z);
+  vec4 A = texelFetch(uNos, ivec2(int(aI.x), 0), 0), B = texelFetch(uNos, ivec2(int(aI.y), 0), 0);
+  float u = aU, K = uTela.z, T = uTela.w;
+  vec3 o = aO * ${REDE.ESCALA.toFixed(1)}, t = aT.xyz, cA = uCor[int(aX.x * 255. + .5)], cB = uCor[int(aX.y * 255. + .5)];
+  vec4 l = texelFetch(uLig, ivec2(i, 0), 0), k = texelFetch(uLig, ivec2(i, 1), 0);
+  if (tipo <= ${REDE.TIPO.tema}) { vec4 g = texelFetch(uLig, ivec2(i, 2), 0); o = vira(o, g) * k.x; t = vira(t, g); } // encurtada, enrola menos os fios
+  if (tipo == ${REDE.TIPO.esfera}) { // a esfera roda inteira sobre o seu eixo inclinado, sempre ao alto
+    float g = T * .13, c = cos(g), s = sin(g); mat3 r = mat3(c, 0., -s, 0., 1., 0., s, 0., c);
+    r = mat3(.927, .375, 0., -.375, .927, 0., 0., 0., 1.) * mat3(1., 0., 0., 0., .940, .342, 0., -.342, .940) * r;
+    r = mat3(uModo.x, -uModo.y, 0., uModo.y, uModo.x, 0., 0., 0., 1.) * r;
+    o = r * o; t = r * t;
+  }
+  vec3 p = volta(vive(mix(A.xyz, B.xyz, u) + o)), e = olho(p), f = olho(p + volta(t) * 2.);
+  vec2 a = ecra(e), b = ecra(f), d = b - a;
+  float porUnidade = length(d) * .5; d = porUnidade > 1e-4 ? d / (porUnidade * 2.) : vec2(1., 0.);
+  float w = e.z, s = uLen.x / max(w, 30.);
 
-  const ESTRELAS_V = `
-out vec3 vC;
+  float larg, alfa; vec3 c;
+  vL = vec4(1., 1., 9., 1.); vF = vec4(float(tipo), aX.z, 1., 0.);
+  if (tipo <= ${REDE.TIPO.tema}) {
+    vL = l; vF.z = k.y; vF.w = fract(float(i) * .618034);
+    c = mix(cA, cB, passa(.12, .88, u));
+    float v = fract(aX.z * 91.7);
+    if (tipo == 0) { larg = .30 + .34 * v * v; alfa = .10 + .34 * v * v; c = mix(c, vec3(.10, .74, .58), .42 * fract(aX.z * 37.3)); }
+    else { larg = .80 + .45 * v; alfa = .26 + .40 * v; c = mix(c, vec3(.45, .92, .80), .30); }
+  } else if (tipo == ${REDE.TIPO.ramo}) { larg = mix(1.15, .16, sqrt(u)); alfa = .34 * pow(1. - u, 1.1) * A.w; c = mix(cA, vec3(.10, .62, .54), u * .8); }
+  else if (tipo == ${REDE.TIPO.tecido}) { larg = .34; alfa = .155 * sin(u * 3.1416) * A.w; c = mix(cA, vec3(.04, .52, .46), .58); }
+  else if (tipo == ${REDE.TIPO.longe}) { larg = .8; alfa = .30 * sin(u * 3.1416); c = mix(cA, vec3(.03, .42, .38), .80); }
+  else { larg = .55 + .45 * aX.z; alfa = 1.5 * aX.z * (.30 + .70 * passa(100., -100., w - olho(volta(vive(A.xyz))).z)) * min(A.w * A.w, 1.25); c = vec3(.70, 1., .88); }
+
+  float h = aX.w * ${REDE.HORA.toFixed(1)}, nasceu = passa(h, h + .30, uFoco.z), ponta = exp(-abs(uFoco.z - h - .1) * 7.) * step(uFoco.z, 7.);
+  float mancha = desfoca(w) * K, fino = larg * s * K, meia = max(tipo == 1 ? 1.05 : .62, fino), total = sqrt(meia * meia + mancha * mancha);
+  alfa *= mix(1., min(1., fino / meia), .55) * pow(meia / total, .86) * nevoa(w);
+  vC = c * (1. + ponta * 2.2); vB = vec4(alfa, nasceu, mancha / total, 0.);
+  vA = vec4(aT.w, u, total, porUnidade * K * vF.z);
+  // o que não se vê fica sem largura, no seu lugar: posto fora do ecrã, puxava com ele um risco
+  gl_Position = corta(a + vec2(-d.y, d.x) * aT.w * (alfa * nasceu < .0012 || w < 60. ? 0. : total * 1.5 + .5) / K);
+}`;
+  const FIO_F = `
+in vec3 vC; in vec4 vA, vB; flat in vec4 vL, vF; out vec4 o;
+void main() {
+  float x = vA.x * 1.5, u = vA.y, T = uTela.w, i = exp(-x * x * 2.2), luz = 1.; vec3 c = vC;
+  if (vF.x < 1.5) {
+    float ao = vL.w > 0. ? u : 1. - u, passou = passa(ao - .02, ao + .06, vL.z), frente = exp(-abs(vL.z - ao) * 13.) * step(vL.z, 1.6);
+    luz = mix(vL.x, vL.y, passou);
+    if (vF.x < .5) { // lei citada: fio contínuo. De vez em quando, um impulso atravessa o feixe, das leis para as pessoas
+      float n = max(1., floor(vF.z / 340.)), q = fract(u * n - T * (30. / vF.z) * n + vF.w + vF.y * .07) - .5;
+      luz *= .82 + 1.25 * exp(-q * q * 90.);
+    } else { // só junta temas: grãos soltos
+      float n = floor(vF.z / 8.5), g = fract(u * n - T * .32 + vF.y) - .5, y = g / n * vA.w;
+      i = exp(-(y * y + x * x * vA.z * vA.z) / (vA.z * vA.z) * 1.9);
+    }
+    luz += frente * (1.2 + luz * 1.4); c = mix(c, vec3(1.), frente * .4);
+  }
+  o = vec4(c * (i * luz * vB.x * vB.y), 0.);
+}`;
+
+  const PO_V = `${LENTE}
+uniform vec3 uCor[${AREAS}];
+out vec4 vC; flat out vec2 vR;
 void main() {
   uint i = uint(gl_VertexID);
-  float u = sorte(i, 1u) * 2. - 1., a = sorte(i, 2u) * TAU, r = sqrt(max(0., 1. - u * u));
-  vec3 d = vec3(cos(a) * r, u, sin(a) * r);
-  float X = d.x * uRot.x - d.z * uRot.y, Z = d.x * uRot.y + d.z * uRot.x, f = -(d.y * uRot.w + Z * uRot.z);
-  vec2 t = vec2(uLen.z + 640. * X / f, uLen.w - 640. * (d.y * uRot.z - Z * uRot.w) / f);
-  gl_Position = f < .12 ? vec4(2., 2., 2., 1.) : vec4(t.x / uTela.x * 2. - 1., 1. - t.y / uTela.y * 2., 0., 1.);
-  float b = sorte(i, 3u);
-  gl_PointSize = (1.1 + 2.4 * b * b * b) * uTela.z;
-  float k = sorte(i, 4u);
-  vec3 c = k < .35 ? vec3(.56, 1., .88) : k < .5 ? vec3(.80, 1., .62) : vec3(.94, 1., .98);
-  vC = c * (.22 + .9 * b * b) * (.72 + .28 * sin(uTela.w * (.6 + 2.6 * sorte(i, 5u)) + a * 9.));
+  float a = sorte(i, 1u) * TAU, y = sorte(i, 2u) * 2. - 1., r = pow(sorte(i, 3u), .62), b = sorte(i, 4u), g = sorte(i, 5u), T = uTela.w;
+  vec3 p = vec3(cos(a) * r * 1050., y * 560. * (.45 + .55 * sorte(i, 6u)), sin(a) * r * 900.);
+  p += vec3(sin(T * .05 + b * 40.), sin(T * .041 + g * 40.), cos(T * .045 + b * 23.)) * 26. * step(1e-3, uModo.w);
+  vec3 e = olho(volta(vive(p))); float w = e.z, s = uLen.x / max(w, 30.), K = uTela.z;
+  float base = (.55 + 1.15 * b * b * b) * s * K, m = desfoca(w) * K, tam = sqrt(quad(max(base, .7)) + m * m);
+  gl_Position = w < 90. ? vec4(2., 2., 2., 1.) : corta(ecra(e));
+  gl_PointSize = min(tam * 2.6 + 1., 120.);
+  float brilho = .7 + .3 * sin(T * (.4 + 1.3 * g) + b * 60.);
+  vC = vec4(mix(uCor[int(i % ${AREAS}u)], vec3(.45, .95, .82), .62), (.22 + .9 * b * b) * quad(max(base, .7) / tam) * nevoa(w) * brilho * passa(.4 + b * 2., 1.6 + b * 2., uFoco.z));
+  vR = vec2(m / tam, gl_PointSize);
 }`;
-  const ESTRELAS_F = `in vec3 vC; out vec4 o; void main() { float d = length(gl_PointCoord - .5) * 2.; o = vec4(vC * exp(-d * d * 3.), 0.); }`;
-
-  const CHAO = `${RUIDO}
-uniform float uAneis[${ANEIS}];
-uniform vec4 uOndas[${ONDAS}];  // x, z, início, força
-uniform vec3 uOndaCor[${ONDAS}];
-uniform float uSimples;
-in vec2 vP; out vec4 o;
-float traco(float d, float w) { return exp(-d * d / (w * w)); }
-float nevoa(vec2 p) { return n2(p) * .55 + n2(p * 2.1 + 7.3) * .28 + n2(p * 4.3 + 1.9) * .17; }
-vec2 gira(vec2 p, float a) { float c = cos(a), s = sin(a); return vec2(p.x * c - p.y * s, p.x * s + p.y * c); }
-void main() {
-  // raio da câmara por este píxel até ao plano y = 0
-  vec2 v0 = vec2(vP.x * uTela.x - uLen.z, uLen.w - (1. - vP.y) * uTela.y) / uLen.x;
-  vec3 para = vec3(uRot.y * uRot.z, uRot.w, uRot.x * uRot.z), dir = vec3(uRot.x, 0., -uRot.y) * v0.x + vec3(-uRot.y * uRot.w, uRot.z, -uRot.x * uRot.w) * v0.y - para;
-  vec3 olho = uCam + para * uLen.y;
-  float dist = -olho.y / dir.y;
-  vec2 q0 = olho.xz + dir.xz * dist;
-  float r = length(q0), a = angulo(q0.y, q0.x), T = uTela.w, fw = clamp(length(vec2(dFdx(r), dFdy(r))), .4, 14.);
-  o = vec4(0.);
-  if (dist < 0. || r > 758.) return;
-  vec3 m = mundo(a), cor = vec3(0.);
-  // poeira: roda mais depressa junto ao centro (duas fases cruzadas, para nunca se enrolar)
-  float faixa = passa(170., 260., r) * passa(690., 470., r), n;
-  if (uSimples < .5) {
-    float f1 = fract(T / 18.), f2 = fract(T / 18. + .5), w = abs(f1 * 2. - 1.), v = 1.5 * pow(220. / max(r, 140.), 1.3);
-    n = .5 + (mix(nevoa(gira(q0, -v * f1) / 74.), nevoa(gira(q0, -v * f2) / 74. + 31.), w) - .5) * 1.35;
-  } else n = n2(gira(q0, -T * .04) / 58.) * .7 + n2(gira(q0, -T * .05) / 21.) * .3;
-  cor += m * quad(passa(.40, .90, n)) * faixa * .14;
-  cor += m * faixa * .012;
-  // os três anéis: condições, apoios e situações, do mais claro para o mais fundo
-  for (int i = 0; i < ${ANEIS}; i++) {
-    float R = uAneis[i], d = r - R, k = float(i) / ${(ANEIS - 1).toFixed(1)};
-    vec3 c = i == 0 ? vec3(.62, 1., .84) : i == 1 ? vec3(.16, .92, .74) : vec3(.08, .66, .60);
-    c *= min(1., 1.6 / fw); // um traço mais largo não brilha mais
-    cor += c * (traco(d, fw * .9) * .85 + traco(d, 7.) * .05);
-    // marcas a rodar, cada anel com a sua cadência
-    float N = 54. + 24. * float(i), sent = (i & 1) == 0 ? 1. : -1., q = fract(a / TAU * N + sent * T * (.7 - .15 * float(i)));
-    float marca = passa(.10, .05, abs(q - .5)) * passa(3.5, 5., d) * passa(12., 10.5, d);
-    float volta = fract(a / TAU * 3. - sent * T * .035 + k), arco = passa(.0, .02, volta) * step(volta, .42);
-    cor += c * marca * (.22 + .78 * arco) * .32;
-  }
-  // ondas de choque
-  for (int i = 0; i < ${ONDAS}; i++) {
-    float dt = T - uOndas[i].z;
-    if (uOndas[i].w <= 0. || dt < 0. || dt > 3.4) continue;
-    float d = length(q0 - uOndas[i].xy) - dt * 250.;
-    cor += uOndaCor[i] * uOndas[i].w * (traco(d, 5.) * 1.1 + traco(d + 26., 26.) * .30) * exp(-dt * 1.5);
-  }
-  o = vec4(cor * passa(758., 700., r), 0.);
+  const PO_F = `in vec4 vC; flat in vec2 vR; out vec4 o;
+void main() { // focado é um ponto; desfocado é um disco, como numa fotografia
+  float d = length(gl_PointCoord - .5) * 2., disco = passa(1., .82, d) * (.55 + .45 * passa(.3, .86, d)) * .62, ponto = exp(-d * d * 4.);
+  o = vec4(vC.rgb * vC.a * mix(ponto, disco, passa(.72, .96, vR.x)), 0.);
 }`;
 
-  const SERRA_V = `${LENTE}
-layout(location = 0) in vec4 aP; // lugar e ângulo (0 a 1)
-out vec3 vW; out float vH, vA;
-void main() { vH = aP.y; vA = aP.w; vW = vec3(aP.x, aP.y * (1. - uPl * .999), aP.z); float s; gl_Position = lente(vW, s); }`;
-  const SERRA = `${RUIDO}
-uniform vec4 uBandas[${BANDAS}]; // início, cor
-uniform float uAlt, uFoco;
-in vec3 vW; in float vH, vA; out vec4 o;
-float risco(float x, float g) { return 1. - passa(g * .35, g * 1.45, abs(fract(x - .5) - .5) / max(fwidth(x), 1e-4)); }
-void main() {
-  float h = clamp(vH / uAlt, 0., 1.), T = uTela.w;
-  vec3 c = altura(h), N = cross(dFdx(vW), dFdy(vW)), V = vec3(uRot.y * uRot.z, uRot.w, uRot.x * uRot.z);
-  float rim = pow(clamp(1. - abs(dot(N, V)) / max(length(N), 1e-6), 0., 1.), 2.4);
-  float fino = risco(vH / 9.6, 1.), forte = risco(vH / 38.4, 1.7), mer = risco(vA * 48., .9);
-  // só a faixa de luz de cada alteração sobe a encosta
-  float malha = n2(vec2(vA * 256., vH * .22 - T * 1.3));
-  vec3 cor = c * (fino * .34 + forte * .62 + mer * .07 + rim * .26 + .018);
-  for (int i = 0; i < ${BANDAS}; i++) {
-    float dt = T - uBandas[i].x;
-    if (dt < 0. || dt > 2.4) continue;
-    float y = dt / 1.9 * (uAlt + 50.) - 20.;
-    cor += uBandas[i].yzw * (exp(-quad((vH - y) / 5.)) * .8 + (fino * .9 + malha * .22) * exp(-quad((vH - y + 24.) / 30.)));
-  }
-  float corpo = passa(0., 30., vH);
-  o = vec4(cor * uFoco * mix(corpo, 1., uPl), .90 * corpo * (1. - uPl));
-}`;
-
-  const FITA_V = `${LENTE}
-layout(location = 0) in vec3 aA; layout(location = 1) in vec3 aB; layout(location = 2) in vec4 aC; layout(location = 3) in vec4 aF; layout(location = 4) in vec4 aG;
-out vec4 vC; out vec4 vU; flat out vec4 vF, vG;
-vec3 curva(float u) {
-  float v = 1. - u; vec3 m = (aA + aB) * .5;
-  if (aF.x >= 0.) { m.xz *= 1.12; m.y += aF.x * (1. - uPl); }
-  return v * v * aA + 2. * u * v * m + u * u * aB;
-}
-void main() {
-  float q = float(gl_VertexID >> 1) / ${PASSOS.toFixed(1)}, lado = float(gl_VertexID & 1) * 2. - 1., s, s2;
-  bool cometa = aF.z > .5 && aF.z < 1.5;
-  float u = cometa ? mix(max(0., aG.x - aG.y), aG.x, q) : q, e = .012;
-  vec4 a = lente(curva(u), s), b = lente(curva(min(1., u + e)), s2), c = lente(curva(max(0., u - e)), s2);
-  vec2 d = (b.xy / b.w - c.xy / c.w) * uTela.xy, n = normalize(vec2(-d.y, d.x) + 1e-5);
-  float larg = aF.y * clamp(s, .55, 2.6) * (cometa ? mix(.12, 1., q * q) : 1.) + 1.;
-  a.xy += n * lado * larg * 2. / uTela.xy * a.w;
-  gl_Position = a; vC = aC; vU = vec4(u, lado, q, larg * uTela.z); vF = aF; vG = aG;
-}`;
-  const FITA_F = `
-uniform sampler2D uRuido; uniform float uFraco, uAnda;
-in vec4 vC; in vec4 vU; flat in vec4 vF, vG; out vec4 o;
-void main() {
-  float T = uTela.w, i, redondo = 1.; vec3 c = vC.rgb;
-  if (vF.z < .5) { // ligação: fio ténue com luz a correr; a tracejado, e sem luz, quando só junta temas
-    bool tema = vG.y > 0.;
-    float p = fract(vU.x * vG.x - T * vG.z + vF.w), en = tema ? 0. : exp(-(1. - p) * 8.5) * uAnda;
-    i = .30 + en * 1.2; c = mix(c, vec3(1.), en * .40);
-    if (tema) i *= passa(.66, .46, abs(fract(vU.x * vG.y) - .5) * 2.);
-  } else if (vF.z < 1.5) { // cometa
-    float q = vU.z, k = max(0., (q - .84) / .16); i = q * q * 1.05 + passa(.74, .92, q) * 1.25; c = mix(c, vec3(1.), passa(.80, .96, q) * .38);
-    redondo = max(1. - k * k, 1e-3); i *= passa(0., .3, redondo); // cabeça redonda
-  } else { // coluna de luz: uma situação de vida
-    float r = textureLod(uRuido, vec2(vU.x * .30 - T * .16, vF.w), 0.).r; i = pow(max(0., 1. - vU.x), 1.6) * (.45 + 1.1 * r);
-  }
-  float px = vU.y * vU.w, borda = vF.z < .5 ? exp(-px * px * 1.6) * 1.15 + exp(-vU.y * vU.y * 5.) * .16 : exp(-vU.y * vU.y / redondo * 3.6);
-  o = vec4(c * i * borda * vC.a * uFraco, 0.);
-}`;
-
-  const ORBE_V = `${LENTE}
-layout(location = 0) in vec4 aP; layout(location = 1) in vec4 aC; layout(location = 2) in vec4 aH; layout(location = 3) in vec3 aX;
-out vec3 vC, vH; flat out vec4 vX; flat out vec2 vY; // tipo, calor, vida, fase | reserva, um píxel
-void main() {
-  float s; gl_Position = lente(aP.xyz, s);
-  gl_PointSize = clamp(aP.w * clamp(s, .5, 2.6) * (1. + aH.w * (aC.w > 2.5 ? .25 : .5)) * uTela.z, 1., 1000.);
-  vC = aC.rgb; vH = aH.rgb; vX = vec4(aC.w, aH.w, aX.x, aX.y); vY = vec2(aX.z, 2. / gl_PointSize);
-}`;
-  const ORBE_F = `
-uniform float uFraco;
-in vec3 vC, vH; flat in vec4 vX; flat in vec2 vY; out vec4 o;
-float aro(float d, float r, float g) { return 1. - passa(g - .5, g + .5, abs(d - r) / vY.y); } // traço de 2g píxeis
-void main() {
-  vec2 p = gl_PointCoord * 2. - 1.; float d = length(p), T = uTela.w; if (d > 1.) discard;
-  vec3 c = vec3(0.); float fim = 1. - passa(.72, 1., d);
-  if (vX.x < .5) { // apoio: estrela com a cor da sua área
-    float tr = .88 + .12 * sin(T * (1.1 + 1.2 * vX.w) + vX.w * 40.);
-    float cruz = exp(-abs(p.x) * 34.) * exp(-abs(p.y) * 5.) + exp(-abs(p.y) * 34.) * exp(-abs(p.x) * 5.);
-    c = vC * (exp(-d * d * 15.) * .70 + exp(-d * 6.0) * .16 + cruz * .16) * tr + mix(vC, vec3(1.), .78) * exp(-d * d * 120.) * 2.4;
-  } else if (vX.x < 1.5) { c = vC * (aro(d, .44, .8) * .75 + exp(-d * d * 26.) * 1.1 + exp(-d * d * 8.) * .12); } // condição
-  else if (vX.x < 2.5) { // situação de vida: um planeta com três arcos a rodar
-    float g = fract(angulo(p.y, p.x) / TAU * 3. + T * (vX.w > .5 ? .22 : -.22) + vX.w);
-    c = vC * (aro(d, .29, .95) * 1.35 + aro(d, .46, .7) * step(g, .56) * .85 + exp(-d * d * 60.) * 1.3 + exp(-d * d * 9.) * .18);
-  }
-  else if (vX.x < 3.5) { c = vC * (exp(-d * d * 9.) * .42 + exp(-d * 6.) * .16) * (.90 + .10 * sin(T * 1.6 + vX.w * 20.)); } // halo de uma lei ou de quem trata
-  else { // cume
-    c = vec3(.50, 1., .74) * exp(-d * 8.5) * .62 + vec3(.94, 1., .95) * exp(-d * d * 300.) * 3.;
-  }
-  c += (vH * (exp(-d * 5.8) * .8 + exp(-quad((d - .66) * 13.)) * .32) + exp(-d * d * 80.) * .6) * vX.y * (vX.x > 3.5 ? .16 : vX.x > 2.5 ? .6 : 1.);
-  o = vec4(c * vX.z * fim * uFraco, 0.);
-}`;
-
-  // Leis, instituições, cume e ondas: desenhos com contorno calculado a cada píxel, por isso nítidos em qualquer tamanho.
-  // Usam os mesmos números dos orbes: lugar(3) – | cor(3) desenho | rotação – – – | vida força –. Desenho: 0 lei,
-  // 1 instituição, 2 cume, 3 onda de uma alteração (rotação = idade).
-  const ICONE_V = `${LENTE}
-layout(location = 0) in vec4 aP; layout(location = 1) in vec4 aC; layout(location = 2) in vec4 aH; layout(location = 3) in vec3 aX;
-uniform float uMaior;
-flat out vec4 vC, vD, vR[3]; flat out vec2 vS; // cor e vida | desenho, rotação, força | eixos dos aros | meio lado, píxeis por unidade
-void main() {
-  float s, t = aC.w, K = uTela.z, R; gl_Position = lente(aP.xyz, s);
-  vC = vec4(aC.rgb, aX.x); vD = vec4(t, aH.x, aX.y, 0.);
-  vR[0] = vR[1] = vR[2] = vec4(0.);
-  if (t < 1.5 || t > 3.5) { s = clamp(s, .74, 1.7); R = 10. * s + 4.; }
-  else if (t < 2.5) {
-    R = 54. * s + 4.;
-    for (int i = 0; i < 3; i++) { // três aros a rodar à volta do cume: a esfera armilar da bandeira
-      float k = float(i), r = i == 0 ? 31. : i == 1 ? 41. : 52., w = uTela.w * (i == 0 ? .42 : i == 1 ? -.32 : .24) + k * 2., g = .5 + .62 * k + .22 * sin(uTela.w * .30 + k * 2.1);
-      vec3 a = vec3(cos(w), 0., sin(w)) * r, b = vec3(-sin(w) * cos(g), sin(g) * (1. - uPl), cos(w) * cos(g)) * r;
-      float za = a.x * uRot.y + a.z * uRot.x, zb = b.x * uRot.y + b.z * uRot.x;
-      vR[i] = vec4(a.x * uRot.x - a.z * uRot.y, za * uRot.w - a.y * uRot.z, b.x * uRot.x - b.z * uRot.y, zb * uRot.w - b.y * uRot.z) * s * K;
-    }
-  } else { s = clamp(s, .6, 1.8); R = (5. + aH.x * (15. + aX.y * 20.)) * s + 3.; }
-  gl_PointSize = min(2. * R * K, uMaior);
-  vS = vec2(gl_PointSize * .5, s * K);
-}`;
-  const ICONE_F = `
-flat in vec4 vC, vD, vR[3]; flat in vec2 vS; out vec4 o;
-void poe(vec3 c, float a) { o = vec4(c * a + o.rgb * (1. - a), a + o.a * (1. - a)); }
-float traco(float d, float w) { return clamp(w * .5 + .5 - abs(d), 0., 1.); } // w píxeis de largura
-float cheio(float d) { return clamp(.5 - d, 0., 1.); }
-mat2 gira(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
-void main() {
-  vec2 p = (gl_PointCoord - .5) * 2. * vS.x; // em píxeis do ecrã
-  float E = vS.y, K = uTela.z, T = uTela.w, d = length(p), t = vD.x;
-  vec3 c = vC.rgb, claro = mix(c, vec3(1.), .45), noite = vec3(.01, .09, .08);
-  o = vec4(0.);
-  if (t < .5) { // lei: hexágono a rodar
-    vec2 h = abs(gira(vD.y + .5236) * p); float x = max(h.x * .8660254 + h.y * .5, h.y) - 9. * E * .8660254;
-    poe(noite, cheio(x) * .82); poe(c, traco(x, 1.7 * K)); poe(claro, cheio(d - 2.4 * E));
-  } else if (t < 1.5) { // instituição: círculo com um quadrado dentro
-    float r = 9.5 * E; vec2 h = abs(gira(vD.y) * p);
-    poe(noite, cheio(d - r) * .82); poe(c, traco(d - r, 1.5 * K) * .9); poe(claro, cheio((h.x + h.y - r * .52) * .7071));
-  } else if (t < 2.5) {
-    for (int i = 0; i < 3; i++) {
-      vec2 A = vR[i].xy, B = vR[i].zw; float det = A.x * B.y - A.y * B.x, m = .03 * length(A) * length(B);
-      if (abs(det) < m) det = det < 0. ? -m : m;
-      vec2 gc = vec2(B.y, -B.x) / det, gs = vec2(-A.y, A.x) / det; float x = dot(p, gc), y = dot(p, gs), f = max(length(vec2(x, y)), 1e-4);
-      float dist = (f - 1.) * f / max(length(x * gc + y * gs), 1e-6), de = T * (.8 + .2 * float(i)) * (i == 1 ? -1. : 1.), u = mod(angulo(y, x) - de, TAU), fim = de + 5.35;
-      vec3 a = i == 0 ? vec3(.42, 1., .78) : i == 1 ? vec3(.86, 1., .93) : vec3(.10, .84, .70);
-      poe(a, max(traco(dist, 1.6 * K), .10 * exp(-dist * dist / (14. * K * K))) * step(u, 5.35));
-      poe(vec3(1.), cheio(length(p - A * cos(fim) - B * sin(fim)) - 2.2 * K));
-    }
-  } else if (t > 3.5) { // valor de referência: círculo com dois traços
-    float r = 9.5 * E; vec2 h = vec2(abs(p.x) - 4.2 * E, abs(abs(p.y) - 2.1 * E) - E);
-    poe(noite, cheio(d - r) * .82); poe(c, traco(d - r, 1.5 * K) * .9); poe(claro, cheio(max(h.x, h.y)));
-  } else { // onda
-    float r = (5. + vD.y * (15. + vD.z * 20.)) * E; poe(c, traco(d - r, (1.7 * (1. - vD.y) + .5) * K) * pow(1. - vD.y, 1.6));
-  }
-  o *= vC.a;
-  o.rgb = -log(1. - min(o.rgb, .955)) * .8; // o contrário do tom do filme, para a cor sair como foi pedida
-}`;
-
-  const POEIRA_V = `${LENTE}
+  // Partículas: pontos de luz que correm pelos feixes com lei citada, sempre das leis para as pessoas
+  const GRAO_V = `${LENTE}
+layout(location = 0) in vec4 aL; layout(location = 1) in vec4 aX; // ligação, nó de partida, nó de chegada, acaso | cores, desvio, velocidade
+uniform sampler2D uNos, uLig, uEixo;
+uniform vec3 uCor[${AREAS}];
 out vec4 vC;
 void main() {
-  uint i = uint(gl_VertexID);
-  float a2 = sorte(i, 2u), a3 = sorte(i, 3u), a4 = sorte(i, 4u), a5 = sorte(i, 5u), a6 = sorte(i, 6u), T = uTela.w;
-  // espiral lenta, de fora para dentro
-  float f = fract(a2 - T * (.003 + .004 * a3)), r = mix(204., 610., f), g = a4 * TAU + T * .03 + 5.2 * pow(1. - f, 1.7), y = (a5 - .5) * mix(8., 38., f);
-  float al = passa(0., .07, f) * passa(1., .84, f) * (.10 + .50 * a6 * a6 * a6), tam = 1.8 + 2.2 * a6 * a6;
-  float s; gl_Position = lente(vec3(cos(g) * r, y * (1. - uPl), sin(g) * r), s);
-  gl_PointSize = clamp(tam * clamp(s, .5, 3.) * uTela.z, 1., 40.);
-  vC = vec4(mundo(g), al);
+  int i = int(aL.x + .5); float T = uTela.w, K = uTela.z;
+  vec4 A = texelFetch(uNos, ivec2(int(aL.y + .5), 0), 0), B = texelFetch(uNos, ivec2(int(aL.z + .5), 0), 0);
+  vec4 l = texelFetch(uLig, ivec2(i, 0), 0), k = texelFetch(uLig, ivec2(i, 1), 0);
+  float giro = T * aX.w / k.y + aL.w * 7., u = fract(giro), b = u * ${(EIXO - 1).toFixed(1)}; int j = int(min(b, ${(EIXO - 2).toFixed(1)}));
+  vec3 o = mix(texelFetch(uEixo, ivec2(j, i), 0).xyz, texelFetch(uEixo, ivec2(j + 1, i), 0).xyz, b - float(j));
+  uint s = uint(i * 97) + uint(aL.w * 9973.) + uint(int(floor(giro)) + 4096); // em cada volta segue por outro fio
+  o += (vec3(sorte(s, 1u), sorte(s, 2u), sorte(s, 3u)) - .5) * aX.z * pow(sin(3.1416 * u), 1.35);
+  vec3 e = olho(volta(vive(mix(A.xyz, B.xyz, u) + vira(o, texelFetch(uLig, ivec2(i, 2), 0)) * k.x)));
+  float w = e.z, z = uLen.x / max(w, 30.), ao = l.w > 0. ? u : 1. - u, luz = mix(l.x, l.y, passa(ao - .02, ao + .06, l.z));
+  float base = (.85 + .95 * aL.w * aL.w) * z * K * (.75 + .25 * min(luz, 3.)), m = desfoca(w) * K, tam = sqrt(quad(max(base, .8)) + m * m);
+  gl_Position = w < 90. ? vec4(2., 2., 2., 1.) : corta(ecra(e));
+  gl_PointSize = min(tam * 3.4 + 1., 90.);
+  float brilho = min(luz, 3.4) * quad(max(base, .8) / tam) * nevoa(w) * passa(0., .09, u) * passa(1., .91, u) * passa(3.4, 5., uFoco.z);
+  vC = vec4(mix(mix(uCor[int(aX.x)], uCor[int(aX.y)], u), vec3(1.), .5), brilho * 1.5);
 }`;
-  const POEIRA_F = `in vec4 vC; out vec4 o; void main() { float d = length(gl_PointCoord - .5) * 2.; o = vec4(mix(vC.rgb, vec3(1.), exp(-d * d * 14.) * .6) * exp(-d * d * 3.6) * vC.a, 0.); }`;
+  const GRAO_F = `in vec4 vC; out vec4 o;
+void main() { float d = length(gl_PointCoord - .5) * 2.; o = vec4(vC.rgb * vC.a * (exp(-d * d * 7.) + .16 * exp(-d * d * 2.2)) * passa(1., .8, d), 0.); }`;
+
+  const COMETA_V = `${LENTE}
+layout(location = 0) in vec3 aA; layout(location = 1) in vec3 aB; layout(location = 2) in vec3 aM; layout(location = 3) in vec4 aC; layout(location = 4) in vec2 aF;
+out vec4 vC; out vec2 vU;
+vec3 curva(float u) { float v = 1. - u; return v * v * aA + 2. * u * v * aM + u * u * aB; }
+void main() {
+  float q = float(gl_VertexID >> 1) / ${PASSOS.toFixed(1)}, lado = float(gl_VertexID & 1) * 2. - 1., u = mix(max(0., aF.x - aF.y), aF.x, q);
+  vec3 a = olho(volta(vive(curva(u)))), b = olho(volta(vive(curva(u + .01))));
+  vec2 A = ecra(a), d = ecra(b) - A; d /= max(length(d), 1e-4);
+  float l = (1.4 + 3.2 * aC.w) * clamp(uLen.x / max(a.z, 30.), .6, 2.2) * mix(.15, 1., q * q);
+  gl_Position = corta(A + vec2(-d.y, d.x) * lado * l); vC = aC; vU = vec2(lado, q);
+}`;
+  const COMETA_F = `in vec4 vC; in vec2 vU; out vec4 o;
+void main() {
+  float q = vU.y, k = max(0., (q - .86) / .14), r = max(1. - k * k, 1e-3), i = q * q * .9 + passa(.74, .93, q) * 1.6;
+  o = vec4(mix(vC.rgb, vec3(1.), passa(.82, .97, q) * .45) * i * exp(-vU.x * vU.x / r * 3.4) * passa(0., .3, r) * (.6 + vC.w), 0.);
+}`;
+
+  // As células: uma membrana, veios que rodam devagar e um núcleo. O desenho do núcleo diz o tipo, sem depender da cor
+  const CELULA_V = `${LENTE}
+layout(location = 0) in vec4 aP; layout(location = 1) in vec4 aC; layout(location = 2) in vec4 aH; layout(location = 3) in vec4 aX;
+out vec2 vP; flat out vec3 vC, vH; flat out vec4 vX, vY; // tipo, calor, vida, fase | raio em píxeis, nitidez, escolhida, extensão
+void main() {
+  vec3 e = olho(aP.xyz); float w = e.z, s = uLen.x / max(w, 30.), K = uTela.z, m = desfoca(w), r = aP.w * s, R = sqrt(r * r + m * m * .8);
+  float ext = aC.w > 5.5 ? 3.6 : 4.6;
+  vec2 q = vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1)) * 2. - 1.;
+  vP = q * ext; vC = aC.rgb; vH = aH.rgb; vX = vec4(aC.w, aH.w, aX.x * passa(70., 200., w), aX.y); vY = vec4(R * K, r / R, aX.z, ext);
+  gl_Position = w < 60. ? vec4(2., 2., 2., 1.) : corta(ecra(e) + q * vec2(1., -1.) * R * ext);
+}`;
+  const CELULA_F = `${RUIDO}
+in vec2 vP; flat in vec3 vC, vH; flat in vec4 vX, vY; out vec4 o;
+mat2 gira(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+void main() {
+  float d = length(vP), T = uTela.w, px = 1. / vY.x, nit = vY.y * vY.y, fase = vX.w; if (d > vY.w) discard;
+  vec3 c = vC, claro = mix(c, vec3(1.), .62), cor = vec3(0.); float op = 0., t = vX.x, pulsa = .90 + .10 * sin(T * (.9 + .5 * fase) + fase * 40.);
+  float fim = quad(1. - d / vY.w);
+  if (t > 5.5) { // a Constituição: uma estrela pequena dentro da esfera
+    cor = vec3(.62, 1., .84) * (exp(-d * 2.4) * .55 + exp(-d * d * 26.) * 1.1) + vec3(1.) * exp(-d * d * 190.) * 3.2;
+    cor += vec3(.62, 1., .84) * (exp(-abs(vP.x) * 40.) * exp(-abs(vP.y) * 1.9) + exp(-abs(vP.y) * 40.) * exp(-abs(vP.x) * 1.9)) * .20;
+    o = vec4((cor * pulsa + vH * vX.y * exp(-d * 1.5) * .5) * vX.z * fim, 0.); return;
+  }
+  float cheio = t < 1.5 ? 1. : t < 2.5 ? .30 : .55; // situação e apoio são cheios; a condição é quase só membrana
+  if (d < 1. + px) {
+    float dentro = passa(1. + px, 1. - px, d), z = sqrt(max(0., 1. - d * d)), fres = pow(1. - z, 2.4);
+    vec3 q = vec3(vP, z); q.xz = gira(T * .10 + fase * 6.) * q.xz;
+    float v = n3(q * 2.7 + fase * 20.) * .62 + n3(q * 6.1 + fase * 7.) * .38, veio = pow(1. - abs(v * 2. - 1.), 7.);
+    cor = (c * (.05 + .95 * fres + .42 * veio * z * cheio) + claro * exp(-d * d * 6.5) * cheio * .95) * dentro;
+    op = dentro * .62 * nit;
+  }
+  cor += c * exp(-max(0., d - 1.) * 2.6) * step(1., d) * .30 * (.4 + cheio * .6); // luz à volta
+  cor += c * exp(-quad((d - 1.) / (px * .9 + .015))) * .55 * nit;
+  // o sinal do tipo, quando há espaço para se ver
+  float ve = passa(4.5, 8., vY.x) * nit, f = 1.;
+  vec2 h = abs(vP);
+  if (t < .5) f = min(abs(d - 1.34) - .035, abs(d - 1.62) - .02 + 9. * step(.0, sin(atan(vP.y, vP.x + 1e-5) * 3. + T * .5 + fase * 6.) - .35)); // situação: dois anéis de fora, um aberto
+  else if (t < 1.5) f = 1.; // apoio: núcleo cheio
+  else if (t < 2.5) f = abs(d - .42) - .06; // condição: um anel por dentro
+  else if (t < 3.5) f = (h.x + h.y) * .7071 - .30; // quem trata: losango
+  else if (t < 4.5) f = max(h.x - .42, abs(h.y - .17) - .075); // valor: dois traços
+  else { vec2 g = abs(gira(fase * 3. + T * .05) * vP); f = abs(max(g.x * .8660254 + g.y * .5, g.y) - .46) - .06; } // lei: hexágono
+  float sinal = clamp(.5 - f / px, 0., 1.) * ve; cor = mix(cor, claro * 1.25, sinal * .9); op = max(op, sinal * .8);
+  cor += (vH * (exp(-max(0., d - .8) * 1.5) * .75 + exp(-quad((d - 1.9) * 3.2)) * .16) + exp(-d * d * 3.) * .35) * vX.y;
+  o = vec4(cor * pulsa * (1. + vY.z * .35) * fim, op) * vX.z;
+}`;
 
   const LIMPA = `vec3 limpa(vec3 c) { return any(isnan(c)) || any(isinf(c)) ? vec3(0.) : clamp(c, 0., 40.); }
 `; // um píxel sem número espalhava-se pelo brilho todo
@@ -335,28 +266,28 @@ void main() {
   c += 2. * (textureLod(uTex, vP + a + b, 0.).rgb + textureLod(uTex, vP + a - b, 0.).rgb + textureLod(uTex, vP - a + b, 0.).rgb + textureLod(uTex, vP - a - b, 0.).rgb);
   o = vec4(c / 12., 1.);
 }`;
-  const FILME = `${LIMPA}uniform sampler2D uCena, uBrilho; uniform float uForca, uNitidez; in vec2 vP; out vec4 o;
-vec3 tom(vec3 c) { return 1. - exp(-c * 1.25); }
+  const FILME = `${LIMPA}uniform sampler2D uCena, uBrilho; uniform float uForca; in vec2 vP; out vec4 o;
 void main() {
-  vec2 px = 1. / vec2(textureSize(uCena, 0)), c = vP - .5; float r2 = dot(c, c);
-  vec3 m = limpa(textureLod(uCena, vP, 0.).rgb), b = textureLod(uBrilho, vP, 0.).rgb * uForca;
-  vec3 cor = tom(m + b);
-  if (uNitidez > 0.) { // realça as arestas finas
-    vec3 v = tom(limpa(textureLod(uCena, vP + vec2(px.x, 0.), 0.).rgb) + b) + tom(limpa(textureLod(uCena, vP - vec2(px.x, 0.), 0.).rgb) + b)
-           + tom(limpa(textureLod(uCena, vP + vec2(0., px.y), 0.).rgb) + b) + tom(limpa(textureLod(uCena, vP - vec2(0., px.y), 0.).rgb) + b);
-    cor = clamp(cor + (cor - v * .25) * uNitidez, 0., 1.);
-  }
-  cor = mix(vec3(dot(cor, vec3(.30, .55, .15))), cor, 1.18); // cor mais viva
-  cor *= 1. - r2 * .80;
+  vec2 q = vP - .5; q.x *= mix(1., uTela.x / uTela.y, .35);
+  vec3 c = limpa(textureLod(uCena, vP, 0.).rgb), b = textureLod(uBrilho, vP, 0.).rgb * uForca, m = (c + b) * 1.30;
+  // a luz forte clareia para branco sem perder a cor de uma vez
+  float l = max(m.r, max(m.g, m.b)); m = mix(m, vec3(l), passa(1.1, 5.5, l) * .55);
+  vec3 cor = 1. - exp(-m);
+  cor = mix(vec3(dot(cor, vec3(.25, .60, .15))), cor, 1.12);
+  cor *= 1. - passa(.30, .95, length(q)) * .62;
+  cor += vec3(.0045, .0165, .0150) * (1. - cor);
   float g = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
-  o = vec4(cor + (g - .5) * .008, 1.); // um grão mínimo, para o céu não fazer degraus
+  o = vec4(cor + (g - .5) * .010, 1.); // um grão mínimo, para o fundo não fazer degraus
 }`;
 
   // ---------------------------------------------------------------- arranque
+  // «o»: «malha», que tece os fios em atlas-rede.js; «ligs», com a linha do meio de cada ligação; as cores das áreas
+  // (6 × 3, de 0 a 1), o número de nós e o de ligações
   function cria(tela, o) {
     // sem placa gráfica o navegador desenharia isto no processador: aí o 2D é mais leve
-    const gl = tela.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, failIfMajorPerformanceCaveat: !o.forca});
+    const gl = tela.getContext('webgl2', {alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: !o.forca});
     if (!gl) return null;
+    const malha = o.malha(); // só se tece se houver onde desenhar
     let perdida = false;
     tela.addEventListener('webglcontextlost', e => {
       e.preventDefault();
@@ -383,15 +314,12 @@ void main() {
     }
     // Pedem-se todos de uma vez, para o aparelho os poder compilar em paralelo; pronta() vai vendo se já acabaram
     const P = {
-      ceu: junta(TELA_CHEIA, CEU),
       fundo: junta(TELA_CHEIA, FUNDO),
-      estrelas: junta(ESTRELAS_V, ESTRELAS_F),
-      chao: junta(TELA_CHEIA, CHAO),
-      serra: junta(SERRA_V, SERRA),
-      fitas: junta(FITA_V, FITA_F),
-      orbes: junta(ORBE_V, ORBE_F),
-      icones: junta(ICONE_V, ICONE_F),
-      poeira: junta(POEIRA_V, POEIRA_F),
+      fio: junta(FIO_V, FIO_F),
+      po: junta(PO_V, PO_F),
+      grao: junta(GRAO_V, GRAO_F),
+      cometa: junta(COMETA_V, COMETA_F),
+      celula: junta(CELULA_V, CELULA_F),
       desce: junta(TELA_CHEIA, DESCE),
       sobe: junta(TELA_CHEIA, SOBE),
       filme: junta(TELA_CHEIA, FILME)
@@ -450,61 +378,74 @@ void main() {
       return t;
     };
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    const ruido = textura(256, 256, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, px, gl.LINEAR, gl.REPEAT);
+    const ruido = textura(256, 256, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, px, gl.LINEAR, gl.REPEAT),
+      // o estado de cada nó e de cada ligação, que os fios vão ler a cada imagem
+      tNos = textura(o.nNos, 1, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST, gl.CLAMP_TO_EDGE),
+      tLig = textura(o.nLig, 3, gl.RGBA32F, gl.RGBA, gl.FLOAT, null, gl.NEAREST, gl.CLAMP_TO_EDGE),
+      // o desvio da linha do meio de cada ligação em relação à reta entre os dois nós, para as partículas a seguirem
+      linhas = new Float32Array(EIXO * o.nLig * 4),
+      graos = [];
+    o.ligs.forEach((l, i) => {
+      for (let j = 0; j < EIXO; j++) {
+        const u = j / (EIXO - 1),
+          p = u * (l.m - 1),
+          a = Math.min(l.m - 2, Math.floor(p));
+        for (let c = 0; c < 3; c++) linhas[(i * EIXO + j) * 4 + c] = l.eixo[a * 3 + c] * (1 - p + a) + l.eixo[a * 3 + 3 + c] * (p - a) - l.de.casa[c] * (1 - u) - l.para.casa[c] * u;
+      }
+      if (!l.doc) return;
+      const quantos = Math.max(2, Math.min(9, Math.round(l.comp / 42))),
+        r = REDE.dado(l.id, 31);
+      for (let k = 0; k < quantos; k++) graos.push([r(), i, l.de.i, l.para.i, (k + r() * 0.7) / quantos, o.area(l.de), o.area(l.para), 18 + l.comp * 0.1, 26 + 22 * r()]);
+    });
+    // baralhadas, para se poderem tirar algumas sem apagar nenhuma ligação
+    const GRAOS = new Float32Array(graos.sort((a, b) => a[0] - b[0]).flatMap(x => x.slice(1))),
+      tEixo = textura(EIXO, o.nLig, gl.RGBA32F, gl.RGBA, gl.FLOAT, linhas, gl.NEAREST, gl.CLAMP_TO_EDGE);
 
-    // montanha: grelha de alturas e ângulos com o mesmo relevo do desenho 2D
-    const NA = 128,
-      NY = 56,
-      malha = new Float32Array((NA + 1) * (NY + 1) * 4),
-      indices = new Uint16Array(NA * NY * 6);
-    for (let i = 0, n = 0; i <= NY; i++)
-      for (let k = 0; k <= NA; k++) {
-        const y = Math.pow(i / NY, 0.92) * (o.alt - 1),
-          a = (k / NA) * Math.PI * 2,
-          r = o.raio(y, a);
-        malha[n++] = Math.cos(a) * r;
-        malha[n++] = y;
-        malha[n++] = Math.sin(a) * r;
-        malha[n++] = k / NA;
-      }
-    for (let i = 0, n = 0; i < NY; i++)
-      for (let k = 0; k < NA; k++) {
-        const a = i * (NA + 1) + k,
-          b = a + NA + 1;
-        indices.set([a, b, a + 1, a + 1, b, b + 1], n);
-        n += 6;
-      }
     const vazio = gl.createVertexArray(),
-      vaSerra = gl.createVertexArray(),
-      vaFitas = gl.createVertexArray(),
-      vaOrbes = gl.createVertexArray(),
-      bFitas = gl.createBuffer(),
-      bOrbes = gl.createBuffer();
-    gl.bindVertexArray(vaSerra);
+      vaFios = gl.createVertexArray(),
+      vaCometas = gl.createVertexArray(),
+      vaCelulas = gl.createVertexArray(),
+      vaGraos = gl.createVertexArray(),
+      bCometas = gl.createBuffer(),
+      bCelulas = gl.createBuffer();
+    gl.bindVertexArray(vaFios);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, malha, gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0);
-    gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, gl.STATIC_DRAW);
-    const campos = (va, buf, total, l, porFita) => {
+    gl.bufferData(gl.ARRAY_BUFFER, malha.dados, gl.STATIC_DRAW);
+    [
+      [3, gl.SHORT, true, 0],
+      [1, gl.UNSIGNED_SHORT, true, 6],
+      [4, gl.BYTE, true, 8],
+      [4, gl.UNSIGNED_BYTE, false, 12],
+      [4, gl.UNSIGNED_BYTE, true, 16]
+    ].forEach((a, i) => {
+      gl.enableVertexAttribArray(i);
+      if (i === 3) gl.vertexAttribIPointer(i, a[0], a[1], REDE.VERTICE, a[3]);
+      else gl.vertexAttribPointer(i, a[0], a[1], a[2], REDE.VERTICE, a[3]);
+    });
+    const campos = (va, buf, total, l) => {
       gl.bindVertexArray(va);
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
       let de = 0;
       l.forEach((n, i) => {
         gl.enableVertexAttribArray(i);
         gl.vertexAttribPointer(i, n, gl.FLOAT, false, total * 4, de * 4);
-        if (porFita) gl.vertexAttribDivisor(i, 1);
+        gl.vertexAttribDivisor(i, 1);
         de += n;
       });
     };
-    campos(vaFitas, bFitas, FITA, [3, 3, 4, 4, 4], true);
-    campos(vaOrbes, bOrbes, ORBE, [4, 4, 4, 3], false);
+    campos(vaCometas, bCometas, COMETA, [3, 3, 3, 4, 2]);
+    campos(vaCelulas, bCelulas, CELULA, [4, 4, 4, 4]);
+    gl.bindVertexArray(vaGraos);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, GRAOS, gl.STATIC_DRAW);
+    [0, 1].forEach(i => {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 32, i * 16);
+    });
     gl.bindVertexArray(null);
 
     // ---------------------------------------------------------------- alvos
-    let nQuadro = 0,
-      W = 1,
+    let W = 1,
       H = 1,
       escala = 1,
       T = null;
@@ -512,7 +453,6 @@ void main() {
       if (!a) return;
       gl.deleteTexture(a.t);
       gl.deleteFramebuffer(a.f);
-      if (a.d) gl.deleteRenderbuffer(a.d);
     };
     // Luz sem tecto em 32 bits por píxel; se o aparelho não deixar, em 64; em último caso, 8 bits por cor
     const FORMATOS = [];
@@ -520,26 +460,19 @@ void main() {
     if (flutua || meio) FORMATOS.push([gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT]);
     FORMATOS.push([gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE]);
     let formato = 0;
-    function alvo(w, h, comFundo) {
+    function alvo(w, h) {
       w = Math.max(1, Math.round(w));
       h = Math.max(1, Math.round(h));
       const F = FORMATOS[formato],
         t = textura(w, h, F[0], F[1], F[2], null, gl.LINEAR, gl.CLAMP_TO_EDGE),
         f = gl.createFramebuffer();
-      let d = null;
       gl.bindFramebuffer(gl.FRAMEBUFFER, f);
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
-      if (comFundo) {
-        d = gl.createRenderbuffer();
-        gl.bindRenderbuffer(gl.RENDERBUFFER, d);
-        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h);
-        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, d);
-      }
-      const a = {t: t, f: f, d: d, w: w, h: h};
+      const a = {t: t, f: f, w: w, h: h};
       if (formato < FORMATOS.length - 1 && gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE && !gl.isContextLost()) {
         apaga(a);
         formato++;
-        return alvo(w, h, comFundo);
+        return alvo(w, h);
       }
       return a;
     }
@@ -548,10 +481,9 @@ void main() {
       W = w;
       H = h;
       escala = larg / w;
-      nQuadro = 0;
       tela.width = Math.max(1, larg);
       tela.height = Math.max(1, alto);
-      if (T) [T.cena, T.ceu].concat(T.brilho).forEach(apaga);
+      if (T) [T.cena].concat(T.brilho).forEach(apaga);
       const l = [];
       for (let i = 1; i <= 6; i++) {
         const a = tela.width >> i,
@@ -559,7 +491,7 @@ void main() {
         if (l.length && Math.min(a, b) < 8) break;
         l.push(alvo(a, b));
       }
-      T = {cena: alvo(tela.width, tela.height, true), ceu: alvo(tela.width / 5, tela.height / 5), brilho: l};
+      T = {cena: alvo(tela.width, tela.height), brilho: l};
     }
 
     // ---------------------------------------------------------------- um quadro
@@ -572,9 +504,9 @@ void main() {
       if (u.uLen) gl.uniform4fv(u.uLen, q.len);
       if (u.uCam) gl.uniform3fv(u.uCam, q.cam);
       if (u.uTela) gl.uniform4f(u.uTela, W, H, escala, q.t);
-      if (u.uPl) gl.uniform1f(u.uPl, q.pl);
-      if (u.uPal) gl.uniform3fv(u.uPal, o.pal);
-      if (u.uAlt) gl.uniform1f(u.uAlt, o.alt);
+      if (u.uModo) gl.uniform4fv(u.uModo, q.modo);
+      if (u.uFoco) gl.uniform4fv(u.uFoco, q.foco);
+      if (u.uCor) gl.uniform3fv(u.uCor, o.cores);
       if (u.uRuido) {
         gl.activeTexture(gl.TEXTURE3);
         gl.bindTexture(gl.TEXTURE_2D, ruido);
@@ -591,8 +523,12 @@ void main() {
       gl.bindTexture(gl.TEXTURE_2D, t);
       gl.uniform1i(u, n);
     };
-    const cheia = () => gl.drawArrays(gl.TRIANGLES, 0, 3),
-      maiorPonto = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1];
+    const cheia = () => gl.drawArrays(gl.TRIANGLES, 0, 3);
+    // um troço de fios, inteiro ou só uma parte, a acabar num número par de vértices
+    const fios = (nome, parte) => {
+      const x = malha.trocos[nome];
+      gl.drawArrays(gl.TRIANGLE_STRIP, x[0], (x[1] * parte) & ~1);
+    };
 
     // Marca o fim de cada quadro na fila da placa, para se saber quantos ela ainda tem por fazer
     const cercas = [];
@@ -610,77 +546,56 @@ void main() {
         return;
       }
       let u;
-      gl.disable(gl.DEPTH_TEST);
+      gl.activeTexture(gl.TEXTURE4);
+      gl.bindTexture(gl.TEXTURE_2D, tNos);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, o.nNos, 1, gl.RGBA, gl.FLOAT, q.nos);
+      gl.activeTexture(gl.TEXTURE5);
+      gl.bindTexture(gl.TEXTURE_2D, tLig);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, o.nLig, 3, gl.RGBA, gl.FLOAT, q.lig);
       gl.disable(gl.BLEND);
       gl.bindVertexArray(vazio);
-      // céu: é difuso, chega em pouca resolução e quadro sim, quadro não; num aparelho lento, de vez em quando
-      if (nQuadro++ % (q.simples > 1 ? 60 : 2) === 0) {
-        para(T.ceu);
-        usa('ceu');
-        cheia();
-      }
       para(T.cena);
-      gl.depthMask(true);
-      gl.clearDepth(1);
-      gl.clear(gl.DEPTH_BUFFER_BIT);
       u = usa('fundo');
-      le(0, T.ceu.t, u.uTex);
+      gl.uniform4fv(u.uCentro, q.centro);
       cheia();
       gl.enable(gl.BLEND);
       gl.blendFunc(gl.ONE, gl.ONE);
-      usa('estrelas');
-      gl.drawArrays(gl.POINTS, 0, q.estrelas);
-      u = usa('chao');
-      gl.uniform1fv(u.uAneis, q.aneis);
-      gl.uniform4fv(u.uOndas, q.ondas);
-      gl.uniform3fv(u.uOndaCor, q.ondaCor);
-      gl.uniform1f(u.uSimples, q.simples);
-      cheia();
-      // montanha: tapa o que está atrás
-      gl.enable(gl.DEPTH_TEST);
-      gl.depthFunc(gl.LEQUAL);
-      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      u = usa('serra');
-      gl.uniform4fv(u.uBandas, q.bandas);
-      gl.uniform1f(u.uFoco, q.foco);
-      gl.bindVertexArray(vaSerra);
-      gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
-      gl.depthMask(false);
-      gl.blendFunc(gl.ONE, gl.ONE);
-      gl.bindBuffer(gl.ARRAY_BUFFER, bFitas);
-      gl.bufferData(gl.ARRAY_BUFFER, q.fitas.subarray(0, q.nFitas * FITA), gl.STREAM_DRAW);
-      gl.bindBuffer(gl.ARRAY_BUFFER, bOrbes);
-      gl.bufferData(gl.ARRAY_BUFFER, q.orbes.subarray(0, (q.nOrbes + q.nIcones) * ORBE), gl.STREAM_DRAW);
-      const luzes = fraco => {
-        u = usa('fitas');
-        gl.uniform1f(u.uFraco, fraco);
-        gl.uniform1f(u.uAnda, q.anda);
-        gl.bindVertexArray(vaFitas);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (PASSOS + 1) * 2, q.nFitas);
-        u = usa('orbes');
-        gl.uniform1f(u.uFraco, fraco);
-        gl.bindVertexArray(vaOrbes);
-        gl.drawArrays(gl.POINTS, 0, q.nOrbes);
-      };
-      // primeiro o que a montanha esconde, quase apagado; depois o que está à vista
-      if (q.simples < 1 || q.pl > 0.3) {
-        gl.depthFunc(gl.GREATER);
-        luzes(Math.min(1, 0.14 + q.pl * 1.4));
-        gl.depthFunc(gl.LEQUAL);
-      }
-      luzes(1);
       if (q.poeira) {
-        gl.bindVertexArray(vazio);
-        usa('poeira');
+        usa('po');
         gl.drawArrays(gl.POINTS, 0, q.poeira);
       }
-      gl.disable(gl.DEPTH_TEST);
-      // leis e instituições por cima de tudo, mais apagadas quando a montanha as tapa
+      u = usa('fio');
+      gl.uniform1i(u.uNos, 4);
+      gl.uniform1i(u.uLig, 5);
+      gl.bindVertexArray(vaFios);
+      if (q.longe) fios('longe', q.longe);
+      if (q.tecido) fios('tecido', q.tecido);
+      fios('ramos', q.ramos);
+      fios('ligacoes', q.fios);
+      fios('esfera', 1);
+      if (q.graos) {
+        u = usa('grao');
+        gl.uniform1i(u.uNos, 4);
+        gl.uniform1i(u.uLig, 5);
+        gl.uniform1i(u.uEixo, 6);
+        gl.activeTexture(gl.TEXTURE6);
+        gl.bindTexture(gl.TEXTURE_2D, tEixo);
+        gl.bindVertexArray(vaGraos);
+        gl.drawArrays(gl.POINTS, 0, Math.round((GRAOS.length / 8) * q.graos));
+      }
+      if (q.nCometas) {
+        usa('cometa');
+        gl.bindVertexArray(vaCometas);
+        gl.bindBuffer(gl.ARRAY_BUFFER, bCometas);
+        gl.bufferData(gl.ARRAY_BUFFER, q.cometas.subarray(0, q.nCometas * COMETA), gl.STREAM_DRAW);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, (PASSOS + 1) * 2, q.nCometas);
+      }
       gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-      u = usa('icones');
-      gl.uniform1f(u.uMaior, maiorPonto);
-      gl.bindVertexArray(vaOrbes);
-      gl.drawArrays(gl.POINTS, q.nOrbes, q.nIcones);
+      usa('celula');
+      gl.bindVertexArray(vaCelulas);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bCelulas);
+      gl.bufferData(gl.ARRAY_BUFFER, q.celulas.subarray(0, q.nCelulas * CELULA), gl.STREAM_DRAW);
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, q.nCelulas);
       gl.disable(gl.BLEND);
       gl.bindVertexArray(vazio);
       // brilho: descer e voltar a subir, somando
@@ -692,7 +607,7 @@ void main() {
         para(B[i]);
         le(0, de.t, u.uTex);
         gl.uniform2f(u.uPx, 1 / de.w, 1 / de.h);
-        gl.uniform1f(u.uCorte, i ? 0 : 0.1); // o céu não entra no brilho
+        gl.uniform1f(u.uCorte, i ? 0 : 0.05); // o fundo não entra no brilho
         cheia();
       }
       gl.enable(gl.BLEND);
@@ -709,8 +624,7 @@ void main() {
       u = usa('filme');
       le(0, T.cena.t, u.uCena);
       le(1, B[0].t, u.uBrilho);
-      gl.uniform1f(u.uForca, 0.2 / Math.sqrt(nB));
-      gl.uniform1f(u.uNitidez, q.simples ? 0 : 0.35);
+      gl.uniform1f(u.uForca, 0.34 / Math.sqrt(nB));
       cheia();
       gl.bindVertexArray(null);
       cercas.push({s: gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), t: performance.now()});
@@ -719,7 +633,7 @@ void main() {
     // Devolve a memória da placa: as texturas grandes já, o resto com o contexto
     function larga() {
       perdida = true;
-      if (T) [T.cena, T.ceu].concat(T.brilho).forEach(apaga);
+      if (T) [T.cena].concat(T.brilho).forEach(apaga);
       T = null;
       tela.width = tela.height = 1;
       const x = gl.getExtension('WEBGL_lose_context');
@@ -728,5 +642,5 @@ void main() {
     return {quadro: quadro, mede: mede, pronta: pronta, ocupada: ocupada, larga: larga, perdida: () => perdida};
   }
 
-  window.AtlasCena = {cria: cria, FITA: FITA, ORBE: ORBE, ANEIS: ANEIS, ONDAS: ONDAS, BANDAS: BANDAS};
+  window.AtlasCena = {cria: cria, CELULA: CELULA, COMETA: COMETA, AREAS: AREAS};
 })();

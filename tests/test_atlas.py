@@ -78,7 +78,7 @@ def test_no_cume_so_a_constituicao_ligada_a_todas_as_leis():
 
 
 def test_ligacao_documentada_tem_o_diploma_e_o_artigo_no_guia_citado():
-    """Uma linha cheia só existe se o guia citado disser o diploma (e o artigo) que a justifica."""
+    """Um fio contínuo só existe se o guia citado disser o diploma (e o artigo) que a justifica."""
     falhas = []
     for a in ARESTAS.values():
         if a["base"] != "documentada":
@@ -351,7 +351,8 @@ COMPUTADOR = {"width": 1280, "height": 800}
 def abrir(navegador, site):
     contextos = []
 
-    def _abrir(ancora="", quando="2026-12-23T12:00:00Z", antes="window.ATLAS = {gl: false}", ecra=TELEMOVEL, dados=None, espera=True, **contexto):
+    # em 2D e parado, para os testes não andarem à espera do desenho; os que tratam do movimento pedem-no
+    def _abrir(ancora="", quando="2026-12-23T12:00:00Z", antes="window.ATLAS = {gl: false, parado: true, nivel: 2}", ecra=TELEMOVEL, dados=None, espera=True, **contexto):
         c = navegador.new_context(viewport=ecra, **contexto)
         contextos.append(c)
         pagina = c.new_page()
@@ -379,6 +380,22 @@ def _titulo(p):
     return p.locator("#atlas-ficha h2").inner_text()
 
 
+def _dia(p):
+    return p.locator("#atlas-dia > h3").inner_text()
+
+
+def _abre_mudancas(p):
+    """O painel está fechado à partida: abre-se em «O que mudou»."""
+    p.click("#atlas-pega")
+    p.wait_for_selector("#atlas-mudancas-titulo", state="visible")
+    p.evaluate("Promise.all(document.getAnimations().map(a => a.finished.catch(() => 0))).then(() => 0)")  # o painel acabou de deslizar
+
+
+def _fechado(p):
+    p.wait_for_selector("#atlas-corpo", state="hidden")
+    return True
+
+
 def _quadros(p):
     return p.evaluate("AtlasDireitos.estado.quadros")
 
@@ -397,6 +414,12 @@ def _sossega(p):
 
 def _com_foco(p):
     return p.evaluate("(e => e.id || e.dataset.chip || e.textContent.trim())(document.activeElement)")
+
+
+def _painel_assenta(p):
+    """O painel acabou de deslizar e o mapa já viu onde ele ficou."""
+    p.wait_for_timeout(550)
+    p.evaluate("passa(1500, 25)")
 
 
 # Um relógio que só anda quando se manda: `passa(ms, passo)` faz passar o tempo com uma imagem de `passo` em `passo` ms
@@ -419,6 +442,7 @@ def _estado(p):
 def test_periodo_conta_as_publicadas_e_separa_as_que_faltam_publicar(abrir):
     p, erros = abrir(ecra=COMPUTADOR)
     assert _estado(p) == "12 alterações nos últimos 12 meses · 1 por publicar."
+    _abre_mudancas(p)
     p.click('[data-janela="30"]')
     assert _estado(p) == "1 alteração nos últimos 30 dias · 1 por publicar."
     p.click('[data-janela="0"]')
@@ -430,6 +454,7 @@ def test_periodo_conta_as_publicadas_e_separa_as_que_faltam_publicar(abrir):
 
 def test_periodo_sem_alteracoes_tem_mensagem_neutra(abrir):
     p, erros = abrir(quando="2026-07-15T12:00:00Z", ecra=COMPUTADOR)
+    _abre_mudancas(p)
     p.click('[data-janela="30"]')
     assert _estado(p) == "Sem alterações nos últimos 30 dias."
     assert p.locator("#atlas-lista").inner_text() == "Este mapa não regista alterações neste período."
@@ -441,25 +466,26 @@ def test_periodo_sem_alteracoes_tem_mensagem_neutra(abrir):
 def test_o_futuro_nunca_aparece(abrir):
     """Uma alteração com data posterior a hoje não entra no mapa, nem na ficha do apoio."""
     p, _ = abrir(quando="2026-08-01T12:00:00Z", ecra=COMPUTADOR)
+    _abre_mudancas(p)
     p.click('[data-janela="0"]')
     assert p.locator('#atlas-lista [data-ev="dl166"]').count() == 0
     p.evaluate("AtlasDireitos.abre('psu')")
     assert p.locator("#atlas-ficha [data-ev]").count() == 0
 
 
-LUZ = "(() => { const s = AtlasDireitos.estado, l = '205,239,106'; return s.bandas.length + s.cometas.filter(c => String(c.cor) === l).length })()"
+LUZ = "AtlasDireitos.estado.cometas.filter(c => String(c.cor) === '205,239,106').length"
 
 
 def test_so_o_que_foi_publicado_larga_luz(abrir):
     p, erros = abrir(ecra=COMPUTADOR)
-    p.click("#atlas-3d")
+    _abre_mudancas(p)
     p.click('#atlas-lista [data-ev="parental-2027"]')
-    assert _titulo(p) == "21 de dezembro de 2026" and p.evaluate(LUZ) == 0
-    assert "ainda não está em vigor" in p.locator("#atlas-ficha").inner_text()
-    p.click("#atlas-ficha .atlas-fechar")
+    assert _dia(p) == "21 de dezembro de 2026" and p.evaluate(LUZ) == 0
+    assert "ainda não está em vigor" in p.locator("#atlas-dia").inner_text()
+    p.get_by_role("button", name="Ver todas as alterações").click()
     p.click('#atlas-lista [data-ev="dl166"]')
     assert p.evaluate(LUZ) > 0
-    ficha = p.locator("#atlas-ficha").inner_text()
+    ficha = p.locator("#atlas-dia").inner_text()
     for t in ("Decreto-Lei n.º 166/2026", "Publicação em Diário da República: 13/08/2026", "Produz efeitos a 31/12/2026", "Antes:"):
         assert t in ficha
     assert not erros
@@ -470,14 +496,14 @@ def test_a_psu_entra_sozinha_no_dia_em_que_comeca(abrir):
     p, _ = abrir(quando="2026-12-30T23:59:00Z", ecra=COMPUTADOR)
     assert p.locator('#atlas-lista [data-ev$="-comeca"]').count() == 0
     p, erros = abrir(quando="2026-12-31T00:01:00Z", ecra=COMPUTADOR)
+    _abre_mudancas(p)
     comecam = [e["comeca"] for e in EVENTOS.values() if e.get("comeca")]
     assert p.locator('#atlas-lista [data-ev$="-comeca"] span b').all_inner_texts() == comecam
     assert p.locator("#atlas-lista [data-ev]").first.get_attribute("data-ev") == "dl166-comeca"
     assert _estado(p) == "10 alterações nos últimos 12 meses · 1 por publicar."
-    p.click("#atlas-3d")
     p.click('#atlas-lista [data-ev="dl166-comeca"]')
-    assert _titulo(p) == "31 de dezembro de 2026" and p.evaluate(LUZ) > 0
-    assert "Publicação em Diário da República: 13/08/2026. Produz efeitos a 31/12/2026." in p.locator("#atlas-ficha").inner_text()
+    assert _dia(p) == "31 de dezembro de 2026" and p.evaluate(LUZ) > 0
+    assert "Publicação em Diário da República: 13/08/2026. Produz efeitos a 31/12/2026." in p.locator("#atlas-dia").inner_text()
     p.evaluate("AtlasDireitos.abre('psu')")
     assert p.locator("#atlas-ficha [data-ev] span b").all_inner_texts() == ["Começa a Prestação Social Única", "Publicada a Prestação Social Única"]
     assert not erros
@@ -505,13 +531,13 @@ def test_situacao_area_e_regresso(abrir):
     p.click('#atlas-ficha [data-no="subsidio-desemprego"]')
     assert _titulo(p) == "Subsídio de desemprego"
     p.click("#atlas-pega")
-    assert painel.is_hidden() and p.evaluate("AtlasDireitos.estado.sel") is None
+    assert _fechado(p) and p.evaluate("AtlasDireitos.estado.sel") is None
     p.click('[data-por="area"]')
     p.click('[data-chip="incapacidade"]')
     assert _titulo(p) == "Incapacidade"
     assert p.locator('[data-chip="incapacidade"]').get_attribute("aria-pressed") == "true"
     p.keyboard.press("Escape")
-    assert painel.is_hidden() and not erros
+    assert _fechado(p) and not erros
 
 
 def test_procurar(abrir):
@@ -527,15 +553,18 @@ def test_procurar(abrir):
 
 
 def test_linha_do_tempo_com_o_teclado(abrir):
+    """A linha do tempo continua à mão, e com o foco, enquanto se anda de dia em dia."""
     p, erros = abrir(ecra=COMPUTADOR)
+    _abre_mudancas(p)
     fita = p.locator("#atlas-fita")
     fita.focus()
     p.keyboard.press("ArrowLeft")
     assert fita.get_attribute("aria-valuetext") == "23 de dezembro de 2026: Idade da reforma: 67 anos em 2028"
+    assert _dia(p) == "23 de dezembro de 2026" and _com_foco(p) == "atlas-fita"
     p.keyboard.press("ArrowLeft")
     assert fita.get_attribute("aria-valuetext").startswith("21 de dezembro de 2026")
     p.keyboard.press("Home")
-    assert fita.get_attribute("aria-valuenow") == "1" and _titulo(p) == "29 de dezembro de 2025"
+    assert fita.get_attribute("aria-valuenow") == "1" and _dia(p) == "29 de dezembro de 2025"
     p.click("#atlas-rever")
     assert p.locator("#atlas-rever").inner_text() == "Parar"
     assert _estado(p) == "A rever: 29 de dezembro de 2025."
@@ -547,74 +576,163 @@ def test_ligacao_direta_e_ecra_inteiro(abrir):
     p, erros = abrir("#dl166")
     assert _titulo(p) == "DL 166/2026"
     p.keyboard.press("Escape")
-    assert "#" not in p.url
+    assert "#" not in p.url and _fechado(p)
+    p.click("#atlas-mais")
     p.click("#atlas-cheio")
-    assert p.evaluate("(r => [r.top, r.height])(document.getElementById('atlas').getBoundingClientRect())") == [0, TELEMOVEL["height"]]
+    p.wait_for_function("(r => r.top === 0 && r.height === innerHeight)(document.getElementById('atlas').getBoundingClientRect())")
     p.keyboard.press("Escape")
-    assert p.evaluate("document.getElementById('atlas').getBoundingClientRect().top") > 0 and not erros
+    p.wait_for_function("document.getElementById('atlas').getBoundingClientRect().top > 0")
+    assert not erros
 
 
-@pytest.mark.parametrize("no", ["s-desemprego", "s-reforma", "psu", "ias", "constituicao"])
 @pytest.mark.parametrize("ecra", [TELEMOVEL, COMPUTADOR], ids=["telemovel", "computador"])
-@pytest.mark.parametrize("vista", ["#atlas-3d", "#atlas-plano"], ids=["3d", "plano"])
-def test_o_que_se_escolhe_cabe_no_ecra(abrir, no, ecra, vista):
-    """A câmara enquadra o nó escolhido e tudo a que está ligado, sem ficar nada debaixo do painel."""
+@pytest.mark.parametrize("plano", [False, True], ids=["relevo", "plano"])
+def test_o_que_se_escolhe_junta_se_e_cabe_no_ecra(abrir, ecra, plano):
+    """Qualquer nó: tudo a que está ligado fica à vista, com o nome escrito e sem ficar debaixo do painel."""
     p, _ = abrir(ecra=ecra, reduced_motion="reduce")
-    p.click(vista)
-    p.evaluate("id => AtlasDireitos.abre(id)", no)
-    # com movimento reduzido não há voo: duas imagens depois, está tudo no sítio
-    p.wait_for_function("n => AtlasDireitos.estado.quadros > n + 1 && !AtlasDireitos.camara.voo", arg=_quadros(p))
-    fora = p.evaluate("""() => {
-        const S = AtlasDireitos.estado, t = S.W < 820, larg = t ? S.W : S.W - 340, alto = t ? S.H * .44 : S.H - S.pe;
-        return [...S.foco].filter(n => !n.cume && (S.sel.cume ? 0 : n.sx < 4 || n.sx > larg - 4 || n.sy < 4 || n.sy > alto - 4)).map(n => n.id + ' ' + [n.sx, n.sy].map(Math.round));
+    if plano:
+        p.click("#atlas-mais")
+        p.click("#atlas-plano")
+    mal = p.evaluate("""async () => {
+        const S = AtlasDireitos.estado, mal = [], imagem = () => new Promise(f => requestAnimationFrame(f));
+        for (const id of [...S.por.keys()]) {
+            AtlasDireitos.abre(id);
+            for (let i = 0; i < 4; i++) await imagem(); // com movimento reduzido não há voo
+            const t = S.W < 820, larg = t ? S.W : S.W - 400, alto = t ? S.H * .52 : S.H - 40, l = [...S.foco];
+            l.filter(n => n.sx < 4 || n.sx > larg - 4 || n.sy < 4 || n.sy > alto - 4).forEach(n => mal.push(id + ': ' + n.id + ' fora do ecrã'));
+            if (l.length <= 16) l.filter(n => !n.quero).forEach(n => mal.push(id + ': ' + n.id + ' sem nome'));
+        }
+        return mal;
     }""")
-    assert not fora
+    assert not mal
+
+
+@pytest.mark.parametrize("largura,altura", [(320, 568), (360, 740), (390, 800), (412, 915), (820, 1180), (1280, 800), (1920, 1080)])
+def test_as_situacoes_de_vida_tem_sempre_nome(abrir, largura, altura):
+    """É por elas que se começa: na vista de toda a rede, as cinco têm o nome escrito, mesmo com a câmara a balançar."""
+    p, _ = abrir(antes="window.ATLAS = {gl: false, nivel: 2}" + RELOGIO, ecra={"width": largura, "height": altura})
+    p.evaluate("document.fonts.ready")
+    p.evaluate("passa(12000, 100)")
+    for instante in range(50, 150, 10):  # uma volta inteira da câmara, vista de dez em dez segundos
+        p.evaluate("t => { AtlasDireitos.estado.t = t; passa(1500, 100); }", instante)
+        faltam = p.evaluate("[...AtlasDireitos.estado.por.values()].filter(n => n.tipo === 'situacao' && !n.quero).map(n => [n.id, n.sx | 0, n.sy | 0])")
+        assert not faltam
+
+
+def test_cada_ligacao_diz_o_que_quer_dizer_e_em_que_se_baseia(abrir):
+    """Todas, uma a uma: os dois lados, o sentido da relação e a lei com o artigo, ou o aviso de que só junta temas."""
+    p, erros = abrir(ecra=COMPUTADOR)
+    fichas = p.evaluate("""() => Object.fromEntries(AtlasDireitos.estado.lig.map(l => {
+        AtlasDireitos.abreLigacao(l.id);
+        return [l.id, document.getElementById('atlas-ficha').textContent.replace(/\\s+/g, ' ')];
+    }))""")
+    assert set(fichas) == {a for a in ARESTAS if (ARESTAS[a]["ate"] or "9") >= "2026-12-23"}
+    for k, texto in fichas.items():
+        a = ARESTAS[k]
+        for lado in ("de", "para"):
+            assert NOS[a[lado]]["nome"] in texto, k
+        if a["base"] == "documentada":
+            assert "Ligação com base na lei" in texto and f"Lei: {a['fonte']}" in texto and (not a["artigo"] or a["artigo"] in texto), k
+            assert not a["nota"] or a["nota"] in texto, k
+        elif a["tipo"] == "ADMINISTERED_BY":
+            assert "Este serviço trata do apoio." in texto, k
+        else:
+            assert "Não quer dizer que tens direito, nem que podes acumular apoios." in texto and "Lei:" not in texto, k
+        if (a["desde"] or "") > "2026-12-23":
+            assert "Só a partir de " + "/".join(reversed(a["desde"].split("-"))) in texto, k
+    assert not erros
+
+
+def _ponto_da_ligacao(p, ligacao):
+    """Um ponto do ecrã em cima de um fio, procurado como faz quem passa o rato."""
+    return p.evaluate("""id => {
+        const S = AtlasDireitos.estado, l = S.lig.find(x => x.id === id), tela = document.getElementById('atlas-tela'), r = tela.getBoundingClientRect();
+        for (let u = .3; u < .72; u += .04) for (let d = -70; d <= 70; d += 5) {
+            const x = r.left + l.a.sx + (l.b.sx - l.a.sx) * u, y = r.top + l.a.sy + (l.b.sy - l.a.sy) * u + d;
+            tela.dispatchEvent(new PointerEvent('pointermove', {clientX: x, clientY: y, pointerType: 'mouse'}));
+            if (S.sobreLig === l) return [x, y];
+        }
+        return null;
+    }""", ligacao)
+
+
+def test_no_mapa_escolhe_se_um_no_uma_ligacao_ou_uma_area(abrir):
+    p, erros = abrir(ecra=COMPUTADOR, reduced_motion="reduce")
+    _sossega(p)
+    p.mouse.click(*_ponto_da_ligacao(p, "subsidio-doenca--REQUIRES--cit"))
+    assert _titulo(p) == "Ligação com base na lei" and "Decreto-Lei n.º 28/2004" in p.locator("#atlas-ficha").inner_text()
+    assert _estado(p).startswith("A mostrar: ligação entre Subsídio de doença e ")
+    p.keyboard.press("Escape")
+    assert _fechado(p)
+    _sossega(p)
+    x, y, w, h = p.evaluate("AtlasDireitos.nomes().find(o => o[0] === 'desemprego')[1]")
+    topo = p.evaluate("document.getElementById('atlas').getBoundingClientRect().top")
+    p.mouse.click(x + w / 2, topo + y + h / 2)
+    assert _titulo(p) == "Desemprego"
+    x, y = p.evaluate("(n => [n.sx, n.sy])(AtlasDireitos.estado.por.get('subsidio-desemprego'))")
+    p.mouse.click(x, topo + y)
+    assert _titulo(p) == "Subsídio de desemprego"
+    p.mouse.click(120, topo + 260)  # tocar no vazio volta à rede toda
+    assert _fechado(p) and p.evaluate("AtlasDireitos.estado.foco") is None and not erros
 
 
 @pytest.mark.parametrize("largura,altura", [(320, 568), (360, 640), (390, 800), (768, 1024), (820, 1180), (844, 390), (1024, 768), (1100, 800), (1240, 800), (1419, 800), (1440, 900)])
 def test_comandos_dentro_do_ecra_e_sem_se_taparem(abrir, largura, altura):
     p, erros = abrir(ecra={"width": largura, "height": altura})
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    problemas = p.evaluate("""() => {
-        const l = ['.atlas-topo h1', '#atlas-estado', '.atlas-entrada', '.atlas-procura', '.atlas-cmd', '.atlas-zoom', '.atlas-pe', innerWidth < 820 ? '.atlas-pega' : '#atlas-mudancas-titulo']
-            .map(s => [s, document.querySelector(s).getBoundingClientRect()]), caixas = l.length;
-        document.querySelectorAll('.atlas-cmd button').forEach(b => { if (b.offsetParent) l.push([b.id, b.getBoundingClientRect()]); });
+    medir = """() => {
+        const ve = e => e && getComputedStyle(e).visibility === 'visible' && e.getBoundingClientRect().width > 1,
+            caixa = e => { if (e.tagName !== 'H2') return e.getBoundingClientRect(); const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect(); },
+            l = ['.atlas-topo h1', '.atlas-entrada a', '#atlas-visita', '#atlas-ler', '#atlas-dica', '#atlas-pesquisa', '#atlas-pausa', '#atlas-mais', '.atlas-por', '#atlas-pega b', '#atlas-mudancas-titulo', '#atlas-fecha-mudancas']
+                .map(s => [s, document.querySelector(s)]).filter(x => ve(x[1])).map(x => [x[0], caixa(x[1])]);
         const mal = l.filter(x => x[1].left < 0 || x[1].right > innerWidth + .5).map(x => x[0] + ' fora');
-        l.slice(0, caixas).forEach((a, i) => l.slice(i + 1, caixas).forEach(b => {
+        l.forEach((a, i) => l.slice(i + 1).forEach(b => {
             if (Math.min(a[1].right, b[1].right) - Math.max(a[1].left, b[1].left) > 1 && Math.min(a[1].bottom, b[1].bottom) - Math.max(a[1].top, b[1].top) > 1) mal.push(a[0] + ' tapa ' + b[0]);
         }));
-        document.querySelectorAll('#atlas button').forEach(b => { const r = b.getBoundingClientRect(); if (b.offsetParent && r.height < 38) mal.push((b.id || b.textContent) + ' baixo'); });
+        const chips = document.getElementById('atlas-chips'), pega = document.getElementById('atlas-pega');
+        if (ve(pega) && innerWidth >= 820 && caixa(chips).right > caixa(pega).left) mal.push('as situações passam por baixo de «O que mudou»');
+        document.querySelectorAll('#atlas button, #atlas .atlas-entrada a').forEach(b => { if (ve(b) && b.offsetParent && caixa(b).height < 40) mal.push((b.id || b.textContent) + ' baixo'); });
         return mal;
-    }""")
-    assert not problemas and not erros
+    }"""
+    assert not p.evaluate(medir)
+    _abre_mudancas(p)
+    assert not p.evaluate(medir) and not erros
 
 
-def test_abre_parado_e_so_anda_quando_se_pede(abrir):
-    p, erros = abrir(ecra=COMPUTADOR)
-    p.evaluate("document.fonts.ready")
-    _sossega(p)
-    camara = "JSON.stringify(AtlasDireitos.camara)"
-    inicio, relogio, imagem = p.evaluate(camara), p.evaluate("AtlasDireitos.estado.t"), p.evaluate("document.getElementById('atlas-tela').toDataURL()")
-    assert p.evaluate("AtlasDireitos.estado.parado") and p.locator("#atlas-pausa").get_attribute("aria-label") == "Animar o mapa"
+def test_abre_vivo_e_para_quando_se_pede(abrir):
+    """A rede nasce, respira e a câmara balança devagar. «Parar» deixa tudo onde está e o mapa deixa de desenhar."""
+    p, erros = abrir(antes="window.ATLAS = {gl: false}" + RELOGIO, ecra=COMPUTADOR)
+    assert p.evaluate("passa(500, 50)") > 5 and p.evaluate("AtlasDireitos.estado.entra") < 2, "a rede ainda está a nascer"
+    p.evaluate("passa(12000, 25)")
+    assert p.locator("#atlas-pausa").get_attribute("aria-label") == "Parar o movimento"
+    lugar = "JSON.stringify([...AtlasDireitos.estado.por.values()].map(n => [n.sx, n.sy].map(Math.round)))"
+    antes = p.evaluate(lugar)
+    p.evaluate("passa(3000, 25)")
+    assert p.evaluate(lugar) != antes, "o mapa está vivo"
     p.click("#atlas-pausa")
-    p.wait_for_function("t => AtlasDireitos.estado.t > t + .3", arg=relogio)
-    assert p.locator("#atlas-pausa").get_attribute("aria-label") == "Parar o movimento" and p.locator("#atlas-pausa").inner_text() == "Parar"
-    assert p.evaluate(camara) == inicio, "animado, só a luz corre: a câmara nunca anda sozinha"
-    p.click("#atlas-pausa")
-    _sossega(p)
-    assert p.locator("#atlas-pausa").inner_text() == "Animar" and imagem and not erros
+    assert p.locator("#atlas-pausa").get_attribute("aria-label") == "Animar o mapa" and p.locator("#atlas-pausa").inner_text() == "Animar"
+    p.evaluate("passa(4000, 25)")
+    antes = p.evaluate(lugar)
+    assert p.evaluate("passa(3000, 25)") == 0, "parado, não desenha nada"
+    p.click('[data-chip="s-doenca"]')
+    p.evaluate("passa(4000, 25)")
+    _painel_assenta(p)
+    assert _titulo(p) == "Estou doente e não posso trabalhar" and p.evaluate(lugar) != antes, "parado, continua a responder a quem lhe toca"
+    assert p.evaluate("passa(3000, 25)") == 0 and not erros
 
 
 def test_movimento_reduzido(abrir):
     """Sem voos nem luz a correr; e quem o liga com o mapa animado pára-o logo."""
-    p, erros = abrir(ecra=COMPUTADOR, reduced_motion="reduce")
+    p, erros = abrir(antes="window.ATLAS = {gl: false}", ecra=COMPUTADOR, reduced_motion="reduce")
+    assert p.evaluate("AtlasDireitos.estado.entra") >= 9, "a rede aparece já feita, sem nascer aos poucos"
     p.evaluate("document.fonts.ready")
     _sossega(p)
     um = p.evaluate("document.getElementById('atlas-tela').toDataURL()")
     p.wait_for_timeout(500)
     assert um == p.evaluate("document.getElementById('atlas-tela').toDataURL()")
+    _abre_mudancas(p)
     p.click('#atlas-lista [data-ev="dl166"]')
-    assert p.evaluate("(s => s.cometas.length + s.bandas.length + s.ondas.length)(AtlasDireitos.estado)") == 0
+    assert p.evaluate("(s => s.cometas.length + s.marcos.length + s.nos.filter(n => n.calor).length)(AtlasDireitos.estado)") == 0
     p.wait_for_function("!AtlasDireitos.camara.voo", timeout=2000)
     p.emulate_media(reduced_motion="no-preference")
     p.click("#atlas-pausa")
@@ -641,7 +759,7 @@ def test_visita_guiada_so_avanca_quando_se_pede(abrir):
     assert _titulo(p) == "A Constituição"
     p.get_by_role("button", name="Seguinte").click()
     p.get_by_role("button", name="Terminar").click()
-    assert _com_foco(p) == "atlas-visita" and p.locator("#atlas-corpo").is_hidden() and not erros
+    assert _com_foco(p) == "atlas-visita" and _fechado(p) and not erros
 
 
 @pytest.mark.parametrize("largura", [320, 360, 390, 1280])
@@ -697,12 +815,14 @@ def test_a_pagina_desliza_por_cima_do_mapa(abrir):
     p.wait_for_function(f"{dist} < {d}")
     p.click("#atlas-longe")
     assert p.evaluate(dist) > d
+    p.click("#atlas-mais")
     p.click("#atlas-centrar")
     p.click("#atlas-perto")
     assert p.evaluate(dist) < d and not erros
     p, _ = abrir()
     toque = "getComputedStyle(document.getElementById('atlas-tela')).touchAction"
     assert p.evaluate(toque) == "pan-y"
+    p.click("#atlas-mais")
     p.click("#atlas-cheio")
     assert p.evaluate(toque) == "none"
 
@@ -712,12 +832,25 @@ def test_teclado_do_principio_ao_fim(abrir):
     p, erros = abrir(ecra=COMPUTADOR)
     p.evaluate("(e => { e.tabIndex = -1; e.focus() })(document.getElementById('atlas'))")
     ordem = []
-    for _ in range(24):
+    for _ in range(17):
         p.keyboard.press("Tab")
         ordem.append(_com_foco(p))
-    assert ordem[:12] == ["atlas-visita", "atlas-ver-lista", "atlas-pesquisa", "atlas-tela", "atlas-3d", "atlas-plano", "atlas-pausa", "atlas-ler",
-                          "atlas-cheio", "atlas-perto", "atlas-longe", "atlas-centrar"]
-    assert ordem[12:16] == ["7 dias", "30 dias", "12 meses", "Tudo"]
+    situacoes = [n["id"] for n in DADOS["nos"] if n["tipo"] == "situacao"]
+    assert ordem == ["atlas-visita", "atlas-ler", "atlas-ver-lista", "atlas-pesquisa", "atlas-tela", "Situação", "Área", *situacoes, "atlas-pega",
+                     "atlas-pausa", "atlas-perto", "atlas-longe", "atlas-mais"], "o painel fechado não recebe o foco"
+    p.keyboard.press("Enter")
+    p.keyboard.press("Tab")
+    assert _com_foco(p) == "atlas-centrar"
+    p.keyboard.press("Escape")
+    assert _com_foco(p) == "atlas-mais" and p.locator("#atlas-opcoes").is_hidden()
+    p.focus("#atlas-pega")
+    p.keyboard.press("Enter")
+    assert _com_foco(p) == "atlas-mudancas-titulo"
+    for nome in ("7 dias", "30 dias", "12 meses", "Tudo", "atlas-fita", "atlas-rever"):
+        p.keyboard.press("Tab")
+        assert _com_foco(p) == nome
+    p.keyboard.press("Escape")
+    assert _com_foco(p) == "atlas-pega" and _fechado(p)
     titulo = "document.activeElement === document.querySelector('#atlas-ficha h2')"
     p.focus('[data-chip="s-doenca"]')
     p.keyboard.press("Enter")
@@ -752,17 +885,20 @@ def test_teclado_do_principio_ao_fim(abrir):
 def test_painel_do_telemovel_nao_deixa_foco_por_baixo(abrir):
     p, _ = abrir()
     p.click('[data-chip="s-reforma"]')
-    assert p.locator(".atlas-pe").evaluate("e => e.inert")
+    assert p.locator(".atlas-escolha").evaluate("e => e.inert")
     p.keyboard.press("Escape")
-    assert not p.locator(".atlas-pe").evaluate("e => e.inert") and _com_foco(p) == "s-reforma"
+    assert not p.locator(".atlas-escolha").evaluate("e => e.inert") and _com_foco(p) == "s-reforma"
 
 
 def test_leitor_de_ecra(abrir):
     """O que se ouve: nomes de todos os comandos, o que o mapa é, o que está escolhido e cada ligação dita por palavras."""
     p, _ = abrir(ecra=COMPUTADOR)
-    for papel, nome in (("button", "Visita guiada"), ("link", "Ver em lista"), ("searchbox", "Procurar no mapa"), ("button", "3D"), ("button", "De cima"),
+    _abre_mudancas(p)
+    p.click("#atlas-mais")
+    for papel, nome in (("button", "Visita guiada"), ("link", "Ver em lista"), ("searchbox", "Procurar no mapa"), ("button", "Mapa plano"),
                         ("button", "Animar o mapa"), ("button", "Como ler"), ("button", "Ecrã inteiro"), ("button", "Aproximar"), ("button", "Afastar"),
-                        ("button", "Centrar o mapa"), ("button", "Rever"), ("slider", "Linha do tempo das alterações"), ("heading", "O mapa em lista")):
+                        ("button", "Mais opções"), ("button", "Centrar o mapa"), ("button", "Rever"), ("slider", "Linha do tempo das alterações"),
+                        ("heading", "O que mudou"), ("heading", "O mapa em lista")):
         assert p.get_by_role(papel, name=nome, exact=papel != "button").first.is_visible(), nome
     assert "lista por baixo do mapa" in p.locator("#atlas-tela").get_attribute("aria-label")
     sem_nome = p.evaluate("""[...document.querySelectorAll('#atlas button, #atlas a, #atlas-texto button, #atlas-texto a')]
@@ -835,8 +971,9 @@ def test_ias_novo_so_aparece_no_dia_em_que_sai_e_um_ensaio_nunca_passa_por_ofici
         assert p.locator("#lista-ev-ias-2027").count() == ve
         assert p.locator(".atlas-ensaio").inner_text() == "Ensaio: dados de teste, sem valor oficial." and p.locator(".atlas-ensaio").is_visible()
         assert not erros
+    _abre_mudancas(p)
     p.click('#atlas-lista [data-ev="ias-2027"]')
-    assert "Produz efeitos a 01/01/2027" in p.locator("#atlas-ficha").inner_text()
+    assert "Produz efeitos a 01/01/2027" in p.locator("#atlas-dia").inner_text()
     p, _ = abrir(ecra=COMPUTADOR)
     assert p.locator(".atlas-ensaio").count() == 0
 
@@ -845,19 +982,22 @@ def test_ias_novo_so_aparece_no_dia_em_que_sai_e_um_ensaio_nunca_passa_por_ofici
 @pytest.mark.parametrize("hz", [60, 90, 120, 144])
 def test_modo_leve_faz_trinta_imagens_por_segundo(abrir, hz):
     p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 1}" + RELOGIO, ecra=COMPUTADOR)
-    p.evaluate("passa(3000, 1000 / 60)")
-    assert p.evaluate("passa(1000, 1000 / 60)") == 0, "parado, não desenha nada"
-    p.click("#atlas-pausa")
+    p.evaluate("passa(11000, 100)")
     assert 28 <= p.evaluate("hz => passa(2000, 1000 / hz) / 2", hz) <= 30 and not erros
 
 
-def test_telemovel_esquecido_poupa_bateria(abrir):
+def test_poupa_bateria_quando_so_anda_a_luz(abrir):
+    """Telemóvel: metade das imagens assim que se deixa de mexer; ao fim de três minutos sem lhe tocarem, nenhuma. Um toque acorda-o."""
     p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 0}" + RELOGIO)
-    p.evaluate("passa(3000, 1000 / 60)")
-    p.click("#atlas-pausa")
-    assert p.evaluate("passa(1000, 1000 / 60)") > 50
-    p.evaluate("passa(61000, 100)")
-    assert p.evaluate("passa(1000, 1000 / 60)") <= 31 and not erros
+    p.evaluate("passa(14000, 100)")
+    assert 28 <= p.evaluate("passa(1000, 1000 / 60)") <= 31
+    p.click('[data-chip="s-doenca"]')
+    assert p.evaluate("passa(1000, 1000 / 60)") > 50, "a mexer, todas as imagens"
+    _painel_assenta(p)
+    p.evaluate("passa(190000, 1000)")
+    assert p.evaluate("passa(3000, 1000 / 60)") == 0
+    p.keyboard.press("Escape")
+    assert p.evaluate("passa(1000, 1000 / 60)") > 50 and not erros
 
 
 def test_aparelho_lento_passa_a_2d_e_devolve_a_memoria(abrir):
@@ -866,16 +1006,18 @@ def test_aparelho_lento_passa_a_2d_e_devolve_a_memoria(abrir):
     p.wait_for_function("passa(32, 16) >= 0 && AtlasDireitos.estado.gl", timeout=60000)
     p.evaluate("(c => { c.quadro = () => {}; c.ocupada = () => false })(AtlasDireitos.cena())")  # só interessa o ritmo, não o desenho
     p.evaluate("passa(3000, 16)")
-    p.click("#atlas-pausa")
-    p.evaluate("passa(16000, 200)")
+    p.evaluate("passa(30000, 200)")
     assert p.evaluate("document.getElementById('atlas').dataset.cena") == "2d" and p.evaluate("AtlasDireitos.cena()") is None
     assert p.evaluate("(c => [c.width, c.height, c.getContext('webgl2').isContextLost()])(document.getElementById('atlas-cena'))") == [1, 1, True]
     p.click('[data-chip="s-doenca"]')
-    assert p.evaluate("passa(1000, 200)") > 0 and _titulo(p) == "Estou doente e não posso trabalhar" and not erros
+    assert p.evaluate("passa(1000, 200)") > 0 and _titulo(p) == "Estou doente e não posso trabalhar"
+    p.keyboard.press("Escape")
+    p.evaluate("passa(40000, 200)")
+    assert p.evaluate("AtlasDireitos.estado.parado") and not erros, "nem em 2D acompanha: fica parado"
 
 
 def test_placa_grafica_perdida_nao_deixa_o_mapa_em_branco(abrir):
-    p, _ = abrir(antes="window.ATLAS = {forca: true, nivel: 4}", ecra={"width": 480, "height": 640})
+    p, _ = abrir(antes="window.ATLAS = {forca: true, nivel: 4, parado: true}", ecra={"width": 480, "height": 640})
     p.wait_for_function("document.getElementById('atlas').dataset.cena === 'webgl'", timeout=60000)
     _sossega(p)  # parado, ninguém está a desenhar para dar por isso
     p.evaluate("document.getElementById('atlas-cena').getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()")
@@ -884,8 +1026,8 @@ def test_placa_grafica_perdida_nao_deixa_o_mapa_em_branco(abrir):
 
 
 def test_escondida_ou_fora_do_ecra_nao_desenha(abrir):
-    p, erros = abrir(ecra=COMPUTADOR)
-    p.click("#atlas-pausa")
+    p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 1}", ecra=COMPUTADOR)
+    _abre_mudancas(p)
     p.click("#atlas-rever")
     p.evaluate("Object.defineProperty(document, 'hidden', {configurable: true, get: () => true}); document.dispatchEvent(new Event('visibilitychange'))")
     p.wait_for_timeout(200)
@@ -905,7 +1047,7 @@ def test_sem_canvas_fica_o_texto(abrir):
     p, erros = abrir(antes="HTMLCanvasElement.prototype.getContext = () => null")
     assert p.locator("#atlas-lista").is_visible() and p.locator("#lista-psu").is_visible() and p.locator("[data-mapa]").count() == 0
     assert p.locator("#atlas-texto details").count() == len(NOS) + len(EVENTOS)
-    assert p.locator(".atlas-cmd").is_hidden() and p.locator("#atlas-visita").is_hidden()
+    assert p.locator(".atlas-cmd").is_hidden() and p.locator("#atlas-visita").is_hidden() and p.locator("#atlas-dica").is_hidden()
     p.click('[data-chip="s-doenca"]')
     assert _titulo(p) == "Estou doente e não posso trabalhar" and not erros
 
@@ -917,23 +1059,46 @@ def test_dados_em_falta_mandam_para_os_guias(abrir):
 
 
 def test_cena_em_webgl_compila_e_desenha(abrir):
-    """Os programas da cena compilam e a imagem tem montanha, céu e luz: nunca fica preta nem de uma só cor."""
-    p, erros = abrir(antes="window.ATLAS = {forca: true, nivel: 3}", ecra={"width": 480, "height": 640})
+    """Os programas da cena compilam e a imagem tem fios, células e fundo: nunca fica preta nem de uma só cor."""
+    p, erros = abrir(antes="window.ATLAS = {forca: true, nivel: 3, parado: true}", ecra={"width": 480, "height": 640})
     p.wait_for_function("document.getElementById('atlas').dataset.cena === 'webgl'", timeout=60000)
     cores = p.evaluate("""() => new Promise(feito => {
         const c = AtlasDireitos.cena(), desenha = c.quadro, tela = document.getElementById('atlas-cena');
-        document.getElementById('atlas-pausa').click(); // parado, não volta a desenhar
         c.quadro = d => {
             desenha(d); // a imagem só se pode ler logo a seguir a ser desenhada
-            const k = document.createElement('canvas'); k.width = k.height = 40;
-            const x = k.getContext('2d'); x.drawImage(tela, 0, 0, 40, 40);
-            const p = x.getImageData(0, 0, 40, 40).data, s = new Set(); let verde = 0, luz = 0;
+            const k = document.createElement('canvas'); k.width = k.height = 60;
+            const x = k.getContext('2d'); x.drawImage(tela, 0, 0, 60, 60);
+            const p = x.getImageData(0, 0, 60, 60).data, s = new Set(); let verde = 0, luz = 0;
             for (let i = 0; i < p.length; i += 4) { s.add(p[i] >> 3 | (p[i + 1] >> 3) << 5 | (p[i + 2] >> 3) << 10); verde += p[i + 1] - p[i]; luz = Math.max(luz, p[i + 1]); }
-            c.quadro = desenha; feito([s.size, verde / 1600, luz]);
+            c.quadro = desenha; feito([s.size, verde / 3600, luz]);
         };
+        dispatchEvent(new Event('resize')); document.getElementById('atlas-perto').click();
     })""")
-    assert cores[0] > 60 and cores[1] > 4 and cores[2] > 120, cores
+    assert cores[0] > 60 and cores[1] > 4 and cores[2] > 100, cores
     assert not erros
+
+
+def test_a_mesma_rede_para_os_mesmos_dados(abrir):
+    """A rede não muda de forma entre visitas, nenhum nó fica em cima de outro e nenhum fio fica por fazer."""
+    p, erros = abrir()
+    tece = """async () => {
+        const d = await (await fetch('/data/atlas.json')).json(), por = new Map(d.nos.map(n => [n.id, n])), R = AtlasRede,
+            grupo = n => n.cume ? 'cume' : {situacao: 'situacao', prestacao: 'apoio', direito: 'apoio', requisito: 'condicao', instituicao: 'quem', valor: 'valor', diploma: 'lei'}[n.tipo],
+            lig = d.ligacoes.map(l => ({id: l.id, doc: l.base === 'documentada', a: por.get(l.de), b: por.get(l.para)})),
+            areas = ['parentalidade', 'protecao', 'desemprego', 'carreira', 'incapacidade', 'doenca'];
+        R.dispoe(d.nos, lig, grupo);
+        R.prepara(d.nos, lig, areas);
+        const m = R.tece(d.nos, lig, areas, 1), u = new Uint32Array(m.dados.byteLength % 4 ? m.dados.slice(0, m.dados.byteLength & ~3) : m.dados);
+        let h = 7;
+        for (let i = 0; i < u.length; i++) h = Math.imul(h ^ u[i], 16777619) >>> 0;
+        const perto = d.nos.flatMap((a, i) => d.nos.slice(i + 1).filter(b => Math.hypot(a.casa[0] - b.casa[0], (a.casa[1] - b.casa[1])) < 26).map(b => a.id + ' em cima de ' + b.id));
+        return {h, total: m.total, trocos: m.trocos, perto, numeros: d.nos.every(n => n.casa.every(Number.isFinite))};
+    }"""
+    uma, outra = p.evaluate(tece), p.evaluate(tece)
+    assert uma == outra
+    assert uma["numeros"] and not uma["perto"]
+    assert len(DADOS["nos"]) + 15 < 256 and len(DADOS["ligacoes"]) < 256, "cada fio guarda o seu nó e a sua ligação num só byte"
+    assert list(uma["trocos"]) == ["ligacoes", "ramos", "tecido", "longe", "esfera"] and all(n > 0 for _, n in uma["trocos"].values()) and not erros
 
 
 @pytest.mark.parametrize("ecra", [TELEMOVEL, COMPUTADOR], ids=["telemovel", "computador"])
@@ -945,7 +1110,9 @@ def test_axe_com_ficha_alteracao_e_legenda(abrir, ecra):
         "entrada": lambda: None,
         "situação": lambda: p.click('[data-chip="s-filho"]'),
         "alteração": lambda: p.evaluate("document.querySelector('#atlas-lista [data-ev=dl166]').click()"),
+        "ligação": lambda: p.evaluate("AtlasDireitos.abreLigacao('psu--REPLACES--rsi')"),
         "legenda": lambda: p.evaluate("document.getElementById('atlas-ler').click()"),
+        "opções": lambda: p.evaluate("document.getElementById('atlas-mais').click()"),
         "lista": lambda: p.click("#atlas-legenda .atlas-guia"),
         "lista toda aberta": lambda: p.evaluate("document.querySelectorAll('#atlas-texto details').forEach(d => { d.open = true })"),
         "visita": lambda: p.click("#atlas-visita"),
