@@ -585,6 +585,23 @@ def test_ligacao_direta_e_ecra_inteiro(abrir):
     assert not erros
 
 
+def test_desistir_do_ecra_inteiro_antes_de_ele_chegar(abrir):
+    """O navegador só o dá uns instantes depois de pedido. Quem já carregou em Escape volta à página, não fica lá preso."""
+    p, erros = abrir(antes="""
+        window.ATLAS = {gl: false, parado: true, nivel: 2};
+        const pede = Element.prototype.requestFullscreen;
+        window.chegou = 0;
+        Element.prototype.requestFullscreen = function (o) {
+            return new Promise(f => setTimeout(f, 500)).then(() => pede.call(this, o)).then(() => { chegou = 1; });
+        };""")
+    p.click("#atlas-mais")
+    p.click("#atlas-cheio")
+    p.keyboard.press("Escape")
+    p.wait_for_function("chegou")
+    p.wait_for_function("!document.fullscreenElement && document.getElementById('atlas').getBoundingClientRect().top > 0", timeout=5000)
+    assert p.get_attribute("#atlas-cheio", "aria-pressed") == "false" and not erros
+
+
 @pytest.mark.parametrize("ecra", [TELEMOVEL, COMPUTADOR], ids=["telemovel", "computador"])
 @pytest.mark.parametrize("plano", [False, True], ids=["relevo", "plano"])
 def test_o_que_se_escolhe_junta_se_e_cabe_no_ecra(abrir, ecra, plano):

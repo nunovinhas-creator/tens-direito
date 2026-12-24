@@ -2457,7 +2457,11 @@
       else if (!$('atlas-opcoes').hidden) opcoes(false);
       else if (raiz.classList.contains('atlas-cheio')) cheio(false);
     });
-    document.addEventListener('fullscreenchange', () => document.fullscreenElement || cheio(false));
+    // o navegador só dá o ecrã inteiro uns instantes depois de pedido: quem entretanto desistiu volta à página
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) cheio(false);
+      else if (!raiz.classList.contains('atlas-cheio')) document.exitFullscreen().catch(() => {});
+    });
     if (q) linhaDoTempo();
   }
   function linhaDoTempo() {
