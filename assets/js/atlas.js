@@ -128,6 +128,7 @@
     tv: 0, // relógio das transições: anda sempre que se desenha
     entra: 0, // segundos desde que a rede começou a nascer
     deriva: 1, // quanto a câmara balança sozinha
+    folego: 1, // quanto a rede respira
     vida: 0, // amplitude do movimento da rede, em unidades do mapa
     W: 0,
     H: 0,
@@ -262,7 +263,7 @@
       console.warn('Atlas: cena em 2D', e);
     }
     porVir = false;
-    if (!cena) pintaFundo();
+    if (!cena) em2D();
     else medeCena();
     acorda();
   }
@@ -689,7 +690,7 @@
     return s;
   }
   // só a passar por cima: acende sem apagar o resto
-  const leve = () => !escolhido() && (S.sobre || S.sobreLig || S.sobreZona);
+  const leve = () => !escolhido() && !comRetrato() && (S.sobre || S.sobreLig || S.sobreZona);
   function foca() {
     const n = S.sel || (leve() && S.sobre),
       l = S.selLig || (leve() && S.sobreLig),
@@ -860,13 +861,14 @@
       {denso: 1.5, teto: 3e6, fios: 0.36, ramos: 0.35, tecido: 0.16, longe: 0, poeira: 300, graos: 0.5, brilho: 3, alvo: 44, calma: true},
       {denso: 1.25, teto: 2.2e6, fios: 0.26, ramos: 0.2, tecido: 0, longe: 0, poeira: 0, graos: 0.3, brilho: 3, alvo: 70, calma: true}
     ],
+    // sem placa gráfica: a mexer, dois fios por ligação; quieta, a rede toda (ver «retrato»). Ou, se nem assim, só um fio
     NIVEIS_2D = [
-      {fios: 6, ramos: 1, tecido: 150, poeira: 160, alvo: 30},
-      {fios: 3, ramos: 0.5, tecido: 60, poeira: 60, alvo: 46, calma: true},
-      {fios: 1, ramos: 0, tecido: 0, poeira: 0, alvo: 90, calma: true}
+      {fios: 2, poeira: 60, alvo: 75, retrato: true},
+      {fios: 1, poeira: 0, alvo: 90, calma: true}
     ],
     niveis = () => (S.gl ? NIVEIS : NIVEIS_2D),
-    nivel = () => niveis()[Math.min(S.nivel, niveis().length - 1)];
+    nivel = () => niveis()[Math.min(S.nivel, niveis().length - 1)],
+    comRetrato = () => !cena && !porVir && !!nivel().retrato;
 
   // Leva um valor até ao alvo, no mesmo tempo com 30 ou com 120 imagens por segundo. Perto do alvo fica nele: é o que
   // deixa o desenho parar com tudo no sítio
@@ -995,12 +997,24 @@
   }
 
   // ---------------------------------------------------------------- sem WebGL2: tudo em 2D
-  let fundo = null;
+  // Três folhas por baixo da dos nomes: o fundo, o brilho e os fios. Com a cena pronta, saem da página
+  let folhas = null;
+  function poeFolhas(sim) {
+    if (!sim === !folhas) return;
+    if (sim) {
+      folhas = ['fundo', 'halo', 'retrato'].map(() => el('canvas', {cls: 'atlas-folha', 'aria-hidden': 'true'}));
+      $('atlas-cena').after(...folhas);
+      pintaFundo();
+    } else {
+      folhas.forEach(c => c.remove());
+      folhas = null;
+    }
+    retratoDe = 0;
+  }
   function pintaFundo() {
-    fundo = null;
-    if (S.gl) return;
-    // difuso: faz-se em ponto pequeno e estica-se
-    const c = document.createElement('canvas'),
+    if (!folhas) return;
+    // difuso: faz-se em ponto pequeno e o navegador estica-o
+    const c = folhas[0],
       w = (c.width = Math.max(1, (S.W / 6) | 0)),
       h = (c.height = Math.max(1, (S.H / 6) | 0)),
       x = c.getContext('2d');
@@ -1021,31 +1035,29 @@
       x.fillStyle = r;
       x.fillRect(0, 0, w, h);
     });
-    fundo = document.createElement('canvas');
-    fundo.width = tela.width;
-    fundo.height = tela.height;
-    const f = fundo.getContext('2d');
-    f.imageSmoothingQuality = 'high';
-    f.drawImage(c, 0, 0, fundo.width, fundo.height);
   }
   // As curvas de cada ligação em 2D: a do meio e, conforme o detalhe, outras ao lado
-  function curvas(l) {
-    if (l.curvas) return l.curvas;
+  function curvas(l, quantas) {
     const m = 15,
-      r = REDE.dado(l.id, 23);
-    l.curvas = Array.from({length: 6}, (_, k) => {
-      const a = [0, 1, 2].map(() => (k ? (r() - 0.5) * (14 + l.comp * 0.09) : 0)),
+      L = l.curvas || (l.curvas = []);
+    for (let k = L.length; k < (quantas || 1); k++) {
+      const r = REDE.dado(l.id, 23 + k),
+        abre = () => (k ? (r() - 0.5) * (14 + l.comp * 0.09) * (k < 6 ? 1 : 1.5) : 0),
+        torce = () => (k < 6 ? 0 : (r() - 0.5) * (8 + l.comp * 0.07)), // as de fora andam mais soltas e cruzam-se
+        a = [abre(), abre(), abre()],
+        b = [torce(), torce(), torce()],
         P = new Float32Array(m * 3);
       for (let i = 0; i < m; i++) {
         const u = i / (m - 1),
           p = u * (l.m - 1),
           j = Math.min(l.m - 2, Math.floor(p)),
-          e = Math.sin(Math.PI * u);
-        for (let c = 0; c < 3; c++) P[i * 3 + c] = mistura(l.eixo[j * 3 + c], l.eixo[j * 3 + 3 + c], p - j) - mistura(l.de.casa[c], l.para.casa[c], u) + a[c] * e;
+          e = Math.sin(Math.PI * u),
+          o = Math.sin(TAU * u);
+        for (let c = 0; c < 3; c++) P[i * 3 + c] = mistura(l.eixo[j * 3 + c], l.eixo[j * 3 + 3 + c], p - j) - mistura(l.de.casa[c], l.para.casa[c], u) + a[c] * e + b[c] * o;
       }
-      return P;
-    });
-    return l.curvas;
+      L.push(P);
+    }
+    return L;
   }
   const PT = [0, 0, 0];
   // depois de ajeita(l): o ponto «i» de «m» da curva «P», no ecrã
@@ -1068,16 +1080,16 @@
     RAMOS = S.nos.flatMap(n => {
       if (n.cume) return [];
       const r = REDE.dado(n.id, 29);
-      return Array.from({length: Math.round(5 + n.peso * 1.8)}, () => {
+      return Array.from({length: Math.round(16 + n.peso * 6)}, () => {
         const d = [0, 1, 2].map(() => r() - 0.5),
           m = Math.hypot(...d) + 1e-3,
-          L = (18 + n.peso * 9) * (0.6 + 0.8 * r()),
+          L = (16 + n.peso * 9) * (0.5 + 1.3 * r() * r()),
           v = [0, 1, 2].map(() => (r() - 0.5) * L * 0.9);
-        return {n: n, meio: d.map((x, i) => (x / m) * L * 0.55 + v[i] * 0.4), fim: d.map((x, i) => (x / m) * L + v[i])};
+        return {n: n, luz: 0.12 + 0.24 * r(), meio: d.map((x, i) => (x / m) * L * 0.55 + v[i] * 0.4), fim: d.map((x, i) => (x / m) * L + v[i])};
       });
     });
-    TECIDO = REDE.tecido2D(S.nos, Object.keys(AREAS), 150);
-    PO = Array.from({length: 160}, (_, i) => [(sorte('a', i) - 0.5) * 1500, (sorte('b', i) - 0.5) * 900, (sorte('c', i) - 0.5) * 1100, 0.4 + 1.1 * sorte('d', i) * sorte('e', i)]);
+    TECIDO = REDE.tecido2D(S.nos, Object.keys(AREAS), 420);
+    PO = Array.from({length: 420}, (_, i) => [(sorte('a', i) - 0.5) * 1500, (sorte('b', i) - 0.5) * 900, (sorte('c', i) - 0.5) * 1100, 0.4 + 1.1 * sorte('d', i) * sorte('e', i)]);
   }
   const conta = (p, o) => {
     PT[0] = p[0] + (o ? o[0] : 0);
@@ -1085,103 +1097,189 @@
     PT[2] = p[2] + (o ? o[2] : 0);
     return noEcra(PT);
   };
-  function pinta2D() {
-    const N = nivel();
-    if (!RAMOS) prepara2D();
-    g.setTransform(1, 0, 0, 1, 0, 0);
-    g.globalAlpha = 1;
-    g.globalCompositeOperation = 'source-over';
-    g.drawImage(fundo, 0, 0);
-    if (cena || porVir) return; // a cena vem aí: nada de mostrar uma rede e trocá-la por outra
-    g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
-    g.lineCap = g.lineJoin = 'round';
-    projetaTudo();
-    g.globalCompositeOperation = 'lighter';
-    g.fillStyle = '#9fe8d4';
-    PO.slice(0, N.poeira).forEach(p => {
+  // Uma linha sem cantos pelos pontos «P», aos pares, no papel «x»
+  function risca(x, P, alfa, cor, larg) {
+    const n = P.length;
+    x.globalAlpha = Math.min(1, alfa);
+    x.strokeStyle = cor;
+    x.lineWidth = larg;
+    x.beginPath();
+    x.moveTo(P[0], P[1]);
+    for (let i = 2; i < n - 4; i += 2) x.quadraticCurveTo(P[i], P[i + 1], (P[i] + P[i + 2]) / 2, (P[i + 1] + P[i + 3]) / 2);
+    x.quadraticCurveTo(P[n - 4], P[n - 3], P[n - 2], P[n - 1]);
+    x.stroke();
+  }
+  function po2D(x, quanta) {
+    x.fillStyle = '#9fe8d4';
+    PO.slice(0, quanta).forEach(p => {
       conta(p);
       if (T.w < 90) return;
-      g.globalAlpha = 0.1 + 0.4 * (p[3] - 0.4);
-      g.fillRect(T.sx, T.sy, p[3] * T.s + 0.5, p[3] * T.s + 0.5);
+      x.globalAlpha = 0.1 + 0.4 * (p[3] - 0.4);
+      x.fillRect(T.sx, T.sy, p[3] * T.s + 0.5, p[3] * T.s + 0.5);
     });
-    const risca = (l, alfa, cor, larg) => {
-      g.globalAlpha = Math.min(1, alfa);
-      g.strokeStyle = cor;
-      g.lineWidth = larg;
-      g.beginPath();
-      l();
-      g.stroke();
-    };
-    // uma linha sem cantos pelos pontos «P», aos pares
-    const curva = P => {
-      const n = P.length;
-      g.moveTo(P[0], P[1]);
-      for (let i = 2; i < n - 4; i += 2) g.quadraticCurveTo(P[i], P[i + 1], (P[i] + P[i + 2]) / 2, (P[i + 1] + P[i + 3]) / 2);
-      g.quadraticCurveTo(P[n - 4], P[n - 3], P[n - 2], P[n - 1]);
-    };
-    TECIDO.slice(0, N.tecido).forEach(f => {
-      const a = 0.15 * S.tecido[f.area] * prende(S.entra - 1, 0, 1);
-      if (a < 0.02) return;
-      risca(
-        () =>
-          curva(
-            f.p.flatMap(p => {
-              conta(p);
-              return [T.sx, T.sy];
-            })
-          ),
-        a,
-        css(entre(AREAS[f.area].cor, [10, 140, 124], 0.6), 1),
-        0.8
-      );
-    });
-    RAMOS.forEach((r, i) => {
-      const a = 0.34 * luzNo(r.n);
-      if (i % 2 > N.ramos * 2 - 0.5 || a < 0.03) return;
-      risca(
-        () => {
-          conta(r.n.pos);
-          g.moveTo(T.sx, T.sy);
-          conta(r.n.pos, r.meio);
-          const x = T.sx,
-            y = T.sy;
-          conta(r.n.pos, r.fim);
-          g.quadraticCurveTo(x, y, T.sx, T.sy);
-        },
-        a,
-        css(entre(r.n.tom, [16, 150, 132], 0.35), 1),
-        0.9
-      );
-    });
+  }
+  // O fio «k» de uma ligação: contínuo se tiver lei, senão às bolinhas
+  function fio2D(x, l, k, forca) {
+    const v = luzAgora(l) * Math.min(nascido(l.de), nascido(l.para));
+    if (v < 0.03) return;
+    ajeita(l);
+    const c = curvas(l, k + 1)[k],
+      P = [];
+    for (let i = 0; i < 15; i++) {
+      ponto(l, c, 15, i);
+      P.push(T.sx, T.sy);
+    }
+    if (!l.doc) {
+      x.setLineDash([0.1, 5.5]);
+      x.lineDashOffset = k * 2.3;
+    }
+    risca(x, P, (l.doc ? (k ? (k < 6 ? 0.2 : 0.075) : 0.34) : k < 3 ? 0.36 : 0.2) * Math.sqrt(v) * Math.min(1, v) * forca, css(l.tom, 1), l.doc ? (k ? 0.8 : 1.2) : k < 3 ? 1.7 : 1.2);
+    if (!l.doc) x.setLineDash([]);
+  }
+
+  // ---- o retrato
+  // Desenhar todos os fios a cada imagem é de mais para um processador. Por isso, assim que a rede fica quieta, faz-se dela um
+  // retrato com os fios todos, uns quantos de cada vez; por cima só andam a luz, a esfera e os nós. Se alguma coisa mudar de
+  // sítio ou de luz, volta-se aos dois fios por ligação e, quando parar, recomeça-se
+  let retratoDe = 0, // o que ele mostra, num número
+    eraAssim = 0, // o mesmo número, na imagem anterior
+    retratoLuz = 0, // quanto já se vê dele
+    lote = 120, // quantos traços por imagem
+    falta = null, // o que ainda falta fazer
+    aVista = false; // já tem que chegue para se mostrar
+  function comoEsta() {
+    let h = 7;
+    const junta = v => (h = (h * 31 + Math.round(v * 40)) % 2147483647);
+    [S.W, S.H, S.dpr, S.entra].concat(Object.values(S.tecido)).forEach(junta);
+    S.nos.forEach(n => [n.sx, n.sy, n.foc * 20].forEach(junta));
+    S.todas.forEach(l => junta(luzAgora(l) * 20));
+    return h;
+  }
+  const mostra2D = (c, luz) => (c.style.opacity = luz);
+  // Cada «yield» é um traço; com «true», a imagem do ecrã acaba ali
+  function* faz(x) {
+    const aperto = prende(Math.sqrt(S.W * S.H) / 950, 0.5, 1), // num ecrã pequeno, menos fios enchem o mesmo
+      forca = Math.sqrt(aperto),
+      quantos = Math.round(44 * aperto), // por ligação com lei; as outras levam dez
+      cada = function* (de, ate) {
+        for (let k = de; k < ate; k++)
+          for (const l of S.todas)
+            if (l.doc || k < 10) {
+              fio2D(x, l, k, forca);
+              yield;
+            }
+      };
+    yield* cada(0, 6);
+    aVista = true;
+    for (const r of RAMOS) {
+      const a = r.luz * luzNo(r.n) * forca;
+      if (a < 0.03) continue;
+      conta(r.n.pos);
+      const P = [T.sx, T.sy];
+      conta(r.n.pos, r.meio);
+      P.push(T.sx, T.sy);
+      conta(r.n.pos, r.fim);
+      P.push(T.sx, T.sy);
+      risca(x, P, a, css(entre(r.n.tom, [16, 150, 132], 0.35), 1), 0.8);
+      yield;
+    }
+    po2D(x, PO.length);
+    for (const f of TECIDO) {
+      const a = 0.15 * S.tecido[f.area];
+      if (a < 0.02) continue;
+      const P = [];
+      f.p.forEach(p => {
+        conta(p);
+        P.push(T.sx, T.sy);
+      });
+      risca(x, P, a, css(entre(AREAS[f.area].cor, [10, 140, 124], 0.6), 1), 0.8);
+      yield;
+    }
+    yield* cada(6, quantos);
+    // o brilho à volta de onde há mais luz, como na cena: a mesma imagem em ponto pequeno, por trás dela
+    const [fundo, halo, retrato] = folhas,
+      a = halo.getContext('2d'),
+      b = Object.assign(document.createElement('canvas'), {width: Math.ceil(S.W / 24), height: Math.ceil(S.H / 24)});
+    halo.width = Math.ceil(S.W / 5);
+    halo.height = Math.ceil(S.H / 5);
+    a.drawImage(retrato, 0, 0, halo.width, halo.height);
+    b.getContext('2d').drawImage(halo, 0, 0, b.width, b.height);
+    a.globalCompositeOperation = 'lighter';
+    a.drawImage(b, 0, 0, halo.width, halo.height);
+    for (let i = 1; i < 13; i++) {
+      mostra2D(halo, (i / 12) * 0.6);
+      yield true;
+    }
+    // no fim, tudo na mesma folha: é menos uma coisa para o navegador juntar a cada imagem
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.globalCompositeOperation = 'destination-over';
+    x.globalAlpha = 0.6;
+    x.drawImage(halo, 0, 0, retrato.width, retrato.height);
+    x.globalAlpha = 1;
+    x.drawImage(fundo, 0, 0, retrato.width, retrato.height);
+    mostra2D(halo, 0);
+  }
+  // Devolve quanto se vê do retrato, de 0 a 1
+  function revela(sim) {
+    const h = sim ? comoEsta() : 0,
+      quieta = h === eraAssim,
+      [, halo, retrato] = folhas;
+    eraAssim = h;
+    if (!h || h !== retratoDe) {
+      if (retratoLuz) [halo, retrato].forEach(c => mostra2D(c, 0));
+      retratoLuz = 0;
+      if (falta) falta = retratoDe = 0; // ficou a meio: não serve
+      if (!h) return 0;
+      mexe = true; // volta-se cá, para o começar assim que parar
+      if (!quieta) return 0;
+      aVista = false;
+      const dr = Math.min(S.dpr, Math.max(1, Math.sqrt(2.6e6 / (S.W * S.H)))),
+        x = retrato.getContext('2d');
+      retrato.width = Math.round(S.W * dr);
+      retrato.height = Math.round(S.H * dr);
+      x.setTransform(dr, 0, 0, dr, 0, 0);
+      x.lineCap = x.lineJoin = 'round';
+      x.globalCompositeOperation = 'lighter';
+      retratoDe = h;
+      falta = faz(x);
+    }
+    if (falta) {
+      mexe = true;
+      lote = prende((lote * 24) / passou, 40, 420); // os que couberem em 24 ms
+      for (let i = 0; i < lote; i++) {
+        const p = falta.next();
+        if (p.done) falta = null;
+        if (p.done || p.value) break;
+      }
+    }
+    if (aVista && retratoLuz < 1) mostra2D(retrato, (retratoLuz = chega(retratoLuz, 1, 220)));
+    return retratoLuz;
+  }
+  function pinta2D() {
+    g.setTransform(S.dpr, 0, 0, S.dpr, 0, 0);
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, S.W, S.H);
+    if (cena || porVir) return; // a cena vem aí: nada de mostrar uma rede e trocá-la por outra
+    const N = nivel();
+    if (!RAMOS) prepara2D();
+    projetaTudo();
+    const u = revela(N.retrato);
+    g.lineCap = g.lineJoin = 'round';
+    g.globalCompositeOperation = 'lighter';
+    if (u < 1) {
+      po2D(g, N.poeira);
+      S.todas.forEach(l => {
+        for (let k = 0; k < N.fios; k++) fio2D(g, l, k, 1 - u);
+      });
+    }
     S.todas.forEach(l => {
       const v = luzAgora(l) * Math.min(nascido(l.de), nascido(l.para));
-      if (v < 0.03) return;
+      if (!l.doc || !S.ritmo || v <= 0.5) return;
       ajeita(l);
-      const cor = css(l.tom, 1);
-      curvas(l)
-        .slice(0, l.doc ? N.fios : Math.min(3, N.fios))
-        .forEach((P, k) => {
-          if (!l.doc) g.setLineDash([0.1, 5.5]);
-          risca(
-            () =>
-              curva(
-                Array.from({length: 15}, (_, i) => {
-                  ponto(l, P, 15, i);
-                  return [T.sx, T.sy];
-                }).flat()
-              ),
-            (l.doc ? (k ? 0.24 : 0.4) : 0.42) * Math.sqrt(v) * (v < 1 ? v : 1),
-            cor,
-            l.doc ? (k ? 0.8 : 1.2) : 1.7
-          );
-          g.setLineDash([]);
-        });
-      if (l.doc && S.ritmo && v > 0.5) {
-        const u = (S.t * (22 / l.comp) + l.fase) % 1;
-        ponto(l, curvas(l)[0], 15, Math.min(14, Math.round(u * 14)));
-        g.globalAlpha = Math.min(1, v * 0.7);
-        carimba(brilho(l.tom, 6), T.sx, T.sy);
-      }
+      ponto(l, curvas(l)[0], 15, Math.min(14, Math.round(((S.t * (22 / l.comp) + l.fase) % 1) * 14)));
+      g.globalAlpha = Math.min(1, v * 0.7);
+      carimba(brilho(l.tom, 6), T.sx, T.sy);
     });
     esfera2D();
     S.cometas.forEach(c => {
@@ -2740,7 +2838,8 @@
   let pedido = 0,
     ult = 0,
     seguidas = 0, // imagens sem parar; a seguir a uma pausa recomeça, para a espera não passar por lentidão do aparelho
-    lento = 0,
+    tempos = [], // entre as últimas imagens, em ms
+    avisos = 0,
     descanso = false, // só anda a luz: metade das imagens
     espera = 0,
     pedida = 0; // quando se pediu a cena
@@ -2756,6 +2855,11 @@
   function largaCena() {
     cena.larga();
     cena = null;
+    em2D();
+  }
+  function em2D() {
+    S.nivel = CFG.nivel || 0;
+    poeFolhas(true);
   }
   // A cena em WebGL2 assim que estiver compilada; sem ela, 2D
   function modoDeDesenho() {
@@ -2764,22 +2868,27 @@
     if (gl === S.gl) return;
     S.gl = gl;
     raiz.dataset.cena = gl ? 'webgl' : '2d';
-    lento = 0; // as primeiras imagens da cena não contam para medir o aparelho
-    espera = performance.now() + 1500;
+    poeFolhas(!gl);
+    espera = performance.now() + 1500; // as primeiras imagens da cena não contam para medir o aparelho
     mede(true);
   }
-  // O aparelho não acompanha: menos fios e menos efeitos, a mesma nitidez; depois 2D; em último caso, parado
-  function adapta(tm) {
-    const alvo = descanso ? Math.max(44, nivel().alvo) : nivel().alvo;
-    if (CFG.nivel != null || tm < espera || lento <= alvo) return;
+  // O aparelho não acompanha: menos fios e menos efeitos, a mesma nitidez; depois 2D; em último caso, parado. Vale o tempo do
+  // meio de cada segundo, porque um soluço sozinho não quer dizer nada; e, se for por pouco, só à segunda vez seguida
+  function adapta(tm, dt) {
+    if (CFG.nivel != null || tm < espera || falta) return (tempos = []);
+    tempos.push(dt);
+    if (tempos.length < 8 || tempos.reduce((a, b) => a + b) < 1000) return;
+    const alvo = descanso ? Math.max(44, nivel().alvo) : nivel().alvo,
+      lento = tempos.sort((a, b) => a - b)[tempos.length >> 1];
+    tempos = [];
+    avisos = lento > alvo ? avisos + (lento > alvo * 1.9 ? 2 : 1) : 0;
+    if (avisos < 2) return;
+    avisos = 0;
     espera = tm + 1800;
     if (S.nivel < niveis().length - 1) S.nivel = Math.min(niveis().length - 1, S.nivel + (lento > alvo * 1.9 ? 2 : 1));
-    else if (S.gl) {
-      largaCena();
-      S.nivel = 1;
-    } else if (!S.parado) return anima(false);
+    else if (S.gl) largaCena();
+    else if (!S.parado) return anima(false);
     else return;
-    lento = 0;
     modoDeDesenho();
     mede(true);
   }
@@ -2802,16 +2911,16 @@
       calmo = tm - S.ultMexe > (tel() ? 1200 : 60000) && ocioso > (tel() ? 1200 : 60000);
     if (calmo !== descanso) {
       descanso = calmo;
-      lento = seguidas = 0; // mede-se outra vez o aparelho, a este ritmo
+      seguidas = 0; // mede-se outra vez o aparelho, a este ritmo
+      tempos = [];
     }
-    if (tm - ult < (nivel().calma || descanso ? 30 : 13)) return pede();
+    if (tm - ult < (nivel().calma || descanso || (retratoLuz === 1 && !falta && comRetrato()) ? 30 : 13)) return pede();
     modoDeDesenho();
     if (S.gl && cena.ocupada()) return pede(); // a placa ainda vai nas imagens anteriores
     const dt = seguidas ? Math.min(400, tm - ult) : 16,
       seg = Math.min(dt, 100) / 1000;
     ult = tm;
-    if (seguidas > 1) lento = lento ? lento + (Math.min(dt, 250) - lento) * (1 - Math.exp(-dt / 700)) : dt;
-    if (seguidas > 12) adapta(tm);
+    if (seguidas > 12) adapta(tm, dt);
     passou = dt;
     mexe = vivo = false;
     S.tv += seg;
@@ -2826,8 +2935,9 @@
       mexe = vivo = true;
     }
     S.plano = chega(S.plano, S.planoAlvo, 300);
-    S.vida = 4.2 * (1 - 0.75 * suave(S.plano));
-    S.deriva = chega(S.deriva, S.planoAlvo ? 0 : escolhido() ? 0.28 : 1, 1100);
+    S.folego = chega(S.folego, comRetrato() ? 0 : 1, 700);
+    S.vida = 4.2 * S.folego * (1 - 0.75 * suave(S.plano));
+    S.deriva = chega(S.deriva, S.planoAlvo || comRetrato() ? 0 : escolhido() ? 0.28 : 1, 1100);
     S.recolhe = chega(S.recolhe || 0, escolhido() ? 1 : 0, 420);
     S.lenteAberta = chega(S.lenteAberta || 0, (escolhido() ? 6.5 : 3.6) * (tel() ? 0.75 : 1), 900);
     Object.keys(AREAS).forEach(a => {
@@ -2981,6 +3091,7 @@
         gestos();
         S.W = raiz.clientWidth;
         if (tel()) S.nivel = CFG.nivel == null ? 1 : CFG.nivel;
+        poeFolhas(true);
         mede();
         S.ultToque = S.ultMexe = pedida = performance.now();
         Object.assign(cam, casaDaCamara, {yaw: RUMO, pitch: INCLINA});

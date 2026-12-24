@@ -14,7 +14,7 @@
 .atlas svg { width: 18px; height: 18px; flex: none; fill: currentColor; }
 .atlas :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .atlas-so { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-#atlas-cena, #atlas-tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#atlas-cena, #atlas-tela, .atlas-folha { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .atlas:not([data-cena="webgl"]) #atlas-cena { visibility: hidden; }
 /* No telemóvel, um dedo de lado roda o mapa e para cima ou para baixo desliza a página. No ecrã inteiro e no mapa plano, tudo mexe no mapa */
 #atlas-tela { touch-action: pan-y; cursor: grab; }
