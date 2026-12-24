@@ -777,8 +777,8 @@
     g.drawImage(c, Math.round(x * e - c.width / 2), Math.round(y * e - c.height / 2));
     g.setTransform(e, 0, 0, e, 0, 0);
   }
-  // Cada texto é uma imagem guardada, feita ao tamanho exato do ecrã. «modo»: sombra escura à volta (nomes), 'liso', 'luz' ou
-  // 'traco': o marcador do site passado por baixo do nome, na cor «fundo»
+  // Cada texto é uma imagem guardada, feita ao tamanho exato do ecrã. «modo»: sombra escura à volta (nomes), 'area' (a mesma,
+  // mais larga e suave), 'liso', 'luz' ou 'traco': o marcador do site passado por baixo do nome, na cor «fundo»
   const letra = (tam, peso) => peso + ' ' + tam + 'px "TD Titulos", system-ui, -apple-system, "Segoe UI", sans-serif',
     TRACO = [1, 5, 40, 1.5, 99, 0, 97.5, 15, 100, 28, 55, 30, 1.5, 28.5, 0, 16]; // o mesmo traço de --td-traco, em 100 × 30
   function letreiro(txt, tam, peso, cor, modo, fundo) {
@@ -786,7 +786,7 @@
     let c = letras.get(k);
     if (c) return c;
     const e = S.dpr,
-      m = modo === 'luz' ? 14 : modo === 'liso' ? 5 : 11,
+      m = modo === 'area' ? 20 : modo === 'luz' ? 14 : modo === 'liso' ? 5 : 11,
       linhas = txt.split('\n'),
       passo = tam * 1.18;
     c = document.createElement('canvas');
@@ -805,10 +805,10 @@
     x.lineJoin = 'round';
     const y = Math.round((c.h / 2 + tam * 0.34 - (passo * (linhas.length - 1)) / 2) * e) / e,
       poe = () => linhas.forEach((l, i) => x.fillText(l, m + (maior - larg[i]) / 2, y + i * passo));
-    if (!modo) {
+    if (!modo || modo === 'area') {
       x.shadowColor = 'rgba(1,13,11,1)';
       x.fillStyle = 'rgba(1,13,11,.9)';
-      [7, 4, 2].forEach(b => {
+      (modo ? [18, 12, 6] : [7, 4, 2]).forEach(b => {
         x.shadowBlur = b * e;
         poe();
       });
@@ -1371,13 +1371,25 @@
           return [[n.sx, n.sy, r + 5]].concat(grupo(n) === 'situacao' ? [-45, 0, 45].map(d => [n.sx + d, n.sy + r + 14, 16]) : []);
         }),
       postos = [];
+    // e os feixes de fios, por cima dos quais um nome se lê mal
+    let fios = null;
+    const claros = () =>
+      fios ||
+      (fios = S.lig.flatMap(l => {
+        const P = curvas(l)[0];
+        ajeita(l);
+        return [3, 5, 7, 9, 11].map(i => {
+          ponto(l, P, 15, i);
+          return [T.sx, T.sy, l.doc ? 110 : 45];
+        });
+      }));
     ORDEM.forEach(a => {
       const l = S.nos.filter(n => n.area === a && !n.cume),
         outros = S.nos.filter(n => n.area !== a && !n.cume),
         x = l.reduce((s, n) => s + n.sx, 0) / l.length,
         y = l.reduce((s, n) => s + n.sy, 0) / l.length,
         r = Math.sqrt(l.reduce((s, n) => s + (n.sx - x) * (n.sx - x) + (n.sy - y) * (n.sy - y), 0) / l.length),
-        c = letreiro(t ? quebra(AREAS[a].curto, 13).join('\n') : AREAS[a].curto, t ? 19 : 27, 500, css(entre(AREAS[a].cor, [255, 255, 255], 0.12), 1), 'liso'),
+        c = letreiro(t ? quebra(AREAS[a].curto, 13).join('\n') : AREAS[a].curto, t ? 19 : 27, 500, css(entre(AREAS[a].cor, [255, 255, 255], 0.12), 1), 'area'),
         w = c.w - 2 * c.m,
         h = c.h - 2 * c.m,
         s = SITIO[a] || (SITIO[a] = {dx: 0, dy: 0, novo: null, rot: 0, hora: -9}),
@@ -1390,7 +1402,7 @@
             const fx = Math.max(x0 - d[0], 0, d[0] - x0 - w),
               fy = Math.max(y0 - d[1], 0, d[1] - y0 - h),
               f = d[2] - Math.hypot(fx, fy);
-            if (f > 0) k += 700 + f * 40;
+            if (f > 0) k += f > d[2] - 7 ? 2400 : 700 + f * 40; // roçar a auréola de um nó, vá; tapá-lo, nunca
           });
           // perto dos seus: um nome mais chegado aos nós de outra área parecia ser o dela
           const longe = m => Math.hypot(Math.max(x0 - m.sx, 0, m.sx - x0 - w), Math.max(y0 - m.sy, 0, m.sy - y0 - h)),
@@ -1398,7 +1410,8 @@
           if (alheio > 0) k += 900 + alheio * 14;
           postos.forEach(z => (k += toca(z) * 6));
           R.forEach(z => (k += toca(z) * 4));
-          if (x0 < 6 || x0 + w > p.w - 6 || y0 < 8 || y0 + h > p.topo + p.h) k += 4000;
+          if (x0 < 6 || x0 + w > p.w - 6 || y0 < 8 || y0 + h > p.topo + p.h || k > 2300) return 1e6 + k; // sem um sítio limpo, mais vale não o escrever
+          claros().forEach(d => d[0] > x0 - 5 && d[0] < x0 + w + 5 && d[1] > y0 - 5 && d[1] < y0 + h + 5 && (k += d[2]));
           return k;
         };
       const tapado = () => R.some(z => Math.min(x + s.dx * r + w / 2, z[0] + z[2]) - Math.max(x + s.dx * r - w / 2, z[0]) > 4 && Math.min(y + s.dy * r + h / 2, z[1] + z[3]) - Math.max(y + s.dy * r - h / 2, z[1]) > 4);
@@ -1419,7 +1432,7 @@
           });
         if (novo && primeira) [s.dx, s.dy] = novo;
         else s.novo = novo;
-        s.cabe = (novo ? melhor : agora) < 2300; // sem um sítio limpo, mais vale não o escrever
+        s.cabe = (novo ? melhor : agora) < 1e6;
       }
       s.rot = chega(s.rot, s.novo || !s.cabe ? 0 : 1, s.novo ? 160 : 420);
       if (s.novo && !s.rot) {
@@ -1472,11 +1485,11 @@
     });
     const limpo = (x, y, w, h) => R.every(r => !(x < r[0] + r[2] && x + w > r[0] && y < r[1] + r[3] && y + h > r[1])),
       livre = (x, y, w, h) => limpo(x, y, w, h) && discos.every(d => Math.hypot(Math.max(x - d[0], 0, d[0] - x - w), Math.max(y - d[1], 0, d[1] - y - h)) >= d[2]);
-    // primeiro as situações de vida, depois as áreas, que se arrumam à volta delas, e por fim o resto
-    const situacao = o => !so && grupo(o[1]) === 'situacao';
-    L.filter(situacao).forEach(poe);
+    // primeiro as situações de vida e a Constituição, depois as áreas, que se arrumam à volta delas, e por fim o resto
+    const vez = o => (so ? -1 : ['situacao', 'cume'].indexOf(grupo(o[1])));
+    [0, 1].forEach(k => L.filter(o => vez(o) === k).forEach(poe));
     nomesDasAreas(p, R);
-    L.filter(o => !situacao(o)).forEach(poe);
+    L.filter(o => vez(o) < 0).forEach(poe);
     function poe(o) {
       const n = o[1],
         grande = n === S.sel || n === S.sobre;

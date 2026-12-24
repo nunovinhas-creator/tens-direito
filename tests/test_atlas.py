@@ -627,16 +627,32 @@ def test_o_que_se_escolhe_junta_se_e_cabe_no_ecra(abrir, ecra, plano):
 
 
 @pytest.mark.parametrize("largura,altura", [(320, 568), (360, 740), (390, 800), (412, 915), (820, 1180), (1280, 800), (1920, 1080)])
-def test_as_situacoes_de_vida_tem_sempre_nome(abrir, largura, altura):
-    """É por elas que se começa: na vista de toda a rede, as cinco têm o nome escrito, mesmo com a câmara a balançar."""
+def test_as_situacoes_de_vida_e_a_constituicao_tem_sempre_nome(abrir, largura, altura):
+    """Por umas se começa e à volta da outra está tudo: na vista de toda a rede têm o nome escrito, mesmo com a câmara a balançar."""
     p, _ = abrir(antes="window.ATLAS = {gl: false, nivel: 2}" + RELOGIO + SEM_TINTA, ecra={"width": largura, "height": altura})
     p.add_style_tag(content=".atlas-topo p { letter-spacing: .1em }")  # há aparelhos com a letra bem mais larga do que a deste
     p.evaluate("document.fonts.ready")
     p.evaluate("passa(12000, 100)")
     for instante in range(50, 150, 10):  # uma volta inteira da câmara, vista de dez em dez segundos
         p.evaluate("t => { AtlasDireitos.estado.t = t; passa(1500, 100); }", instante)
-        faltam = p.evaluate("[...AtlasDireitos.estado.por.values()].filter(n => n.tipo === 'situacao' && !n.quero).map(n => [n.id, n.sx | 0, n.sy | 0])")
+        faltam = p.evaluate("[...AtlasDireitos.estado.por.values()].filter(n => (n.tipo === 'situacao' || n.id === 'constituicao') && !n.quero).map(n => [n.id, n.sx | 0, n.sy | 0])")
         assert not faltam
+
+
+@pytest.mark.parametrize("ecra", [{"width": 412, "height": 915}, COMPUTADOR], ids=["telemovel", "computador"])
+def test_os_nomes_das_areas_aparecem_e_nunca_tapam_um_no(abrir, ecra):
+    """Com a câmara a balançar: quase todos escritos, nenhum em cima de um nó. O que não tem um sítio limpo espera por ele."""
+    p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 2}" + RELOGIO + SEM_TINTA, ecra=ecra)
+    p.evaluate("document.fonts.ready")
+    p.evaluate("passa(12000, 100)")
+    vistos = set()
+    for _ in range(40):
+        p.evaluate("passa(2000, 100)")
+        nomes = dict(p.evaluate("""() => AtlasDireitos.nomes().map(([a, [x, y, w, h]]) => [a, Math.min(...AtlasDireitos.estado.nos.map(n =>
+            Math.hypot(Math.max(x - n.sx, 0, n.sx - x - w), Math.max(y - n.sy, 0, n.sy - y - h))))])"""))
+        assert len(nomes) >= 4 and min(nomes.values()) > 5
+        vistos |= set(nomes)
+    assert len(vistos) >= 5 and not erros
 
 
 def test_cada_ligacao_diz_o_que_quer_dizer_e_em_que_se_baseia(abrir):
