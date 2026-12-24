@@ -1,0 +1,2360 @@
+{
+ "aviso": "Versão piloto, com cobertura parcial. Não é uma representação completa da lei.",
+ "revisto": "2026-12-23",
+ "leis": {
+  "dl220": {
+   "nome": "Decreto-Lei n.º 220/2006",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2006-34533075",
+   "lida": "2026-12-23"
+  },
+  "dl187": {
+   "nome": "Decreto-Lei n.º 187/2007",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2007-34524275",
+   "lida": "2026-12-23"
+  },
+  "dl126a": {
+   "nome": "Decreto-Lei n.º 126-A/2017",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2017-108269655",
+   "lida": "2026-12-23"
+  },
+  "dl265": {
+   "nome": "Decreto-Lei n.º 265/99",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1999-34482875",
+   "lida": "2026-12-23"
+  },
+  "dl28": {
+   "nome": "Decreto-Lei n.º 28/2004",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2004-34545075",
+   "lida": "2026-12-23"
+  },
+  "dl91": {
+   "nome": "Decreto-Lei n.º 91/2009",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2009-70157403",
+   "lida": "2026-12-23"
+  },
+  "dl166": {
+   "nome": "Decreto-Lei n.º 166/2026",
+   "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2026-1156670556",
+   "lida": "2026-12-23"
+  },
+  "dr1": {
+   "nome": "Decreto Regulamentar n.º 1/2022",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2022-177444682",
+   "lida": "2026-12-23"
+  },
+  "p100": {
+   "nome": "Portaria n.º 100/2022",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/portaria/2022-896349603",
+   "lida": "2026-12-23"
+  },
+  "dr1a": {
+   "nome": "Decreto Regulamentar n.º 1-A/2011",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-regulamentar/2011-56720826-56723605",
+   "lida": "2026-12-23"
+  },
+  "dl119": {
+   "nome": "Decreto-Lei n.º 119/2021",
+   "url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/119-2021-175983734"
+  },
+  "l100": {
+   "nome": "Lei n.º 100/2019",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2019-124524843"
+  }
+ },
+ "nos": [
+  {
+   "id": "s-desemprego",
+   "nome": "Fiquei desempregado",
+   "tipo": "situacao",
+   "area": "desemprego",
+   "desc": "Perdeste o emprego sem o querer.",
+   "pagina": null,
+   "peso": 4,
+   "estado": "vigente"
+  },
+  {
+   "id": "s-doenca",
+   "nome": "Estou doente e não posso trabalhar",
+   "curto": "Estou doente",
+   "tipo": "situacao",
+   "area": "doenca",
+   "desc": "Estás de baixa ou precisas de ficar de baixa.",
+   "pagina": null,
+   "peso": 4,
+   "estado": "vigente"
+  },
+  {
+   "id": "s-filho",
+   "nome": "Vou ser pai ou mãe",
+   "tipo": "situacao",
+   "area": "parentalidade",
+   "desc": "Nascimento ou adoção.",
+   "pagina": null,
+   "peso": 4,
+   "estado": "vigente"
+  },
+  {
+   "id": "s-incapacidade",
+   "nome": "Tenho uma incapacidade",
+   "tipo": "situacao",
+   "area": "incapacidade",
+   "desc": "Incapacidade ou dependência de longa duração.",
+   "pagina": null,
+   "peso": 4,
+   "estado": "vigente"
+  },
+  {
+   "id": "s-reforma",
+   "nome": "Estou perto da reforma",
+   "curto": "Perto da reforma",
+   "tipo": "situacao",
+   "area": "carreira",
+   "desc": "Falta pouco para a idade da reforma, ou já descontas há muitos anos.",
+   "pagina": null,
+   "peso": 4,
+   "estado": "vigente"
+  },
+  {
+   "id": "subsidio-desemprego",
+   "nome": "Subsídio de desemprego",
+   "tipo": "prestacao",
+   "area": "desemprego",
+   "desc": "Para quem perdeu o emprego sem o querer, tem descontos suficientes e está inscrito no centro de emprego.",
+   "lei": [
+    {
+     "id": "dl220",
+     "artigos": "2.º e 22.º"
+    }
+   ],
+   "pagina": "subsidio-desemprego.html",
+   "verificado": "16 de novembro de 2026",
+   "frase": "quem perdeu o emprego de forma involuntária",
+   "peso": 5,
+   "estado": "vigente"
+  },
+  {
+   "id": "majoracao-desemprego",
+   "nome": "Majoração de 10%",
+   "tipo": "prestacao",
+   "area": "desemprego",
+   "desc": "Mais 10% no subsídio de desemprego, com filhos a cargo, quando os dois do casal estão desempregados ou a família é monoparental. É preciso pedir.",
+   "lei": [
+    {
+     "id": "dl220",
+     "artigos": "28.º-A"
+    }
+   ],
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "verificado": "5 de setembro de 2026",
+   "frase": "ambos os cônjuges/unidos de facto (ou o parente único num agregado monoparental) têm filhos a cargo",
+   "peso": 3,
+   "estado": "vigente"
+  },
+  {
+   "id": "psu",
+   "nome": "Prestação Social Única",
+   "tipo": "prestacao",
+   "area": "protecao",
+   "desc": "Junta 13 apoios que não dependem de descontos. Em regra, é para quem tem 18 anos ou mais, vive em Portugal e tem rendimentos e bens abaixo dos limites da lei.",
+   "transicao": {
+    "data": "2026-12-31",
+    "antes": "Aplica-se a partir de 31 de dezembro de 2026. Os pedidos são aceites a partir de 1 de janeiro de 2027.",
+    "depois": "Aplica-se desde 31 de dezembro de 2026. Os pedidos são aceites a partir de 1 de janeiro de 2027.",
+    "frase": "A PSU só é paga a partir de 31 de dezembro de 2026 (artigo 63.º)"
+   },
+   "lei": [
+    {
+     "id": "dl166",
+     "artigos": "4.º, 8.º e 63.º"
+    }
+   ],
+   "pagina": "prestacao-social-unica.html",
+   "verificado": "15/09/2026",
+   "frase": "Idade: 18 anos ou mais",
+   "peso": 5,
+   "estado": "vigente"
+  },
+  {
+   "id": "social-desemprego",
+   "nome": "Subsídio social de desemprego",
+   "tipo": "prestacao",
+   "area": "desemprego",
+   "desc": "Apoio anterior à Prestação Social Única, para quem esgotou o subsídio de desemprego, ou tem descontos que não chegam para ele, e vive com rendimentos baixos.",
+   "transicao": {
+    "data": "2026-12-31",
+    "acaba": true,
+    "antes": "Só se pode pedir até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026 passa a existir a Prestação Social Única. Quem já o recebe nesse dia continua a recebê-lo até ao fim do prazo.",
+    "depois": "Desde 31 de dezembro de 2026 já não se pode pedir: existe a Prestação Social Única. Quem já o recebia nesse dia continua a recebê-lo até ao fim do prazo. Depois, se precisar, tem de pedir a Prestação Social Única. Se o pediste até 30 de dezembro e ainda esperas resposta, confirma na Segurança Social.",
+    "frase": "tens de pedir a PSU pelas regras normais"
+   },
+   "lei": [
+    {
+     "id": "dl220",
+     "artigos": "7.º, 22.º, 24.º e 30.º"
+    },
+    {
+     "id": "dl166",
+     "artigos": "61.º, 62.º e 63.º"
+    }
+   ],
+   "pagina": "psu-lista-13-apoios.html",
+   "verificado": "15 de setembro de 2026",
+   "frase": "Apoio não contributivo para desempregados que esgotaram o subsídio contributivo ou sem carreiras contributivas suficientes",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "rsi",
+   "nome": "Rendimento Social de Inserção",
+   "tipo": "prestacao",
+   "area": "protecao",
+   "desc": "Apoio anterior à Prestação Social Única, para quem vive em Portugal com rendimentos muito baixos.",
+   "transicao": {
+    "data": "2026-12-31",
+    "acaba": true,
+    "antes": "Só se pode pedir até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026 dá lugar à Prestação Social Única. Quem já o recebe passa para ela sem pedir e mantém o valor até ao fim do período em curso.",
+    "depois": "Desde 31 de dezembro de 2026 já não se pode pedir: existe a Prestação Social Única. A lei passa para ela quem já o recebia, sem ser preciso pedir, e garante o valor até ao fim do período que estava em curso.",
+    "frase": "só produz efeitos a partir de 31 de dezembro de 2026"
+   },
+   "lei": [
+    {
+     "id": "dl166",
+     "artigos": "57.º, 62.º e 63.º"
+    }
+   ],
+   "pagina": "rsi.html",
+   "verificado": "16 de agosto de 2026",
+   "frase": "prestação mensal da Segurança Social para pessoas e famílias em situação de pobreza extrema",
+   "peso": 3,
+   "estado": "vigente"
+  },
+  {
+   "id": "subsidio-doenca",
+   "nome": "Subsídio de doença",
+   "tipo": "prestacao",
+   "area": "doenca",
+   "desc": "Substitui parte do rendimento durante a baixa médica.",
+   "lei": [
+    {
+     "id": "dl28",
+     "artigos": "8.º e 16.º"
+    }
+   ],
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "verificado": "19/07/2026",
+   "frase": "entre 55% e 75% da tua remuneração de referência",
+   "peso": 5,
+   "estado": "vigente"
+  },
+  {
+   "id": "subsidio-parental",
+   "nome": "Subsídio parental",
+   "tipo": "prestacao",
+   "area": "parentalidade",
+   "desc": "Pago durante a licença por nascimento ou adoção.",
+   "lei": [
+    {
+     "id": "dl91",
+     "artigos": "7.º e 25.º"
+    }
+   ],
+   "pagina": "subsidio-parental.html",
+   "verificado": "13 de novembro de 2026",
+   "frase": "O subsídio parental substitui o rendimento durante a licença por nascimento",
+   "peso": 5,
+   "estado": "vigente"
+  },
+  {
+   "id": "assistencia-filhos",
+   "nome": "Assistência a filhos",
+   "tipo": "prestacao",
+   "area": "parentalidade",
+   "desc": "Faltas para cuidar de um filho doente, com subsídio da Segurança Social. O pai e a mãe não podem faltar ao mesmo tempo pelo mesmo motivo.",
+   "lei": [
+    {
+     "id": "dl91",
+     "artigos": "19.º e 25.º"
+    }
+   ],
+   "pagina": "assistencia-familia-filhos.html",
+   "verificado": "11 de julho de 2026",
+   "frase": "Podes faltar até 30 dias por ano para cuidar de um filho doente",
+   "peso": 3,
+   "estado": "vigente"
+  },
+  {
+   "id": "social-parental",
+   "nome": "Subsídios sociais de parentalidade",
+   "tipo": "prestacao",
+   "area": "parentalidade",
+   "desc": "Apoios anteriores à Prestação Social Única, para pais e mães com rendimentos baixos e sem descontos suficientes para o subsídio parental.",
+   "transicao": {
+    "data": "2026-12-31",
+    "acaba": true,
+    "antes": "Só se podem pedir até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026 passa a existir a Prestação Social Única. Quem já os recebe nesse dia continua a recebê-los até ao fim do prazo.",
+    "depois": "Desde 31 de dezembro de 2026 já não se podem pedir: existe a Prestação Social Única. Quem já os recebia nesse dia continua a recebê-los até ao fim do prazo. Depois, se precisar, tem de pedir a Prestação Social Única. Se os pediste até 30 de dezembro e ainda esperas resposta, confirma na Segurança Social.",
+    "frase": "tens de pedir a PSU pelas regras normais"
+   },
+   "lei": [
+    {
+     "id": "dl91",
+     "artigos": "3.º e 46.º"
+    },
+    {
+     "id": "dl166",
+     "artigos": "61.º, 62.º e 63.º"
+    }
+   ],
+   "pagina": "psu-lista-13-apoios.html",
+   "verificado": "15 de setembro de 2026",
+   "frase": "os outros subsídios sociais de parentalidade, até ao termo",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "pensao-invalidez",
+   "nome": "Pensão de invalidez",
+   "tipo": "prestacao",
+   "area": "incapacidade",
+   "desc": "Para quem descontou e ficou com uma incapacidade permanente para trabalhar.",
+   "lei": [
+    {
+     "id": "dl187",
+     "artigos": "14.º a 16.º"
+    }
+   ],
+   "pagina": "invalidez-relativa-ou-absoluta.html",
+   "verificado": "5 de setembro de 2026",
+   "frase": "Na invalidez absoluta ficaste incapaz, de forma permanente e definitiva",
+   "peso": 4,
+   "estado": "vigente"
+  },
+  {
+   "id": "psi",
+   "nome": "Prestação Social para a Inclusão",
+   "tipo": "prestacao",
+   "area": "incapacidade",
+   "desc": "Para quem vive em Portugal e tem uma incapacidade de 60% ou mais, com atestado. Ter 60% nem sempre chega: em regra, o atestado tem de ser pedido antes dos 55 anos. Quem recebe pensão de invalidez precisa de 80% ou mais.",
+   "lei": [
+    {
+     "id": "dl126a",
+     "artigos": "15.º"
+    }
+   ],
+   "pagina": "prestacao-social-para-a-inclusao.html",
+   "verificado": "23 de dezembro de 2026",
+   "frase": "o normal é teres pedido o atestado antes de fazer 55 anos",
+   "peso": 4,
+   "estado": "vigente"
+  },
+  {
+   "id": "complemento-dependencia",
+   "nome": "Complemento por dependência",
+   "tipo": "prestacao",
+   "area": "incapacidade",
+   "desc": "Apoio mensal para quem recebe pensão de velhice, de invalidez ou de sobrevivência, ou está noutro caso previsto na lei, e precisa da ajuda de outra pessoa no dia a dia. A dependência tem de ser reconhecida. Não se junta a rendimentos de trabalho.",
+   "lei": [
+    {
+     "id": "dl265",
+     "artigos": "2.º, 3.º, 6.º e 12.º"
+    }
+   ],
+   "pagina": "complemento-dependencia.html",
+   "verificado": "14 de novembro de 2026",
+   "frase": "titulares de pensões de velhice, invalidez ou sobrevivência",
+   "peso": 3,
+   "estado": "vigente"
+  },
+  {
+   "id": "cuidador",
+   "nome": "Subsídio do cuidador informal",
+   "tipo": "prestacao",
+   "area": "incapacidade",
+   "desc": "Para quem tem o estatuto de cuidador informal principal e vive num agregado com rendimentos abaixo do limite da lei. Não pode ter trabalho pago nem receber subsídio de desemprego.",
+   "lei": [
+    {
+     "id": "dr1",
+     "artigos": "5.º, 6.º, 17.º e 30.º"
+    },
+    {
+     "id": "p100",
+     "artigos": "2.º"
+    }
+   ],
+   "pagina": "cuidador-informal.html",
+   "verificado": "29 de junho de 2026",
+   "frase": "Não pode receber dinheiro por trabalhar, nem subsídio de desemprego",
+   "peso": 3,
+   "estado": "vigente"
+  },
+  {
+   "id": "pensao-velhice",
+   "nome": "Pensão de velhice",
+   "tipo": "prestacao",
+   "area": "carreira",
+   "desc": "A pensão de reforma do regime geral da Segurança Social. É preciso ter a idade da reforma e, pelo menos, 15 anos civis com descontos. Há regras próprias para quem se reforma mais cedo.",
+   "lei": [
+    {
+     "id": "dl187",
+     "artigos": "19.º e 20.º"
+    }
+   ],
+   "pagina": "como-pedir-reforma.html",
+   "verificado": "16 de dezembro de 2026",
+   "frase": "ter a idade de acesso e pelo menos 15 anos civis com registo de remunerações",
+   "peso": 5,
+   "estado": "vigente"
+  },
+  {
+   "id": "antecipada-longas",
+   "nome": "Carreiras muito longas",
+   "tipo": "direito",
+   "area": "carreira",
+   "desc": "Reforma a partir dos 60 anos, sem cortes, com 48 anos civis de descontos registados. Para quem começou a descontar antes dos 17 anos, bastam 46. O tempo bonificado (somado por regras próprias) não entra nesta conta.",
+   "lei": [
+    {
+     "id": "dl187",
+     "artigos": "21.º-A"
+    }
+   ],
+   "pagina": "carreiras-muito-longas.html",
+   "verificado": "4 de setembro de 2026",
+   "frase": "Com 48 anos de registo de remunerações — ou 46, se começaste a trabalhar antes dos 17 — podes reformar-te aos 60 anos",
+   "peso": 3,
+   "estado": "vigente"
+  },
+  {
+   "id": "g-360",
+   "nome": "360 dias em 24 meses",
+   "tipo": "requisito",
+   "area": "desemprego",
+   "desc": "Dias de trabalho por conta de outrem, com descontos, nos 24 meses antes de ficares sem emprego. Contam também os dias com subsídio de doença ou parental e, se for preciso, pode contar trabalho independente com descontos. Os dias já usados noutro subsídio de desemprego não contam.",
+   "lei": [
+    {
+     "id": "dl220",
+     "artigos": "22.º e 23.º"
+    },
+    {
+     "id": "dr1a",
+     "artigos": "72.º"
+    }
+   ],
+   "pagina": "subsidio-desemprego.html",
+   "verificado": "16 de novembro de 2026",
+   "frase": "360 dias de registo de remunerações nos 24 meses anteriores à data do desemprego",
+   "peso": 1,
+   "estado": "vigente"
+  },
+  {
+   "id": "g-90",
+   "nome": "Pedir em 90 dias",
+   "tipo": "requisito",
+   "area": "desemprego",
+   "desc": "Prazo para pedir o subsídio de desemprego. Se pedires depois, recebes durante menos tempo.",
+   "lei": [
+    {
+     "id": "dl220",
+     "artigos": "72.º"
+    }
+   ],
+   "pagina": "subsidio-desemprego.html",
+   "verificado": "16 de novembro de 2026",
+   "frase": "os dias de atraso são descontados a este período de concessão",
+   "peso": 1,
+   "estado": "vigente"
+  },
+  {
+   "id": "g-6meses-doenca",
+   "nome": "6 meses de descontos",
+   "tipo": "requisito",
+   "area": "doenca",
+   "desc": "Meses com descontos para o subsídio de doença, seguidos ou não. Quem trabalha por conta de outrem precisa ainda de 12 dias de trabalho com descontos nos últimos meses.",
+   "lei": [
+    {
+     "id": "dl28",
+     "artigos": "9.º e 12.º"
+    }
+   ],
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "verificado": "19/07/2026",
+   "frase": "12 dias com registo de remunerações nos primeiros 4 dos últimos 6 meses",
+   "peso": 1,
+   "estado": "vigente"
+  },
+  {
+   "id": "cit",
+   "nome": "Certificado de incapacidade (CIT)",
+   "tipo": "requisito",
+   "area": "doenca",
+   "desc": "A baixa passada pelo médico: Certificado de Incapacidade Temporária (CIT).",
+   "lei": [
+    {
+     "id": "dl28",
+     "artigos": "14.º"
+    }
+   ],
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "verificado": "19/07/2026",
+   "frase": "Certificado de Incapacidade Temporária (CIT)",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "g-6meses-parental",
+   "nome": "6 meses de contribuições",
+   "tipo": "requisito",
+   "area": "parentalidade",
+   "desc": "Meses com descontos pedidos, em regra, para o subsídio parental, seguidos ou não.",
+   "lei": [
+    {
+     "id": "dl91",
+     "artigos": "25.º"
+    }
+   ],
+   "pagina": "subsidio-parental.html",
+   "verificado": "13 de novembro de 2026",
+   "frase": "Mínimo de 6 meses de contribuições",
+   "peso": 1,
+   "estado": "vigente"
+  },
+  {
+   "id": "g-invalidez",
+   "nome": "3 ou 5 anos civis",
+   "tipo": "requisito",
+   "area": "incapacidade",
+   "desc": "Anos civis com descontos: 3 na invalidez absoluta, 5 na relativa.",
+   "lei": [
+    {
+     "id": "dl187",
+     "artigos": "16.º"
+    }
+   ],
+   "pagina": "invalidez-relativa-ou-absoluta.html",
+   "verificado": "5 de setembro de 2026",
+   "frase": "5 anos civis com registo de remunerações para a invalidez relativa, ou 3 anos civis para a invalidez absoluta",
+   "peso": 1,
+   "estado": "vigente"
+  },
+  {
+   "id": "amim60",
+   "nome": "Incapacidade de 60% (AMIM)",
+   "tipo": "requisito",
+   "area": "incapacidade",
+   "desc": "Grau que consta do Atestado Médico de Incapacidade Multiuso (AMIM). Sozinho, não dá direito ao apoio.",
+   "lei": [
+    {
+     "id": "dl126a",
+     "artigos": "15.º"
+    }
+   ],
+   "pagina": "prestacao-social-para-a-inclusao.html",
+   "verificado": "23 de dezembro de 2026",
+   "frase": "igual ou superior a 60%, certificado pelo AMIM",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dependencia-svi",
+   "nome": "Dependência reconhecida",
+   "tipo": "requisito",
+   "area": "incapacidade",
+   "desc": "Avaliada pelo Sistema de Verificação de Incapacidades.",
+   "lei": [
+    {
+     "id": "dl265",
+     "artigos": "3.º e 19.º"
+    }
+   ],
+   "pagina": "complemento-dependencia.html",
+   "verificado": "14 de novembro de 2026",
+   "frase": "a dependência é avaliada e reconhecida pelo Sistema de Verificação de Incapacidades",
+   "peso": 1,
+   "estado": "vigente"
+  },
+  {
+   "id": "carreira",
+   "nome": "Carreira contributiva",
+   "tipo": "requisito",
+   "area": "carreira",
+   "desc": "Os anos civis com descontos registados. Um ano com menos de 120 dias de descontos não conta sozinho.",
+   "lei": [
+    {
+     "id": "dl187",
+     "artigos": "12.º"
+    }
+   ],
+   "pagina": "que-anos-contam.html",
+   "verificado": "4 de setembro de 2026",
+   "frase": "um ano com menos de 120 dias de descontos não conta sozinho",
+   "peso": 5,
+   "estado": "vigente"
+  },
+  {
+   "id": "g-120",
+   "nome": "120 dias por ano civil",
+   "tipo": "requisito",
+   "area": "carreira",
+   "desc": "Dias com descontos para um ano contar sozinho. Os anos com menos dias podem juntar-se.",
+   "lei": [
+    {
+     "id": "dl187",
+     "artigos": "12.º"
+    }
+   ],
+   "pagina": "que-anos-contam.html",
+   "verificado": "4 de setembro de 2026",
+   "frase": "um ano com menos de 120 dias de descontos não conta sozinho (mas pode agrupar-se com outros incompletos)",
+   "peso": 1,
+   "estado": "vigente"
+  },
+  {
+   "id": "idade-reforma",
+   "nome": "Idade normal de reforma",
+   "tipo": "requisito",
+   "area": "carreira",
+   "desc": "66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027 e 67 anos em 2028.",
+   "lei": [
+    {
+     "id": "dl187",
+     "artigos": "20.º"
+    }
+   ],
+   "pagina": "idade-normal.html",
+   "verificado": "23 de dezembro de 2026",
+   "frase": "66 anos e 9 meses em 2026, 66 anos e 11 meses em 2027 e 67 anos em 2028",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "ias",
+   "nome": "Indexante dos Apoios Sociais",
+   "curto": "IAS",
+   "tipo": "valor",
+   "area": "protecao",
+   "desc": "Valor que a lei usa nas contas de muitos apoios. Em 2026 é de 537,13 €. O de 2027 ainda não foi publicado.",
+   "pagina": "ias-2027.html",
+   "verificado": "14 de dezembro de 2026",
+   "frase": "Portaria ainda por publicar",
+   "peso": 3,
+   "estado": "vigente"
+  },
+  {
+   "id": "iss",
+   "nome": "Segurança Social",
+   "tipo": "instituicao",
+   "area": "protecao",
+   "desc": "Instituto da Segurança Social.",
+   "pagina": null,
+   "peso": 5,
+   "estado": "vigente"
+  },
+  {
+   "id": "iefp",
+   "nome": "IEFP",
+   "tipo": "instituicao",
+   "area": "desemprego",
+   "desc": "Instituto do Emprego e Formação Profissional.",
+   "pagina": "subsidio-desemprego.html",
+   "verificado": "16 de novembro de 2026",
+   "frase": "A inscrição e o acompanhamento são do IEFP",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "sns",
+   "nome": "Médico / SNS",
+   "tipo": "instituicao",
+   "area": "doenca",
+   "desc": "Passa a baixa. Pode ser do Serviço Nacional de Saúde (SNS), do privado ou do setor social.",
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "verificado": "19/07/2026",
+   "frase": "Consulta médica (família, urgência, privado ou social)",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "svi",
+   "nome": "Verificação de Incapacidades",
+   "tipo": "instituicao",
+   "area": "incapacidade",
+   "desc": "Sistema de Verificação de Incapacidades (SVI).",
+   "pagina": "complemento-dependencia.html",
+   "verificado": "14 de novembro de 2026",
+   "frase": "Sistema de Verificação de Incapacidades (SVI)",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl220",
+   "nome": "DL 220/2006",
+   "tipo": "diploma",
+   "area": "desemprego",
+   "desc": "Decreto-Lei n.º 220/2006: proteção no desemprego.",
+   "pagina": "subsidio-desemprego.html",
+   "verificado": "16 de novembro de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl166",
+   "nome": "DL 166/2026",
+   "tipo": "diploma",
+   "area": "protecao",
+   "desc": "Decreto-Lei n.º 166/2026: cria a Prestação Social Única.",
+   "pagina": "psu-quando-entra-em-vigor.html",
+   "verificado": "13 de agosto de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl119",
+   "nome": "DL 119/2021",
+   "tipo": "diploma",
+   "area": "desemprego",
+   "desc": "Decreto-Lei n.º 119/2021: cria a majoração de 10%.",
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "verificado": "5 de setembro de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl28",
+   "nome": "DL 28/2004",
+   "tipo": "diploma",
+   "area": "doenca",
+   "desc": "Decreto-Lei n.º 28/2004: proteção na doença.",
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "verificado": "19/07/2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl91",
+   "nome": "DL 91/2009",
+   "tipo": "diploma",
+   "area": "parentalidade",
+   "desc": "Decreto-Lei n.º 91/2009: proteção na parentalidade.",
+   "pagina": "subsidio-parental.html",
+   "verificado": "13 de novembro de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl187",
+   "nome": "DL 187/2007",
+   "tipo": "diploma",
+   "area": "carreira",
+   "desc": "Decreto-Lei n.º 187/2007: pensões de velhice e de invalidez.",
+   "pagina": "que-anos-contam.html",
+   "verificado": "4 de setembro de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl126a",
+   "nome": "DL 126-A/2017",
+   "tipo": "diploma",
+   "area": "incapacidade",
+   "desc": "Decreto-Lei n.º 126-A/2017: cria a Prestação Social para a Inclusão.",
+   "pagina": "prestacao-social-para-a-inclusao.html",
+   "verificado": "23 de dezembro de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "l100",
+   "nome": "Lei 100/2019",
+   "tipo": "diploma",
+   "area": "incapacidade",
+   "desc": "Lei n.º 100/2019: Estatuto do Cuidador Informal.",
+   "pagina": "cuidador-informal.html",
+   "verificado": "29 de junho de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "dl265",
+   "nome": "DL 265/99",
+   "tipo": "diploma",
+   "area": "incapacidade",
+   "desc": "Decreto-Lei n.º 265/99: complemento por dependência.",
+   "pagina": "complemento-dependencia.html",
+   "verificado": "14 de novembro de 2026",
+   "peso": 2,
+   "estado": "vigente"
+  },
+  {
+   "id": "constituicao",
+   "nome": "Constituição",
+   "tipo": "diploma",
+   "cume": true,
+   "area": "protecao",
+   "desc": "Artigo 63.º, n.º 1: «Todos têm direito à segurança social.»",
+   "pagina": null,
+   "peso": 5,
+   "estado": "vigente"
+  }
+ ],
+ "ligacoes": [
+  {
+   "id": "s-desemprego--RELATED_TO--subsidio-desemprego",
+   "tipo": "RELATED_TO",
+   "de": "s-desemprego",
+   "para": "subsidio-desemprego",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-desemprego--RELATED_TO--social-desemprego",
+   "tipo": "RELATED_TO",
+   "de": "s-desemprego",
+   "para": "social-desemprego",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": "2026-12-30"
+  },
+  {
+   "id": "s-desemprego--RELATED_TO--majoracao-desemprego",
+   "tipo": "RELATED_TO",
+   "de": "s-desemprego",
+   "para": "majoracao-desemprego",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-desemprego--RELATED_TO--psu",
+   "tipo": "RELATED_TO",
+   "de": "s-desemprego",
+   "para": "psu",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": "2026-12-31",
+   "ate": null
+  },
+  {
+   "id": "s-desemprego--RELATED_TO--iefp",
+   "tipo": "RELATED_TO",
+   "de": "s-desemprego",
+   "para": "iefp",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-doenca--RELATED_TO--subsidio-doenca",
+   "tipo": "RELATED_TO",
+   "de": "s-doenca",
+   "para": "subsidio-doenca",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-doenca--RELATED_TO--cit",
+   "tipo": "RELATED_TO",
+   "de": "s-doenca",
+   "para": "cit",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-doenca--RELATED_TO--sns",
+   "tipo": "RELATED_TO",
+   "de": "s-doenca",
+   "para": "sns",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-doenca--RELATED_TO--pensao-invalidez",
+   "tipo": "RELATED_TO",
+   "de": "s-doenca",
+   "para": "pensao-invalidez",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-filho--RELATED_TO--subsidio-parental",
+   "tipo": "RELATED_TO",
+   "de": "s-filho",
+   "para": "subsidio-parental",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-filho--RELATED_TO--assistencia-filhos",
+   "tipo": "RELATED_TO",
+   "de": "s-filho",
+   "para": "assistencia-filhos",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-filho--RELATED_TO--social-parental",
+   "tipo": "RELATED_TO",
+   "de": "s-filho",
+   "para": "social-parental",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": "2026-12-30"
+  },
+  {
+   "id": "s-filho--RELATED_TO--psu",
+   "tipo": "RELATED_TO",
+   "de": "s-filho",
+   "para": "psu",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": "2026-12-31",
+   "ate": null
+  },
+  {
+   "id": "s-incapacidade--RELATED_TO--psi",
+   "tipo": "RELATED_TO",
+   "de": "s-incapacidade",
+   "para": "psi",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-incapacidade--RELATED_TO--pensao-invalidez",
+   "tipo": "RELATED_TO",
+   "de": "s-incapacidade",
+   "para": "pensao-invalidez",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-incapacidade--RELATED_TO--complemento-dependencia",
+   "tipo": "RELATED_TO",
+   "de": "s-incapacidade",
+   "para": "complemento-dependencia",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-incapacidade--RELATED_TO--cuidador",
+   "tipo": "RELATED_TO",
+   "de": "s-incapacidade",
+   "para": "cuidador",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-incapacidade--RELATED_TO--amim60",
+   "tipo": "RELATED_TO",
+   "de": "s-incapacidade",
+   "para": "amim60",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-reforma--RELATED_TO--pensao-velhice",
+   "tipo": "RELATED_TO",
+   "de": "s-reforma",
+   "para": "pensao-velhice",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-reforma--RELATED_TO--antecipada-longas",
+   "tipo": "RELATED_TO",
+   "de": "s-reforma",
+   "para": "antecipada-longas",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-reforma--RELATED_TO--idade-reforma",
+   "tipo": "RELATED_TO",
+   "de": "s-reforma",
+   "para": "idade-reforma",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "s-reforma--RELATED_TO--carreira",
+   "tipo": "RELATED_TO",
+   "de": "s-reforma",
+   "para": "carreira",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "carreira--RELATED_TO--subsidio-desemprego",
+   "tipo": "RELATED_TO",
+   "de": "carreira",
+   "para": "subsidio-desemprego",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "carreira--RELATED_TO--subsidio-doenca",
+   "tipo": "RELATED_TO",
+   "de": "carreira",
+   "para": "subsidio-doenca",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "carreira--RELATED_TO--subsidio-parental",
+   "tipo": "RELATED_TO",
+   "de": "carreira",
+   "para": "subsidio-parental",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "carreira--RELATED_TO--pensao-invalidez",
+   "tipo": "RELATED_TO",
+   "de": "carreira",
+   "para": "pensao-invalidez",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "iefp--RELATED_TO--subsidio-desemprego",
+   "tipo": "RELATED_TO",
+   "de": "iefp",
+   "para": "subsidio-desemprego",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": "subsidio-desemprego.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-desemprego--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "subsidio-desemprego",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "psu--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "psu",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "rsi--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "rsi",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-doenca--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "subsidio-doenca",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-parental--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "subsidio-parental",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "assistencia-filhos--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "assistencia-filhos",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-invalidez--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "pensao-invalidez",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "psi--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "psi",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "complemento-dependencia--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "complemento-dependencia",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "cuidador--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "cuidador",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-velhice--ADMINISTERED_BY--iss",
+   "tipo": "ADMINISTERED_BY",
+   "de": "pensao-velhice",
+   "para": "iss",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-desemprego--REGULATED_BY--dl220",
+   "tipo": "REGULATED_BY",
+   "de": "subsidio-desemprego",
+   "para": "dl220",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": null,
+   "pagina": "subsidio-desemprego.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "social-desemprego--REGULATED_BY--dl220",
+   "tipo": "REGULATED_BY",
+   "de": "social-desemprego",
+   "para": "dl220",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": null,
+   "pagina": "subsidio-desemprego.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-desemprego--REQUIRES--g-360",
+   "tipo": "REQUIRES",
+   "de": "subsidio-desemprego",
+   "para": "g-360",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": null,
+   "pagina": "subsidio-desemprego.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "360 dias de registo de remunerações nos 24 meses anteriores à data do desemprego"
+  },
+  {
+   "id": "subsidio-desemprego--REQUIRES--g-90",
+   "tipo": "REQUIRES",
+   "de": "subsidio-desemprego",
+   "para": "g-90",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": null,
+   "pagina": "subsidio-desemprego.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "90 dias seguidos a contar do dia seguinte ao fim do contrato"
+  },
+  {
+   "id": "majoracao-desemprego--REGULATED_BY--dl220",
+   "tipo": "REGULATED_BY",
+   "de": "majoracao-desemprego",
+   "para": "dl220",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": "28.º-A",
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "dl220--AMENDED_BY--dl119",
+   "tipo": "AMENDED_BY",
+   "de": "dl220",
+   "para": "dl119",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 119/2021",
+   "artigo": null,
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "nota": "Aditou o artigo 28.º-A.",
+   "desde": "2022-01-01",
+   "ate": null,
+   "frase": "aditado pelo Decreto-Lei n.º 119/2021, de 16 de dezembro"
+  },
+  {
+   "id": "dl220--AMENDED_BY--dl166",
+   "tipo": "AMENDED_BY",
+   "de": "dl220",
+   "para": "dl166",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "49.º",
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "nota": "Muda a regra da majoração.",
+   "desde": "2026-12-31",
+   "ate": null,
+   "frase": "altera este n.º 5 do artigo 28.º-A a partir de 31 de dezembro de 2026"
+  },
+  {
+   "id": "subsidio-desemprego--GIVES_ACCESS_TO--majoracao-desemprego",
+   "tipo": "GIVES_ACCESS_TO",
+   "de": "subsidio-desemprego",
+   "para": "majoracao-desemprego",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": "28.º-A",
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "nota": "Só com filhos a cargo e nas condições do artigo; depende de requerimento.",
+   "desde": null,
+   "ate": null,
+   "frase": "depende sempre de requerimento próprio"
+  },
+  {
+   "id": "psu--REGULATED_BY--dl166",
+   "tipo": "REGULATED_BY",
+   "de": "psu",
+   "para": "dl166",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": null,
+   "pagina": "psu-lista-13-apoios.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "psu--REPLACES--rsi",
+   "tipo": "REPLACES",
+   "de": "psu",
+   "para": "rsi",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "57.º",
+   "pagina": "psu-lista-13-apoios.html",
+   "nota": "Quem já o recebe passa para a Prestação Social Única sem pedir.",
+   "desde": "2026-12-31",
+   "ate": null,
+   "frase": "Conversão automática para PSU (artigo 57.º), sem precisares de pedir nada"
+  },
+  {
+   "id": "psu--REPLACES--social-desemprego",
+   "tipo": "REPLACES",
+   "de": "psu",
+   "para": "social-desemprego",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "61.º",
+   "pagina": "psu-lista-13-apoios.html",
+   "nota": "Quem já recebe continua até ao fim do prazo, sem passar para a Prestação Social Única.",
+   "desde": "2026-12-31",
+   "ate": null,
+   "frase": "sem conversão automática nessa data (artigo 61.º, n.º 2)"
+  },
+  {
+   "id": "psu--REPLACES--social-parental",
+   "tipo": "REPLACES",
+   "de": "psu",
+   "para": "social-parental",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "61.º",
+   "pagina": "psu-lista-13-apoios.html",
+   "nota": "Quem já recebe continua até ao fim do prazo, sem passar para a Prestação Social Única.",
+   "desde": "2026-12-31",
+   "ate": null,
+   "frase": "sem conversão automática nessa data (artigo 61.º, n.º 2)"
+  },
+  {
+   "id": "social-parental--REGULATED_BY--dl91",
+   "tipo": "REGULATED_BY",
+   "de": "social-parental",
+   "para": "dl91",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "psu-lista-13-apoios.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "dl91--AMENDED_BY--dl166",
+   "tipo": "AMENDED_BY",
+   "de": "dl91",
+   "para": "dl166",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "62.º",
+   "pagina": "psu-lista-13-apoios.html",
+   "nota": "Revoga o capítulo dos subsídios sociais de parentalidade.",
+   "desde": "2026-12-31",
+   "ate": null,
+   "frase": "o mesmo capítulo que o Decreto-Lei n.º 166/2026 revoga por inteiro"
+  },
+  {
+   "id": "subsidio-doenca--REGULATED_BY--dl28",
+   "tipo": "REGULATED_BY",
+   "de": "subsidio-doenca",
+   "para": "dl28",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 28/2004",
+   "artigo": null,
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-doenca--REQUIRES--g-6meses-doenca",
+   "tipo": "REQUIRES",
+   "de": "subsidio-doenca",
+   "para": "g-6meses-doenca",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 28/2004",
+   "artigo": null,
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "6 meses civis com registo de remunerações na Segurança Social, seguidos ou interpolados"
+  },
+  {
+   "id": "subsidio-doenca--REQUIRES--cit",
+   "tipo": "REQUIRES",
+   "de": "subsidio-doenca",
+   "para": "cit",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 28/2004",
+   "artigo": null,
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "Certificado de Incapacidade Temporária (CIT) válido, emitido por um médico"
+  },
+  {
+   "id": "sns--RELATED_TO--cit",
+   "tipo": "RELATED_TO",
+   "de": "sns",
+   "para": "cit",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": "baixa-medica-subsidio-doenca.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-parental--REGULATED_BY--dl91",
+   "tipo": "REGULATED_BY",
+   "de": "subsidio-parental",
+   "para": "dl91",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "subsidio-parental.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-parental--REQUIRES--g-6meses-parental",
+   "tipo": "REQUIRES",
+   "de": "subsidio-parental",
+   "para": "g-6meses-parental",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "subsidio-parental.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "Mínimo de 6 meses de contribuições registadas (seguidos ou intercalados)"
+  },
+  {
+   "id": "assistencia-filhos--REGULATED_BY--dl91",
+   "tipo": "REGULATED_BY",
+   "de": "assistencia-filhos",
+   "para": "dl91",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "assistencia-familia-filhos.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-invalidez--REGULATED_BY--dl187",
+   "tipo": "REGULATED_BY",
+   "de": "pensao-invalidez",
+   "para": "dl187",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": "13.º",
+   "pagina": "invalidez-relativa-ou-absoluta.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-invalidez--REQUIRES--g-invalidez",
+   "tipo": "REQUIRES",
+   "de": "pensao-invalidez",
+   "para": "g-invalidez",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": "16.º",
+   "pagina": "invalidez-relativa-ou-absoluta.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "5 anos civis com registo de remunerações para a invalidez relativa, ou 3 anos civis para a invalidez absoluta"
+  },
+  {
+   "id": "svi--RELATED_TO--pensao-invalidez",
+   "tipo": "RELATED_TO",
+   "de": "svi",
+   "para": "pensao-invalidez",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": "invalidez-relativa-ou-absoluta.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-velhice--REGULATED_BY--dl187",
+   "tipo": "REGULATED_BY",
+   "de": "pensao-velhice",
+   "para": "dl187",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": null,
+   "pagina": "que-anos-contam.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-velhice--REQUIRES--carreira",
+   "tipo": "REQUIRES",
+   "de": "pensao-velhice",
+   "para": "carreira",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": null,
+   "pagina": "como-pedir-reforma.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "pelo menos 15 anos civis com registo de remunerações"
+  },
+  {
+   "id": "carreira--REQUIRES--g-120",
+   "tipo": "REQUIRES",
+   "de": "carreira",
+   "para": "g-120",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": "12.º",
+   "pagina": "que-anos-contam.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "um ano civil só conta sozinho para a carreira contributiva se tiver, pelo menos, 120 dias com registo de remunerações"
+  },
+  {
+   "id": "pensao-velhice--REQUIRES--idade-reforma",
+   "tipo": "REQUIRES",
+   "de": "pensao-velhice",
+   "para": "idade-reforma",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": null,
+   "pagina": "idade-normal.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "A idade normal da reforma é 66 anos e 9 meses em 2026"
+  },
+  {
+   "id": "antecipada-longas--REQUIRES--carreira",
+   "tipo": "REQUIRES",
+   "de": "antecipada-longas",
+   "para": "carreira",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": "21.º-A",
+   "pagina": "carreiras-muito-longas.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "48 anos civis de registo de remunerações"
+  },
+  {
+   "id": "antecipada-longas--RELATED_TO--pensao-velhice",
+   "tipo": "RELATED_TO",
+   "de": "antecipada-longas",
+   "para": "pensao-velhice",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": "carreiras-muito-longas.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "antecipada-longas--REGULATED_BY--dl187",
+   "tipo": "REGULATED_BY",
+   "de": "antecipada-longas",
+   "para": "dl187",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": "21.º-A",
+   "pagina": "carreiras-muito-longas.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "psi--REGULATED_BY--dl126a",
+   "tipo": "REGULATED_BY",
+   "de": "psi",
+   "para": "dl126a",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 126-A/2017",
+   "artigo": null,
+   "pagina": "prestacao-social-para-a-inclusao.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "psi--REQUIRES--amim60",
+   "tipo": "REQUIRES",
+   "de": "psi",
+   "para": "amim60",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 126-A/2017",
+   "artigo": null,
+   "pagina": "prestacao-social-para-a-inclusao.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "igual ou superior a 60%, certificado pelo AMIM"
+  },
+  {
+   "id": "psi--CAN_ACCUMULATE_WITH--pensao-invalidez",
+   "tipo": "CAN_ACCUMULATE_WITH",
+   "de": "psi",
+   "para": "pensao-invalidez",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 126-A/2017",
+   "artigo": null,
+   "pagina": "prestacao-social-para-a-inclusao.html",
+   "nota": "Só com incapacidade de 80% ou mais, certificada ou requerida antes dos 55 anos.",
+   "desde": null,
+   "ate": null,
+   "frase": "só é possível quando o grau de incapacidade é igual ou superior a 80%"
+  },
+  {
+   "id": "complemento-dependencia--REGULATED_BY--dl265",
+   "tipo": "REGULATED_BY",
+   "de": "complemento-dependencia",
+   "para": "dl265",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 265/99",
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "complemento-dependencia--REQUIRES--dependencia-svi",
+   "tipo": "REQUIRES",
+   "de": "complemento-dependencia",
+   "para": "dependencia-svi",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 265/99",
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "nota": null,
+   "desde": null,
+   "ate": null,
+   "frase": "avaliada e reconhecida pelo Sistema de Verificação de Incapacidades (SVI)"
+  },
+  {
+   "id": "svi--RELATED_TO--dependencia-svi",
+   "tipo": "RELATED_TO",
+   "de": "svi",
+   "para": "dependencia-svi",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "dl265--AMENDED_BY--dl166",
+   "tipo": "AMENDED_BY",
+   "de": "dl265",
+   "para": "dl166",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "nota": "Altera o regime do complemento por dependência.",
+   "desde": "2026-12-31",
+   "ate": null,
+   "frase": "alterou o regime do complemento com efeitos a 31 de dezembro de 2026"
+  },
+  {
+   "id": "cuidador--REGULATED_BY--l100",
+   "tipo": "REGULATED_BY",
+   "de": "cuidador",
+   "para": "l100",
+   "base": "documentada",
+   "fonte": "Lei n.º 100/2019",
+   "artigo": null,
+   "pagina": "cuidador-informal.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "complemento-dependencia--RELATED_TO--cuidador",
+   "tipo": "RELATED_TO",
+   "de": "complemento-dependencia",
+   "para": "cuidador",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "subsidio-desemprego--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "subsidio-desemprego",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 220/2006",
+   "artigo": "29.º",
+   "pagina": "subsidio-desemprego.html",
+   "frase": "2,5 × IAS",
+   "nota": "O valor máximo é 2,5 vezes o IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "psu--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "psu",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "7.º",
+   "pagina": "prestacao-social-unica.html",
+   "frase": "Valor de Referência, 50% do IAS",
+   "nota": "As contas partem de 50% do IAS.",
+   "desde": "2026-12-31",
+   "ate": null
+  },
+  {
+   "id": "cuidador--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "cuidador",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto Regulamentar n.º 1/2022",
+   "artigo": null,
+   "pagina": "cuidador-informal.html",
+   "frase": "1,1 × IAS",
+   "nota": "As contas partem de 1,1 vezes o IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "complemento-dependencia--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "complemento-dependencia",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "frase": "a lei liga os valores do complemento a percentagens do IAS",
+   "nota": "Os valores passam a ser uma percentagem do IAS.",
+   "desde": "2026-12-31",
+   "ate": null
+  },
+  {
+   "id": "subsidio-parental--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "subsidio-parental",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "subsidio-parental.html",
+   "frase": "80% × 1/30 × IAS",
+   "nota": "O valor mínimo por dia depende do IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "assistencia-filhos--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "assistencia-filhos",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 91/2009",
+   "artigo": null,
+   "pagina": "assistencia-familia-filhos.html",
+   "frase": "80% de 1/30 do IAS",
+   "nota": "O valor mínimo por dia depende do IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "pensao-velhice--CALCULATED_WITH--ias",
+   "tipo": "CALCULATED_WITH",
+   "de": "pensao-velhice",
+   "para": "ias",
+   "base": "documentada",
+   "fonte": "Decreto-Lei n.º 187/2007",
+   "artigo": "31.º",
+   "pagina": "como-e-calculada.html",
+   "frase": "sempre em múltiplos do IAS",
+   "nota": "A taxa usada nas contas depende do IAS.",
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl220",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl220",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl166",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl166",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl119",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl119",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl28",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl28",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl91",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl91",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl187",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl187",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl126a",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl126a",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--l100",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "l100",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  },
+  {
+   "id": "constituicao--RELATED_TO--dl265",
+   "tipo": "RELATED_TO",
+   "de": "constituicao",
+   "para": "dl265",
+   "base": "tematica",
+   "fonte": null,
+   "artigo": null,
+   "pagina": null,
+   "nota": null,
+   "desde": null,
+   "ate": null
+  }
+ ],
+ "eventos": [
+  {
+   "id": "idade-2028",
+   "data": "2026-12-23",
+   "efeitos": "2027-01-01",
+   "estado": "confirmada",
+   "titulo": "Idade da reforma: 67 anos em 2028",
+   "resumo": "Fixa a idade normal de reforma de 2028. Fixa também, para as pensões de velhice que começam em 2027, o fator de sustentabilidade: um corte que só atinge algumas reformas.",
+   "antes": "66 anos e 11 meses em 2027.",
+   "fonte": "Portaria n.º 583/2026/1",
+   "artigo": null,
+   "pagina": "idade-normal.html",
+   "de": null,
+   "nos": [
+    "idade-reforma",
+    "pensao-velhice"
+   ],
+   "arestas": [
+    "pensao-velhice--REQUIRES--idade-reforma"
+   ]
+  },
+  {
+   "id": "parental-2027",
+   "data": "2026-12-21",
+   "efeitos": null,
+   "estado": "por-publicar",
+   "titulo": "Licença parental: lei promulgada, por publicar",
+   "resumo": "Ainda não está em vigor. Até à publicação aplicam-se as regras atuais.",
+   "antes": null,
+   "fonte": "Promulgação de 21/12/2026",
+   "artigo": null,
+   "pagina": "subsidio-parental.html",
+   "de": null,
+   "nos": [
+    "subsidio-parental"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "dl166",
+   "data": "2026-08-13",
+   "efeitos": "2026-12-31",
+   "estado": "confirmada",
+   "titulo": "Publicada a Prestação Social Única",
+   "comeca": "Começa a Prestação Social Única",
+   "resumo": "O Decreto-Lei n.º 166/2026 cria a Prestação Social Única. A partir de 31 de dezembro de 2026, quem recebe o Rendimento Social de Inserção passa para ela (artigo 57.º). Os subsídios sociais de desemprego e de parentalidade já atribuídos continuam até ao fim do prazo (artigo 61.º). Os pedidos começam a 1 de janeiro de 2027.",
+   "antes": "13 apoios separados, cada um com as suas regras.",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": null,
+   "pagina": "psu-quando-entra-em-vigor.html",
+   "de": "dl166",
+   "nos": [
+    "psu",
+    "dl166",
+    "rsi",
+    "social-desemprego",
+    "social-parental"
+   ],
+   "arestas": [
+    "psu--REPLACES--rsi",
+    "psu--REPLACES--social-desemprego",
+    "psu--REPLACES--social-parental",
+    "dl91--AMENDED_BY--dl166"
+   ]
+  },
+  {
+   "id": "dl166-dl220",
+   "data": "2026-08-13",
+   "efeitos": "2026-12-31",
+   "estado": "confirmada",
+   "titulo": "Alterada a regra da majoração no desemprego",
+   "comeca": "Começa a nova regra da majoração no desemprego",
+   "resumo": "A partir de 31 de dezembro de 2026, a majoração mantém-se quando o teu cônjuge deixa o subsídio de desemprego e passa a receber a Prestação Social Única.",
+   "antes": "Mantinha-se quando o cônjuge passava para o subsídio social de desemprego.",
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": "49.º",
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "de": "dl166",
+   "nos": [
+    "majoracao-desemprego",
+    "dl220"
+   ],
+   "arestas": [
+    "dl220--AMENDED_BY--dl166"
+   ]
+  },
+  {
+   "id": "dl166-dependencia",
+   "data": "2026-08-13",
+   "efeitos": "2026-12-31",
+   "estado": "confirmada",
+   "titulo": "Alterado o complemento por dependência",
+   "comeca": "Começam as novas regras do complemento por dependência",
+   "resumo": "As regras passam a prever também alguns casos de quem recebe a Prestação Social Única. Os valores ficam ligados ao Indexante dos Apoios Sociais (IAS).",
+   "antes": null,
+   "fonte": "Decreto-Lei n.º 166/2026",
+   "artigo": null,
+   "pagina": "complemento-dependencia.html",
+   "de": "dl166",
+   "nos": [
+    "complemento-dependencia",
+    "dl265"
+   ],
+   "arestas": [
+    "dl265--AMENDED_BY--dl166"
+   ]
+  },
+  {
+   "id": "amim-atrasos",
+   "data": "2026-02-25",
+   "efeitos": null,
+   "estado": "confirmada",
+   "titulo": "Atestado multiusos: recuperar pedidos em atraso",
+   "resumo": "Manda recuperar os pedidos de junta médica que estavam à espera. Não muda os critérios de avaliação nem os direitos que o atestado dá.",
+   "antes": null,
+   "fonte": "Lei n.º 8/2026",
+   "artigo": null,
+   "pagina": "amim.html",
+   "de": null,
+   "nos": [
+    "amim60"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "rsi-2026",
+   "data": "2026-02-13",
+   "efeitos": "2026-01-01",
+   "estado": "confirmada",
+   "titulo": "Rendimento Social de Inserção: valor de 2026",
+   "resumo": "O valor para uma pessoa sozinha passa a 247,56 € por mês.",
+   "antes": null,
+   "fonte": "Portaria n.º 71/2026/1",
+   "artigo": null,
+   "pagina": "rsi.html",
+   "de": null,
+   "nos": [
+    "rsi"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "psi-2026",
+   "data": "2026-02-03",
+   "efeitos": "2026-01-01",
+   "estado": "confirmada",
+   "titulo": "Prestação Social para a Inclusão: valores de 2026",
+   "resumo": "A componente base vai até 333,64 € por mês.",
+   "antes": null,
+   "fonte": "Portaria n.º 58-A/2026/1",
+   "artigo": null,
+   "pagina": "prestacao-social-para-a-inclusao.html",
+   "de": null,
+   "nos": [
+    "psi"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "ias-2026",
+   "data": "2025-12-30",
+   "efeitos": "2026-01-01",
+   "estado": "confirmada",
+   "titulo": "Indexante dos Apoios Sociais: 537,13 € em 2026",
+   "resumo": "O Indexante dos Apoios Sociais (IAS) entra nas contas destes apoios.",
+   "antes": "522,50 € em 2025.",
+   "fonte": "Portaria n.º 480-A/2025/1",
+   "artigo": null,
+   "pagina": "ias-2027.html",
+   "de": "ias",
+   "nos": [
+    "ias",
+    "subsidio-desemprego",
+    "cuidador",
+    "subsidio-parental",
+    "assistencia-filhos",
+    "pensao-velhice"
+   ],
+   "arestas": [
+    "subsidio-desemprego--CALCULATED_WITH--ias",
+    "cuidador--CALCULATED_WITH--ias",
+    "subsidio-parental--CALCULATED_WITH--ias",
+    "assistencia-filhos--CALCULATED_WITH--ias",
+    "pensao-velhice--CALCULATED_WITH--ias"
+   ]
+  },
+  {
+   "id": "pensoes-2026",
+   "data": "2025-12-30",
+   "efeitos": "2026-01-01",
+   "estado": "confirmada",
+   "titulo": "Pensões: valores de 2026",
+   "resumo": "Atualiza as pensões. O mínimo das pensões de velhice e de invalidez vai de 341,08 € a 493,52 € por mês, conforme os anos de descontos.",
+   "antes": null,
+   "fonte": "Portaria n.º 480-B/2025/1",
+   "artigo": null,
+   "pagina": "pensao-minima.html",
+   "de": null,
+   "nos": [
+    "pensao-velhice",
+    "pensao-invalidez"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "oncologica-2026",
+   "data": "2025-12-30",
+   "efeitos": "2026-01-01",
+   "estado": "confirmada",
+   "titulo": "Assistência a filho com doença oncológica: 100%",
+   "resumo": "O subsídio passa a 100% da remuneração de referência na doença oncológica e a 80% na deficiência ou doença crónica.",
+   "antes": null,
+   "fonte": "Lei n.º 73-A/2025",
+   "artigo": "253.º",
+   "pagina": "assistencia-familia-filhos.html",
+   "de": null,
+   "nos": [
+    "assistencia-filhos"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "cuidador-2026",
+   "data": "2025-12-29",
+   "efeitos": "2026-01-01",
+   "estado": "confirmada",
+   "titulo": "O subsídio do cuidador deixa de contar como rendimento",
+   "resumo": "Deixa de entrar nas contas de outros apoios, como o abono de família.",
+   "antes": "Contava como rendimento do agregado.",
+   "fonte": "Decreto-Lei n.º 138/2025",
+   "artigo": null,
+   "pagina": "cuidador-informal.html",
+   "de": null,
+   "nos": [
+    "cuidador"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "idade-2027",
+   "data": "2025-12-29",
+   "efeitos": null,
+   "estado": "confirmada",
+   "titulo": "Idade da reforma: 66 anos e 11 meses em 2027",
+   "resumo": "Fixa a idade normal de reforma de 2027.",
+   "antes": "66 anos e 9 meses em 2026.",
+   "fonte": "Portaria n.º 476/2025/1",
+   "artigo": null,
+   "pagina": "idade-normal.html",
+   "de": null,
+   "nos": [
+    "idade-reforma"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "amim-2025",
+   "data": "2025-04-10",
+   "efeitos": null,
+   "estado": "confirmada",
+   "titulo": "Atestado multiusos: novas regras do pedido",
+   "resumo": "Onde se entrega o pedido, preços e doenças que dispensam a junta médica.",
+   "antes": null,
+   "fonte": "Portaria n.º 171/2025/1",
+   "artigo": null,
+   "pagina": "amim.html",
+   "de": null,
+   "nos": [
+    "amim60"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "idade-2026",
+   "data": "2024-12-30",
+   "efeitos": null,
+   "estado": "confirmada",
+   "titulo": "Idade da reforma: 66 anos e 9 meses em 2026",
+   "resumo": "Fixa a idade normal de reforma de 2026.",
+   "antes": null,
+   "fonte": "Portaria n.º 358/2024/1",
+   "artigo": null,
+   "pagina": "idade-normal.html",
+   "de": null,
+   "nos": [
+    "idade-reforma"
+   ],
+   "arestas": []
+  },
+  {
+   "id": "majoracao-2022",
+   "data": "2021-12-16",
+   "efeitos": "2022-01-01",
+   "estado": "confirmada",
+   "titulo": "Criada a majoração de 10% no desemprego",
+   "resumo": "Cria a majoração de 10% (artigo 28.º-A do Decreto-Lei n.º 220/2006).",
+   "antes": null,
+   "fonte": "Decreto-Lei n.º 119/2021",
+   "artigo": null,
+   "pagina": "majoracao-subsidio-desemprego.html",
+   "de": "dl119",
+   "nos": [
+    "majoracao-desemprego",
+    "dl220"
+   ],
+   "arestas": [
+    "dl220--AMENDED_BY--dl119"
+   ]
+  }
+ ]
+}

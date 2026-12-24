@@ -51,6 +51,7 @@ DOMINIO = "https://tensdireito.com"
 
 # Páginas fora do sistema de clusters — nunca tocadas por este script.
 EXCLUIDAS = {
+    "atlas.html",
     "index.html", "noticias.html", "comecar-aqui.html",
     "sobre.html", "fontes.html", "privacidade.html", "404.html",
     "acessibilidade.html", "correcoes.html",

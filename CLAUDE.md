@@ -2953,6 +2953,75 @@ por código contra a Google — a validação local é estrutural (JSON real,
 
 ---
 
+## ATLAS DOS DIREITOS (piloto, `atlas.html`)
+
+Mapa navegável dos direitos, com o aspeto da «Visão do Olimpo» (repo
+goal-roi) a partir do verde do site (pedido do Nuno, 2026-12-23). Sem
+bibliotecas. `noindex`, fora do sitemap, da pesquisa e da navegação enquanto
+for piloto.
+
+- **`data/atlas.json`**: única fonte, curada à mão, nunca escrita pelo pipeline.
+- **`assets/js/atlas.js`**: dados, câmara, interação e texto; desenha tudo em 2D
+  quando não há WebGL2. **`assets/js/atlas-cena.js`**: a cena em WebGL2 (céu,
+  montanha, anéis, luz), adaptada de `docs/olimpo-cena.js`; só desenha. Um
+  aparelho lento perde efeitos aos poucos (`NIVEIS`) e, no fim, passa a 2D e
+  devolve a memória da placa gráfica. No modo leve, 30 imagens por segundo em
+  ecrãs de 60, 90 e 120 Hz.
+- **Abre parado e assim fica**: «Animar» põe a luz a correr, «Visita guiada» tem
+  seis passos (`PARAGENS`) que só avançam com um botão, e a câmara nunca anda
+  sozinha. Sem nada a mudar, não se desenha.
+- **Lista por baixo do mapa** (`#atlas-texto`, `fazLista()`): a outra porta de
+  entrada, com todos os nós, ligações e alterações. O texto é o mesmo da ficha
+  (`corpoDoNo()`), nunca escrito duas vezes. Sem canvas, é o que fica. Por isso a
+  roda do rato e o dedo deslizam a página por cima do mapa: aproxima-se com os
+  botões, com Ctrl e no ecrã inteiro.
+- **O que cada sítio quer dizer**: de fora para dentro, situações de vida,
+  apoios e condições; na encosta, quem trata, o IAS (`tipo: valor`) e as leis;
+  no cume (`cume: true`), a Constituição. O verde-lima só marca o que mudou.
+- Ligação `documentada` (linha cheia): o diploma e o artigo têm de constar do
+  guia citado. O resto é `tematica` (tracejado) e não afirma direito nem
+  acumulação.
+- **Alterações (`eventos`)**: `estado` é `confirmada` (publicada em DR, `data` =
+  dia da publicação), `por-publicar` ou `detetada`. Só as `confirmada` acendem
+  nós e largam luz; as outras ficam a tracejado branco. Com data futura não
+  aparecem. Sem alterações no período, a mensagem é neutra.
+- **Alteração nova**: entrada em `eventos` com `fonte`, `data`, `pagina` (o guia
+  que a explica), `nos` (o primeiro é o que a câmara mostra) e `de` (a lei do
+  mapa de onde parte a luz, ou `null`: parte do cume). Primeiro o guia, depois
+  o mapa: `tests/test_atlas.py` exige o diploma, a data e os números do mapa no
+  guia ou em `fontes.html`.
+- **O mapa muda com os guias**: cada apoio, condição e valor, e cada ligação com
+  lei (menos «Regulado por»), tem `frase`, uma frase do guia, tal e qual (como em
+  `data/prazos.json`). Se o guia a perder, o
+  teste falha até o mapa ser acertado no mesmo PR. Nunca trocar só a `frase`:
+  reler o texto.
+- **A frase do guia não prova a lei**: cada apoio e condição tem também `lei` (o
+  diploma e os artigos, em `leis`, com o endereço no Diário da República e o dia
+  em que foram lidos, `lida`). Uma alteração a uma lei faz falhar o teste até ela
+  ser relida. `CONDICOES`, em `tests/test_atlas.py`, diz o que cada texto não pode
+  deixar cair, com o artigo: mudar um texto obriga a mudar as duas coisas.
+- **Regime de passagem**: `transicao` (`data`, `antes`, `depois`, e `acaba` se
+  deixa de aceitar pedidos novos). À meia-noite de Lisboa o mapa troca o texto,
+  junta «(antigo)» ao nome e tira o apoio das situações (`ate` nas ligações; a
+  PSU entra com `desde`). O texto diz sempre o que acontece a quem já recebe e
+  nunca que alguém já passou para o apoio novo.
+- **IAS novo**: alteração `ias-AAAA` com `de: "ias"`, `nos` = `ias` e os apoios
+  com ligação `CALCULATED_WITH` já em vigor nesse dia (o teste diz quais faltam),
+  e o valor novo em `desc` do nó `ias`. A previsão do guia nunca passa para o
+  mapa. Dados para ensaiar levam `"ensaio": true`: a página mostra uma faixa e o
+  teste não os deixa publicar.
+- **Lei que só começa depois de publicada**: `efeitos` (a data) e `comeca` (o
+  título desse dia). Nesse dia, à hora de Lisboa, o mapa volta a mostrá-la sem
+  ninguém lhe mexer. A PSU entra assim a 31/12/2026.
+- A lei da licença parental está ligada ao guia: quando `subsidio-parental.html`
+  passar a `publicado`, o teste obriga a atualizar `parental-2027`.
+- `verificado` é o carimbo do guia à data em que o mapa foi conferido.
+- **Testes**: o Chromium do CI não tem placa gráfica e desenha em 2D;
+  `window.ATLAS = {forca: true}` obriga ao WebGL2. `RELOGIO` dá um relógio que só
+  anda quando se manda, para contar imagens por segundo.
+
+---
+
 ## AUTO-ACTUALIZAÇÃO DESTE FICHEIRO
 
 Sempre que houver mudança significativa, actualizar a secção relevante do

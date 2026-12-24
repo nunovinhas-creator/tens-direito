@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <!-- Consentimento de cookies (banner próprio) — o Google Analytics carrega sempre, mas só guarda cookies depois de a pessoa aceitar (assets/js/consentimento.js) -->
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});</script>
+  <script src="/assets/js/consentimento.js" data-ga4="G-XP46PM8H1Q" defer></script>
+  <link rel="dns-prefetch" href="https://www.googletagmanager.com">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atlas dos direitos: mapa de ligações (piloto) — Tens Direito</title>
+  <meta name="description" content="Mapa interativo dos apoios sociais: como se ligam as situações de vida, os apoios, as condições e as leis, e o que mudou nos últimos meses.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://tensdireito.com/atlas.html">
+  <meta property="og:title" content="Atlas dos direitos: mapa de ligações (piloto) — Tens Direito">
+  <meta property="og:description" content="Mapa interativo dos apoios sociais: como se ligam as situações de vida, os apoios, as condições e as leis, e o que mudou nos últimos meses.">
+  <meta property="og:url" content="https://tensdireito.com/atlas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_PT">
+  <meta property="og:site_name" content="Tens Direito">
+  <meta property="og:image" content="https://tensdireito.com/assets/img/og/atlas.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Atlas dos direitos: mapa de ligações (piloto)">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#f8f9fa;color:#0F172A}
+    .atlas-notas{max-width:680px;margin:0 auto;padding:1.25rem;font-size:.9rem;line-height:1.55;color:#495057}
+    .atlas-notas a{color:#0F766E}
+    footer{background:#0A3B36;color:#fff;text-align:center;padding:1.25rem;font-size:.85rem}
+  </style>
+  <link rel="stylesheet" href="/assets/css/atlas.css">
+  <link rel="stylesheet" href="/assets/css/branding.css">
+  <link rel="stylesheet" href="/assets/css/nav.css">
+  <script src="/assets/js/nav.js" defer></script>
+  <script src="/scripts/pesquisa.js" defer></script>
+  <script src="/assets/js/hoje-lisboa.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar para o conteúdo</a>
+  <!-- BARRA-TOPO:INICIO -->
+  <div class="barra-topo-regiao" role="region" aria-label="Avisos de pagamento" data-grupo-conteudo="sem-cluster" data-barra-dados="/data/calendario_barra.json">
+    <div class="barra-topo-mensagens" aria-live="off">
+      <a class="barra-topo-msg" data-destino="calendario" href="/calendario-pagamentos-seguranca-social.html" hidden>
+        <span class="barra-topo-texto"><span class="barra-topo-longo">📅 Calendário de pagamentos da Segurança Social</span><span class="barra-topo-curto">📅 Calendário de pagamentos</span></span> <span class="barra-topo-seta" aria-hidden="true">→</span>
+      </a>
+      <a class="barra-topo-msg" data-destino="whatsapp" href="https://whatsapp.com/channel/0029VbDwKbZCsU9QFFWi3K1W?utm_source=tensdireito&amp;utm_medium=site&amp;utm_campaign=canal_whatsapp&amp;utm_content=barra_topo" target="_blank" rel="noopener">
+        <span class="barra-topo-texto">🔔 <span class="barra-topo-longo">Recebe no WhatsApp o aviso na véspera de cada pagamento da Segurança Social</span><span class="barra-topo-curto">Aviso na véspera, no WhatsApp</span></span> <span class="barra-topo-seta" aria-hidden="true">→</span>
+      </a>
+    </div>
+    <button class="barra-topo-pausa" type="button" aria-label="Pausar as mensagens" data-pausado="false" hidden><svg class="barra-topo-icone-pausa" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg><svg class="barra-topo-icone-retomar" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg></button>
+  </div>
+<!-- BARRA-TOPO:FIM -->
+  <!-- NAV:INICIO -->
+<div class="nav-wrap">
+    <nav>
+      <a href="/" class="logo" aria-label="Tens Direito — página inicial">
+        <svg width="34" height="34" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#0F766E"/>
+          <path d="M9 18 L16 25 L27 11" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="logo-text"><span class="tens">Tens </span><span class="direito">Direito</span></div>
+      </a>
+
+      <div class="nav-links">
+        <div class="nav-dropdown" id="navApoiosDropdown">
+          <button class="nav-dropdown-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="navApoiosDropdownMenu">Apoios</button>
+          <div class="nav-dropdown-menu" id="navApoiosDropdownMenu" role="menu">
+            <a href="/p/apoios-escolares.html" role="menuitem">Apoios Escolares</a>
+            <a href="/prestacao-social-unica.html" role="menuitem">Prestação Social Única</a>
+            <a href="/p/familia.html" role="menuitem">Família e Crianças</a>
+            <a href="/p/idosos-incapacidade-cuidadores.html" role="menuitem">Idosos, Incapacidade e Cuidadores</a>
+            <a href="/p/trabalho-rendimento.html" role="menuitem">Trabalho e Rendimento</a>
+            <a href="/p/habitacao.html" role="menuitem">Habitação</a>
+            <a href="/p/reformas.html" role="menuitem">Reformas e Pensões</a>
+          </div>
+        </div>
+        <a href="/comecar-aqui.html">Começa aqui</a>
+        <a href="/calendario-pagamentos-seguranca-social.html">📅 Calendário</a>
+        <a href="/simuladores.html">🧮 Simuladores</a>
+        <a href="/documentos.html">📄 Documentos</a>
+        <a href="/p/como-pedir.html">🔑 Como Pedir</a>
+        <a href="/noticias.html">Notícias</a>
+      </div>
+
+      <div class="nav-search" role="search" aria-label="Pesquisa da navegação">
+        <input type="search" id="campo-pesquisa-nav" placeholder="Pesquisar…" aria-label="Pesquisar" autocomplete="off"
+          oninput="mostrarResultados(pesquisar(this.value), this.value, 'resultados-pesquisa-nav')">
+        <div id="resultados-pesquisa-nav" class="nav-search-resultados"></div>
+      </div>
+
+      <a class="nav-whatsapp" href="https://whatsapp.com/channel/0029VbDwKbZCsU9QFFWi3K1W?utm_source=tensdireito&amp;utm_medium=site&amp;utm_campaign=canal_whatsapp&amp;utm_content=header_nav" target="_blank" rel="noopener" aria-label="Segue o canal do Tens Direito no WhatsApp">
+        <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.087.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.246c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.337-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+        </svg>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMobileMenu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </nav>
+
+    <div class="nav-mobile-menu" id="navMobileMenu" role="navigation" aria-label="Menu mobile">
+      <div class="nav-search nav-search-movel" role="search" aria-label="Pesquisa do menu móvel">
+        <input type="search" id="campo-pesquisa-nav-movel" placeholder="Pesquisar…" aria-label="Pesquisar" autocomplete="off"
+          oninput="mostrarResultados(pesquisar(this.value), this.value, 'resultados-pesquisa-nav-movel')">
+        <div id="resultados-pesquisa-nav-movel" class="nav-search-resultados"></div>
+      </div>
+      <div class="nav-mobile-grid">
+        <a href="/calendario-pagamentos-seguranca-social.html" class="nav-mobile-card"><span class="nav-mobile-card-icone" aria-hidden="true">📅</span><span>Calendário</span></a>
+        <a href="/simuladores.html" class="nav-mobile-card"><span class="nav-mobile-card-icone" aria-hidden="true">🧮</span><span>Simuladores</span></a>
+        <a href="/documentos.html" class="nav-mobile-card"><span class="nav-mobile-card-icone" aria-hidden="true">📄</span><span>Documentos</span></a>
+        <a href="/p/como-pedir.html" class="nav-mobile-card"><span class="nav-mobile-card-icone" aria-hidden="true">🔑</span><span>Como Pedir</span></a>
+      </div>
+      <a href="/comecar-aqui.html" class="nav-mobile-destaque">Começa aqui</a>
+      <details class="nav-mobile-acordeao" id="navMobileApoios">
+        <summary><span aria-hidden="true">📋</span> Apoios</summary>
+    <a href="/p/apoios-escolares.html" class="nav-mobile-sub">Apoios Escolares</a>
+    <a href="/prestacao-social-unica.html" class="nav-mobile-sub">Prestação Social Única</a>
+    <a href="/p/familia.html" class="nav-mobile-sub">Família e Crianças</a>
+    <a href="/p/idosos-incapacidade-cuidadores.html" class="nav-mobile-sub">Idosos, Incapacidade e Cuidadores</a>
+    <a href="/p/trabalho-rendimento.html" class="nav-mobile-sub">Trabalho e Rendimento</a>
+    <a href="/p/habitacao.html" class="nav-mobile-sub">Habitação</a>
+    <a href="/p/reformas.html" class="nav-mobile-sub">Reformas e Pensões</a>
+      </details>
+      <a href="/noticias.html">Notícias</a>
+    </div>
+  </div>
+<!-- NAV:FIM -->
+  <main id="main-content">
+    <section class="atlas" id="atlas" aria-label="Mapa dos direitos">
+      <div class="atlas-topo">
+        <h1>Atlas dos <span class="atlas-traco">direitos</span> <span class="atlas-piloto">piloto</span></h1>
+        <p id="atlas-estado" role="status">A carregar o mapa…</p>
+        <div class="atlas-entrada">
+          <button type="button" id="atlas-visita" title="Seis passos com texto, ao teu ritmo">Visita guiada</button>
+          <a id="atlas-ver-lista" href="#atlas-texto" title="A mesma informação em texto, por baixo do mapa">Ver em lista</a>
+        </div>
+      </div>
+
+      <div class="atlas-procura">
+        <label class="atlas-so" for="atlas-pesquisa">Procurar no mapa</label>
+        <input type="search" id="atlas-pesquisa" placeholder="Procurar no mapa" autocomplete="off" spellcheck="false">
+        <span class="atlas-so" id="atlas-achados" role="status"></span>
+        <ul id="atlas-resultados" hidden></ul>
+      </div>
+
+      <canvas id="atlas-cena" aria-hidden="true"></canvas>
+      <canvas id="atlas-tela" tabindex="0" role="img" aria-label="Mapa em relevo: à volta da montanha estão as situações de vida, os apoios e as condições; na encosta, quem trata deles e as leis. A lista por baixo do mapa diz o mesmo em texto. As setas rodam o mapa, mais e menos aproximam."></canvas>
+
+      <div class="atlas-cmd">
+        <div class="atlas-par" role="group" aria-label="Vista">
+          <button type="button" id="atlas-3d" aria-pressed="true" title="Ver a montanha em relevo">3D</button><button type="button" id="atlas-plano" aria-pressed="false" title="Ver o mapa raso, de cima">De cima</button>
+        </div>
+        <button type="button" id="atlas-pausa" class="atlas-icone" title="Ligar ou parar a luz que corre pelas linhas"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Animar</span></button>
+        <button type="button" id="atlas-ler" class="atlas-icone" aria-expanded="false" aria-controls="atlas-legenda" title="O que querem dizer as cores, as linhas e os sinais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.4 6a2.6 2.6 0 1 1 3.7 2.4c-.8.4-1.1.8-1.1 1.6M8 12.6v.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Como ler</span></button>
+        <button type="button" id="atlas-cheio" class="atlas-icone" aria-pressed="false" title="Usar o ecrã todo"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ecrã inteiro</span></button>
+      </div>
+      <div class="atlas-zoom" role="group" aria-label="Distância">
+        <button type="button" id="atlas-perto" aria-label="Aproximar" title="Aproximar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" id="atlas-longe" aria-label="Afastar" title="Afastar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button type="button" id="atlas-centrar" aria-label="Centrar o mapa" title="Centrar o mapa"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v3M8 12v3M1 8h3M12 8h3M8 4.5A3.5 3.5 0 1 1 8 11.5 3.5 3.5 0 0 1 8 4.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+
+      <aside class="atlas-painel" id="atlas-painel" aria-label="O que o mapa mostra">
+        <button type="button" class="atlas-pega" id="atlas-pega" aria-expanded="false" aria-controls="atlas-corpo"><span id="atlas-pega-texto">O que mudou</span></button>
+        <div class="atlas-corpo" id="atlas-corpo">
+          <div id="atlas-mudancas">
+            <h2 id="atlas-mudancas-titulo">O que mudou</h2>
+            <div class="atlas-periodo" role="group" aria-label="Período das alterações">
+              <button type="button" data-janela="7" aria-pressed="false">7 dias</button><button type="button" data-janela="30" aria-pressed="false">30 dias</button><button type="button" data-janela="365" aria-pressed="true">12 meses</button><button type="button" data-janela="0" aria-pressed="false">Tudo</button>
+            </div>
+            <ol class="atlas-lista" id="atlas-lista"></ol>
+          </div>
+          <div id="atlas-ficha" hidden></div>
+          <div id="atlas-legenda" hidden></div>
+        </div>
+      </aside>
+
+      <div class="atlas-pe">
+        <div class="atlas-escolha">
+          <div class="atlas-par" role="group" aria-label="Explorar por">
+            <button type="button" data-por="situacao" aria-pressed="true">Situação</button><button type="button" data-por="area" aria-pressed="false">Área</button>
+          </div>
+          <div class="atlas-chips" id="atlas-chips" role="group" aria-label="A minha situação"></div>
+        </div>
+        <div class="atlas-tempo">
+          <button type="button" id="atlas-rever" title="Mostrar as alterações do período, uma de cada vez"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg><span>Rever</span></button>
+          <canvas id="atlas-fita" tabindex="0" role="slider" aria-label="Linha do tempo das alterações" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-valuetext="A carregar"></canvas>
+        </div>
+      </div>
+    </section>
+    <section class="atlas-texto" id="atlas-texto" aria-labelledby="atlas-texto-titulo" hidden>
+      <h2 id="atlas-texto-titulo" tabindex="-1">O mapa em lista</h2>
+      <p>A mesma informação do mapa, em texto. Abre um tema para veres as condições, as ligações e a lei. Quando uma ligação vem da lei, o diploma está escrito junto dela. As outras servem só para te orientares.</p>
+      <div id="atlas-texto-corpo"></div>
+    </section>
+    <div class="atlas-notas">
+      <noscript><p><strong>O mapa precisa de JavaScript.</strong> Podes consultar os mesmos temas nos <a href="/">guias do Tens Direito</a>.</p></noscript>
+      <p><strong>Versão piloto, com cobertura parcial.</strong> As linhas cheias são ligações com um diploma citado nos nossos guias. As linhas a tracejado juntam temas e não significam que tens direito, nem que podes acumular apoios.</p>
+      <p><strong>Aviso de independência:</strong> o Tens Direito é um site informativo independente, sem qualquer relação com o Estado. Confirma o teu caso junto das <a href="https://www.seg-social.pt" target="_blank" rel="noopener">entidades oficiais</a>.</p>
+    </div>
+  </main>
+  <footer>
+    <p>tensdireito.com — Informação verificada para cidadãos portugueses</p>
+      <!-- NVLABS:FOOTER:INICIO -->
+    <a class="footer-nvlabs" href="/sobre.html#nvlabs" aria-label="An NV Labs project — saber mais sobre a NV Labs">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" role="img" aria-label="An NV Labs project">
+  <rect width="100%" height="100%" fill="#ffffff"/>
+  <text x="200" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#1c1c1e" text-anchor="middle" letter-spacing="0.5">© 2026 Tens Direito</text>
+  <text x="200" y="85" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" fill="#1c1c1e" text-anchor="middle" letter-spacing="0.5">
+    An <tspan fill="#1ea3b2" font-weight="600" text-decoration="underline" dx="2" dy="0">NV Labs</tspan><tspan dx="2"> project</tspan>
+  </text>
+</svg>
+    </a>
+    <!-- NVLABS:FOOTER:FIM -->
+  </footer>
+  <script src="/assets/js/atlas-cena.js" defer></script>
+  <script src="/assets/js/atlas.js" defer></script>
+</body>
+</html>

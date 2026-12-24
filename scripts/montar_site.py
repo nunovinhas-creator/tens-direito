@@ -57,6 +57,7 @@ FICHEIROS = {
     "scripts/pesquisa.js",
     "data/calendario_barra.json",
     "data/calendario_pagamentos.json",
+    "data/atlas.json",
     "dados/parametros.json",
     "dados/condicoes.json",
 }

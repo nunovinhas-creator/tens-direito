@@ -58,6 +58,7 @@ DOMINIO = "https://tensdireito.com"
 # Páginas públicas que existem mas são deliberadamente excluídas do
 # sitemap — justificação por página, nunca "esquecimento":
 EXCLUSOES_SITEMAP = {
+    "atlas.html": "piloto do Atlas dos direitos: noindex e sem ligações de outras páginas até o Nuno decidir publicá-lo",
     "404.html": "página de erro, robots noindex, sem conteúdo editorial (ver CLAUDE.md 'PÁGINAS INSTITUCIONAIS')",
     "verificador-apoios.html": (
         "removida a 2026-08-19 (zero impressões em 3 meses no Search Console) — o ficheiro "
@@ -314,6 +315,7 @@ CLAUDE_MD = RAIZ / "CLAUDE.md"
 # Páginas públicas deliberadamente fora da tabela "PÁGINAS PUBLICADAS" —
 # justificação por página, nunca "esquecimento":
 EXCLUSOES_TABELA_PAGINAS = {
+    "atlas.html": "piloto do Atlas dos direitos: noindex e sem ligações de outras páginas até o Nuno decidir publicá-lo",
     "verificador-apoios.html": (
         "removida a 2026-08-19 (zero impressões em 3 meses no Search Console) — mesma "
         "página-fantasma de redirecionamento já excluída de EXCLUSOES_SITEMAP/"
