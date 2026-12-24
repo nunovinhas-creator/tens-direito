@@ -86,7 +86,7 @@
         "name": "Este simulador cobre a antecipação por desemprego de longa duração ou por profissão desgastante?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Não. Cobre o regime geral de velhice e as antecipações por carreira (carreiras muito longas e flexibilização). As antecipações por desemprego involuntário de longa duração (art. 24.º, regime próprio em legislação avulsa) e por natureza penosa ou desgastante da actividade (art. 22.º) ficam fora — e, ao contrário das vias cobertas aqui, não estão isentas do factor de sustentabilidade."
+          "text": "Não. Cobre o regime geral de velhice e as antecipações por carreira (carreiras muito longas e flexibilização). As antecipações por desemprego involuntário de longa duração (art. 24.º, regime próprio em legislação avulsa) e por natureza penosa ou desgastante da actividade (art. 22.º) ficam fora. No desemprego de longa duração, aplica-se o factor de sustentabilidade. Nas profissões listadas no Decreto-Lei n.º 70/2020, como as minas, a pesca ou o bailado, não se aplica."
         }
       },
       {
@@ -455,7 +455,7 @@
 
     <div class="ambito-box">
       <h2>⚠️ Antecipações não cobertas por este simulador</h2>
-      <p>Este simulador cobre o regime geral de velhice e as antecipações por carreira (carreiras muito longas e flexibilização). As antecipações por <strong>desemprego involuntário de longa duração</strong> (art. 24.º do Decreto-Lei n.º 187/2007, regime próprio em legislação avulsa — Decreto-Lei n.º 220/2006, que não foi lido nesta ferramenta) e por <strong>natureza penosa ou desgastante da actividade</strong> (art. 22.º) ficam fora — e, ao contrário das vias que este simulador cobre, não estão isentas do factor de sustentabilidade, que o art. 35.º n.º 5 só afasta nas alíneas aí enumeradas. Consulta o <a href="/outras-antecipacoes.html">guia de outras antecipações</a> para o que se sabe sobre elas.</p>
+      <p>Este simulador cobre o regime geral de velhice e as antecipações por carreira (carreiras muito longas e flexibilização). As antecipações por <strong>desemprego involuntário de longa duração</strong> (art. 24.º do Decreto-Lei n.º 187/2007, com regras próprias no Decreto-Lei n.º 220/2006) e por <strong>natureza penosa ou desgastante da actividade</strong> (art. 22.º) ficam fora. No desemprego de longa duração, aplica-se o factor de sustentabilidade. Nas profissões listadas no Decreto-Lei n.º 70/2020, como as minas, a pesca ou o bailado, não se aplica. Consulta o <a href="/outras-antecipacoes.html">guia de outras antecipações</a> para o que se sabe sobre elas.</p>
     </div>
 
     <div class="formula-box">
@@ -514,7 +514,7 @@
       <details>
         <summary>Este simulador cobre a antecipação por desemprego de longa duração ou por profissão desgastante?</summary>
         <div class="faq-resposta">
-          Não. Cobre o regime geral de velhice e as antecipações por carreira (carreiras muito longas e flexibilização). As antecipações por desemprego involuntário de longa duração (art. 24.º, regime próprio em legislação avulsa) e por natureza penosa ou desgastante da actividade (art. 22.º) ficam fora — e, ao contrário das vias cobertas aqui, não estão isentas do factor de sustentabilidade.
+          Não. Cobre o regime geral de velhice e as antecipações por carreira (carreiras muito longas e flexibilização). As antecipações por desemprego involuntário de longa duração (art. 24.º, regime próprio em legislação avulsa) e por natureza penosa ou desgastante da actividade (art. 22.º) ficam fora. No desemprego de longa duração, aplica-se o factor de sustentabilidade. Nas profissões listadas no Decreto-Lei n.º 70/2020, como as minas, a pesca ou o bailado, não se aplica.
         </div>
       </details>
 
@@ -836,10 +836,22 @@
       if (idadeOkFlex && anosOkFlex) {
         var anosOkFlexSemTropa = anosSemServicoMilitar >= params.flexAnosMinimos.valor;
         var dependeServicoMilitarFlex = anosServicoMilitarConvertidos > 0 && idadeOkFlex && !anosOkFlexSemTropa;
+        // Factor de sustentabilidade: só fica de fora se os 40 anos já
+        // estavam completos quando a pessoa ainda tinha 60 (art. 21.º n.º 2
+        // e art. 35.º n.º 5 d)). Quem os completou depois mantém o regime
+        // anterior, com o factor (DL 119/2018, art. 4.º). Os dados pedidos
+        // não dizem em que anos houve descontos: desconta-se o máximo de
+        // anos civis que podem ter entrado desde o ano em que fez 61. Se
+        // ainda assim restam 40, é certo que não se aplica; senão, depende.
+        var anoEmQueDeixouDeTer60 = input.anoNascimento + params.flexIdadeMinima.valor + 1;
+        var maxAnosDepois = idade.anos > params.flexIdadeMinima.valor
+          ? input.anoReferencia - anoEmQueDeixouDeTer60 + 1
+          : 0;
+        var tinha40Aos60 = anosConsiderados - maxAnosDepois >= params.flexAnosMinimos.valor;
         resultado.vias.push({
           id: 'flexibilizacao',
           dependeServicoMilitar: dependeServicoMilitarFlex,
-          fatorSustentabilidade: 'nao_aplica',
+          fatorSustentabilidade: tinha40Aos60 ? 'nao_aplica' : 'depende_40_aos_60',
           fatorReducao: 'aplica_definitivo',
           minimoGarantido: false,
         });
@@ -892,7 +904,7 @@
     function renderConsequenciasTabela(via) {
       var fsTexto = via.fatorSustentabilidade === 'nao_aplica'
         ? '<span class="valor-bom">Não se aplica</span>'
-        : via.fatorSustentabilidade;
+        : '<span class="valor-mau">Depende de quando fizeste 40 anos de descontos</span>';
       var reducaoTexto = via.fatorReducao === 'nao_aplica'
         ? '<span class="valor-bom">Não se aplica</span>'
         : '<span class="valor-mau">Aplica-se — 0,5% por mês, definitivo</span>';
@@ -930,6 +942,9 @@
         html += '<div class="via-caveat">⚠️ Só chegas a esta via a contar o teu serviço militar — que só conta mediante requerimento próprio ao abrigo do art. 48.º. Sem esse requerimento, esta via ainda não está disponível.</div>';
       }
       html += '<div class="via-caveat">A antecipação por flexibilização implica um corte de 0,5% por cada mês de antecipação, e o corte é definitivo (art. 36.º n.os 2 e 3).</div>';
+      if (via.fatorSustentabilidade === 'depende_40_aos_60') {
+        html += '<div class="via-caveat">⚠️ Se já tinhas 40 anos de descontos quando ainda tinhas 60 anos de idade, o factor de sustentabilidade não se aplica. Se só os completaste depois, aplica-se e junta-se ao corte de 0,5% por mês (Decreto-Lei n.º 119/2018, art. 4.º). Quem já chegou à idade pessoal ou à idade normal não tem nenhum dos dois cortes.</div>';
+      }
       html += renderConsequenciasTabela(via);
       html += '<p style="margin-top:0.9rem;font-size:0.85rem;opacity:0.9;">Ao contrário das carreiras muito longas, esta via não tem valor mínimo de pensão garantido (art. 44.º n.º 3 não cobre esta via) — a informação mais consequente para quem tem carreira longa e salários baixos.</p>';
       html += '</div>';
@@ -963,6 +978,7 @@
       } else {
         html += '<p>Estás muito perto da via mais próxima (flexibilização, 60 anos + 40 anos de registo de remunerações) — confirma os teus dados na Segurança Social Direta.</p>';
       }
+      html += '<p>Atenção: se só completares os 40 anos de descontos depois de deixares de ter 60 anos de idade, a antecipação leva também o corte do factor de sustentabilidade (Decreto-Lei n.º 119/2018, art. 4.º).</p>';
       html += '</div>';
       return html;
     }

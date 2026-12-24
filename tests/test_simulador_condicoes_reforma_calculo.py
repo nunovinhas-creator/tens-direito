@@ -470,3 +470,23 @@ def test_validacao_tudo_valido(pagina):
         "idadeInicioDescontos": 16, "servicoMilitarSemDescontos": True,
         "mesesServicoMilitar": 24, "mesmaEmpresa": False,
     }
+
+
+# ── Factor de sustentabilidade na flexibilização (DL 119/2018, art. 4.º) ──
+
+@pytest.mark.parametrize("idade,anos,esperado", [
+    (60, 40, "nao_aplica"),          # completou os 40 anos com 60 de idade
+    (61, 40, "depende_40_aos_60"),   # o último ano pode ter entrado aos 61
+    (64, 42, "depende_40_aos_60"),
+    (64, 46, "nao_aplica"),          # aos 60 tinha, no mínimo, 41
+    (66, 41, "depende_40_aos_60"),
+])
+def test_factor_sustentabilidade_depende_de_ter_40_anos_aos_60(pagina, idade, anos, esperado):
+    ano_nasc, mes_nasc = _nascimento_para_idade(idade)
+    r = _calcular(pagina, {
+        "anoNascimento": ano_nasc, "mesNascimento": mes_nasc, "anosCarreira": anos,
+    })
+    flex = next(v for v in r["vias"] if v["id"] == "flexibilizacao")
+    assert flex["fatorSustentabilidade"] == esperado
+    html = pagina.evaluate("v => renderViaFlexibilizacao(v)", flex)
+    assert ("Se só os completaste depois, aplica-se" in html) == (esperado != "nao_aplica")
