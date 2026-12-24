@@ -44,7 +44,7 @@ html .atlas h1 { margin: 0; font-size: 1.62rem; font-weight: 800; line-height: 1
 .atlas-piloto { font: 500 .8rem/1 var(--letra); letter-spacing: 0; color: var(--mudo); }
 .atlas-topo p { margin: 6px 0 0; color: #CDE9E1; }
 .atlas[data-pronto] #atlas-estado { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
-.atlas #atlas-dica { transition: opacity .5s, visibility 0s .5s; }
+.atlas #atlas-dica { width: fit-content; transition: opacity .5s, visibility 0s .5s; }
 .atlas:not([data-pronto]) #atlas-dica, .atlas-usado #atlas-dica, .atlas-aberta #atlas-dica, .atlas-falhou #atlas-dica { opacity: 0; visibility: hidden; }
 .atlas-entrada { display: flex; flex-wrap: wrap; gap: 0 20px; pointer-events: auto; }
 .atlas .atlas-entrada button, .atlas .atlas-entrada a { display: inline-flex; align-items: center; min-height: 40px; color: #DDF3EC; font: 600 .92rem var(--letra); text-decoration: underline; text-decoration-color: rgba(143, 217, 198, .5); text-decoration-thickness: 1px; text-underline-offset: 5px; }

@@ -611,6 +611,7 @@ def test_o_que_se_escolhe_junta_se_e_cabe_no_ecra(abrir, ecra, plano):
 def test_as_situacoes_de_vida_tem_sempre_nome(abrir, largura, altura):
     """É por elas que se começa: na vista de toda a rede, as cinco têm o nome escrito, mesmo com a câmara a balançar."""
     p, _ = abrir(antes="window.ATLAS = {gl: false, nivel: 2}" + RELOGIO, ecra={"width": largura, "height": altura})
+    p.add_style_tag(content=".atlas-topo p { letter-spacing: .1em }")  # há aparelhos com a letra bem mais larga do que a deste
     p.evaluate("document.fonts.ready")
     p.evaluate("passa(12000, 100)")
     for instante in range(50, 150, 10):  # uma volta inteira da câmara, vista de dez em dez segundos
