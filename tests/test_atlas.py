@@ -433,6 +433,8 @@ RELOGIO = """;(() => {
         return AtlasDireitos.estado.quadros - antes;
     };
 })()"""
+# as mesmas contas, sem pintar: para quando só interessa o ritmo ou o sítio das coisas
+SEM_TINTA = """;['stroke', 'fill', 'fillText', 'strokeText', 'drawImage', 'fillRect', 'clearRect'].forEach(k => { CanvasRenderingContext2D.prototype[k] = () => {}; })"""
 
 
 def _estado(p):
@@ -606,15 +608,15 @@ def test_desistir_do_ecra_inteiro_antes_de_ele_chegar(abrir):
 @pytest.mark.parametrize("plano", [False, True], ids=["relevo", "plano"])
 def test_o_que_se_escolhe_junta_se_e_cabe_no_ecra(abrir, ecra, plano):
     """Qualquer nó: tudo a que está ligado fica à vista, com o nome escrito e sem ficar debaixo do painel."""
-    p, _ = abrir(ecra=ecra, reduced_motion="reduce")
+    p, _ = abrir(antes="window.ATLAS = {gl: false, parado: true, nivel: 2}" + RELOGIO + SEM_TINTA, ecra=ecra, reduced_motion="reduce")
     if plano:
         p.click("#atlas-mais")
         p.click("#atlas-plano")
-    mal = p.evaluate("""async () => {
-        const S = AtlasDireitos.estado, mal = [], imagem = () => new Promise(f => requestAnimationFrame(f));
+    mal = p.evaluate("""() => {
+        const S = AtlasDireitos.estado, mal = [];
         for (const id of [...S.por.keys()]) {
             AtlasDireitos.abre(id);
-            for (let i = 0; i < 4; i++) await imagem(); // com movimento reduzido não há voo
+            passa(64, 16); // com movimento reduzido não há voo: quatro imagens chegam
             const t = S.W < 820, larg = t ? S.W : S.W - 400, alto = t ? S.H * .52 : S.H - 40, l = [...S.foco];
             l.filter(n => n.sx < 4 || n.sx > larg - 4 || n.sy < 4 || n.sy > alto - 4).forEach(n => mal.push(id + ': ' + n.id + ' fora do ecrã'));
             if (l.length <= 16) l.filter(n => !n.quero).forEach(n => mal.push(id + ': ' + n.id + ' sem nome'));
@@ -627,7 +629,7 @@ def test_o_que_se_escolhe_junta_se_e_cabe_no_ecra(abrir, ecra, plano):
 @pytest.mark.parametrize("largura,altura", [(320, 568), (360, 740), (390, 800), (412, 915), (820, 1180), (1280, 800), (1920, 1080)])
 def test_as_situacoes_de_vida_tem_sempre_nome(abrir, largura, altura):
     """É por elas que se começa: na vista de toda a rede, as cinco têm o nome escrito, mesmo com a câmara a balançar."""
-    p, _ = abrir(antes="window.ATLAS = {gl: false, nivel: 2}" + RELOGIO, ecra={"width": largura, "height": altura})
+    p, _ = abrir(antes="window.ATLAS = {gl: false, nivel: 2}" + RELOGIO + SEM_TINTA, ecra={"width": largura, "height": altura})
     p.add_style_tag(content=".atlas-topo p { letter-spacing: .1em }")  # há aparelhos com a letra bem mais larga do que a deste
     p.evaluate("document.fonts.ready")
     p.evaluate("passa(12000, 100)")
@@ -719,7 +721,7 @@ def test_comandos_dentro_do_ecra_e_sem_se_taparem(abrir, largura, altura):
 
 def test_abre_vivo_e_para_quando_se_pede(abrir):
     """A rede nasce, respira e a câmara balança devagar. «Parar» deixa tudo onde está e o mapa deixa de desenhar."""
-    p, erros = abrir(antes="window.ATLAS = {gl: false}" + RELOGIO, ecra=COMPUTADOR)
+    p, erros = abrir(antes="window.ATLAS = {gl: false}" + RELOGIO + SEM_TINTA, ecra=COMPUTADOR)
     assert p.evaluate("passa(500, 50)") > 5 and p.evaluate("AtlasDireitos.estado.entra") < 2, "a rede ainda está a nascer"
     p.evaluate("passa(12000, 25)")
     assert p.locator("#atlas-pausa").get_attribute("aria-label") == "Parar o movimento"
@@ -999,14 +1001,14 @@ def test_ias_novo_so_aparece_no_dia_em_que_sai_e_um_ensaio_nunca_passa_por_ofici
 # ---------------------------------------------------------------- desempenho
 @pytest.mark.parametrize("hz", [60, 90, 120, 144])
 def test_modo_leve_faz_trinta_imagens_por_segundo(abrir, hz):
-    p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 1}" + RELOGIO, ecra=COMPUTADOR)
+    p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 1}" + RELOGIO + SEM_TINTA, ecra=COMPUTADOR)
     p.evaluate("passa(11000, 100)")
     assert 28 <= p.evaluate("hz => passa(2000, 1000 / hz) / 2", hz) <= 30 and not erros
 
 
 def test_poupa_bateria_quando_so_anda_a_luz(abrir):
     """Telemóvel: metade das imagens assim que se deixa de mexer; ao fim de três minutos sem lhe tocarem, nenhuma. Um toque acorda-o."""
-    p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 0}" + RELOGIO)
+    p, erros = abrir(antes="window.ATLAS = {gl: false, nivel: 0}" + RELOGIO + SEM_TINTA)
     p.evaluate("passa(14000, 100)")
     assert 28 <= p.evaluate("passa(1000, 1000 / 60)") <= 31
     p.click('[data-chip="s-doenca"]')
