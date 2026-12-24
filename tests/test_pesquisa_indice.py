@@ -27,8 +27,7 @@ PESQUISA_JS = (RAIZ / "scripts" / "pesquisa.js").read_text(encoding="utf-8")
 # verificador-apoios.html removida a 2026-08-19 — o ficheiro que resta é
 # só uma página-fantasma de redirecionamento para /simuladores.html,
 # nunca deve aparecer como resultado de pesquisa.
-# atlas.html: piloto noindex, fora da pesquisa até ser publicado.
-NAO_INDEXADAS = {"index.html", "404.html", "verificador-apoios.html", "atlas.html"}
+NAO_INDEXADAS = {"index.html", "404.html", "verificador-apoios.html"}
 
 
 def carregar_indice_pesquisa():

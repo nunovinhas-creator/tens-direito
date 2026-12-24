@@ -60,6 +60,11 @@ _RE_OG_ALT = re.compile(r'(<meta property="og:image:alt" content=")[^"]*(">)')
 # com set_content() (origem about:blank), de onde não se lêem ficheiros locais.
 FONTE = RAIZ / "assets" / "fonts" / "schibsted-grotesk.woff2"
 
+# Página com fundo próprio em vez do verde liso: o Atlas mostra a rede, como na
+# entrada dele na página inicial. O escuro por cima deixa ler o título. Mudar a
+# imagem não muda o título: apagar o .jpg da página e correr com --write.
+FUNDOS = {"atlas.html": RAIZ / "assets" / "img" / "atlas-rede.webp"}
+
 _TEMPLATE = """<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -94,6 +99,7 @@ _TEMPLATE = """<!DOCTYPE html>
   .resto:first-child {{ font-size: 0.8em; font-weight: 700; margin-top: 0; }}
   .rodape {{ font-size: 28px; font-weight: 600; }}
   .selo {{ display: flex; align-items: center; gap: 14px; }}
+  {fundo_css}
 </style>
 </head>
 <body>
@@ -192,7 +198,17 @@ def partir_titulo(titulo: str) -> tuple[str, str]:
     return "", titulo
 
 
-def render_html_cartao(titulo: str, chip: str | None) -> str:
+def _css_do_fundo(imagem: Path | None) -> str:
+    if imagem is None:
+        return ""
+    dados = base64.b64encode(imagem.read_bytes()).decode("ascii")
+    return (
+        "body { background: linear-gradient(90deg, rgba(2,14,12,.8) 20%, rgba(2,14,12,0) 70%), "
+        f'url("data:image/webp;base64,{dados}") right -150px center / 1200px auto no-repeat #020E0C; }}'
+    )
+
+
+def render_html_cartao(titulo: str, chip: str | None, fundo: Path | None = None) -> str:
     assunto, resto = partir_titulo(titulo)
     titulo_html = ""
     if assunto:
@@ -204,6 +220,7 @@ def render_html_cartao(titulo: str, chip: str | None) -> str:
         titulo_html=titulo_html,
         chip_html=f'<div class="chip">{_html.escape(chip)}</div>' if chip else "",
         altura_titulo=ALTURA_TITULO,
+        fundo_css=_css_do_fundo(fundo),
     )
 
 
@@ -288,7 +305,7 @@ def main():
             for _, rel, slug, titulo, chip, render in plano:
                 if not render:
                     continue
-                page.set_content(render_html_cartao(titulo, chip))
+                page.set_content(render_html_cartao(titulo, chip, FUNDOS.get(rel)))
                 page.wait_for_selector("html[data-pronto]", state="attached")
                 page.screenshot(path=str(DIR_OG / f"{slug}.jpg"), type="jpeg", quality=QUALIDADE_JPEG)
                 print(f"[render] assets/img/og/{slug}.jpg")

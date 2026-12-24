@@ -1,5 +1,4 @@
 {
-  "tests/test_pesquisa_indice.py::test_todas_as_paginas_elegiveis_estao_no_indice[atlas.html]": {"motivo": "atlas.html é um piloto noindex, fora da pesquisa até ser publicado", "tipo": "estrutural"},
   "tests/test_pesquisa_indice.py::test_todas_as_paginas_elegiveis_estao_no_indice[404.html]": {
     "motivo": "404.html deliberadamente fora do índice de pesquisa — página de erro, sem conteúdo editorial a pesquisar",
     "tipo": "estrutural"

@@ -47,10 +47,13 @@ import prazos as prazos_mod  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 CLUSTERS_JSON = RAIZ / "data" / "clusters.json"
+ATLAS_JSON = RAIZ / "data" / "atlas.json"
 DOMINIO = "https://tensdireito.com"
 
 # Páginas fora do sistema de clusters — nunca tocadas por este script.
 EXCLUIDAS = {
+    # Atlas dos direitos — mapa de todos os temas, cross-cluster por
+    # construção, mesma categoria de simuladores.html/comecar-aqui.html.
     "atlas.html",
     "index.html", "noticias.html", "comecar-aqui.html",
     "sobre.html", "fontes.html", "privacidade.html", "404.html",
@@ -156,6 +159,9 @@ class Pagina:
     # Pensões). Opcional: com grupo, os relacionados começam pelas páginas
     # do mesmo grupo; sem grupo, mantém-se a ordem do cluster.
     grupo: str = ""
+    # Nó de data/atlas.json que fala do assunto da página: dá a ligação
+    # «Ver este tema no Atlas dos direitos» no fim do guia.
+    atlas: str = ""
 
 
 @dataclass(frozen=True)
@@ -172,6 +178,9 @@ class Cluster:
     # Apoios"/"Guias principais" da homepage, mas continuam com pillar,
     # PILLAR-LISTA, PILLAR-JSONLD, CLUSTER-BADGE e RELACIONADOS normais.
     oculta_em_apoios: bool = False
+    # Nó de data/atlas.json por onde se entra no tema (quase sempre uma
+    # situação de vida): último item da lista de guias do pillar.
+    atlas: str = ""
 
 
 @dataclass(frozen=True)
@@ -191,8 +200,14 @@ def carregar_clusters(caminho: Path = CLUSTERS_JSON) -> List[Cluster]:
             icone=c["icone"], pillar=c["pillar"], paginas=paginas,
             relacionados=list(c.get("relacionados", [])),
             oculta_em_apoios=bool(c.get("oculta_em_apoios", False)),
+            atlas=c.get("atlas", ""),
         ))
     return clusters
+
+
+def nomes_no_atlas(caminho: Path = ATLAS_JSON) -> Dict[str, str]:
+    """id → nome de cada nó do Atlas dos direitos."""
+    return {n["id"]: n["nome"] for n in json.loads(caminho.read_text(encoding="utf-8"))["nos"]}
 
 
 def cluster_da_pagina(clusters: List[Cluster], nome_ficheiro: str) -> Optional[Cluster]:
@@ -337,6 +352,8 @@ def render_pillar_lista(cluster: Cluster, prazos_pagina: Optional[Dict[str, list
         if etiquetas:
             etiquetas = " " + etiquetas
         itens.append(f'      <li><a href="/{p.slug}">{p.titulo}</a>{badge}{etiquetas}</li>')
+    if cluster.atlas:
+        itens.append(f'      <li><a href="/atlas.html#{cluster.atlas}">«{nomes_no_atlas()[cluster.atlas]}» no Atlas dos direitos</a> <span class="badge">Mapa</span></li>')
     return "\n".join(itens)
 
 
@@ -447,6 +464,9 @@ def render_relacionados(clusters: List[Cluster], cluster: Cluster, slug_atual: s
         blocos.append('      <ul>')
         blocos += _lista(cross)
         blocos.append('      </ul>')
+    atual = next((p for p in cluster.paginas if p.slug == slug_atual), None)
+    if atual and atual.atlas:
+        blocos.append(f'      <p class="relacionados-atlas"><a href="/atlas.html#{atual.atlas}">🗺️ Ver este tema no Atlas dos direitos →</a></p>')
     blocos.append('      <p class="relacionados-noticias"><a href="/noticias.html">Ver todas as atualizações →</a></p>')
     blocos.append('    </div>')
     return "\n".join(blocos)
@@ -493,6 +513,11 @@ def validar_consistencia(clusters: List[Cluster], raiz: Path = RAIZ) -> List[str
                     problemas.append(f"{c.id}: '{p.slug}' tem simulador '{p.simulador}', que não é uma página tipo ferramenta")
         if c.pillar.lstrip("/") not in existentes:
             problemas.append(f"{c.id}: pillar '{c.pillar}' não tem ficheiro correspondente")
+
+    ligados = [(c.pillar, c.atlas) for c in clusters] + [(p.slug, p.atlas) for c in clusters for p in c.paginas]
+    if any(no for _, no in ligados):
+        nomes = nomes_no_atlas(raiz / "data" / "atlas.json")
+        problemas += [f"'{pagina}' liga ao nó '{no}', que não existe em data/atlas.json" for pagina, no in ligados if no and no not in nomes]
 
     for nome in sorted(existentes):
         base = Path(nome).name

@@ -165,6 +165,8 @@ a.reportar-erro {
 }
 
 .nav-dropdown-menu a:hover { background: #f8f9fa; color: #0F766E; }
+/* O Atlas é um mapa de todos os temas, não mais um tema: fica separado deles */
+.nav-dropdown-menu .nav-atlas { margin-top: 0.25rem; border-top: 1px solid #E5E7EB; }
 .nav-dropdown.aberto .nav-dropdown-menu { display: block; }
 
 .nav-search { position: relative; }

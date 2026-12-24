@@ -314,6 +314,30 @@ def test_ias_de_2027_so_entra_com_a_portaria_e_o_guia():
         test_alteracao_publicada_tem_o_diploma_e_a_data_no_site(inventado)
 
 
+# ---------------------------------------------------------------- no Google e no resto do site
+def test_pagina_aberta_ao_google_com_a_data_da_ultima_revisao():
+    sopa = BeautifulSoup((RAIZ / "atlas.html").read_text(encoding="utf-8"), "html.parser")
+    assert sopa.find("meta", attrs={"name": "robots"})["content"] == "index, follow"
+    ficha = next(b for b in (json.loads(s.string) for s in sopa.find_all("script", type="application/ld+json")) if b["@type"] == "WebPage")
+    assert ficha["name"] == sopa.title.string and ficha["description"] == sopa.find("meta", attrs={"name": "description"})["content"]
+    assert f"Verificado a {_por_extenso(DADOS['revisto'])} pela redação" in _texto("atlas.html"), "a data à vista é a de `revisto`"
+    assert DADOS["revisto"] <= ficha["dateModified"]
+
+
+@pytest.mark.parametrize("guia", sorted({n["pagina"] for n in NOS.values() if n["pagina"]}))
+def test_guia_liga_de_volta_ao_mapa(guia):
+    """Do mapa vai-se ao guia e do guia ao mapa, sempre a um nó que existe (`atlas` em data/clusters.json)."""
+    destinos = re.findall(r'href="/atlas\.html#([^"]+)"', (RAIZ / guia).read_text(encoding="utf-8"))
+    assert destinos, f"{guia} está no mapa e não lhe liga: falta `atlas` em data/clusters.json"
+    assert set(destinos) <= set(NOS), guia
+
+
+def test_pagina_inicial_leva_ao_mapa():
+    faixa = BeautifulSoup((RAIZ / "index.html").read_text(encoding="utf-8"), "html.parser").select_one("main .atlas-banda")
+    assert faixa.a["href"] == "/atlas.html" and faixa.h2.get_text() == "Atlas dos direitos"
+    assert faixa.img["loading"] == "lazy" and faixa.img["alt"] == "" and (RAIZ / faixa.img["src"].lstrip("/")).is_file()
+
+
 # ---------------------------------------------------------------- navegador
 @pytest.fixture(scope="module")
 def site():

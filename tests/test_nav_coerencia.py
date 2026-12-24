@@ -90,6 +90,16 @@ def test_nav_tem_link_calendario(caminho):
 
 
 @pytest.mark.parametrize("caminho", PAGINAS, ids=IDS)
+def test_nav_tem_link_atlas(caminho):
+    html = caminho.read_text(encoding="utf-8")
+    m = re.search(r"<!-- NAV:INICIO -->([\s\S]*?)<!-- NAV:FIM -->", html)
+    assert m, f"{caminho.name}: bloco NAV vazio ou em falta"
+    assert m.group(1).count('href="/atlas.html"') == 2, (
+        f"{caminho.name}: link '/atlas.html' em falta na nav (esperado no menu desktop e mobile)"
+    )
+
+
+@pytest.mark.parametrize("caminho", PAGINAS, ids=IDS)
 def test_nav_tem_link_documentos(caminho):
     html = caminho.read_text(encoding="utf-8")
     m = re.search(r"<!-- NAV:INICIO -->([\s\S]*?)<!-- NAV:FIM -->", html)

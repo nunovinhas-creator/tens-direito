@@ -29,7 +29,7 @@ Actualizado automaticamente a partir do repositório em **24 de dezembro de 2026
 | [`amim.html`](amim.html) | Atestado multiusos (AMIM) 2026: novas regras e como pedir |
 | [`apoio-extraordinario-renda.html`](apoio-extraordinario-renda.html) | Apoio Extraordinário à Renda 2027: o que aconteceu e alternativas |
 | [`assistencia-familia-filhos.html`](assistencia-familia-filhos.html) | Baixa por assistência a filhos 2026: dias, subsídio e como pedir |
-| [`atlas.html`](atlas.html) | Atlas dos direitos: mapa de ligações (piloto) — Tens Direito |
+| [`atlas.html`](atlas.html) | Atlas dos direitos: mapa dos apoios sociais em Portugal |
 | [`aumento-pensoes-2027.html`](aumento-pensoes-2027.html) | Aumento das pensões em 2027: quanto sobe a tua pensão em janeiro |
 | [`baixa-medica-subsidio-doenca.html`](baixa-medica-subsidio-doenca.html) | Baixa médica 2026: percentagens, prazos e autodeclaração |
 | [`bolsa-de-estudo-ensino-superior.html`](bolsa-de-estudo-ensino-superior.html) | Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito |
