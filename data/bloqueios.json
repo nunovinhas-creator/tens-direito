@@ -256,5 +256,25 @@
       "falha de rede em todas as tentativas"
     ],
     "chars_uteis": 0
+  },
+  {
+    "slug": "seg_social_abono",
+    "url": "https://www.seg-social.pt/ptss/pssd/menu/familia/desenvolvimento-criancas-jovens/abono-familia-criancas-jovens",
+    "dia": "2026-12-24",
+    "data": "2026-12-24T13:32:02.638457+00:00",
+    "motivos": [
+      "status_http=513"
+    ],
+    "chars_uteis": 77
+  },
+  {
+    "slug": "seg_social_rsi",
+    "url": "https://www.seg-social.pt/ptss/pssd/menu/acao-social/apoios-respostas-sociais/rendimento-social-insercao",
+    "dia": "2026-12-24",
+    "data": "2026-12-24T13:34:42.180891+00:00",
+    "motivos": [
+      "status_http=513"
+    ],
+    "chars_uteis": 77
   }
 ]

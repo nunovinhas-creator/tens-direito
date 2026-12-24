@@ -1,333 +1,5 @@
 [
   {
-    "data": "2026-12-09",
-    "saude_feeds": {
-      "abono_familia": "OK",
-      "subsidio_desemprego": "MORTO",
-      "rsi": "OK",
-      "psu_pensoes": "OK",
-      "acao_social_escolar": "OK",
-      "cuidador_informal": "OK",
-      "porta65_arrendamento": "OK",
-      "irs_fiscalidade": "OK",
-      "ias_valor_referencia": "OK",
-      "calendario_pagamentos_seg_social": "OK",
-      "habitacao_arrendamento": "OK",
-      "salario_minimo": "OK",
-      "csi_idosos": "OK"
-    },
-    "candidatos_por_feed": {
-      "abono_familia": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "fora_da_janela_por_feed": {
-      "abono_familia": 13,
-      "rsi": 15,
-      "psu_pensoes": 14,
-      "acao_social_escolar": 14,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 13,
-      "calendario_pagamentos_seg_social": 12,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 13,
-      "csi_idosos": 14
-    },
-    "candidatos": [
-      {
-        "titulo": "IAS vai aumentar 3,4% em 2027. Veja o impacto no subsídio de desemprego, abono de família e outros apoios sociais - Human Resources Portugal",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-03",
-        "score": 6,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-03"
-      },
-      {
-        "titulo": "IAS vai aumentar 3,4% em 2027. Veja o impacto no subsídio de desemprego, abono de família e outros apoios sociais - Human Resources Portugal",
-        "feed_nome": "ias_valor_referencia",
-        "data_iso": "2026-12-03",
-        "score": 6,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-03"
-      },
-      {
-        "titulo": "Pensões e subsídios da Segurança Social: Veja as datas de pagamento em dezembro de 2026 - ODigital.pt",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-12-07",
-        "score": 4,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-08-28"
-      },
-      {
-        "titulo": "Apoios sociais vão subir em 2027: saiba quais as prestações que vão aumentar e quanto - SIC Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-02",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Apoios sociais vão subir em 2027: saiba quais as prestações que vão aumentar e quanto - SIC Notícias",
-        "feed_nome": "ias_valor_referencia",
-        "data_iso": "2026-12-02",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Datas de Pagamento das Prestações Sociais – 1ª Quinzena de Dezembro de 2026 - Economia e Finanças",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-12-02",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Datas de Pagamento das Prestações Sociais – 1ª Quinzena de Dezembro de 2026 - Economia e Finanças",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-12-02",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Pensões chegam mais cedo este mês. Reformados recebem pagamento já esta segunda-feira - Jornal SOL",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-12-07",
-        "score": 1,
-        "decisao": "vencedor",
-        "motivo": "score=1, categoria=apoios"
-      },
-      {
-        "titulo": "Raimundo desafia defensores da pátria a aprovarem aumento do salário mínimo - SÁBADO",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-02",
-        "score": 1,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Complemento solidário para idosos - Correio da Manhã",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Portugal tem mais alunos nas escolas, mas desigualdades e dificuldades de aprendizagem persistem - CNN Portugal",
-        "feed_nome": "acao_social_escolar",
-        "data_iso": "2026-12-09",
-        "score": 0,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      },
-      {
-        "titulo": "Salário mínimo vai subir em Portugal: veja o que muda para brasileiros que querem pedir visto - DN Brasil",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-05",
-        "score": -1,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      }
-    ],
-    "vencedores": [
-      {
-        "titulo": "Pensões chegam mais cedo este mês. Reformados recebem pagamento já esta segunda-feira - Jornal SOL",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "score": 1
-      }
-    ]
-  },
-  {
-    "data": "2026-12-09",
-    "saude_feeds": {
-      "abono_familia": "OK",
-      "subsidio_desemprego": "OK",
-      "rsi": "OK",
-      "psu_pensoes": "OK",
-      "acao_social_escolar": "OK",
-      "cuidador_informal": "OK",
-      "porta65_arrendamento": "OK",
-      "irs_fiscalidade": "OK",
-      "ias_valor_referencia": "OK",
-      "calendario_pagamentos_seg_social": "OK",
-      "habitacao_arrendamento": "OK",
-      "salario_minimo": "OK",
-      "csi_idosos": "OK"
-    },
-    "candidatos_por_feed": {
-      "abono_familia": 15,
-      "subsidio_desemprego": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "fora_da_janela_por_feed": {
-      "abono_familia": 13,
-      "subsidio_desemprego": 14,
-      "rsi": 15,
-      "psu_pensoes": 14,
-      "acao_social_escolar": 14,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 13,
-      "calendario_pagamentos_seg_social": 12,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 13,
-      "csi_idosos": 12
-    },
-    "candidatos": [
-      {
-        "titulo": "IAS vai aumentar 3,4% em 2027. Veja o impacto no subsídio de desemprego, abono de família e outros apoios sociais - Human Resources Portugal",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-03",
-        "score": 6,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-03"
-      },
-      {
-        "titulo": "IAS vai aumentar 3,4% em 2027. Veja o impacto no subsídio de desemprego, abono de família e outros apoios sociais - Human Resources Portugal",
-        "feed_nome": "ias_valor_referencia",
-        "data_iso": "2026-12-03",
-        "score": 6,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-03"
-      },
-      {
-        "titulo": "Pensões e subsídios da Segurança Social: Veja as datas de pagamento em dezembro de 2026 - ODigital.pt",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-12-07",
-        "score": 4,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-08-28"
-      },
-      {
-        "titulo": "Apoios sociais vão subir em 2027: saiba quais as prestações que vão aumentar e quanto - SIC Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-02",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Apoios sociais vão subir em 2027: saiba quais as prestações que vão aumentar e quanto - SIC Notícias",
-        "feed_nome": "subsidio_desemprego",
-        "data_iso": "2026-12-02",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Apoios sociais vão subir em 2027: saiba quais as prestações que vão aumentar e quanto - SIC Notícias",
-        "feed_nome": "ias_valor_referencia",
-        "data_iso": "2026-12-02",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Datas de Pagamento das Prestações Sociais – 1ª Quinzena de Dezembro de 2026 - Economia e Finanças",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-12-02",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Datas de Pagamento das Prestações Sociais – 1ª Quinzena de Dezembro de 2026 - Economia e Finanças",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-12-02",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Pensões chegam mais cedo este mês. Reformados recebem pagamento já esta segunda-feira - Jornal SOL",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-12-07",
-        "score": 1,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-07"
-      },
-      {
-        "titulo": "Raimundo desafia defensores da pátria a aprovarem aumento do salário mínimo - SÁBADO",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-02",
-        "score": 1,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-02"
-      },
-      {
-        "titulo": "Complemento solidário para idosos atinge número recorde de beneficiários - Now Canal",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "vencedor",
-        "motivo": "score=1, categoria=apoios"
-      },
-      {
-        "titulo": "Complemento solidário para idosos - Correio da Manhã",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Suplemento extraordinário de pensões começa a ser pago esta segunda-feira - XXV Governo Constitucional",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-07",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Portugal tem mais alunos nas escolas, mas desigualdades e dificuldades de aprendizagem persistem - CNN Portugal",
-        "feed_nome": "acao_social_escolar",
-        "data_iso": "2026-12-09",
-        "score": 0,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      },
-      {
-        "titulo": "Salário mínimo vai subir em Portugal: veja o que muda para brasileiros que querem pedir visto - DN Brasil",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-05",
-        "score": -1,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      }
-    ],
-    "vencedores": [
-      {
-        "titulo": "Complemento solidário para idosos atinge número recorde de beneficiários - Now Canal",
-        "feed_nome": "csi_idosos",
-        "score": 1
-      }
-    ]
-  },
-  {
     "data": "2026-12-10",
     "saude_feeds": {
       "abono_familia": "MORTO",
@@ -4776,6 +4448,178 @@
         "titulo": "Recebe abono de família, subsídio de desemprego ou RSI? Veja o que muda com o novo IAS - SAPO",
         "feed_nome": "subsidio_desemprego",
         "score": 5
+      }
+    ]
+  },
+  {
+    "data": "2026-12-24",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "MORTO",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "abono_familia": 11,
+      "subsidio_desemprego": 13,
+      "rsi": 15,
+      "psu_pensoes": 12,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 14,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "salario_minimo": 13,
+      "csi_idosos": 13
+    },
+    "candidatos": [
+      {
+        "titulo": "Recebe abono de família, subsídio de desemprego ou RSI? Veja o que muda com o novo IAS - SAPO",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2026-12-23",
+        "score": 5,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-23"
+      },
+      {
+        "titulo": "Prestação Social Única: a nova prestação que integra 13 prestações sociais - Segurança Social Direta",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-18",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-18"
+      },
+      {
+        "titulo": "Treze apoios desaparecem a 31 de dezembro: o que muda na carteira com a nova Prestação Social Única - Diário do Distrito",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-23",
+        "score": 4,
+        "decisao": "vencedor",
+        "motivo": "score=4, categoria=apoios"
+      },
+      {
+        "titulo": "Prestação Social Única começa a ser paga em janeiro de 2027 e substitui 13 prestações sociais - Economia e Finanças",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-21",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Segurança Social paga amanhã, 21 de dezembro: RSI, cuidador informal e subsídios — quem recebe - CA Notícias",
+        "feed_nome": "cuidador_informal",
+        "data_iso": "2026-12-20",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Bónus no abono de família é automático, mas só para quem tem direito à prestação em dezembro - ECO",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-18",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Saiba quem tem direito ao apoio extraordinário do abono de família e quando vai receber - Portal Impala",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-19",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Subsídio social de desemprego só pode ser pedido até 30 de dezembro - CA Notícias",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2026-12-23",
+        "score": 2,
+        "decisao": "vencedor",
+        "motivo": "score=2, categoria=emprego"
+      },
+      {
+        "titulo": "De 16 mil para 5 mil euros: sindicatos denunciam corte no apoio da Segurança Social a trabalhadores com salários em atraso - CNN Portugal",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-23",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Abono de família. Governo reforça que \"os mais vulneráveis\" são prioridade - RTP",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-20",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Suplemento extraordinário ao abono de família: quem tem direito? - DECO PROteste",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-17",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Governo da Madeira aprova aumento do salário mínimo regional para 1.050 euros em 2027 - RTP",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-21",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'emprego' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Complemento Solidário para Idosos - CNN Portugal",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-20",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Suplemento extraordinário para pensionistas: saiba quanto recebe em 2026 - DECO PROteste",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-24",
+        "score": 0,
+        "decisao": "rejeitado_score",
+        "motivo": "score <= 0"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Treze apoios desaparecem a 31 de dezembro: o que muda na carteira com a nova Prestação Social Única - Diário do Distrito",
+        "feed_nome": "psu_pensoes",
+        "score": 4
+      },
+      {
+        "titulo": "Subsídio social de desemprego só pode ser pedido até 30 de dezembro - CA Notícias",
+        "feed_nome": "subsidio_desemprego",
+        "score": 2
       }
     ]
   }

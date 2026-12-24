@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **23 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **24 de dezembro de 2026**.
 
 ### Páginas publicadas
 
@@ -25,10 +25,11 @@ Actualizado automaticamente a partir do repositório em **23 de dezembro de 2026
 | [`acao-social-escolar.html`](acao-social-escolar.html) | Ação Social Escolar 2026/2027: quem tem direito e como pedir |
 | [`acessibilidade.html`](acessibilidade.html) | Acessibilidade — Tens Direito |
 | [`alterar-morada.html`](alterar-morada.html) | Alterar morada no Cartão de Cidadão: online, grátis e prazos |
-| [`amim-beneficios-fiscais.html`](amim-beneficios-fiscais.html) | Benefícios Fiscais do AMIM 2026: IRS, ISV e IUC | Tens Direito |
+| [`amim-beneficios-fiscais.html`](amim-beneficios-fiscais.html) | Atestado multiusos 2026: benefícios no IRS, IUC e ISV |
 | [`amim.html`](amim.html) | Atestado multiusos (AMIM) 2026: novas regras e como pedir |
 | [`apoio-extraordinario-renda.html`](apoio-extraordinario-renda.html) | Apoio Extraordinário à Renda 2027: o que aconteceu e alternativas |
 | [`assistencia-familia-filhos.html`](assistencia-familia-filhos.html) | Baixa por assistência a filhos 2026: dias, subsídio e como pedir |
+| [`atlas.html`](atlas.html) | Atlas dos direitos: mapa de ligações (piloto) — Tens Direito |
 | [`aumento-pensoes-2027.html`](aumento-pensoes-2027.html) | Aumento das pensões em 2027: quanto sobe a tua pensão em janeiro |
 | [`baixa-medica-subsidio-doenca.html`](baixa-medica-subsidio-doenca.html) | Baixa médica 2026: percentagens, prazos e autodeclaração |
 | [`bolsa-de-estudo-ensino-superior.html`](bolsa-de-estudo-ensino-superior.html) | Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito |
@@ -57,7 +58,7 @@ Actualizado automaticamente a partir do repositório em **23 de dezembro de 2026
 | [`creche-gratuita.html`](creche-gratuita.html) | Creche gratuita 2027: quem tem direito e o que está incluído |
 | [`cuidador-informal.html`](cuidador-informal.html) | Cuidador Informal 2026: subsídio, quem tem direito e como pedir |
 | [`decimo-quarto-mes-pensoes.html`](decimo-quarto-mes-pensoes.html) | 14.º mês das pensões 2026: quando é pago e diferença do Natal |
-| [`declaracao-situacao-contributiva.html`](declaracao-situacao-contributiva.html) | Declaração de situação contributiva: certidão de não dívida 2027 |
+| [`declaracao-situacao-contributiva.html`](declaracao-situacao-contributiva.html) | Declaração de situação contributiva da Segurança Social 2027 |
 | [`deducao-rendas-irs.html`](deducao-rendas-irs.html) | Dedução de rendas no IRS: 900 € em 2026, 1.000 € em 2027 |
 | [`documentos.html`](documentos.html) | Gerador de Documentos — minutas grátis para a Segurança Social |
 | [`duracao-da-pensao-de-sobrevivencia.html`](duracao-da-pensao-de-sobrevivencia.html) | Duração da Pensão de Sobrevivência: quanto tempo dura |
@@ -92,7 +93,7 @@ Actualizado automaticamente a partir do repositório em **23 de dezembro de 2026
 | [`pensao-sobrevivencia-uniao-de-facto.html`](pensao-sobrevivencia-uniao-de-facto.html) | União de Facto e Pensão de Sobrevivência: como comprovar |
 | [`pensao-unificada.html`](pensao-unificada.html) | Pensão Unificada: CGA e Segurança Social numa só pensão |
 | [`porta-65.html`](porta-65.html) | Porta 65 Jovem 2027: sem prazo, candidaturas todo o ano |
-| [`prestacao-social-para-a-inclusao.html`](prestacao-social-para-a-inclusao.html) | PSI 2026: valor de 333,64 €, retroativos e quem tem direito |
+| [`prestacao-social-para-a-inclusao.html`](prestacao-social-para-a-inclusao.html) | Prestação Social para a Inclusão (PSI) 2026: 333,64 € por mês |
 | [`prestacao-social-unica.html`](prestacao-social-unica.html) | Prestação Social Única (PSU) 2026: valores, os 13 apoios e regras |
 | [`primeiro-direito.html`](primeiro-direito.html) | 1.º Direito 2027: apoio a quem vive em habitação indigna |
 | [`privacidade.html`](privacidade.html) | Política de Privacidade — Tens Direito |
@@ -116,7 +117,7 @@ Actualizado automaticamente a partir do repositório em **23 de dezembro de 2026
 | [`simulador-condicoes-reforma.html`](simulador-condicoes-reforma.html) | Simulador de Condições de Acesso à Reforma |
 | [`simulador-csi.html`](simulador-csi.html) | Simulador do Complemento Solidário para Idosos (CSI) 2026 |
 | [`simulador-imt-jovem.html`](simulador-imt-jovem.html) | Simulador de IMT Jovem 2026 — quanto poupas na primeira casa |
-| [`simulador-psu.html`](simulador-psu.html) | Simulador da PSU 2026: calcula o teu valor (Decreto-Lei n.º 166/2026) |
+| [`simulador-psu.html`](simulador-psu.html) | Simulador da Prestação Social Única (PSU): quanto vais receber |
 | [`simulador-rsi.html`](simulador-rsi.html) | Simulador do RSI 2026 |
 | [`simulador-subsidio-desemprego.html`](simulador-subsidio-desemprego.html) | Simulador do Subsídio de Desemprego 2026 |
 | [`simulador-subsidio-doenca.html`](simulador-subsidio-doenca.html) | Simulador de Subsídio de Doença 2026 |
@@ -502,6 +503,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 23 de dezembro de 2026 às 13:11 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 24 de dezembro de 2026 às 13:35 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->

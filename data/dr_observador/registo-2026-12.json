@@ -877,9 +877,10 @@
  {
   "data": "2026-12-23",
   "serie_I": {
-   "actos": 7,
+   "actos": 12,
    "diarios": [
-    "Diário da República n.º 247/2026, de 23 de dezembro de 2026"
+    "Diário da República n.º 247/2026, de 23 de dezembro de 2026",
+    "Suplemento do Diário da República n.º 247/2026"
    ],
    "lista": [
     {
@@ -923,16 +924,46 @@
      "titulo": "Decreto Regulamentar Regional n.º 20/2026/M",
      "sumario": "Altera as orgânicas do Governo Regional, das Secretarias Regionais de Economia, das Finanças, de Inclusão, Trabalho e Juventude, da Direção Regional de Juventude e da Entidade Orçamental, do Tesouro e Finanças.",
      "link": "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/20-2026-1207368195"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 254-A/2026",
+     "sumario": "Altera as Resoluções do Conselho de Ministros n.os 57-B/2024 , de 28 de março, 90-A/2024 , de 19 de julho, e 129/2024 , de 25 de setembro, que autorizam o Instituto da Habitação e da Reabilitação Urbana, I. P., a realizar a despesa no âmbito do Programa de Apoio ao Acesso à Habitação e do 1.º Direito ― Programa de Apoio ao Acesso à Habitação.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/254-a-2026-1207374427"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 254-B/2026",
+     "sumario": "Autoriza a realização de despesa com a atribuição de indemnizações compensatórias no âmbito dos passes de transporte.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/254-b-2026-1207374428"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 254-C/2026",
+     "sumario": "Estabelece novas medidas preventivas e a respetiva área de incidência para salvaguarda dos troços Porto-Campanhã/Aveiro (Oiã) e Aveiro (Oiã)/Soure da Linha de Alta Velocidade Porto-Lisboa.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/254-c-2026-1207374451"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 254-D/2026",
+     "sumario": "Determina a suspensão parcial do Plano Diretor Municipal de Albufeira, na área abrangida pelo Sistema de Dessalinização da Região do Algarve, e estabelece as respetivas medidas preventivas.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/254-d-2026-1207374452"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 583-A/2026/1",
+     "sumario": "Procede à revisão e fixação das taxas unitárias do imposto sobre os produtos petrolíferos e energéticos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/583-a-2026-1207374455"
     }
    ]
   },
   "serie_II": {
-   "actos": 254,
+   "actos": 300,
    "diarios": [
     "Diário da República n.º 247/2026, Suplemento, Série II de 2026-12-23",
     "Diário da República n.º 247/2026, Série II de 2026-12-23"
    ],
-   "sha256_ids": "cfbd2bc9f61889919a204651e9946c9ccf1097ed7c20f0134242cf695f0eb4c7"
+   "sha256_ids": "adfb950cc9ae9c3cc999c7b2688929b162f045eebfbc8dfb1c89feb998e4919f"
   },
   "correspondencias": [
    {
@@ -944,6 +975,14 @@
     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/583-2026-1207368194"
    },
    {
+    "titulo": "Resolução do Conselho de Ministros n.º 254-A/2026",
+    "serie": "I",
+    "regras": [
+     "tema-habitacao"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/254-a-2026-1207374427"
+   },
+   {
     "titulo": "Despacho n.º 15386/2026",
     "serie": "II",
     "regras": [
@@ -952,5 +991,84 @@
     "link": "https://diariodarepublica.pt/dr/detalhe/despacho/15386-2026-1207302820"
    }
   ]
+ },
+ {
+  "data": "2026-12-24",
+  "serie_I": {
+   "actos": 10,
+   "diarios": [
+    "Diário da República n.º 248/2026, de 24 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Decreto do Presidente da República",
+     "titulo": "Decreto do Presidente da República n.º 173/2026",
+     "sumario": "Exonera o embaixador Júlio José de Oliveira Carranca Vilela do cargo de Embaixador de Portugal em Berna.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/173-2026-1207375905"
+    },
+    {
+     "tipo": "Decreto do Presidente da República",
+     "titulo": "Decreto do Presidente da República n.º 174/2026",
+     "sumario": "Exonera o embaixador Pedro Maria Santos Pessoa e Costa do cargo de Embaixador de Portugal em Oslo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/174-2026-1207375906"
+    },
+    {
+     "tipo": "Decreto do Presidente da República",
+     "titulo": "Decreto do Presidente da República n.º 175/2026",
+     "sumario": "Nomeia o embaixador Júlio José de Oliveira Carranca Vilela para o cargo de Embaixador de Portugal em Oslo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/175-2026-1207375907"
+    },
+    {
+     "tipo": "Decreto do Presidente da República",
+     "titulo": "Decreto do Presidente da República n.º 176/2026",
+     "sumario": "Nomeia o embaixador Pedro Maria Santos Pessoa e Costa para o cargo de Embaixador de Portugal em Berna.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-presidente-republica/176-2026-1207375908"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 255/2026",
+     "sumario": "Aprova o Relatório Final de Análise e Avaliação das Propostas relativo à PPP2 da Linha de Alta Velocidade Porto-Lisboa e procede à reprogramação dos encargos plurianuais inerentes ao respetivo contrato de concessão.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/255-2026-1207375909"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 584/2026/1",
+     "sumario": "Regula a estrutura e conteúdo do ficheiro a utilizar para efeitos do cumprimento da obrigação de comunicação prevista na alínea a) do n.º 3 do artigo 20.º e no capítulo I do anexo I do Decreto-Lei n.º 61/2013 , de 10 de maio.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/584-2026-1207375910"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 585/2026/1",
+     "sumario": "Define a estrutura e conteúdo do ficheiro a utilizar para cumprimento das obrigações de comunicação previstas nos n.os 1 e 2 do artigo 6.º-D e no capítulo I do anexo III ao Decreto-Lei n.º 61/2013 , de 10 de maio, bem como no artigo 124.º-A do Código do Imposto sobre o Rendimento das Pessoas Singulares.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/585-2026-1207375911"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 586/2026/1",
+     "sumario": "Estabelece a lista das «outras jurisdições sujeitas a comunicação», prevista no n.º 4 do artigo 2.º da Lei n.º 26/2026 , de 3 de junho.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/586-2026-1207375912"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 587/2026/1",
+     "sumario": "Aprova os modelos oficiais de registo de operadores de criptoativos e das declarações previstas nos n.os 7, 8 e 9 do artigo 6.º-D do Decreto-Lei n.º 61/2013 , de 10 de maio.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/587-2026-1207375913"
+    },
+    {
+     "tipo": "Decreto Regulamentar Regional",
+     "titulo": "Decreto Regulamentar Regional n.º 21/2026/M",
+     "sumario": "Aprova a orgânica da Direção Regional de Saúde e Longevidade.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/21-2026-1207375914"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 161,
+   "diarios": [
+    "Diário da República n.º 248/2026, Série II de 2026-12-24"
+   ],
+   "sha256_ids": "eb54184e9059ff1380c0a71f76a64f87c9873d0062722391f85d6006ade8130f"
+  },
+  "correspondencias": []
  }
 ]
