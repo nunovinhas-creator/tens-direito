@@ -8386,6 +8386,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 *Última revisão: 2026-12-24 (1) — PR #480 (Atlas dos direitos) integrado, com os textos aprovados pelo Nuno. Último dia para pedir os subsídios sociais, 30 de dezembro de 2026, em `subsidio-desemprego.html`, `subsidio-parental.html` e `psu-lista-13-apoios.html` (DL 166/2026, arts. 61.º a 63.º, e guias práticos da Segurança Social). A lista dos 13 apoios inclui também a pensão de viuvez, com a condição da data da morte. `subsidio-parental.html` deixou de dizer que o subsídio em curso «passa para a PSU».*
 
+*Última revisão: 2026-12-24 (2) — Prazo de 30 de dezembro também em `prestacao-social-unica.html`, `como-pedir-psu.html`, `psu-quem-tem-direito.html` e `p/familia.html`. Correção ao #483: os três guias diziam que a PSU se pede a partir de 31 de dezembro; a Segurança Social só aceita pedidos a partir de 1 de janeiro de 2027.*
+
 ---
 
 *Última revisão automática: 2026-12-23*
