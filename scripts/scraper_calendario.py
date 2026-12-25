@@ -33,6 +33,8 @@ import re
 import sys
 import unicodedata
 
+from classificador_resposta import ligacao_recusada
+
 BASE = "https://www.seg-social.pt"
 URL = f"{BASE}/ptss/pssd/pagamentos"
 
@@ -49,6 +51,36 @@ ABREV_MES = [
 
 class ScraperError(RuntimeError):
     """Falha explícita — nunca engolida. O fluxo mensal cai para a Issue manual."""
+
+
+class AcessoRecusado(ScraperError):
+    """A firewall do portal recusou esta ligação: a página não abriu, por
+    isso nada se sabe sobre o mês — nunca dizer que não está publicado."""
+
+
+_RE_SEPARADOR_MES = re.compile(rf"\b({'|'.join(MESES_PT[1:])})\s+(20\d\d)\b", re.I)
+
+
+def erro_sem_separador(rotulo: str, *, status: int | None, html: str, texto: str) -> ScraperError:
+    """Porque é que o separador do mês não apareceu. Pura, sem rede.
+
+    Três casos que antes davam todos «pode ainda não estar publicado» (issue
+    #493: a 25/12/2026 o portal tinha recusado a ligação)."""
+    if ligacao_recusada(html):
+        return AcessoRecusado(
+            f"a Segurança Social recusou a ligação deste servidor (HTTP {status}) — a página "
+            f"não abriu, por isso não se sabe se '{rotulo}' já está publicado"
+        )
+    vistos = list(dict.fromkeys(f"{m.lower()} {a}" for m, a in _RE_SEPARADOR_MES.findall(texto)))
+    if vistos:
+        return ScraperError(
+            f"a página abriu com os separadores {', '.join(vistos)}, mas sem '{rotulo}' — "
+            "o mês ainda não está publicado pela Segurança Social"
+        )
+    return ScraperError(
+        f"a página abriu sem nenhum separador de mês (HTTP {status}) — não se sabe se "
+        f"'{rotulo}' já está publicado"
+    )
 
 
 def _norm(s: str) -> str:
@@ -207,7 +239,10 @@ def raspar_mes(ano: int, mes: int, timeout_ms: int = 45000) -> dict:
             page = browser.new_context(
                 locale="pt-PT", timezone_id="Europe/Lisbon"
             ).new_page()
-            page.goto(URL, wait_until="domcontentloaded", timeout=timeout_ms)
+            resposta = page.goto(URL, wait_until="domcontentloaded", timeout=timeout_ms)
+            status = resposta.status if resposta else None
+            if ligacao_recusada(page.content()):
+                raise erro_sem_separador(rotulo, status=status, html=page.content(), texto="")
             # esperar pelos separadores de mês
             try:
                 page.wait_for_function(
@@ -215,9 +250,9 @@ def raspar_mes(ano: int, mes: int, timeout_ms: int = 45000) -> dict:
                     arg=rf"{MESES_PT[mes]}\s+{ano}", timeout=20000,
                 )
             except Exception as e:
-                raise ScraperError(
-                    f"separador '{rotulo}' não apareceu na página — o mês pode "
-                    f"ainda não estar publicado pela Segurança Social"
+                raise erro_sem_separador(
+                    rotulo, status=status, html=page.content(),
+                    texto=page.evaluate("document.body ? document.body.innerText : ''"),
                 ) from e
             # clicar no separador do mês
             try:
@@ -239,7 +274,8 @@ def raspar_mes(ano: int, mes: int, timeout_ms: int = 45000) -> dict:
                 )
             except Exception as e:
                 raise ScraperError(
-                    f"a tabela de {rotulo} não carregou após clicar no separador"
+                    f"o separador '{rotulo}' existe, mas não mostrou datas — o mês pode "
+                    "ainda não estar publicado, ou a tabela não carregou"
                 ) from e
             page.wait_for_timeout(1500)  # deixar todos os dias/linhas assentar
             texto = page.evaluate("document.body ? document.body.innerText : ''")

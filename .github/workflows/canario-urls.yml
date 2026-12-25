@@ -15,8 +15,9 @@ name: Canário de URLs Oficiais
 # ao fim de 3 corridas seguidas; a contagem passa de corrida para corrida
 # pela cache do Actions (.canario-estado/). 404/410/domínio inexistente
 # falham logo. Domínios que bloqueiam os runners (SEM_ACESSO_DO_RUNNER no
-# script: justica.gov.pt, autenticacao.gov.pt) sem resposta ficam só com
-# aviso. Ver scripts/verificar_urls_como_pedir.py.
+# script: justica.gov.pt, autenticacao.gov.pt, portaldasfinancas.gov.pt,
+# www.gov.pt) sem resposta ficam só com aviso, tal como qualquer site cuja firewall responda com a página de
+# bloqueio (issue #494). Ver scripts/verificar_urls_como_pedir.py.
 on:
   schedule:
     - cron: '23 7 * * *'  # diário
@@ -84,8 +85,14 @@ jobs:
             const passou = '${{ steps.canario.outcome }}' === 'success';
             if (passou && relatorio && relatorio.falhas.length === 0) {
               if (issue) {
+                // Nunca dizer que todos responderam se algum ficou por verificar.
+                const porVerificar = [...(relatorio.sem_acesso_do_runner || []),
+                  ...Object.keys(relatorio.inconclusivos || {})];
+                const frase = porVerificar.length === 0
+                  ? 'Todos os URLs voltaram a responder'
+                  : `Nenhum URL a falhar. Por verificar a partir deste servidor: ${porVerificar.join(', ')}`;
                 await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
-                  body: `✅ Todos os URLs voltaram a responder — fechada pela corrida ${urlRun}.` });
+                  body: `✅ ${frase} — fechada pela corrida ${urlRun}.` });
                 await github.rest.issues.update({ owner, repo, issue_number: issue.number,
                   state: 'closed', state_reason: 'completed' });
               }

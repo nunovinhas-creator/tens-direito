@@ -49,6 +49,11 @@ _MARCADORES_DESAFIO_FORTE = (
 # minutos depois não muda a resposta.
 STATUS_DESAPARECIDO = frozenset({404, 410})
 
+# Página da firewall do portal a recusar QUEM pede, e não a dizer que a página
+# pedida tem um problema. Texto real visto de um runner a 2026-12-25 (HTTP 517,
+# `Server: DiamWall`) em justica.gov.pt, irn.justica.gov.pt e seg-social.pt.
+_TITULOS_LIGACAO_RECUSADA = ("access denied | diamwall",)
+
 # "Página < 15KB" (spec da Fase de correcção do classificador): abaixo
 # disto, um marcador de desafio forte é tratado como sinal real; acima,
 # é tratado como ruído passivo (script incluído, não desafio activo).
@@ -110,6 +115,14 @@ def texto_util(html: str) -> str:
 def _titulo(html: str) -> str:
     m = _TITLE_RE.search(html or "")
     return m.group(1).strip() if m else ""
+
+
+def ligacao_recusada(html: str) -> bool:
+    """True se o HTML é a página com que a firewall do site recusa esta
+    ligação. Decide só pelo título: um guia que fale de «acesso bloqueado» no
+    corpo não conta."""
+    titulo = _WS_RE.sub(" ", _normalizar(_titulo(html)))
+    return any(t in titulo for t in _TITULOS_LIGACAO_RECUSADA)
 
 
 def _ancoras_presentes(config: FonteConfig, util_norm: str) -> bool:

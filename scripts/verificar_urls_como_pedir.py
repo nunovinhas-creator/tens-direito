@@ -30,10 +30,19 @@ Excepção, por domínio (`SEM_ACESSO_DO_RUNNER`): sites que bloqueiam os
 runners do GitHub mas abrem normalmente em Portugal. Desde dez. 2026, depois
 do ciberataque ao Ministério da Justiça (8/12), justica.gov.pt e subdomínios
 e autenticacao.gov.pt dão connect timeout aos runners todos os dias, e
-abrem no telemóvel do Nuno (confirmado a 20/12/2026). Para estes, ficar sem
+abrem no telemóvel do Nuno (confirmado a 20/12/2026). A 25/12/2026 juntaram-se
+portaldasfinancas.gov.pt e www.gov.pt, que não respondem aos runners e abrem
+no mesmo telemóvel (confirmado nesse dia). Para estes, ficar sem
 resposta nenhuma (sem código HTTP) nunca passa a falha — fica só como aviso
 no log. Uma resposta HTTP de erro (404, 410, 5xx, 403…) ou um domínio que
 deixe de existir continuam a contar como para qualquer outro URL.
+
+Ligação recusada (issue #494, 25/12/2026), em qualquer domínio: a firewall do
+portal responde com uma página própria a dizer que recusa esta ligação
+(`classificador_resposta.ligacao_recusada`; HTTP 517, «Access Denied |
+DiamWall»). Quem está bloqueado é o runner, não o endereço: fica como aviso no
+log, à primeira, e nunca conta como falha. Só essa página conta — um 517 ou um
+5xx sem ela segue as regras de sempre. Nunca tentar contornar o bloqueio.
 
 Cada pedido regista o status do HEAD, o do GET de recurso (só feito quando
 o HEAD dá ≥ 400) e o URL final, para o próximo caso ser diagnosticável.
@@ -56,6 +65,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Dict, List, Optional
 
+from classificador_resposta import ligacao_recusada
+
 RAIZ = Path(__file__).resolve().parent.parent
 CONFIG_URLS = RAIZ / "data" / "urls_como_pedir.json"
 
@@ -77,10 +88,13 @@ CABECALHOS_NAVEGADOR = {
 # como falha (o canário corre uma vez por dia).
 DIAS_INCONCLUSIVO_ATE_FALHA = 3
 # Domínio (e subdomínios) → motivo. Só para sites confirmados a abrir num
-# navegador em Portugal enquanto dão timeout aos runners.
+# navegador em Portugal enquanto não respondem aos runners.
 SEM_ACESSO_DO_RUNNER: Dict[str, str] = {
     "justica.gov.pt": "bloqueia os runners do GitHub desde dez. 2026 (abre em Portugal, confirmado a 20/12/2026)",
     "autenticacao.gov.pt": "bloqueia os runners do GitHub desde dez. 2026 (abre em Portugal, confirmado a 20/12/2026)",
+    "portaldasfinancas.gov.pt": "corta a ligação aos runners do GitHub desde 25/12/2026 (abre em Portugal, confirmado nesse dia)",
+    # Com «www.»: só «gov.pt» isentava todos os sites do Estado.
+    "www.gov.pt": "não responde aos runners do GitHub desde 25/12/2026 (abre em Portugal, confirmado nesse dia)",
 }
 STATUS_DEFINITIVOS = frozenset({404, 410})
 ASSINATURAS_DNS = ("NameResolutionError", "Name or service not known", "nodename nor servname")
@@ -92,6 +106,7 @@ class FetchResposta:
     status_head: Optional[int] = None
     status_get: Optional[int] = None
     url_final: Optional[str] = None
+    recusada: bool = False
 
 
 @dataclass(frozen=True)
@@ -105,6 +120,7 @@ class ResultadoUrl:
     url_final: Optional[str] = None
     tentativas: int = 0
     definitiva: bool = False
+    recusada: bool = False
 
 
 def carregar_config(caminho: Path = CONFIG_URLS) -> Dict[str, List[dict]]:
@@ -124,7 +140,8 @@ def verificar_url(
     esperas_s: tuple = ESPERAS_S,
     dormir: Callable[[float], None] = time.sleep,
 ) -> ResultadoUrl:
-    """Até `len(esperas_s) + 1` tentativas; uma falha definitiva pára logo.
+    """Até `len(esperas_s) + 1` tentativas; uma falha definitiva ou uma
+    ligação recusada pela firewall do site pára logo.
     `fetch` é injectado — nunca chama rede directamente."""
     total = len(esperas_s) + 1
     resposta: Optional[FetchResposta] = None
@@ -140,6 +157,10 @@ def verificar_url(
             return ResultadoUrl(url, True, status, "OK", resposta.status_head,
                                 resposta.status_get, resposta.url_final, tentativa)
         motivo = erro or f"HTTP {status}"
+        if resposta and resposta.recusada:
+            return ResultadoUrl(url, False, status, f"o site recusa a ligação do runner — {motivo}",
+                                resposta.status_head, resposta.status_get, resposta.url_final,
+                                tentativa, recusada=True)
         if _e_definitiva(status, erro):
             return ResultadoUrl(url, False, status, f"falha definitiva à tentativa {tentativa} — {motivo}",
                                 resposta and resposta.status_head, resposta and resposta.status_get,
@@ -169,9 +190,10 @@ def classificar(
 ) -> tuple:
     """Devolve (falhas, inconclusivos, novo_estado, sem_acesso).
 
-    - sem_acesso: URLs de `SEM_ACESSO_DO_RUNNER` sem resposta HTTP nenhuma
-      — nunca falha nem entra na contagem; uma resposta HTTP de erro desses
-      sites conta como para qualquer outro URL;
+    - sem_acesso: URLs em que a firewall do site recusou a ligação, e URLs
+      de `SEM_ACESSO_DO_RUNNER` sem resposta HTTP nenhuma — nunca falha nem
+      entra na contagem; qualquer outra resposta HTTP de erro conta como
+      para qualquer outro URL;
 
     - falhas: URLs com falha definitiva, ou inconclusivos há `limiar`
       corridas seguidas (ou mais);
@@ -190,7 +212,7 @@ def classificar(
         if r.definitiva:
             falhas.append(url)
             continue
-        if r.status is None and sem_acesso_do_runner(url, dominios_sem_acesso):
+        if r.recusada or (r.status is None and sem_acesso_do_runner(url, dominios_sem_acesso)):
             sem_acesso.append(url)
             continue
         seguidas = int(estado_anterior.get(url, 0)) + 1
@@ -225,7 +247,8 @@ def _fetch_real(url: str) -> FetchResposta:
     # Alguns servidores não respondem bem a HEAD — confirma com GET antes de
     # desistir, nunca falha só por HEAD.
     get = requests.get(url, headers=CABECALHOS_NAVEGADOR, timeout=TIMEOUT_S, allow_redirects=True)
-    return FetchResposta(get.status_code, head.status_code, get.status_code, get.url)
+    return FetchResposta(get.status_code, head.status_code, get.status_code, get.url,
+                         recusada=get.status_code >= 400 and ligacao_recusada(get.text))
 
 
 def _fmt(status: Optional[int]) -> str:
@@ -261,7 +284,8 @@ def corpo_da_issue(resultados: List[dict], data_utc: str, url_run: str,
         "GET só é feito quando o HEAD dá ≥ 400. 404/410 e domínio inexistente "
         "falham à primeira; o resto tem 4 tentativas, com esperas de 15, 45 e 90 s.",
         f"Sem resposta depois disso (timeout, 5xx, 403/405…) é inconclusivo (⚠️): só conta "
-        f"como falha ao fim de {DIAS_INCONCLUSIVO_ATE_FALHA} corridas seguidas.",
+        f"como falha ao fim de {DIAS_INCONCLUSIVO_ATE_FALHA} corridas seguidas. "
+        "«O site recusa a ligação do runner» é um bloqueio a este servidor, não um link partido: nunca conta.",
     ]
     return "\n".join(linhas)
 
@@ -284,14 +308,19 @@ def main(argv: Optional[List[str]] = None) -> int:
             if url not in resultados:
                 resultados[url] = verificar_url(url, _fetch_real)
             r = resultados[url]
-            estado = "OK" if r.ok else ("FALHOU" if r.definitiva else "SEM RESPOSTA")
+            estado = ("OK" if r.ok else "FALHOU" if r.definitiva
+                      else "RECUSADO" if r.recusada else "SEM RESPOSTA")
             print(f"  [{estado}] {url} ({entrada.get('descricao', '')}) — HEAD={_fmt(r.status_head)} "
                   f"GET={_fmt(r.status_get)} final={r.url_final or '—'} — {r.motivo}")
 
     falhas, inconclusivos, novo_estado, sem_acesso = classificar(resultados, carregar_estado(args.estado))
     for url in sem_acesso:
-        print(f"::warning::{url} sem resposta — domínio que bloqueia os runners do GitHub "
-              "(SEM_ACESSO_DO_RUNNER), não conta como falha")
+        if resultados[url].recusada:
+            print(f"::warning::{url} respondeu com a página de bloqueio da firewall "
+                  f"(HTTP {resultados[url].status}) — recusa este servidor, não conta como falha")
+        else:
+            print(f"::warning::{url} sem resposta — domínio que bloqueia os runners do GitHub "
+                  "(SEM_ACESSO_DO_RUNNER), não conta como falha")
     for url, n in sorted(inconclusivos.items()):
         print(f"[INCONCLUSIVO {n}/{DIAS_INCONCLUSIVO_ATE_FALHA}] {url} — ainda não conta como falha")
     print(f"\n=== Resultado: {len(resultados)} URL(s) únicos verificados, {len(falhas)} falha(s), "

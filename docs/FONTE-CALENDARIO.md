@@ -194,3 +194,15 @@ portal da CGA, aberto num navegador.
 **Revisão anual (janeiro)**: confirmar no portal da CGA (num navegador) que
 as datas do novo ano seguem a regra. Se algum mês fugir à regra, a regra
 deixa de chegar e é preciso um mecanismo de excepções.
+
+## O portal recusa os servidores do GitHub (2026-12-25)
+
+Desde 24/12/2026 `seg-social.pt` está atrás de uma firewall («DiamWall»),
+como `justica.gov.pt` desde 23/12. Aos runners responde HTTP 517 com a página
+«Access Denied | DiamWall»; fora de Portugal, noutro servidor, abre a moldura
+do portal sem o conteúdo. Diagnóstico num runner: run 51819977020. O scraper
+nunca tenta contornar o bloqueio.
+
+Enquanto durar, a via é manual: abrir `/ptss/pssd/pagamentos` num telemóvel em
+Portugal, tocar no separador do mês e entregar a captura do mês inteiro a uma
+sessão. Um separador sem datas quer dizer que o mês ainda não está publicado.
