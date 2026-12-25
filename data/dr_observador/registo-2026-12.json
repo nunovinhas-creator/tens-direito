@@ -1063,11 +1063,25 @@
    ]
   },
   "serie_II": {
-   "actos": 161,
+   "actos": 163,
    "diarios": [
     "Diário da República n.º 248/2026, Série II de 2026-12-24"
    ],
-   "sha256_ids": "eb54184e9059ff1380c0a71f76a64f87c9873d0062722391f85d6006ade8130f"
+   "sha256_ids": "7dd2837ccb0fc1cae62c05f1590d7d11f609a186cc5d977ebb1036afdf6b2a61"
+  },
+  "correspondencias": []
+ },
+ {
+  "data": "2026-12-25",
+  "serie_I": {
+   "actos": 0,
+   "diarios": [],
+   "lista": []
+  },
+  "serie_II": {
+   "actos": 0,
+   "diarios": [],
+   "sha256_ids": ""
   },
   "correspondencias": []
  }

@@ -276,5 +276,25 @@
       "status_http=513"
     ],
     "chars_uteis": 77
+  },
+  {
+    "slug": "seg_social_abono",
+    "url": "https://www.seg-social.pt/ptss/pssd/menu/familia/desenvolvimento-criancas-jovens/abono-familia-criancas-jovens",
+    "dia": "2026-12-25",
+    "data": "2026-12-25T13:16:56.018421+00:00",
+    "motivos": [
+      "status_http=513"
+    ],
+    "chars_uteis": 77
+  },
+  {
+    "slug": "seg_social_rsi",
+    "url": "https://www.seg-social.pt/ptss/pssd/menu/acao-social/apoios-respostas-sociais/rendimento-social-insercao",
+    "dia": "2026-12-25",
+    "data": "2026-12-25T13:19:15.265031+00:00",
+    "motivos": [
+      "status_http=513"
+    ],
+    "chars_uteis": 77
   }
 ]
