@@ -18,7 +18,9 @@ import pytest
 RAIZ = Path(__file__).parent.parent
 sys.path.insert(0, str(RAIZ / "scripts"))
 
-from scraper_calendario import ScraperError, parse_innertext  # noqa: E402
+import scraper_calendario  # noqa: E402
+import verificar_calendario_mensal as mensal  # noqa: E402
+from scraper_calendario import AcessoRecusado, ScraperError, erro_sem_separador, parse_innertext  # noqa: E402
 
 # Texto visível do painel "agosto 2026" exactamente como o runner o leu
 # (innerText), incluindo os fragmentos "03"/"AGO" partidos do cabeçalho e
@@ -154,3 +156,70 @@ def test_metodo_sem_prestacao_faz_falhar():
     texto = "03 AGO\n03\nAGO\nTransferência bancária\nA sua opinião é importante"
     with pytest.raises(ScraperError, match="sem prestação"):
         parse_innertext(texto, 2026, 8)
+
+
+# ── porque é que o separador do mês não apareceu (issue #493) ─────────────
+
+PAGINA_DE_BLOQUEIO = "<html><head><title>Access Denied | DiamWall</title></head><body></body></html>"
+
+
+def test_ligacao_recusada_nunca_diz_que_o_mes_nao_esta_publicado():
+    erro = erro_sem_separador("janeiro 2027", status=517, html=PAGINA_DE_BLOQUEIO, texto="")
+    assert isinstance(erro, AcessoRecusado)
+    assert "recusou a ligação" in str(erro) and "HTTP 517" in str(erro)
+    assert "não se sabe" in str(erro)
+
+
+def test_so_com_outros_separadores_a_vista_o_mes_esta_por_publicar():
+    erro = erro_sem_separador("janeiro 2027", status=200, html="<title>Segurança Social Direta</title>",
+                              texto="Pagamentos\nnovembro 2026\nDezembro 2026\n03 DEZ")
+    assert not isinstance(erro, AcessoRecusado)
+    assert "novembro 2026, dezembro 2026" in str(erro) and "ainda não está publicado" in str(erro)
+
+
+def test_pagina_aberta_sem_separadores_nao_conclui_nada():
+    erro = erro_sem_separador("janeiro 2027", status=200, html="<title>Segurança Social Direta</title>",
+                              texto="Início\nPagamentos\nA sua opinião é importante")
+    assert "sem nenhum separador" in str(erro) and "não se sabe" in str(erro)
+
+
+def test_raspar_mes_reconhece_a_recusa_sem_esperar_pelo_separador(monkeypatch):
+    """Chromium real contra um servidor local que responde como o portal a 25/12/2026."""
+    import http.server
+    import threading
+    import time
+
+    class Recusa(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            corpo = PAGINA_DE_BLOQUEIO.encode()
+            self.send_response(517)
+            self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Length", str(len(corpo)))
+            self.end_headers()
+            self.wfile.write(corpo)
+
+        def log_message(self, *_):
+            pass
+
+    servidor = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Recusa)
+    threading.Thread(target=servidor.serve_forever, daemon=True).start()
+    try:
+        monkeypatch.setattr(scraper_calendario, "URL", f"http://127.0.0.1:{servidor.server_port}/")
+        inicio = time.monotonic()
+        with pytest.raises(AcessoRecusado, match="HTTP 517"):
+            scraper_calendario.raspar_mes(2027, 1)
+        assert time.monotonic() - inicio < 15
+    finally:
+        servidor.shutdown()
+
+
+def test_relatorio_da_issue_diz_como_resolver_quando_o_acesso_e_recusado(monkeypatch):
+    def recusa(ano, mes):
+        raise erro_sem_separador("janeiro 2027", status=517, html=PAGINA_DE_BLOQUEIO, texto="")
+
+    monkeypatch.setattr(mensal, "raspar_mes", recusa)
+    sucesso, linhas = mensal.tentar_scraper_e_gravar({"meses": []}, 2027, 1)
+    texto = "\n".join(linhas)
+    assert sucesso is False
+    assert "Acesso recusado" in texto and "tocar em «janeiro 2027»" in texto
+    assert mensal.URL_PAGAMENTOS in texto

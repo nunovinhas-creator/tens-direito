@@ -54,7 +54,8 @@ from atualizar_calendario import (  # noqa: E402
     validar_dados,
 )
 from scraper_calendario import URL as URL_PAGAMENTOS  # noqa: E402
-from scraper_calendario import ScraperError, raspar_mes  # noqa: E402
+from classificador_resposta import ligacao_recusada  # noqa: E402
+from scraper_calendario import AcessoRecusado, ScraperError, raspar_mes  # noqa: E402
 
 BASE = "https://www.seg-social.pt"
 LISTAGEM_NOTICIAS = f"{BASE}/ptss/pssd/noticias"
@@ -69,6 +70,15 @@ def tentar_scraper_e_gravar(dados: dict, ano: int, mes: int) -> tuple[bool, list
     linhas = [f"### Scraper automático ({URL_PAGAMENTOS})"]
     try:
         mes_novo = raspar_mes(ano, mes)
+    except AcessoRecusado as e:
+        linhas.append(f"- ⛔ Acesso recusado: {e}")
+        linhas.append(
+            f"- 👉 Para resolver já: abrir {URL_PAGAMENTOS} num telemóvel em Portugal, tocar em "
+            f"«{MESES_PT[mes]} {ano}» e entregar a captura do mês inteiro a uma sessão — é a fonte "
+            "oficial, não precisa de mais confirmação. Se o separador não tiver datas, o mês "
+            "ainda não está publicado."
+        )
+        return False, linhas
     except ScraperError as e:
         linhas.append(f"- ❌ Scraper falhou: {e}")
         return False, linhas
@@ -143,6 +153,9 @@ def sondar_fonte_oficial(ano: int, mes: int) -> list[str]:
             ).new_page()
             page.goto(LISTAGEM_NOTICIAS, wait_until="domcontentloaded",
                       timeout=45000)
+            if ligacao_recusada(page.content()):
+                browser.close()
+                return ["- ⛔ A mesma recusa na listagem de notícias — a sonda não leu nada."]
             page.wait_for_function(
                 "() => document.querySelectorAll(\"a[href*='/ptss/pssd/noticias/']\").length > 3",
                 timeout=20000,
@@ -188,7 +201,9 @@ mês alvo: {nome}. Ver CLAUDE.md secção "CALENDÁRIO DE PAGAMENTOS DA
 SEGURANÇA SOCIAL" e docs/FONTE-CALENDARIO.md antes de tocar em nada.
 
 1. Verifica se a Segurança Social já divulgou o calendário de {nome}:
-   primeiro as rotas oficiais (relatório da sonda nesta Issue); sem
+   primeiro uma captura de {URL_PAGAMENTOS}
+   entregue pelo Nuno (fonte oficial, chega sozinha) ou as rotas
+   oficiais (relatório da sonda nesta Issue); sem
    fonte oficial pública acessível, triangula >=3 fontes independentes
    que reproduzam explicitamente o calendário oficial (mesmo padrão da
    sessão de 2026-07-12). Nunca aceitar datas que possam ser previsão
