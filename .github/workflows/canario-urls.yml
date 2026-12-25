@@ -85,8 +85,14 @@ jobs:
             const passou = '${{ steps.canario.outcome }}' === 'success';
             if (passou && relatorio && relatorio.falhas.length === 0) {
               if (issue) {
+                // Nunca dizer que todos responderam se algum ficou por verificar.
+                const porVerificar = [...(relatorio.sem_acesso_do_runner || []),
+                  ...Object.keys(relatorio.inconclusivos || {})];
+                const frase = porVerificar.length === 0
+                  ? 'Todos os URLs voltaram a responder'
+                  : `Nenhum URL a falhar. Por verificar a partir deste servidor: ${porVerificar.join(', ')}`;
                 await github.rest.issues.createComment({ owner, repo, issue_number: issue.number,
-                  body: `✅ Todos os URLs voltaram a responder — fechada pela corrida ${urlRun}.` });
+                  body: `✅ ${frase} — fechada pela corrida ${urlRun}.` });
                 await github.rest.issues.update({ owner, repo, issue_number: issue.number,
                   state: 'closed', state_reason: 'completed' });
               }

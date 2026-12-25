@@ -120,6 +120,17 @@ def test_corrida_verde_fecha_a_issue_aberta(tmp_path):
     assert chamadas[1][1]["state"] == "closed"
 
 
+def test_fecho_so_diz_que_todos_responderam_se_for_verdade(tmp_path):
+    limpo = _correr(tmp_path, desfecho="success", relatorio=_relatorio([]), abertas=[_issue(["https://justica.gov.pt"])])
+    assert "Todos os URLs voltaram a responder" in limpo[0][1]["body"]
+    relatorio = {**_relatorio([]), "sem_acesso_do_runner": ["https://justica.gov.pt"],
+                 "inconclusivos": {"https://www.gov.pt": 1}}
+    parcial = _correr(tmp_path, desfecho="success", relatorio=relatorio, abertas=[_issue(["https://justica.gov.pt"])])
+    corpo = parcial[0][1]["body"]
+    assert "Todos os URLs" not in corpo
+    assert "https://justica.gov.pt, https://www.gov.pt" in corpo
+
+
 def test_corrida_verde_sem_issue_nao_faz_nada(tmp_path):
     assert _correr(tmp_path, desfecho="success", relatorio=_relatorio([])) == []
 
