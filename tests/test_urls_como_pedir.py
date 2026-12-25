@@ -279,7 +279,7 @@ def test_main_le_e_reescreve_o_estado_e_so_falha_no_limiar(tmp_path, monkeypatch
 @pytest.mark.parametrize("url", [
     "https://justica.gov.pt", "https://irn.justica.gov.pt",
     "https://registocriminal.justica.gov.pt", "https://www.autenticacao.gov.pt",
-    "https://www.portaldasfinancas.gov.pt",
+    "https://www.portaldasfinancas.gov.pt", "https://www.gov.pt",
 ])
 def test_sem_acesso_do_runner_sem_resposta_nunca_falha(url):
     falhas, inconclusivos, estado, sem_acesso = classificar({url: _sem_resposta(url)}, {url: 99})
@@ -288,6 +288,7 @@ def test_sem_acesso_do_runner_sem_resposta_nunca_falha(url):
 
 @pytest.mark.parametrize("url", [
     "https://justicagov.pt", "https://justica.gov.pt.exemplo.com", "https://www.sns24.gov.pt",
+    "https://www.sns.gov.pt", "https://www.gov.pt.exemplo.com",
 ])
 def test_so_os_dominios_da_lista_e_subdominios_ficam_isentos(url):
     assert not sem_acesso_do_runner(url)
@@ -358,12 +359,15 @@ def test_404_com_o_titulo_da_firewall_no_corpo_continua_definitivo(monkeypatch):
 
 
 def test_main_com_a_corrida_real_de_25_de_dezembro_fica_verde(tmp_path, monkeypatch, capsys):
-    """Corrida 51803052236: justica e irn a 517 pela 3.ª vez seguida abriram a #494."""
+    """Corrida 51803052236: justica e irn a 517 pela 3.ª vez seguida abriram a #494;
+    gov.pt e Finanças não responderam. O SNS 24 (que respondeu nesse dia) faz de site
+    fora da lista: sem resposta, continua a contar."""
     recusados = ["https://irn.justica.gov.pt", "https://justica.gov.pt", "https://www.seg-social.pt"]
-    outro = "https://www.gov.pt"
+    mudos = ["https://www.gov.pt", "https://www.portaldasfinancas.gov.pt"]
+    outro = "https://www.sns24.gov.pt"
     monkeypatch.setattr(canario, "carregar_config",
-                        lambda: {"p.html": [{"url": u} for u in recusados + [outro]]})
-    monkeypatch.setattr(canario, "verificar_url", lambda url, fetch: _sem_resposta(url) if url == outro else
+                        lambda: {"p.html": [{"url": u} for u in recusados + mudos + [outro]]})
+    monkeypatch.setattr(canario, "verificar_url", lambda url, fetch: _sem_resposta(url) if url not in recusados else
                         ResultadoUrl(url, False, 517, "o site recusa a ligação do runner — HTTP 517",
                                      517, 517, url, 1, recusada=True))
     estado, relatorio = tmp_path / "estado.json", tmp_path / "r.json"
@@ -371,7 +375,7 @@ def test_main_com_a_corrida_real_de_25_de_dezembro_fica_verde(tmp_path, monkeypa
                                   "https://www.seg-social.pt": 1}), encoding="utf-8")
     assert main(["--estado", str(estado), "--relatorio", str(relatorio)]) == 0
     rel = json.loads(relatorio.read_text())
-    assert rel["falhas"] == [] and rel["sem_acesso_do_runner"] == recusados
+    assert rel["falhas"] == [] and rel["sem_acesso_do_runner"] == sorted(recusados + mudos)
     assert json.loads(estado.read_text()) == {outro: 1}
     saida = capsys.readouterr().out
     assert saida.count("página de bloqueio da firewall (HTTP 517)") == 3, "o bloqueio fica sempre à vista no log"

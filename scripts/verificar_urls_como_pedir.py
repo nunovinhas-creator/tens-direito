@@ -30,9 +30,9 @@ Excepção, por domínio (`SEM_ACESSO_DO_RUNNER`): sites que bloqueiam os
 runners do GitHub mas abrem normalmente em Portugal. Desde dez. 2026, depois
 do ciberataque ao Ministério da Justiça (8/12), justica.gov.pt e subdomínios
 e autenticacao.gov.pt dão connect timeout aos runners todos os dias, e
-abrem no telemóvel do Nuno (confirmado a 20/12/2026). A 25/12/2026 juntou-se
-portaldasfinancas.gov.pt, que corta a ligação aos runners e abre no mesmo
-telemóvel (confirmado nesse dia). Para estes, ficar sem
+abrem no telemóvel do Nuno (confirmado a 20/12/2026). A 25/12/2026 juntaram-se
+portaldasfinancas.gov.pt e www.gov.pt, que não respondem aos runners e abrem
+no mesmo telemóvel (confirmado nesse dia). Para estes, ficar sem
 resposta nenhuma (sem código HTTP) nunca passa a falha — fica só como aviso
 no log. Uma resposta HTTP de erro (404, 410, 5xx, 403…) ou um domínio que
 deixe de existir continuam a contar como para qualquer outro URL.
@@ -93,6 +93,8 @@ SEM_ACESSO_DO_RUNNER: Dict[str, str] = {
     "justica.gov.pt": "bloqueia os runners do GitHub desde dez. 2026 (abre em Portugal, confirmado a 20/12/2026)",
     "autenticacao.gov.pt": "bloqueia os runners do GitHub desde dez. 2026 (abre em Portugal, confirmado a 20/12/2026)",
     "portaldasfinancas.gov.pt": "corta a ligação aos runners do GitHub desde 25/12/2026 (abre em Portugal, confirmado nesse dia)",
+    # Com «www.»: só «gov.pt» isentava todos os sites do Estado.
+    "www.gov.pt": "não responde aos runners do GitHub desde 25/12/2026 (abre em Portugal, confirmado nesse dia)",
 }
 STATUS_DEFINITIVOS = frozenset({404, 410})
 ASSINATURAS_DNS = ("NameResolutionError", "Name or service not known", "nodename nor servname")

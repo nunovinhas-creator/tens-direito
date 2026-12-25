@@ -15,8 +15,8 @@ name: Canário de URLs Oficiais
 # ao fim de 3 corridas seguidas; a contagem passa de corrida para corrida
 # pela cache do Actions (.canario-estado/). 404/410/domínio inexistente
 # falham logo. Domínios que bloqueiam os runners (SEM_ACESSO_DO_RUNNER no
-# script: justica.gov.pt, autenticacao.gov.pt, portaldasfinancas.gov.pt)
-# sem resposta ficam só com aviso, tal como qualquer site cuja firewall responda com a página de
+# script: justica.gov.pt, autenticacao.gov.pt, portaldasfinancas.gov.pt,
+# www.gov.pt) sem resposta ficam só com aviso, tal como qualquer site cuja firewall responda com a página de
 # bloqueio (issue #494). Ver scripts/verificar_urls_como_pedir.py.
 on:
   schedule:
