@@ -279,6 +279,7 @@ def test_main_le_e_reescreve_o_estado_e_so_falha_no_limiar(tmp_path, monkeypatch
 @pytest.mark.parametrize("url", [
     "https://justica.gov.pt", "https://irn.justica.gov.pt",
     "https://registocriminal.justica.gov.pt", "https://www.autenticacao.gov.pt",
+    "https://www.portaldasfinancas.gov.pt",
 ])
 def test_sem_acesso_do_runner_sem_resposta_nunca_falha(url):
     falhas, inconclusivos, estado, sem_acesso = classificar({url: _sem_resposta(url)}, {url: 99})
