@@ -2338,6 +2338,24 @@ hero. Os campos `destaque`/`emoji`/`desc` das páginas em
 `#guias-de-apoios` e `#simuladores-home` mantêm-se (a pesquisa e o
 simulador universal ligam para a primeira).
 
+## VÍDEO DA PSU (2026-12-26)
+
+`assets/video/psu-explicada.mp4` (1 min 44 s, 1080×1080, narração e legendas na
+imagem), na secção `#video` de `prestacao-social-unica.html`. Na página inicial há
+só um cartão que aponta para lá, escrito à mão entre o topo e «Escolhe o teu tema».
+
+- Alojado no próprio site, sem YouTube: nada de terceiros antes do consentimento.
+  `preload="none"`: não se descarrega nada até a pessoa tocar.
+- O texto do vídeo está escrito por baixo (`<details>`). Mudar o vídeo é mudar os
+  dois. **Nunca valores em euros no vídeo**: não se atualiza sozinho.
+- O que lá é dito vem do DL 166/2026 (arts. 31.º, 57.º, 61.º e 63.º), da Portaria
+  n.º 394/2026/1 e da notícia do gov.pt de 22/12/2026. Se uma destas regras mudar,
+  o vídeo sai da página até haver outro.
+- Guião e fontes para o refazer: projeto do Nuno, `claude/video-psu-2026-12.md`.
+- Guarda: `tests/test_video_psu.py`.
+
+---
+
 ## RESPOSTA RÁPIDA + CHECKLIST FINAL
 
 Dois componentes reutilizáveis — padrão obrigatório em qualquer artigo
@@ -2792,6 +2810,7 @@ simulador, nunca um valor introduzido).
 | `calendario_descarregado` | `simulador-universal.html`, clique em "Adicionar ao meu calendário" no ecrã de resultados | `pagina` (pathname) | O `.ics` é criado no navegador a partir de `data/calendario_pagamentos.json` (só datas publicadas, de hoje em diante, dos apoios prováveis com `calendario:` no YAML de condições) e nunca sai do dispositivo; o evento não diz quais apoios nem quantas datas. |
 | `comecar_aqui_percurso` | `comecar-aqui.html` | evento de início (`etapa: 'inicio'`, primeira escolha) e evento final (`etapa: 'fim'`, `destino` = pathname recomendado) | Mede a taxa de conclusão do funil. `destino` é o apoio recomendado (primeiro card) ou `/#guias-de-apoios`, nunca as respostas do quiz. |
 | `calendario_subscrito` | `calendario-pagamentos-seguranca-social.html` (zona `CAL:SUBSCREVER`, gerada), clique no 📅 de uma linha da lista «Quando recebo?» | `destino` (`apple`/`google`, conforme o aparelho) | Nunca a prestação escolhida — diria que apoio a pessoa recebe. |
+| `video_psu` | inline em `prestacao-social-unica.html`, vídeo da secção `#video` | `etapa` (`inicio`/`fim`) | Uma vez por visita à página e por etapa. Diz se o vídeo é visto e se chega ao fim. |
 | `barra_topo_clique` | `assets/js/nav.js`, clique numa das duas mensagens da barra do topo (todas as páginas menos o gerador de documentos) | `destino` (`calendario`/`whatsapp`, do `data-destino` do próprio link) | Substituiu o `cal_home_clique` da barra antiga da homepage (2026-11-13) — a série desse evento acaba aí. GA4 usa `sendBeacon` por omissão, por isso o evento sobrevive à navegação. Nunca no gerador de documentos (barra estática). |
 
 **Grupo de conteúdo por cluster** (2026-12-06): o `config` do GA4 leva

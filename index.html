@@ -173,6 +173,14 @@ footer { background: #F9FAFB; border-top: 1px solid var(--border); padding: 2rem
 @media (max-width: 900px) { .tema-grid { grid-template-columns: repeat(2, 1fr); }
 .sim-grid { grid-template-columns: repeat(3, 1fr); }
     }
+.video-cartao-faixa { max-width: 1080px; margin: 0 auto; padding: 1.5rem 1rem 0; }
+.video-cartao { display: flex; align-items: center; gap: 1rem; max-width: 680px; margin: 0 auto; padding: 0.75rem; background: #FFFFFF; border: 1px solid #C9DBD8; border-radius: 4px; color: #0A3B36; }
+.video-cartao:hover { background: #F1F7F5; }
+.video-cartao-img { position: relative; flex-shrink: 0; width: 96px; height: 96px; }
+.video-cartao-img img { display: block; width: 96px; height: 96px; border-radius: 4px; }
+.video-cartao-img svg { position: absolute; right: 6px; bottom: 6px; width: 32px; height: 32px; }
+.video-cartao-nome { display: block; font-size: 1.12rem; font-weight: 800; line-height: 1.25; }
+.video-cartao-desc { display: block; margin-top: 0.25rem; font-size: 0.9rem; line-height: 1.45; color: #35524E; }
 @media (max-width: 640px) { .nav-links { display: none; }
 .nav-toggle { display: flex; }
 .hero { padding: 1.75rem 1rem 1.5rem; }
@@ -363,6 +371,20 @@ footer { background: #F9FAFB; border-top: 1px solid var(--border); padding: 2rem
   </header>
 
   <main id="main-content">
+  <!-- VÍDEO DA PSU -->
+  <div class="video-cartao-faixa">
+    <a href="/prestacao-social-unica.html#video" class="video-cartao">
+      <span class="video-cartao-img">
+        <img src="/assets/img/psu-video-mini.webp" alt="" width="96" height="96" decoding="async">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#CDEF6A"/><path d="M12.5 9.5v13l10.5-6.5z" fill="#0A3B36"/></svg>
+      </span>
+      <span>
+        <span class="video-cartao-nome">Vídeo: a PSU em menos de 2 minutos</span>
+        <span class="video-cartao-desc">13 apoios passam a ser um só. Vê quais são e como se pede.</span>
+      </span>
+    </a>
+  </div>
+
   <!-- TEMAS -->
   <section class="home-section" id="guias-de-apoios" aria-labelledby="apoios-titulo">
     <div class="section-header">

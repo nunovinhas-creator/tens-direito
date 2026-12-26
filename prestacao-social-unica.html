@@ -31,6 +31,20 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "A Prestação Social Única (PSU) explicada em vídeo",
+    "description": "Os 13 apoios da Segurança Social que passam a PSU, o que acontece a quem já recebe um deles e como se pede.",
+    "thumbnailUrl": "https://tensdireito.com/assets/img/psu-video.webp",
+    "contentUrl": "https://tensdireito.com/assets/video/psu-explicada.mp4",
+    "uploadDate": "2026-12-26T15:00:00+00:00",
+    "duration": "PT1M44S",
+    "inLanguage": "pt-PT",
+    "publisher": { "@id": "https://tensdireito.com/sobre.html#nvlabs" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "FAQPage",
     "author": {"@id": "https://tensdireito.com/sobre.html#nvlabs"},
     "publisher": {"@id": "https://tensdireito.com/sobre.html#nvlabs"},
@@ -157,6 +171,13 @@
     .cta-simulador-psu p { color: #495057; font-size: 0.92rem; margin: 0; }
     .cta-simulador-psu a.btn-cta-sim { display: inline-block; background: #0F766E; color: #fff; font-weight: 700; padding: 0.7rem 1.2rem; border-radius: 8px; text-decoration: none; font-size: 0.92rem; text-align: center; white-space: nowrap; }
     .cta-simulador-psu a.btn-cta-sim:hover { background: #115E59; }
+    .video-psu { margin-bottom: 1.5rem; }
+    .video-psu h2 { margin-bottom: 0.35rem; }
+    .video-psu video { display: block; width: 100%; max-width: 520px; height: auto; aspect-ratio: 1 / 1; margin: 0.9rem 0 0.4rem; background: #0F766E; border-radius: 4px; }
+    .video-psu details { max-width: 640px; }
+    .video-psu summary { color: #0F766E; text-decoration: underline; text-underline-offset: 3px; }
+    .video-psu details p { margin: 0.75rem 0 0; }
+    @media print { .video-psu { display: none; } }
     .aviso-vigencia > strong:first-child { display: block; font-size: 1rem; margin-bottom: 0.35rem; }
     .destaque-verde { background: #d1fae5; border-left: 4px solid #059669; border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; font-size: 0.97rem; color: #064e3b; margin-bottom: 1.5rem; line-height: 1.6; }
     .destaque-verde strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
@@ -418,6 +439,26 @@
     </div>
     <a href="/simulador-psu.html" class="btn-cta-sim">Usar o simulador →</a>
   </div>
+
+  <section class="video-psu" id="video" aria-labelledby="video-psu-titulo">
+    <h2 id="video-psu-titulo">A PSU explicada em vídeo</h2>
+    <p>Em menos de 2 minutos: os 13 apoios que passam a PSU, o que acontece a quem já recebe um deles e como se pede. Tem voz e legendas.</p>
+    <video id="video-psu-leitor" controls playsinline preload="none" width="1080" height="1080" poster="/assets/img/psu-video.webp" aria-labelledby="video-psu-titulo">
+      <source src="/assets/video/psu-explicada.mp4" type="video/mp4">
+      <a href="/assets/video/psu-explicada.mp4">Ver o vídeo (4 MB)</a>
+    </video>
+    <details>
+      <summary>Ler o texto do vídeo</summary>
+      <p>Vários apoios da Segurança Social passam a ser um só. É a Prestação Social Única, a PSU. Vamos ver quais são, e como fazer o pedido.</p>
+      <p><strong>Quais são esses apoios?</strong> O Rendimento Social de Inserção, o RSI. A pensão social de velhice, e a de invalidez especial. A pensão de viuvez, e a pensão de orfandade. O complemento extraordinário de solidariedade. O subsídio social de desemprego. E os subsídios sociais de parentalidade, como o parental inicial, ou o de risco clínico na gravidez. (O vídeo mostra os 13 nomes. Estão também na lista mais abaixo.)</p>
+      <p><strong>E o que fica de fora?</strong> O abono de família. O Complemento Solidário para Idosos. A Prestação Social para a Inclusão. E o que vem de descontos, como o subsídio de desemprego, ou a reforma.</p>
+      <p><strong>Já recebes RSI, ou uma pensão social?</strong> Não precisas de pedir. A lei prevê a passagem automática para a PSU. No RSI, manténs o valor até ao fim do período já aprovado. A viuvez e a orfandade têm regras próprias.</p>
+      <p><strong>Já recebes o subsídio social de desemprego, ou um de parentalidade?</strong> Continuas a recebê-lo até ao fim do período que te foi dado. Depois, se ainda precisares, podes pedir a PSU.</p>
+      <p><strong>É a primeira vez que vais pedir?</strong> Podes fazê-lo a partir de 1 de janeiro de 2027.</p>
+      <p>Primeiro, prepara o número da Segurança Social, o IBAN, e os dados de quem vive contigo. Segundo, faz o pedido na Segurança Social Direta, ou ao balcão. Terceiro, se te pedirem documentos, entrega-os em dez dias úteis. A Segurança Social tem trinta dias para decidir.</p>
+      <p><strong>Quanto podes receber?</strong> Depende dos rendimentos, e de quem vive contigo. Faz a conta no <a href="/simulador-psu.html">simulador</a>, em tensdireito.com.</p>
+    </details>
+  </section>
 
   <div class="aviso-vigencia">
     <strong>📌 Regime em vigor desde 14/08/2026</strong>
@@ -759,5 +800,18 @@
     <!-- NVLABS:FOOTER:FIM -->
   </footer>
 
+<script>
+  /* Vídeo da PSU: só conta que começou e que chegou ao fim. */
+  (function () {
+    var v = document.getElementById('video-psu-leitor'), visto = {};
+    function conta(etapa) {
+      if (visto[etapa]) return;
+      visto[etapa] = true;
+      if (typeof gtag === 'function') gtag('event', 'video_psu', { etapa: etapa });
+    }
+    v.addEventListener('play', function () { conta('inicio'); });
+    v.addEventListener('ended', function () { conta('fim'); });
+  })();
+</script>
 </body>
 </html>
