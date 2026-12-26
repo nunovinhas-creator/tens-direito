@@ -125,6 +125,7 @@ MARCADOR_PILLAR_LISTA = ("PILLAR-LISTA:INICIO", "PILLAR-LISTA:FIM")
 MARCADOR_PILLAR_JSONLD = ("PILLAR-JSONLD:INICIO", "PILLAR-JSONLD:FIM")
 
 MAX_RELACIONADOS = 4
+URL_FAVORITOS_GOOGLE = "https://www.google.com/preferences/favorites?q=tensdireito.com"
 
 MESES_PT = {
     "janeiro": 1, "fevereiro": 2, "março": 3, "abril": 4, "maio": 5, "junho": 6,
@@ -468,6 +469,9 @@ def render_relacionados(clusters: List[Cluster], cluster: Cluster, slug_atual: s
     if atual and atual.atlas:
         blocos.append(f'      <p class="relacionados-atlas"><a href="/atlas.html#{atual.atlas}">🗺️ Ver este tema no Atlas dos direitos →</a></p>')
     blocos.append('      <p class="relacionados-noticias"><a href="/noticias.html">Ver todas as atualizações →</a></p>')
+    # Favoritos da Google: ligação directa, sem o script da Google (nada é
+    # pedido a terceiros até a pessoa carregar).
+    blocos.append(f'      <p class="relacionados-favoritos"><a href="{URL_FAVORITOS_GOOGLE}" target="_blank" rel="noopener">⭐ Adiciona o Tens Direito aos teus favoritos na Google →</a></p>')
     blocos.append('    </div>')
     return "\n".join(blocos)
 
