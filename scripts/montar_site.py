@@ -45,7 +45,7 @@ PADROES_RAIZ = (
 
 # Pastas do site: só estas extensões.
 PASTAS = {
-    "assets": {".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff2", ".txt"},
+    "assets": {".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff2", ".txt", ".mp4"},
     "p": {".html"},
     "documentos": {".html"},
     "calendario": {".ics"},
@@ -64,7 +64,7 @@ FICHEIROS = {
 
 EXTENSOES_DE_SITE = {
     ".html", ".css", ".js", ".json", ".svg", ".png", ".jpg", ".jpeg", ".webp",
-    ".ico", ".woff2", ".ics", ".xml", ".txt", "",
+    ".ico", ".woff2", ".ics", ".xml", ".txt", ".mp4", "",
 }
 
 RE_ATRIBUTO = re.compile(r"""(?:src|href|data-barra-dados)\s*=\s*["']([^"']+)["']""")
