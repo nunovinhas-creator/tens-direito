@@ -464,6 +464,19 @@ def test_render_relacionados_omite_cabecalho_sem_itens(tmp_path):
     assert "/noticias.html" in html
 
 
+def test_favoritos_da_google_uma_vez_por_guia_e_sem_script(tmp_path):
+    """Só a ligação directa: o script da Google (publisher.js) faria um pedido
+    a terceiros em cada visita, antes de a pessoa carregar."""
+    from sincronizar_clusters import render_relacionados
+
+    clusters = _clusters(tmp_path)
+    html = render_relacionados(clusters, clusters[0], "artigo-1.html")
+
+    assert html.count('href="https://www.google.com/preferences/favorites?q=tensdireito.com"') == 1
+    assert 'target="_blank" rel="noopener"' in html
+    assert "<script" not in html
+
+
 # ── Ligação ao Atlas dos direitos (`atlas` em clusters.json) ─────────────
 
 def test_so_as_paginas_com_no_ligam_ao_atlas(tmp_path):

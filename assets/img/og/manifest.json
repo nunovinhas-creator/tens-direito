@@ -7,7 +7,7 @@
   "abono-de-familia": {
     "chip": "Família e Crianças",
     "pagina": "abono-de-familia.html",
-    "titulo": "Abono de Família 2026: até 190,98 €, escalões e simulador"
+    "titulo": "Abono de Família 2026: até 190,98 €, escalões e aumento em 2027"
   },
   "abono-pre-natal": {
     "chip": "Família e Crianças",
@@ -462,7 +462,7 @@
   "prestacao-social-para-a-inclusao": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "prestacao-social-para-a-inclusao.html",
-    "titulo": "Prestação Social para a Inclusão (PSI) 2026: 333,64 € por mês"
+    "titulo": "Prestação Social para a Inclusão (PSI) 2026: valor e aumento de 2027"
   },
   "prestacao-social-unica": {
     "chip": "Prestação Social Única",
@@ -542,7 +542,7 @@
   "rsi": {
     "chip": "Trabalho e Rendimento",
     "pagina": "rsi.html",
-    "titulo": "Rendimento Social de Inserção (RSI) 2026: valor e passagem à PSU"
+    "titulo": "RSI em 2027: vai aumentar? Valor e passagem para a PSU"
   },
   "salario-minimo-2027": {
     "chip": "Trabalho e Rendimento",

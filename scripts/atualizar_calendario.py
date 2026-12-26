@@ -207,6 +207,7 @@ PSU_NOTA = (
     "166/2026); o subsídio social de desemprego e os subsídios sociais de "
     "parentalidade em curso continuam até ao fim do período de concessão "
     "(artigo 61.º, n.º 2). O pagamento continua normal até lá. "
+    'Vê <a href="/calendario-pagamentos-psu.html">quando é paga a PSU</a>. '
     '<span class="fonte-inline">Verificado a 19/10/2026 no Decreto-Lei n.º '
     "166/2026, arts. 57.º e 61.º.</span>"
 )
@@ -708,22 +709,20 @@ def render_meta(dados: dict, hoje: dt.date) -> str:
     Título/description desenhados para caber sempre < 60 / < 155 chars,
     confirmado contra os 12 meses do ano (não só o mês corrente do dia em
     que o gerador corre) — "fevereiro"/"setembro"/"novembro"/"dezembro"
-    são os piores casos de comprimento. O <title> literal "Calendário de
-    Pagamentos da Segurança Social: {mês} de {ano}" excedia 60 chars em 7
-    dos 12 meses; a versão sem "da"/sem "de" antes do ano cabe sempre
-    (57 chars no pior caso, fevereiro). Ver tests/test_calendario_frescura.py.
+    são os piores casos de comprimento (58 chars). O título segue as
+    palavras das pesquisas («pagamentos segurança social janeiro 2027»,
+    Search Console, dezembro de 2026). Ver tests/test_calendario_frescura.py.
 
     Sem mês corrente no JSON, degrada para o ano (nunca um mês velho).
     O og:title fica FORA desta zona, estável — ver docs/FONTE-CALENDARIO.md.
     """
     atual = _encontrar_mes(dados, hoje.year, hoje.month)
     if atual:
-        mes_ano_curto = f"{MESES_PT[hoje.month]} {hoje.year}"
-        titulo = f"Calendário de Pagamentos Segurança Social: {mes_ano_curto}"
         mes_txt = nome_mes(hoje.year, hoje.month)
+        titulo = f"Pagamentos da Segurança Social em {mes_txt}: datas"
         descricao = (
-            f"Datas de pagamento em {mes_txt}: pensões da Segurança Social "
-            "e da CGA, abono, subsídios, RSI, CSI e PSI."
+            f"Calendário de {mes_txt}: em que dia são pagas as pensões (Segurança "
+            "Social e CGA), o abono, o desemprego, a baixa, o RSI, o CSI e a PSI."
         )
     else:
         titulo = f"Calendário de Pagamentos da Segurança Social {hoje.year}"
