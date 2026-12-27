@@ -14,13 +14,13 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **26 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **27 de dezembro de 2026**.
 
 ### Páginas publicadas
 
 | Ficheiro | Título |
 |---|---|
-| [`abono-de-familia.html`](abono-de-familia.html) | Abono de Família 2026: até 190,98 €, escalões e simulador |
+| [`abono-de-familia.html`](abono-de-familia.html) | Abono de Família 2026: até 190,98 €, escalões e aumento em 2027 |
 | [`abono-pre-natal.html`](abono-pre-natal.html) | Abono pré-natal 2026: quem tem direito, quanto recebe e como pedir |
 | [`acao-social-escolar.html`](acao-social-escolar.html) | Ação Social Escolar 2026/2027: quem tem direito e como pedir |
 | [`acessibilidade.html`](acessibilidade.html) | Acessibilidade — Tens Direito |
@@ -40,7 +40,7 @@ Actualizado automaticamente a partir do repositório em **26 de dezembro de 2026
 | [`caixa-geral-aposentacoes.html`](caixa-geral-aposentacoes.html) | Caixa Geral de Aposentações: quem está abrangido e como funciona |
 | [`calendario-escolar-apoios.html`](calendario-escolar-apoios.html) | Calendário de Apoios Escolares 2026/2027: todos os prazos |
 | [`calendario-pagamentos-psu.html`](calendario-pagamentos-psu.html) | Duração e pagamento da PSU 2026: 12 meses renováveis (DL 166/2026) |
-| [`calendario-pagamentos-seguranca-social.html`](calendario-pagamentos-seguranca-social.html) | Calendário de Pagamentos Segurança Social: dezembro 2026 |
+| [`calendario-pagamentos-seguranca-social.html`](calendario-pagamentos-seguranca-social.html) | Pagamentos da Segurança Social em dezembro de 2026: datas |
 | [`carreiras-contributivas-estrangeiro.html`](carreiras-contributivas-estrangeiro.html) | Carreira Contributiva no Estrangeiro: totalização de períodos na UE |
 | [`carreiras-muito-longas.html`](carreiras-muito-longas.html) | Carreiras Muito Longas: reforma aos 60 anos sem cortes |
 | [`cartao-europeu-estacionamento.html`](cartao-europeu-estacionamento.html) | Cartão Europeu de Estacionamento 2027: Quem Tem Direito | Tens Direito |
@@ -93,7 +93,7 @@ Actualizado automaticamente a partir do repositório em **26 de dezembro de 2026
 | [`pensao-sobrevivencia-uniao-de-facto.html`](pensao-sobrevivencia-uniao-de-facto.html) | União de Facto e Pensão de Sobrevivência: como comprovar |
 | [`pensao-unificada.html`](pensao-unificada.html) | Pensão Unificada: CGA e Segurança Social numa só pensão |
 | [`porta-65.html`](porta-65.html) | Porta 65 Jovem 2027: sem prazo, candidaturas todo o ano |
-| [`prestacao-social-para-a-inclusao.html`](prestacao-social-para-a-inclusao.html) | Prestação Social para a Inclusão (PSI) 2026: 333,64 € por mês |
+| [`prestacao-social-para-a-inclusao.html`](prestacao-social-para-a-inclusao.html) | Prestação Social para a Inclusão (PSI) 2026: valor e aumento de 2027 |
 | [`prestacao-social-unica.html`](prestacao-social-unica.html) | Prestação Social Única (PSU) 2026: valores, os 13 apoios e regras |
 | [`primeiro-direito.html`](primeiro-direito.html) | 1.º Direito 2027: apoio a quem vive em habitação indigna |
 | [`privacidade.html`](privacidade.html) | Política de Privacidade — Tens Direito |
@@ -109,7 +109,7 @@ Actualizado automaticamente a partir do repositório em **26 de dezembro de 2026
 | [`reforma-reino-unido-brexit.html`](reforma-reino-unido-brexit.html) | Reforma e o Reino Unido: o Protocolo pós-Brexit |
 | [`registo-criminal-online.html`](registo-criminal-online.html) | Certificado do Registo Criminal Online 2026: preço, prazo e como pedir |
 | [`renovar-cartao-cidadao.html`](renovar-cartao-cidadao.html) | Renovar o Cartão de Cidadão 2026: desde 16,20 € e prazos |
-| [`rsi.html`](rsi.html) | Rendimento Social de Inserção (RSI) 2026: valor e passagem à PSU |
+| [`rsi.html`](rsi.html) | RSI em 2027: vai aumentar? Valor e passagem para a PSU |
 | [`salario-minimo-2027.html`](salario-minimo-2027.html) | Salário mínimo 2027: 970 € brutos e quanto fica líquido |
 | [`senha-seguranca-social-direta.html`](senha-seguranca-social-direta.html) | Segurança Social Direta: entrar com senha, pedir ou recuperar |
 | [`simulador-abono.html`](simulador-abono.html) | Simulador de Abono de Família 2026 |
@@ -503,6 +503,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 26 de dezembro de 2026 às 13:05 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 27 de dezembro de 2026 às 13:09 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->
