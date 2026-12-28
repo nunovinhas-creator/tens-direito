@@ -1,187 +1,5 @@
 [
   {
-    "data": "2026-12-13",
-    "saude_feeds": {
-      "abono_familia": "OK",
-      "subsidio_desemprego": "OK",
-      "rsi": "OK",
-      "psu_pensoes": "OK",
-      "acao_social_escolar": "OK",
-      "cuidador_informal": "OK",
-      "porta65_arrendamento": "OK",
-      "irs_fiscalidade": "OK",
-      "ias_valor_referencia": "OK",
-      "calendario_pagamentos_seg_social": "OK",
-      "habitacao_arrendamento": "OK",
-      "salario_minimo": "OK",
-      "csi_idosos": "OK"
-    },
-    "candidatos_por_feed": {
-      "abono_familia": 15,
-      "subsidio_desemprego": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "fora_da_janela_por_feed": {
-      "abono_familia": 14,
-      "subsidio_desemprego": 13,
-      "rsi": 13,
-      "psu_pensoes": 14,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 14,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 13,
-      "csi_idosos": 9
-    },
-    "candidatos": [
-      {
-        "titulo": "Prestação Social Única: o novo apoio que junta 13 subsídios num só - Leak.pt",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-12-06",
-        "score": 5,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-09-09"
-      },
-      {
-        "titulo": "Subsídio de desemprego: uma conquista do 25 de Abril - Correio do Minho",
-        "feed_nome": "subsidio_desemprego",
-        "data_iso": "2026-12-11",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-11"
-      },
-      {
-        "titulo": "Subsídio de desemprego vai aumentar no próximo ano - Human Resources Portugal",
-        "feed_nome": "subsidio_desemprego",
-        "data_iso": "2026-12-08",
-        "score": 2,
-        "decisao": "vencedor",
-        "motivo": "score=2, categoria=emprego"
-      },
-      {
-        "titulo": "Jovens internados em centros educativos mantêm direito ao abono de família? - SIC Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-08",
-        "score": 1,
-        "decisao": "vencedor",
-        "motivo": "score=1, categoria=apoios"
-      },
-      {
-        "titulo": "RSI perdeu 60% dos beneficiários em 15 anos - CNN Portugal",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-10",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "RSI abrange 1,9% da população, cerca de 20 por cento das pessoas em pobreza extrema - PT Jornal",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-10",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Pensões chegam mais cedo este mês. Reformados recebem pagamento já esta segunda-feira - Jornal SOL",
-        "feed_nome": "calendario_pagamentos_seg_social",
-        "data_iso": "2026-12-07",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Livraria Lello vai pagar em Portugal o salário mínimo praticado em Espanha - Imagens de Marca",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-10",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Complemento Solidário para Idosos sobe para 720 euros em 2027: quanto vai receber - NCultura",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-13",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Complemento solidário para idosos atinge número recorde de beneficiários - Now Canal",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "\"É claro que André Ventura se espalhou ao comprido no número de pessoas que recebem o Complemento Solidário para Idosos\" - CNN Portugal",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Suplemento extraordinário de pensões começa a ser pago esta segunda-feira - XXV Governo Constitucional",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-07",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Complemento solidário para idosos - Correio da Manhã",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Trabalhadores do handling da Ryanair em greve nos dias 27 e 28 de dezembro - CNN Portugal",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-11",
-        "score": 0,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      },
-      {
-        "titulo": "\"O senhor deputado não sabe o que é que está a dizer. O senhor deputado não estuda e tira conclusões erradas\": Montenegro para Ventura - CNN Portugal",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-10",
-        "score": 0,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      }
-    ],
-    "vencedores": [
-      {
-        "titulo": "Subsídio de desemprego vai aumentar no próximo ano - Human Resources Portugal",
-        "feed_nome": "subsidio_desemprego",
-        "score": 2
-      },
-      {
-        "titulo": "Jovens internados em centros educativos mantêm direito ao abono de família? - SIC Notícias",
-        "feed_nome": "abono_familia",
-        "score": 1
-      }
-    ]
-  },
-  {
     "data": "2026-12-15",
     "saude_feeds": {
       "abono_familia": "OK",
@@ -4461,5 +4279,115 @@
     "fora_da_janela_por_feed": {},
     "candidatos": [],
     "vencedores": []
+  },
+  {
+    "data": "2026-12-28",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "OK",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 13,
+      "acao_social_escolar": 14,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 13,
+      "csi_idosos": 14
+    },
+    "candidatos": [
+      {
+        "titulo": "Treze apoios desaparecem a 31 de dezembro: o que muda na carteira com a nova Prestação Social Única - Diário do Distrito",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-23",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-23"
+      },
+      {
+        "titulo": "Prestação Social Única começa a ser paga em janeiro de 2027 e substitui 13 prestações sociais - Economia e Finanças",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-21",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-21"
+      },
+      {
+        "titulo": "De 16 mil para 5 mil euros: sindicatos denunciam corte no apoio da Segurança Social a trabalhadores com salários em atraso - CNN Portugal",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-23",
+        "score": 2,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-23"
+      },
+      {
+        "titulo": "Complemento solidário idosos: Mais de 13 mil potenciais beneficiários sem apoio - RTP Açores",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-23",
+        "score": 2,
+        "decisao": "vencedor",
+        "motivo": "score=2, categoria=apoios"
+      },
+      {
+        "titulo": "Aumento do salário mínimo altera o panorama da penhora de salários em Portugal - The Portugal News",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-28",
+        "score": 1,
+        "decisao": "vencedor",
+        "motivo": "score=1, categoria=emprego"
+      },
+      {
+        "titulo": "Um em cada três alunos tem dificuldades económicas. Estes projetos tentam inverter a tendência - 24 Notícias",
+        "feed_nome": "acao_social_escolar",
+        "data_iso": "2026-12-27",
+        "score": 0,
+        "decisao": "rejeitado_score",
+        "motivo": "score <= 0"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Complemento solidário idosos: Mais de 13 mil potenciais beneficiários sem apoio - RTP Açores",
+        "feed_nome": "csi_idosos",
+        "score": 2
+      },
+      {
+        "titulo": "Aumento do salário mínimo altera o panorama da penhora de salários em Portugal - The Portugal News",
+        "feed_nome": "salario_minimo",
+        "score": 1
+      }
+    ]
   }
 ]

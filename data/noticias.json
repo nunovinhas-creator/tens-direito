@@ -1,6 +1,15 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-28",
+      "titulo": "Aumento do salário mínimo altera o panorama da penhora de salários em Portugal",
+      "fonte_nome": "The Portugal News",
+      "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNcjlHMWE1aVF5SW5OZnNNcHVSOGszZkduT2ljTEF3RVplVlJ4QzVLdFNrSzIxWEQ0UWdpbnNnQ1NvaldTRnBEQm5EbjZWbzVJSS1JYnJadm0tT29rcHJUUHNHS2hHS2hLT0R5ZFZyNjA3LU13dzRwem9vT1lSUE56SzA0ZlBXRFBWVTl6S3lEVlFPY29pSE9UVF9Mbkxwd3ZGWUhQTjQ3Tm5KRklVSzNRc2dFUnkwcWtJZ0lQaEJiMGlVNDU5Q0M0TFZhV2gzSVZTcDhjT1d3?oc=5",
+      "resumo": "Aumento do salário mínimo altera o panorama da penhora de salários em Portugal The Portugal News",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
       "data_iso": "2026-12-23",
       "titulo": "Treze apoios desaparecem a 31 de dezembro: o que muda na carteira com a nova Prestação Social Única",
       "fonte_nome": "Diário do Distrito",
@@ -35,6 +44,15 @@
       "resumo": "De 16 mil para 5 mil euros: sindicatos denunciam corte no apoio da Segurança Social a trabalhadores com salários em atraso CNN Portugal",
       "categoria": "apoios",
       "cluster_id": null
+    },
+    {
+      "data_iso": "2026-12-23",
+      "titulo": "Complemento solidário idosos: Mais de 13 mil potenciais beneficiários sem apoio",
+      "fonte_nome": "RTP Açores",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOQUtiZkFMWVRwcS1WQWd0ckRTbDVmMzBZRXgtU2VhWHItaTVVanBfSEVxSWtuSTdvMURHeVFzdWdiREMta21iMF9Ib1NHZGVsRU5mdndNX19HM1k2UER0M2hmNm9xOG5kVnhUUUdSTzNLaktfakhDSjNEemZmeWpDcGtiQkUyblRsbDlsUlF4cVhpaURUVG05aVBiT1h1ZmtTY2Z0NG9RMlFkSWM?oc=5",
+      "resumo": "Complemento solidário idosos: Mais de 13 mil potenciais beneficiários sem apoio RTP Açores",
+      "categoria": "apoios",
+      "cluster_id": "idosos-incapacidade-cuidadores"
     },
     {
       "data_iso": "2026-12-21",
