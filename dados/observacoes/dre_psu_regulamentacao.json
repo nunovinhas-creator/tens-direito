@@ -1,8 +1,8 @@
 {
   "fonte": "dre_psu_regulamentacao",
   "fonte_url": "https://diariodarepublica.pt/dr/pesquisa",
-  "data_extracao": "2026-12-04T14:43:26.984794+00:00",
-  "sha256_conteudo": "1c3698e43f2e4257f41bfcea964da1f5b9c94d11cda06408101a5e96a5d85c2e",
+  "data_extracao": "2026-12-28T15:56:01.159172+00:00",
+  "sha256_conteudo": "ec79d362f60955959dfa109ca89c2c71fa9f59f224cae24948734593aa765833",
   "estado": "OK",
   "valores_extraidos": {
     "titulo": "Resultados de pesquisa: \"prestação social única\"",
@@ -34,6 +34,7 @@
       "Despacho n.º 7619/2025 - Diário da República n.º 128/2025, Série II de 2025-07-07",
       "Deliberação n.º 1377/2026 - Diário da República n.º 234/2026, Série II de 2026-12-03",
       "Regulamento n.º 1499/2026 - Diário da República n.º 211/2026, Série II de 2026-10-30",
+      "Regulamento (extrato) n.º 1750/2026 - Diário da República n.º 249/2026, Série II de 2026-12-28",
       "Regulamento n.º 1301/2026 - Diário da República n.º 197/2026, Série II de 2026-10-12"
     ]
   }
