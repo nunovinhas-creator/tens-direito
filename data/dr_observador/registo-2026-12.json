@@ -1202,11 +1202,11 @@
    ]
   },
   "serie_II": {
-   "actos": 119,
+   "actos": 161,
    "diarios": [
     "Diário da República n.º 249/2026, Série II de 2026-12-28"
    ],
-   "sha256_ids": "72f7fbc8b84969ce9493bbef04af5f31683b571ad5368f789bb937e2b868d1ff"
+   "sha256_ids": "048159795c2fa35c881f767af78704fce6b5f625bee7954440b34980f997eab4"
   },
   "correspondencias": [
    {
@@ -1218,5 +1218,163 @@
     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/256-2026-1207374458"
    }
   ]
+ },
+ {
+  "data": "2026-12-29",
+  "serie_I": {
+   "actos": 23,
+   "diarios": [
+    "Diário da República n.º 250/2026, de 29 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 259/2026",
+     "sumario": "Aprova o Plano de Ação Nacional para o Controlo da Macroalga Invasora Rugulopteryx okamurae para o horizonte temporal 2026-2030.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/259-2026-1208027295"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 260/2026",
+     "sumario": "Autoriza a Força Aérea a assumir o encargo plurianual e a realizar a despesa com a aquisição de serviços relativos aos helicópteros ligeiros ECUREUIL AS350B3, que integram o dispositivo aéreo complementar do Dispositivo Especial de Combate a Incêndios Rurais, durante os anos de 2027 a 2031.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/260-2026-1208027296"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 261/2026",
+     "sumario": "Autoriza a Administração Central do Sistema de Saúde, I. P., a realizar despesa relativa ao acordo de cooperação referente à aquisição de prestações de saúde com a Santa Casa da Misericórdia do Porto ― Centro Hospitalar Conde de Ferreira.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/261-2026-1208027297"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 262/2026",
+     "sumario": "Autoriza a reprogramação temporal e financeira do encargo da Administração Regional de Saúde do Norte, I. P., transitado para a Administração Central do Sistema de Saúde, I. P., com o acordo de cooperação para a prestação de cuidados de saúde no Hospital da Prelada.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/262-2026-1208027298"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 263/2026",
+     "sumario": "Autoriza a República Portuguesa a participar na décima sétima reconstituição de recursos do Fundo Africano de Desenvolvimento, do Grupo do Banco Africano de Desenvolvimento.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/263-2026-1208027299"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 264/2026",
+     "sumario": "Prorroga, até 1 de dezembro de 2027, a vigência da Estratégia Nacional para a Adaptação às Alterações Climáticas 2020.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/264-2026-1208027300"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 265/2026",
+     "sumario": "Altera a Resolução do Conselho de Ministros n.º 44/2024 , de 25 de março, reforça a despesa autorizada para o funcionamento da Ciência Viva ― Agência Nacional para a Cultura Científica e Tecnológica e revê os encargos anuais para 2026 e 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/265-2026-1208027301"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 266/2026",
+     "sumario": "Altera a Resolução do Conselho de Ministros n.º 26/2024 , de 9 de fevereiro, que autoriza a despesa inerente ao financiamento das unidades de Investigação e Desenvolvimento (I&D) no âmbito do Programa Plurianual de Financiamento de Unidades de I&D nos anos de 2025 a 2030.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/266-2026-1208027302"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 267/2026",
+     "sumario": "Altera a Resolução do Conselho de Ministros n.º 163/2021 , de 10 de dezembro, prevendo o reforço da despesa autorizada à Fundação para a Ciência e a Tecnologia, I. P., e a reprogramação dos encargos plurianuais relativos ao procedimento de candidatura à atribuição ou renovação do estatuto de laboratório associado.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/267-2026-1208027303"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 268/2026",
+     "sumario": "Suspende, parcialmente, pelo prazo de um ano, o Plano Diretor Municipal do Crato, bem como prorroga as respetivas medidas preventivas no âmbito do Empreendimento de Aproveitamento Hidráulico de Fins Múltiplos do Crato (Barragem do Pisão).",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/268-2026-1208027304"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 269/2026",
+     "sumario": "Autoriza a despesa e a respetiva distribuição plurianual relativa à participação de Portugal na Agência Espacial Europeia.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/269-2026-1208027305"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 270/2026",
+     "sumario": "Altera a Resolução do Conselho de Ministros n.º 160/2025 , de 23 de outubro, que autoriza o Instituto de Financiamento da Agricultura e Pescas, I. P., a realizar a despesa com a aquisição dos serviços necessários à realização de ações de controlo físico e ao funcionamento do sistema de vigilância de superfícies.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/270-2026-1208027306"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 271/2026",
+     "sumario": "Autoriza a Força Aérea a assumir o encargo plurianual e a realizar a respetiva despesa com a execução das empreitadas destinadas à adaptação e remodelação de infraestruturas preexistentes na Base Aérea n.º 11, em Beja, com vista a instalar a linha de montagem A-29N.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/271-2026-1208027307"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 272/2026",
+     "sumario": "Designa os membros do conselho diretivo do Instituto de Proteção e Assistência na Doença, I. P.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/272-2026-1208027308"
+    },
+    {
+     "tipo": "Aviso",
+     "titulo": "Aviso n.º 86/2026/1",
+     "sumario": "Torna pública a entrada em vigor, no dia 27 de novembro de 2026, do Acordo de Cooperação entre a República Portuguesa e a República de Angola na Área da Proteção Civil e Bombeiros, assinado em Lisboa, a 25 de julho de 2025.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/aviso/86-2026-1208027309"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 598/2026/1",
+     "sumario": "Aprova o mapa de pessoal dos trabalhadores que prestam apoio técnico e administrativo à Procuradoria Europeia em território nacional.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/598-2026-1208027310"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 599/2026/1",
+     "sumario": "Aprova a delimitação dos perímetros de proteção das captações de águas subterrâneas designadas por «AC7, AC8 e RA2» do polo de captação da Caxarias, localizadas no concelho de Ourém.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/599-2026-1208027311"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 600/2026/1",
+     "sumario": "Aprova a delimitação dos perímetros de proteção da captação de águas subterrâneas designada por «JK11» do polo de captação de Valada, localizada no concelho de Ourém.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/600-2026-1208027312"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 601/2026/1",
+     "sumario": "Aprova a delimitação dos perímetros de proteção da captação de águas subterrâneas designada por «JK4» do polo de captação de Vale da Meda, localizada no concelho de Ourém.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/601-2026-1208027313"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 602/2026/1",
+     "sumario": "Aprova a delimitação dos perímetros de proteção das captações de águas subterrâneas designadas por «FR2 e PS2» do polo de captação de Vale Sobreiro, localizadas no concelho de Ourém.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/602-2026-1208027314"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 603/2026/1",
+     "sumario": "Aprova a delimitação dos perímetros de proteção das captações de águas subterrâneas designadas por «AC6 e SL2» do polo de captação de Olival, localizadas no concelho de Ourém.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/603-2026-1208027315"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 604/2026/1",
+     "sumario": "Prorroga a vigência dos planos de ação no âmbito da Estratégia Nacional para a Igualdade e a Não Discriminação ― Portugal + Igual, para o período de 2023-2026.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/604-2026-1208027316"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 605/2026/1",
+     "sumario": "Estabelece uma derrogação à obrigação de apresentação por meios eletrónicos do documento de transporte de produtos da pesca antes da primeira venda, prevista no n.º 2 do artigo 68.º do Regulamento (CE) n.º 1224/2009 do Conselho, de 20 de novembro de 2009.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/605-2026-1208027317"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 108,
+   "diarios": [
+    "Diário da República n.º 250/2026, Suplemento, Série II de 2026-12-29",
+    "Diário da República n.º 250/2026, Série II de 2026-12-29"
+   ],
+   "sha256_ids": "acea9d50b457f8e9eb631ee1e9431c6a67fef74a2def05f57edcb77108193879"
+  },
+  "correspondencias": []
  }
 ]

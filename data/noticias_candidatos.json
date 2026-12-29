@@ -4389,5 +4389,110 @@
         "score": 1
       }
     ]
+  },
+  {
+    "data": "2026-12-29",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "OK",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 12,
+      "acao_social_escolar": 14,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 13,
+      "csi_idosos": 15
+    },
+    "candidatos": [
+      {
+        "titulo": "Prestação Social Única entra em vigor a 31 de dezembro e reúne 13 apoios sociais - O Atual",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-27",
+        "score": 4,
+        "decisao": "vencedor",
+        "motivo": "score=4, categoria=apoios"
+      },
+      {
+        "titulo": "Treze apoios desaparecem a 31 de dezembro: o que muda na carteira com a nova Prestação Social Única - Diário do Distrito",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-23",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única 2027: quem tem direito e valores - CA Notícias",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-29",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "De 16 mil para 5 mil euros: sindicatos denunciam corte no apoio da Segurança Social a trabalhadores com salários em atraso - CNN Portugal",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-23",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Aumento do salário mínimo altera o panorama da penhora de salários em Portugal - The Portugal News",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-28",
+        "score": 1,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-28"
+      },
+      {
+        "titulo": "Um em cada três alunos tem dificuldades económicas. Estes projetos tentam inverter a tendência - 24 Notícias",
+        "feed_nome": "acao_social_escolar",
+        "data_iso": "2026-12-27",
+        "score": 0,
+        "decisao": "rejeitado_score",
+        "motivo": "score <= 0"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Prestação Social Única entra em vigor a 31 de dezembro e reúne 13 apoios sociais - O Atual",
+        "feed_nome": "psu_pensoes",
+        "score": 4
+      }
+    ]
   }
 ]
