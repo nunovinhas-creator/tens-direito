@@ -8402,6 +8402,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 *Última revisão: 2026-12-26 (2) — A pedido do Nuno: vídeo da PSU, com guião e resultado aprovados por ele. 1 min 44 s, narração em português de Portugal e legendas: os 13 apoios que passam a PSU, o que fica de fora, o que acontece a quem já recebe e como se pede. Está em `prestacao-social-unica.html#video`, com o texto escrito por baixo; a página inicial ganhou só um cartão, porque as pessoas chegam pelas páginas da PSU (256 cliques contra 2, de 27/11 a 24/12). Factos lidos nos guias do site (DL 166/2026 e Portaria n.º 394/2026/1) e confirmados na notícia do gov.pt de 22/12/2026. Sem valores em euros. `scripts/montar_site.py` passa a aceitar `.mp4` em `assets/`. Evento GA4 novo, `video_psu`. Carimbos «Verificado a» inalterados.*
 
+*Última revisão: 2026-12-29 — Licença parental (#331): o Diário da República n.º 250/2026, de 29 de dezembro (1.ª Série, lido às 11:17), não traz a lei. `subsidio-parental.html` e `p/familia.html` passam a `data-rever-ate="2026-12-31"`, e a nota do guia diz «Estado confirmado a 29/12/2026»; o resto do texto e o carimbo «Verificado a» ficam iguais.*
+
 ---
 
 *Última revisão automática: 2026-12-28*
