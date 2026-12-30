@@ -145,6 +145,8 @@ ACTOS_QUE_TEM_DE_APANHAR = [
           "que regulamenta as condições da concessão de garantia pessoal pelo Estado para assegurar a realização de "
           "operações de crédito com vista à aquisição da primeira habitação própria permanente, prorrogando o prazo "
           "para a celebração dos contratos de crédito abrangidos pela referida garantia."), "tema-garantia-publica"),
+    (acto("Lei n.º 71-C/2026", "Alarga a licença parental inicial, alterando o Código do Trabalho e os "
+          "Decretos-Leis n.os 89/2009, de 9 de abril, e 91/2009, de 9 de abril."), "tema-familia"),
 ]
 
 # Ruído real da mesma corrida — nunca pode chegar à Issue.
@@ -532,3 +534,33 @@ def test_pipeline_corre_o_observador_e_nunca_esconde_um_erro():
     assert obs["if"] == iss["if"] == "${{ !cancelled() }}"
     commit = next(p for p in passos if p.get("name") == "Commit e push (único por dia)")
     assert "git add data/" in commit["run"] and "if" not in commit
+
+
+def test_varias_falhas_no_mesmo_dia_contam_um_dia():
+    """Com várias leituras por dia, um dia mau não abre a Issue dos 3 dias."""
+    falha = {"2026-12-30": {"ok": False, "erro": "HTTP 503"}}
+    e = {}
+    for _ in range(3):
+        e = o.actualizar_estado(e, falha, [], date(2026, 12, 30), "2026-12-30T20:00:00+00:00")
+    assert e["falhas_consecutivas"] == 1
+    e = o.actualizar_estado(e, falha, [], date(2026, 12, 31), "2026-12-31T10:00:00+00:00")
+    assert e["falhas_consecutivas"] == 2
+    bom = {"2026-12-31": {"ok": True, "actos": []}}
+    e = o.actualizar_estado(e, bom, [], date(2026, 12, 31), "2026-12-31T16:00:00+00:00")
+    assert e["falhas_consecutivas"] == 0
+    e = o.actualizar_estado(e, falha, [], date(2026, 12, 31), "2026-12-31T19:00:00+00:00")
+    assert e["falhas_consecutivas"] == 1
+
+
+def test_leituras_da_tarde_partilham_estado_e_fila_com_o_pipeline():
+    pasta = WORKFLOW.parent
+    diario = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    tarde = yaml.safe_load((pasta / "observador-dr.yml").read_text(encoding="utf-8"))
+    assert tarde["concurrency"] == diario["concurrency"]
+    for wf, job in ((diario, "pipeline"), (tarde, "observador")):
+        checkout = next(p for p in wf["jobs"][job]["steps"] if p.get("name") == "Checkout")
+        assert checkout["with"]["ref"] == "${{ github.ref }}"    # nunca o estado de quando foi pedida
+    nomes = [p["name"] for p in tarde["jobs"]["observador"]["steps"]]
+    ordem = ["Observador do Diário da República", "Issues do Observador do DR",
+             "Guardrail — só data/dr_observador/", "Commit e push do estado"]
+    assert [n for n in nomes if n in ordem] == ordem

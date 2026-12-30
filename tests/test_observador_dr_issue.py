@@ -94,6 +94,7 @@ def test_segunda_corrida_no_mesmo_dia_comenta_em_vez_de_duplicar():
                             "labels": ["dr-observador"]}]})
     assert criadas(s) == []
     assert [c[:2] for c in s["chamadas"] if c[0] == "comment"] == [["comment", 7]]
+    assert ["update", 7, "open"] in s["chamadas"]    # fechada de manhã: volta a abrir
 
 
 def test_sem_correspondencias_nao_cria_nada():

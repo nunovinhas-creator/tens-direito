@@ -1,5 +1,6 @@
 // Issues do Observador do Diário da República (scripts/observador_dr.py).
-// Chamado pelo passo "Issues do Observador do DR" de pipeline-diario.yml
+// Chamado pelo passo "Issues do Observador do DR" de pipeline-diario.yml e de
+// observador-dr.yml
 // (actions/github-script). Separado num ficheiro para ser testado em Node
 // (tests/test_observador_dr_issue.py) sem correr o workflow.
 //
@@ -89,7 +90,7 @@ function corpoSemLeitura(dados) {
   const f = dados.ultima_falha || {};
   return [
     `@${RESPONSAVEL} — o Observador do Diário da República não conseguiu ler o DR há ` +
-      `${dados.falhas_consecutivas} corridas seguidas. Enquanto isto durar, nada do que sair no DR é vigiado ` +
+      `${dados.falhas_consecutivas} dias seguidos. Enquanto isto durar, nada do que sair no DR é vigiado ` +
       `(as sentinelas antigas continuam a correr).`,
     ``,
     `**Datas por ler:** ${(f.datas || []).join(', ') || '—'}`,
@@ -204,7 +205,7 @@ async function executar({ github, context, fs, hoje, correu, caminho = '/tmp/dr_
   if ((dados.falhas_consecutivas || 0) >= (dados.limiar_issue || 3)) {
     resultado.semLeitura = await abrirOuComentar(github, context, TITULO_SEM_LEITURA, corpoSemLeitura(dados),
       ['fonte-bloqueada', 'dr-observador'],
-      `🔁 Continua sem ler (${dados.falhas_consecutivas} corridas seguidas) — ${hoje}.\n\n` +
+      `🔁 Continua sem ler (${dados.falhas_consecutivas} dias seguidos) — ${hoje}.\n\n` +
         ((dados.ultima_falha || {}).motivos || []).map(m => `- ${m}`).join('\n'));
   } else if (dados.estado === 'OK') {
     await fecharSeAberta(github, context, TITULO_SEM_LEITURA, 'fonte-bloqueada',
@@ -230,6 +231,12 @@ async function executar({ github, context, fs, hoje, correu, caminho = '/tmp/dr_
         owner: context.repo.owner, repo: context.repo.repo, issue_number: doDia.number,
         body: corpo,
       });
+      // Fechada de manhã, com um acto novo à tarde: volta a ficar por ver.
+      if (doDia.state === 'closed') {
+        await github.rest.issues.update({
+          owner: context.repo.owner, repo: context.repo.repo, issue_number: doDia.number, state: 'open',
+        });
+      }
       resultado.correspondencias = 'comentada';
     } else {
       await github.rest.issues.create({

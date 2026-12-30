@@ -350,6 +350,7 @@ em `tests/test_pesquisa_hero.py`, que extrai o JS/CSS directamente do
 | Ficheiro | Trigger | Função | `git push`? |
 |---|---|---|---|
 | `pipeline-diario.yml` | cron `0 6 * * *` | Scrape → detectar mudanças → notícias → validar valores → README → push único | ✅ sim (`data/`, `index.html`, `noticias.html`, `noticias-AAAA.html`, `README.md`, `HISTORICO.md`) |
+| `observador-dr.yml` | cron `17 9,12,15,18 * * *` + manual | Repete a leitura do Diário da República e as Issues dela (ver "OBSERVADOR DO DIÁRIO DA REPÚBLICA") | ✅ sim (só `data/dr_observador/`) |
 | `shadow-daily.yml` | `workflow_run` após "Pipeline Diário" + cron `0 8 * * *` (rede de segurança) | `run_shadow_daily.py`: Shadow Mode → analytics → relatório Markdown → guarda em `shadow_history/` | ✅ sim (só `shadow_history/*.md`) |
 | `verificar-links.yml` | cron `0 7 * * 1` (segunda) | lychee testa todos os links HTML + Issue se 404 | ❌ não |
 | `validar-conteudo.yml` | push para main `**.html` | Valida GA4, OG tags, JSON-LD, disclaimer, data verificação + HTML5 validator | ❌ não |
@@ -362,7 +363,8 @@ em `tests/test_pesquisa_hero.py`, que extrai o JS/CSS directamente do
 | `indexnow.yml` | `push` a main com `**.html` alterado + manual (`urls`) | `scripts/enviar_indexnow.py`: envia ao IndexNow (Bing, Yandex, Seznam…) as canónicas das páginas publicadas (raiz, `p/`, `documentos/`) alteradas no commit; `noindex` e canónicas de outro domínio ficam de fora; chave só no ficheiro `<chave>.txt` da raiz (exigido pelo protocolo, público por desenho — nunca escrita no script; não apagar); só 200/202 contam como enviado, o resto deixa o job vermelho. Pushes com GITHUB_TOKEN (pipeline) não o disparam. Testes: `tests/test_indexnow.py` | ❌ não — só lê (`contents: read`) |
 
 **`pipeline-diario.yml`, `shadow-daily.yml` e `calendario-mensal.yml` são os
-únicos que fazem `git push` de conteúdo, cada um com um âmbito de escrita
+únicos que fazem `git push` de conteúdo (`observador-dr.yml` só grava o estado
+do observador, que o pipeline também escreve), cada um com um âmbito de escrita
 disjunto e garantido por guardrail próprio** (ficheiros de conteúdo/dados vs.
 só `shadow_history/*.md` vs. só os dois JSON do calendário + a página do
 calendário entre marcadores CAL:* + a zona `CAL-HOME:*` do `index.html` +
@@ -4461,6 +4463,14 @@ República" do `pipeline-diario.yml`, logo a seguir ao estado das fontes) lê
 o sumário completo da 1.ª e da 2.ª Série de cada dia, suplementos
 incluídos, e compara cada acto com `data/vigilancia_dr.yaml`. Só avisa —
 nunca escreve valores nem páginas.
+
+**Várias leituras por dia** (2026-12-30): além da do pipeline,
+`observador-dr.yml` lê mais quatro vezes. A Lei n.º 71-C/2026 saiu num
+suplemento depois da leitura das 13:55 e só seria vista no dia seguinte. O
+GitHub atrasa os crons 6 a 10 horas; as horas foram escolhidas a contar com
+isso. Os dois workflows escrevem o mesmo estado: mesmo grupo `main-writes` e
+checkout da ponta da branch (`ref`). `falhas_consecutivas` conta dias, não
+corridas, e um acto novo reabre a Issue do dia se já estiver fechada.
 
 **Porque existe**: as sentinelas `dre_*` pesquisam uma frase exacta e
 recebem 8 a 14 resultados ordenados por relevância, não por data.

@@ -1,0 +1,104 @@
+name: Observador do DR (tarde e noite)
+
+# O pipeline diário lê o Diário da República uma vez, ao princípio da tarde.
+# O que sai depois só era visto no dia seguinte: a Lei n.º 71-C/2026 saiu num
+# suplemento depois da leitura das 13:55 de 30/12/2026. Estas corridas repetem
+# só o observador e as Issues dele.
+#
+# Horas: o GitHub atrasa os crons deste repositório 6 a 10 horas (medido em
+# dezembro de 2026). Com esse atraso, estas quatro caem entre o meio da tarde
+# e a madrugada; sem atraso, entre a manhã e o fim da tarde. Uma corrida
+# depois da meia-noite relê a véspera, por isso nada se perde.
+on:
+  schedule:
+    - cron: '17 9,12,15,18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+# O mesmo grupo do pipeline: os dois escrevem data/dr_observador/estado.json.
+concurrency:
+  group: main-writes
+  cancel-in-progress: false
+
+jobs:
+  observador:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      # Mesmo «hoje» em todos os passos, como no pipeline.
+      - name: Fixar o dia da corrida
+        run: echo "PIPELINE_HOJE=$(date -u +%Y-%m-%d)" >> "$GITHUB_ENV"
+
+      # ref explícito: lê a ponta da branch. Sem ele, uma corrida que esperou
+      # na fila usava o commit de quando foi pedida, com o estado antigo.
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref }}
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium --with-deps
+
+      # Mesmos limites e mesma ordem do pipeline-diario.yml (Steps 1b2 e 1b3):
+      # as Issues vêm antes do commit do estado.
+      - name: Observador do Diário da República
+        id: observador
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python3 scripts/observador_dr.py
+        env:
+          PYTHONUNBUFFERED: '1'
+
+      - name: Issues do Observador do DR
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          OBSERVADOR_CORREU: ${{ steps.observador.outcome == 'success' }}
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const m = require(`${process.env.GITHUB_WORKSPACE}/scripts/issue_observador_dr.js`);
+            const hoje = process.env.PIPELINE_HOJE || new Date().toISOString().slice(0, 10);
+            const r = await m.executar({ github, context, fs, hoje,
+                                         correu: process.env.OBSERVADOR_CORREU === 'true' });
+            console.log(`Observador do DR — issues: ${JSON.stringify(r)}`);
+
+      - name: Guardrail — só data/dr_observador/
+        run: |
+          FORA=$(git status --porcelain --untracked-files=all | cut -c4- | grep -v '^data/dr_observador/' || true)
+          if [ -n "$FORA" ]; then
+            echo "::error::Ficheiros alterados fora de data/dr_observador/: $FORA"
+            exit 1
+          fi
+
+      # Sem deploy nem smoke: estes ficheiros não são publicados no site.
+      - name: Commit e push do estado
+        if: steps.observador.outcome == 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/dr_observador/
+          if git diff --staged --quiet; then
+            echo "Sem alterações para commitar."
+          else
+            git commit -m "auto: observador do DR ${PIPELINE_HOJE}"
+            git pull --rebase --autostash origin "$GITHUB_REF_NAME"
+            git push
+          fi
+
+      - name: Falhar se o observador não correu
+        if: steps.observador.outcome != 'success'
+        run: |
+          echo "::error::O observador do DR terminou com erro — ver o passo dele."
+          exit 1
