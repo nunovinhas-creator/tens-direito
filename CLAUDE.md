@@ -4171,6 +4171,18 @@ Quando (e se) links de afiliados forem introduzidos:
 
 ---
 
+## ARTIGO CERTO — PROJETO IRMÃO (2026-12-30)
+
+Site à parte, de treino para provas de conhecimentos de concursos públicos. A
+ligação existe só em dois sítios: o cartão `#artigo-certo` de `sobre.html` e o
+bloco antes das fontes de `p/trabalho-rendimento.html`. Nunca a espalhar por
+menu, barra do topo, rodapé, simuladores, `comecar-aqui.html` ou páginas de
+apoios. O texto diz sempre que o treino completo é pago, e nunca que garante a
+aprovação ou tem ligação a entidades públicas. Guarda:
+`tests/test_ligacao_artigo_certo.py`.
+
+---
+
 ## CANAL DE WHATSAPP — GATILHO EDITORIAL DE PUBLICAÇÃO
 
 O convite ao canal (bloco `<!-- CANAL WHATSAPP -->` em `index.html` +

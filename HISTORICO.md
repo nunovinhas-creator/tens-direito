@@ -8417,3 +8417,7 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 ---
 
 *Última revisão: 2026-12-30 (2) — Observador do DR passa a ler também à tarde e à noite (`observador-dr.yml`), porque a Lei n.º 71-C/2026 saiu depois da leitura do dia. O #506 tinha retirado a regra `licenca-parental` sem deixar nenhum tema a cobri-la: «licença parental» e «parentalidade» entram em `tema-familia`. As falhas de leitura contam por dia e a Issue do dia reabre com um acto novo.*
+
+---
+
+*Última revisão: 2026-12-30 (3) — Ligação ao Artigo Certo, projeto irmão, só em `sobre.html` e `p/trabalho-rendimento.html`, com teste que impede que apareça noutra página. Sem revisão de factos: carimbos, `dateModified`, sitemap e JSON-LD ficam como estavam.*
