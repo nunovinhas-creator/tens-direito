@@ -1380,9 +1380,10 @@
  {
   "data": "2026-12-30",
   "serie_I": {
-   "actos": 12,
+   "actos": 16,
    "diarios": [
-    "Diário da República n.º 251/2026, de 30 de dezembro de 2026"
+    "Diário da República n.º 251/2026, de 30 de dezembro de 2026",
+    "Suplemento do Diário da República n.º 251/2026"
    ],
    "lista": [
     {
@@ -1456,33 +1457,49 @@
      "titulo": "Decreto Regulamentar Regional n.º 24/2026/A",
      "sumario": "Terceira alteração ao Decreto Regulamentar Regional n.º 22/2023/A , de 1 de agosto.",
      "link": "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/24-2026-1208256881"
+    },
+    {
+     "tipo": "Lei",
+     "titulo": "Lei n.º 71-C/2026",
+     "sumario": "Alarga a licença parental inicial, alterando o Código do Trabalho e os Decretos-Leis n.os 89/2009 , de 9 de abril, e 91/2009 , de 9 de abril.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/lei/71-c-2026-1208717979"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 235-A/2026",
+     "sumario": "Altera o Decreto-Lei n.º 115/2026 , de 16 de junho, que regula o regime de contratação de médicos em regime de prestação de serviço por parte dos estabelecimentos e serviços integrados no Serviço Nacional de Saúde.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/235-a-2026-1208717980"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 611-A/2026/1",
+     "sumario": "Procede à revisão e fixação das taxas unitárias do imposto sobre os produtos petrolíferos e energéticos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/611-a-2026-1208661816"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 611-B/2026/1",
+     "sumario": "Fixa as taxas unitárias do imposto sobre os produtos petrolíferos e energéticos (ISP) aplicáveis, no continente, à gasolina sem chumbo e ao gasóleo rodoviário.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/611-b-2026-1208728601"
     }
    ]
   },
   "serie_II": {
-   "actos": 302,
+   "actos": 356,
    "diarios": [
     "Diário da República n.º 251/2026, Suplemento, Série II de 2026-12-30",
     "Diário da República n.º 251/2026, Série II de 2026-12-30"
    ],
-   "sha256_ids": "fbfb1c514a2ceba8f90c82315778de6d20822d191ba7cfa6540f0505df0f34e1"
+   "sha256_ids": "ab1397ccf9dc15f21288758dd8c23dab84c5e0580327afff875eba47ecf002ec"
   },
   "correspondencias": [
    {
-    "titulo": "Regulamento n.º 1759/2026",
-    "serie": "II",
+    "titulo": "Lei n.º 71-C/2026",
+    "serie": "I",
     "regras": [
-     "tema-escolar"
+     "tema-familia"
     ],
-    "link": "https://diariodarepublica.pt/dr/detalhe/regulamento/1759-2026-1208241735"
-   },
-   {
-    "titulo": "Regulamento n.º 1760/2026",
-    "serie": "II",
-    "regras": [
-     "tema-escolar"
-    ],
-    "link": "https://diariodarepublica.pt/dr/detalhe/regulamento/1760-2026-1208241750"
+    "link": "https://diariodarepublica.pt/dr/detalhe/lei/71-c-2026-1208717979"
    }
   ]
  }
