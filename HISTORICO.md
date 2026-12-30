@@ -8409,3 +8409,7 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 ---
 
 *Última revisão automática: 2026-12-30*
+
+---
+
+*Última revisão: 2026-12-30 — Licença parental: Lei n.º 71-C/2026 publicada (Diário da República n.º 251/2026, Suplemento, 1.ª série), lida por inteiro no texto oficial. Saiu antes do Orçamento do Estado para 2027, por isso entra em vigor com ele (artigo 9.º). `subsidio-parental.html`, `o-que-muda-em-2027.html`, `p/familia.html`, `fontes.html` e `data/atlas.json` passam a «publicada», nunca a «em vigor». Corrigido: as condições das vítimas de violência doméstica estão no artigo 42.º, n.º 7 (não no artigo 40.º, n.º 21, que é a contraordenação), e a lei não diz que essa licença é paga a 100%. Entrada em `correcoes.html`; o carimbo da página fica em 13/11/2026, porque só foi reverificada a parte da nova lei. Observador do DR: saiu a regra `licenca-parental`; a `oe-2027` passa a listar as duas páginas.*

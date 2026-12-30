@@ -465,8 +465,18 @@ def _estado(p):
     return p.locator("#atlas-estado").text_content().replace("\u00a0", " ")
 
 
+def _com_uma_lei_por_publicar():
+    """A licença parental como estava antes de sair: promulgada a 21/12/2026, por publicar. Hoje nenhuma lei do mapa está assim."""
+    d = json.loads(json.dumps(DADOS))
+    ev = next(e for e in d["eventos"] if e["id"] == "parental-2027")
+    ev.update(data="2026-12-21", efeitos=None, estado="por-publicar", titulo="Licença parental: lei promulgada, por publicar",
+              resumo="Ainda não está em vigor.", antes=None, fonte="Promulgação de 21/12/2026")
+    d["eventos"].sort(key=lambda e: e["data"], reverse=True)
+    return json.dumps(d)
+
+
 def test_periodo_conta_as_publicadas_e_separa_as_que_faltam_publicar(abrir):
-    p, erros = abrir(ecra=COMPUTADOR)
+    p, erros = abrir(ecra=COMPUTADOR, dados=_com_uma_lei_por_publicar())
     assert _estado(p) == "12 alterações nos últimos 12 meses · 1 por publicar."
     _abre_mudancas(p)
     p.click('[data-janela="30"]')
@@ -503,7 +513,7 @@ LUZ = "AtlasDireitos.estado.cometas.filter(c => String(c.cor) === '205,239,106')
 
 
 def test_so_o_que_foi_publicado_larga_luz(abrir):
-    p, erros = abrir(ecra=COMPUTADOR)
+    p, erros = abrir(ecra=COMPUTADOR, dados=_com_uma_lei_por_publicar())
     _abre_mudancas(p)
     p.click('#atlas-lista [data-ev="parental-2027"]')
     assert _dia(p) == "21 de dezembro de 2026" and p.evaluate(LUZ) == 0
@@ -526,7 +536,7 @@ def test_a_psu_entra_sozinha_no_dia_em_que_comeca(abrir):
     comecam = [e["comeca"] for e in EVENTOS.values() if e.get("comeca")]
     assert p.locator('#atlas-lista [data-ev$="-comeca"] span b').all_inner_texts() == comecam
     assert p.locator("#atlas-lista [data-ev]").first.get_attribute("data-ev") == "dl166-comeca"
-    assert _estado(p) == "10 alterações nos últimos 12 meses · 1 por publicar."
+    assert _estado(p) == "11 alterações nos últimos 12 meses."
     p.click('#atlas-lista [data-ev="dl166-comeca"]')
     assert _dia(p) == "31 de dezembro de 2026" and p.evaluate(LUZ) > 0
     assert "Publicação em Diário da República: 13/08/2026. Produz efeitos a 31/12/2026." in p.locator("#atlas-dia").inner_text()
@@ -580,7 +590,7 @@ def test_procurar(abrir):
 
 def test_linha_do_tempo_com_o_teclado(abrir):
     """A linha do tempo continua à mão, e com o foco, enquanto se anda de dia em dia."""
-    p, erros = abrir(ecra=COMPUTADOR)
+    p, erros = abrir(ecra=COMPUTADOR, dados=_com_uma_lei_por_publicar())
     _abre_mudancas(p)
     fita = p.locator("#atlas-fita")
     fita.focus()
@@ -825,7 +835,7 @@ def test_visita_guiada_so_avanca_quando_se_pede(abrir):
 @pytest.mark.parametrize("largura", [320, 360, 390, 1280])
 def test_lista_diz_tudo_o_que_o_mapa_mostra(abrir, largura):
     """A lista é uma porta de entrada completa: todos os nós, todas as ligações dos dois lados e todas as alterações."""
-    p, erros = abrir(ecra={"width": largura, "height": 800})
+    p, erros = abrir(quando="2026-12-30T12:00:00Z", ecra={"width": largura, "height": 800})
     lista = p.locator("#atlas-texto")
     p.evaluate("document.querySelectorAll('#atlas-texto details').forEach(d => { d.open = true })")
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), "a página não pode deslizar para o lado"
@@ -1143,7 +1153,7 @@ def test_escondida_ou_fora_do_ecra_nao_desenha(abrir):
 
 
 def test_sem_canvas_fica_o_texto(abrir):
-    p, erros = abrir(antes="HTMLCanvasElement.prototype.getContext = () => null")
+    p, erros = abrir(quando="2026-12-30T12:00:00Z", antes="HTMLCanvasElement.prototype.getContext = () => null")
     assert p.locator("#atlas-lista").is_visible() and p.locator("#lista-psu").is_visible() and p.locator("[data-mapa]").count() == 0
     assert p.locator("#atlas-texto details").count() == len(NOS) + len(EVENTOS)
     assert p.locator(".atlas-cmd").is_hidden() and p.locator("#atlas-visita").is_hidden() and p.locator("#atlas-dica").is_hidden()

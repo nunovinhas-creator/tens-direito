@@ -2049,6 +2049,23 @@
  ],
  "eventos": [
   {
+   "id": "parental-2027",
+   "data": "2026-12-30",
+   "efeitos": "2027-01-01",
+   "estado": "confirmada",
+   "titulo": "Publicada a nova licença parental",
+   "resumo": "A Lei n.º 71-C/2026 alarga a licença parental inicial para 150, 180 ou 210 dias. Aplica-se às licenças que comecem a partir de 1 de janeiro de 2027 e entra em vigor com o Orçamento do Estado para 2027.",
+   "antes": "120, 150 ou 180 dias.",
+   "fonte": "Lei n.º 71-C/2026",
+   "artigo": null,
+   "pagina": "subsidio-parental.html",
+   "de": null,
+   "nos": [
+    "subsidio-parental"
+   ],
+   "arestas": []
+  },
+  {
    "id": "idade-2028",
    "data": "2026-12-23",
    "efeitos": "2027-01-01",
@@ -2067,23 +2084,6 @@
    "arestas": [
     "pensao-velhice--REQUIRES--idade-reforma"
    ]
-  },
-  {
-   "id": "parental-2027",
-   "data": "2026-12-21",
-   "efeitos": null,
-   "estado": "por-publicar",
-   "titulo": "Licença parental: lei promulgada, por publicar",
-   "resumo": "Ainda não está em vigor. Até à publicação aplicam-se as regras atuais.",
-   "antes": null,
-   "fonte": "Promulgação de 21/12/2026",
-   "artigo": null,
-   "pagina": "subsidio-parental.html",
-   "de": null,
-   "nos": [
-    "subsidio-parental"
-   ],
-   "arestas": []
   },
   {
    "id": "dl166",
