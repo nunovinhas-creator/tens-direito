@@ -4519,8 +4519,9 @@ exige que cada pillar tenha um tema); `termos` (basta um, sem acentos nem
 maiúsculas, fronteira de palavra à esquerda), `todos`, `excluir`,
 `tipos_acto`, `series`, `paginas` (têm de existir), `nota`. `ruido_serie2`
 corta da 2.ª Série os tipos (anúncios, contratos…), os emitentes
-autárquicos (regulamentos municipais não mudam regras nacionais) e os
-sumários de actos de pessoal (designações, mobilidades, concursos…).
+autárquicos e as instituições de ensino superior (regulamentos municipais
+ou de uma universidade não mudam regras nacionais) e os sumários de actos
+de pessoal (designações, mobilidades, concursos…).
 Medido em 14 dias reais (~3.900 actos): 9 correspondências, todas
 relevantes. Pendente cumprido → retirar a regra, ou passá-la a tema se a
 página continuar publicada e nenhum tema a cobrir (foi o que faltou à
