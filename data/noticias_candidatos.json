@@ -1,179 +1,5 @@
 [
   {
-    "data": "2026-12-15",
-    "saude_feeds": {
-      "abono_familia": "OK",
-      "subsidio_desemprego": "OK",
-      "rsi": "OK",
-      "psu_pensoes": "OK",
-      "acao_social_escolar": "OK",
-      "cuidador_informal": "OK",
-      "porta65_arrendamento": "OK",
-      "irs_fiscalidade": "OK",
-      "ias_valor_referencia": "OK",
-      "calendario_pagamentos_seg_social": "OK",
-      "habitacao_arrendamento": "OK",
-      "salario_minimo": "OK",
-      "csi_idosos": "OK"
-    },
-    "candidatos_por_feed": {
-      "abono_familia": 15,
-      "subsidio_desemprego": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "fora_da_janela_por_feed": {
-      "abono_familia": 14,
-      "subsidio_desemprego": 12,
-      "rsi": 11,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 12,
-      "csi_idosos": 12
-    },
-    "candidatos": [
-      {
-        "titulo": "Está a receber subsídio de desemprego? Pode ganhar mais 134 euros por mês através de um apoio do IEFP - Plataforma Media",
-        "feed_nome": "subsidio_desemprego",
-        "data_iso": "2026-12-14",
-        "score": 4,
-        "decisao": "vencedor",
-        "motivo": "score=4, categoria=emprego"
-      },
-      {
-        "titulo": "Subsídio de desemprego: uma conquista do 25 de Abril - Correio do Minho",
-        "feed_nome": "subsidio_desemprego",
-        "data_iso": "2026-12-11",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Beja lidera no Continente a proporção de beneficiários do RSI: apoio social chega, no máximo, a um quinto dos portugueses em risco de pobreza extrema - Rádio Pax",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-14",
-        "score": 2,
-        "decisao": "vencedor",
-        "motivo": "score=2, categoria=apoios"
-      },
-      {
-        "titulo": "Jovens internados em centros educativos mantêm direito ao abono de família? - SIC Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-08",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Há milhares de portugueses que podem receber mais 134 euros por mês da Segurança Social e nem sabem - 4gnews",
-        "feed_nome": "subsidio_desemprego",
-        "data_iso": "2026-12-13",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Rendimento Social de Inserção: Tempo médio de apoio quadruplica desde 2004 - Human Resources Portugal",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-14",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "RSI perdeu 60% dos beneficiários em 15 anos - CNN Portugal",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-10",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "RSI abrange 1,9% da população, cerca de 20 por cento das pessoas em pobreza extrema - PT Jornal",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-10",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Livraria Lello vai pagar em Portugal o salário mínimo praticado em Espanha - Imagens de Marca",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-10",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Salário mínimo aumenta em 2027 e este é o valor que vai receber na conta - 4gnews",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-13",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Complemento solidário para idosos atinge número recorde de beneficiários - Now Canal",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "\"É claro que André Ventura se espalhou ao comprido no número de pessoas que recebem o Complemento Solidário para Idosos\" - CNN Portugal",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Complemento solidário para idosos - Correio da Manhã",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-09",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Trabalhadores do handling da Ryanair em greve nos dias 27 e 28 de dezembro - CNN Portugal",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-11",
-        "score": 0,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      }
-    ],
-    "vencedores": [
-      {
-        "titulo": "Está a receber subsídio de desemprego? Pode ganhar mais 134 euros por mês através de um apoio do IEFP - Plataforma Media",
-        "feed_nome": "subsidio_desemprego",
-        "score": 4
-      },
-      {
-        "titulo": "Beja lidera no Continente a proporção de beneficiários do RSI: apoio social chega, no máximo, a um quinto dos portugueses em risco de pobreza extrema - Rádio Pax",
-        "feed_nome": "rsi",
-        "score": 2
-      }
-    ]
-  },
-  {
     "data": "2026-12-16",
     "saude_feeds": {
       "abono_familia": "OK",
@@ -4492,6 +4318,188 @@
         "titulo": "Prestação Social Única entra em vigor a 31 de dezembro e reúne 13 apoios sociais - O Atual",
         "feed_nome": "psu_pensoes",
         "score": 4
+      }
+    ]
+  },
+  {
+    "data": "2026-12-30",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "OK",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "abono_familia": 10,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 9,
+      "acao_social_escolar": 14,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 12,
+      "csi_idosos": 15
+    },
+    "candidatos": [
+      {
+        "titulo": "Prestação Social Única entra em vigor a 31 de dezembro e reúne 13 apoios sociais - O Atual",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-27",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-27"
+      },
+      {
+        "titulo": "Recebe RSI ou pensão social? O que muda com a nova Prestação Social Única - Ekonomista",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-29",
+        "score": 4,
+        "decisao": "vencedor",
+        "motivo": "score=4, categoria=apoios"
+      },
+      {
+        "titulo": "Treze apoios desaparecem a 31 de dezembro: o que muda na carteira com a nova Prestação Social Única - Diário do Distrito",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-23",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "13 apoios da Segurança Social vão desaparecer como os conhecemos e juntar-se num só em 2027: veja a lista completa - Diário do Distrito",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-29",
+        "score": 3,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única começa a ser paga em janeiro sem alterações do parlamento - RTP",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-30",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única: quem tem direito, quanto recebe e como pedir - CA Notícias",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-29",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Salário mínimo e pensões sobem em 2027, mas o suficiente para pagar as despesas? - SIC Notícias",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-29",
+        "score": 2,
+        "decisao": "vencedor",
+        "motivo": "score=2, categoria=emprego"
+      },
+      {
+        "titulo": "De 16 mil para 5 mil euros: sindicatos denunciam corte no apoio da Segurança Social a trabalhadores com salários em atraso - CNN Portugal",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-23",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Suplemento extraordinário do abono de família pago esta quarta-feira - RTP",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "\"Bónus\" do abono de família será pago esta quarta-feira - Jornal de Negócios",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Bónus no abono de família. Quem tem direito, quanto vai receber e quando? - ECO",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Suplemento extraordinário do abono de família é pago esta quarta-feira - Correio da Manhã",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "\"Bónus\" do abono de família será pago quarta-feira - Record",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Aumento do salário mínimo altera o panorama da penhora de salários em Portugal - The Portugal News",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-28",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'emprego' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Um em cada três alunos tem dificuldades económicas. Estes projetos tentam inverter a tendência - 24 Notícias",
+        "feed_nome": "acao_social_escolar",
+        "data_iso": "2026-12-27",
+        "score": 0,
+        "decisao": "rejeitado_score",
+        "motivo": "score <= 0"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Recebe RSI ou pensão social? O que muda com a nova Prestação Social Única - Ekonomista",
+        "feed_nome": "psu_pensoes",
+        "score": 4
+      },
+      {
+        "titulo": "Salário mínimo e pensões sobem em 2027, mas o suficiente para pagar as despesas? - SIC Notícias",
+        "feed_nome": "salario_minimo",
+        "score": 2
       }
     ]
   }

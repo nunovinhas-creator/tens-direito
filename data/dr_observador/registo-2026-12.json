@@ -1368,13 +1368,122 @@
    ]
   },
   "serie_II": {
-   "actos": 108,
+   "actos": 164,
    "diarios": [
     "Diário da República n.º 250/2026, Suplemento, Série II de 2026-12-29",
     "Diário da República n.º 250/2026, Série II de 2026-12-29"
    ],
-   "sha256_ids": "acea9d50b457f8e9eb631ee1e9431c6a67fef74a2def05f57edcb77108193879"
+   "sha256_ids": "eed9223513c4554a579ffac453410b1c8ca2b05d95d7f8691837bb25bdb55d52"
   },
   "correspondencias": []
+ },
+ {
+  "data": "2026-12-30",
+  "serie_I": {
+   "actos": 12,
+   "diarios": [
+    "Diário da República n.º 251/2026, de 30 de dezembro de 2026"
+   ],
+   "lista": [
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 273/2026",
+     "sumario": "Aprova o Plano Nacional de Integração.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/273-2026-1208242070"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 274/2026",
+     "sumario": "Autoriza a realização da despesa relativa à aquisição de serviços de recolha, transporte, tratamento e eliminação de animais mortos em exploração e a assunção de encargos plurianuais para os anos de 2027 e 2028.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/274-2026-1208242071"
+    },
+    {
+     "tipo": "Resolução do Conselho de Ministros",
+     "titulo": "Resolução do Conselho de Ministros n.º 275/2026",
+     "sumario": "Aprova o Plano de Ação 2026-2030 da Estratégia Nacional de Combate à Pobreza 2021-2030.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-conselho-ministros/275-2026-1208242072"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 606/2026/1",
+     "sumario": "Determinação do valor da taxa de juro de mora na cobrança das taxas de rota no espaço aéreo nas regiões de informação de voo.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/606-2026-1208242073"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 607/2026/1",
+     "sumario": "Aprova as novas instruções de preenchimento da declaração modelo 39 destinadas ao cumprimento da obrigação declarativa a que se refere a alínea b) do n.º 12 do artigo 119.º do Código do Imposto sobre o Rendimento das Pessoas Singulares.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/607-2026-1208242074"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 608/2026/1",
+     "sumario": "Fixa o montante percentual da taxa de justiça a atribuir ao Fundo de Cobrança Executiva da Segurança Social.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/608-2026-1208256875"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 609/2026/1",
+     "sumario": "Procede à classificação dos resíduos hospitalares e outros com potencial risco biológico e define as regras aplicáveis às respetivas operações de gestão.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/609-2026-1208256876"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 610/2026/1",
+     "sumario": "Procede à definição do regime especial de disponibilização pública para medicamentos destinados aos doentes de polineuropatia amiloidótica familiar (paramiloidose).",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/610-2026-1208256877"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 611/2026/1",
+     "sumario": "Fixa as normas regulamentares necessárias à repartição dos resultados líquidos de exploração dos jogos sociais atribuídos ao Ministério do Trabalho, Solidariedade e Segurança Social.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/611-2026-1208256878"
+    },
+    {
+     "tipo": "Decreto Legislativo Regional",
+     "titulo": "Decreto Legislativo Regional n.º 20/2026/M",
+     "sumario": "Aprova o Orçamento da Região Autónoma da Madeira para o ano de 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-legislativo-regional/20-2026-1208256879"
+    },
+    {
+     "tipo": "Resolução da Assembleia Legislativa da Região Autónoma da Madeira",
+     "titulo": "Resolução da Assembleia Legislativa da Região Autónoma da Madeira n.º 33/2026/M",
+     "sumario": "Aprova o Plano e Programa de Investimentos e Despesas de Desenvolvimento da Administração da Região Autónoma da Madeira para o ano de 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-legislativa-regiao-autonoma-madeira/33-2026-1208256880"
+    },
+    {
+     "tipo": "Decreto Regulamentar Regional",
+     "titulo": "Decreto Regulamentar Regional n.º 24/2026/A",
+     "sumario": "Terceira alteração ao Decreto Regulamentar Regional n.º 22/2023/A , de 1 de agosto.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-regulamentar-regional/24-2026-1208256881"
+    }
+   ]
+  },
+  "serie_II": {
+   "actos": 302,
+   "diarios": [
+    "Diário da República n.º 251/2026, Suplemento, Série II de 2026-12-30",
+    "Diário da República n.º 251/2026, Série II de 2026-12-30"
+   ],
+   "sha256_ids": "fbfb1c514a2ceba8f90c82315778de6d20822d191ba7cfa6540f0505df0f34e1"
+  },
+  "correspondencias": [
+   {
+    "titulo": "Regulamento n.º 1759/2026",
+    "serie": "II",
+    "regras": [
+     "tema-escolar"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/regulamento/1759-2026-1208241735"
+   },
+   {
+    "titulo": "Regulamento n.º 1760/2026",
+    "serie": "II",
+    "regras": [
+     "tema-escolar"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/regulamento/1760-2026-1208241750"
+   }
+  ]
  }
 ]
