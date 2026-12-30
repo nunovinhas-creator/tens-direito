@@ -45,6 +45,17 @@ ruido_serie2:
     - "Serviços Municipalizados"
     - "Comunidade Intermunicipal"
     - "Área Metropolitana"
+  # Instituições de ensino superior: regulamentos internos (bolsas próprias,
+  # orgânica dos serviços) só valem para os seus alunos. As regras nacionais
+  # vêm do Governo ou da DGES, que continuam vigiados. Casos: Regulamentos
+  # n.os 1759/2026 (Iscte) e 1760/2026 (Leiria e Oeste), issue #504.
+    - "Universidade"
+    - "Instituto Universitário"
+    - "Instituto Politécnico"
+    - "Iscte"
+    - "Escola Superior"
+    - "Serviços de Ação Social"
+    - "Serviços de Acção Social"
   # Começos de sumário de actos de pessoal e de gestão interna.
   sumario_comeca_por:
     - "Designa"

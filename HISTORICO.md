@@ -8404,6 +8404,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 *Última revisão: 2026-12-29 — Licença parental (#331): o Diário da República n.º 250/2026, de 29 de dezembro (1.ª Série, lido às 11:17), não traz a lei. `subsidio-parental.html` e `p/familia.html` passam a `data-rever-ate="2026-12-31"`, e a nota do guia diz «Estado confirmado a 29/12/2026»; o resto do texto e o carimbo «Verificado a» ficam iguais.*
 
+*Última revisão: 2026-12-30 — Observador do Diário da República (#504): dois falsos alarmes, os Regulamentos n.os 1759/2026 (bolsas de doutoramento do Iscte) e 1760/2026 (orgânica dos serviços de acção social da Universidade de Leiria e Oeste). Lidos no texto oficial: regras internas de cada instituição, nenhuma página muda. `data/vigilancia_dr.yaml` passa a ignorar, na 2.ª Série, os actos emitidos por instituições de ensino superior e pelos seus serviços de acção social; os do Governo e da DGES continuam vigiados, com teste.*
+
 ---
 
 *Última revisão automática: 2026-12-30*

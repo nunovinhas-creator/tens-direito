@@ -158,6 +158,11 @@ ACTOS_QUE_NAO_PODE_APANHAR = [
          serie="II", tipo="Aviso", emissor="Município de Sintra"),
     acto("Regulamento n.º 1657/2026", "Publica o Regulamento para Atribuição de Bolsas de Estudo na Freguesia de "
          "Foros de Arrão.", serie="II", tipo="Regulamento", emissor="Freguesia de Foros de Arrão"),
+    # Regulamentos internos de instituições de ensino superior (issue #504).
+    acto("Regulamento n.º 1759/2026", "Regulamento de Atribuição de Bolsas a Estudantes do 3.º Ciclo.",
+         serie="II", tipo="Regulamento", emissor="ISCTE - Instituto Universitário de Lisboa"),
+    acto("Regulamento n.º 1760/2026", "Aprova o Regulamento Orgânico dos Serviços de Ação Social Escolar da "
+         "Universidade de Leiria e Oeste.", serie="II", tipo="Regulamento", emissor="Universidade de Leiria e Oeste"),
     acto("Diretiva n.º 12-A/2025", "Aprova a repartição do financiamento dos custos com a tarifa social, "
          "respeitantes ao ano de 2026.", serie="II", tipo="Diretiva",
          emissor="Entidade Reguladora dos Serviços Energéticos"),
@@ -181,6 +186,17 @@ def test_lista_real_apanha_os_actos_de_referencia(regras, a, regra):
 @pytest.mark.parametrize("a", ACTOS_QUE_NAO_PODE_APANHAR, ids=[a["titulo"] for a in ACTOS_QUE_NAO_PODE_APANHAR])
 def test_lista_real_ignora_ruido_conhecido(regras, a):
     assert o.classificar([a], regras) == []
+
+
+def test_regras_nacionais_do_ensino_superior_continuam_vigiadas(regras):
+    # O corte é pelo emitente: um despacho do Governo ou da DGES na 2.ª Série
+    # sobre bolsas de estudo tem de continuar a chegar à Issue (sintético).
+    for emissor in ("Educação, Ciência e Inovação - Gabinete do Ministro",
+                    "Educação, Ciência e Inovação - Direção-Geral do Ensino Superior"):
+        a = acto("Despacho n.º 2/2027", "Altera o Regulamento de Atribuição de Bolsas de Estudo a Estudantes do "
+                 "Ensino Superior.", serie="II", tipo="Despacho", emissor=emissor)
+        res = o.classificar([a], regras)
+        assert res and "acao-social-ensino-superior" in res[0]["regras"], emissor
 
 
 # Pendentes do OE 2027 sem acto real ainda: sumários sintéticos, no estilo
