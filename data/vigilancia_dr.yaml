@@ -140,7 +140,8 @@ regras:
     tipos_acto: ["Lei"]
     termos: ["orçamento do estado para 2027"]
     paginas: [o-que-muda-em-2027.html, escaloes-irs-2027.html, irs-jovem.html, imt-jovem.html, simulador-imt-jovem.html,
-              deducao-rendas-irs.html, garantia-publica-credito-habitacao.html]
+              deducao-rendas-irs.html, garantia-publica-credito-habitacao.html, subsidio-parental.html, p/familia.html]
+    nota: "A Lei n.º 71-C/2026 (licença parental) entra em vigor com esta lei: passar as páginas a regras em vigor (issue #331)."
 
   - id: psu-regulamentacao
     tipo: pendente
@@ -169,14 +170,6 @@ regras:
     titulo: Revogação do Apoio Extraordinário à Renda / produto único do arrendamento
     termos: ["apoio extraordinário à renda", "decreto-lei n.o 20-b/2023", "porta 65", "arrendar para subarrendar"]
     paginas: [apoio-extraordinario-renda.html, porta-65.html, p/habitacao.html]
-
-  - id: licenca-parental
-    tipo: pendente
-    titulo: Lei da licença parental (Projeto de Lei n.º 176/XVII)
-    tipos_acto: ["Lei", "Decreto-Lei"]
-    termos: ["licença parental", "parentalidade"]
-    paginas: [subsidio-parental.html, assistencia-familia-filhos.html]
-    nota: "Mudar data-estado-legislativo do .aviso-lei para publicado (issue #331)."
 
   - id: fundo-emergencia-habitacao
     tipo: pendente

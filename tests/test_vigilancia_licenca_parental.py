@@ -69,9 +69,22 @@ def test_estado_publicado_exige_diploma_vigencia_e_condicoes():
     if _estado() != "publicado":
         return
     t = _texto()
-    assert re.search(r"Lei n\.º \d+/20\d\d", t), "falta o número do diploma publicado"
+    # «Decreto-Lei n.º 91/2009» também contém «Lei n.º 91/2009»: exigir o diploma exacto.
+    assert "Lei n.º 71-C/2026" in t, "falta o número do diploma publicado"
     assert re.search(r"entra(m)? em vigor|em vigor desde|produz efeitos", t, re.IGNORECASE)
     assert re.search(r"licenças? (que comecem|iniciadas)", t, re.IGNORECASE), "faltam as condições de aplicação"
+
+
+def test_publicada_nao_e_o_mesmo_que_em_vigor():
+    """A Lei n.º 71-C/2026 só entra em vigor com o Orçamento do Estado para 2027 (artigo 9.º).
+    Enquanto a página disser que o Orçamento ainda falta publicar, não pode dar a lei como em vigor."""
+    t = _texto()
+    if "ainda falta publicar" not in t:
+        return
+    m = re.search(r"nova lei[^.?]{0,60}(já|agora) está em vigor|em vigor desde 1 de janeiro de 2027", t, re.IGNORECASE)
+    assert not m, m.group(0)
+    assert re.search(r"entra em vigor com o Orçamento do Estado para 2027", t)
+
 
 def test_regista_a_votacao_final_global_de_16_de_outubro():
     t = _texto()
@@ -163,7 +176,7 @@ def test_jornada_continua_nao_e_apresentada_como_automatica():
 
 def test_situacoes_especiais_com_condicoes_e_nunca_automaticas():
     t = _texto()
-    assert "n.os 17 a 21" in t
+    assert "n.os 17 a 20" in t and "42.º, n.º 7" in t
     assert re.search(r"Famílias monoparentais:", t)
     assert re.search(r"Outros familiares:.{0,200}não é uma possibilidade aberta a todas", t)
     vd = re.search(r"Vítimas de violência doméstica:(.{0,500})", t).group(1)
