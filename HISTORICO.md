@@ -8421,3 +8421,7 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 ---
 
 *Última revisão: 2026-12-30 (3) — Ligação ao Artigo Certo, projeto irmão, só em `sobre.html` e `p/trabalho-rendimento.html`, com teste que impede que apareça noutra página. Sem revisão de factos: carimbos, `dateModified`, sitemap e JSON-LD ficam como estavam.*
+
+---
+
+*Última revisão: 2026-12-30 (4) — Barra do topo passa a dizer «Canal de WhatsApp do Tens Direito», em todas as páginas e larguras. O cartão do Artigo Certo entra também na página inicial, a seguir ao convite do canal.*
