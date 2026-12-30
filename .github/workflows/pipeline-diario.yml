@@ -37,6 +37,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Ponta da branch, não o commit do pedido: observador-dr.yml também
+          # escreve data/dr_observador/, e uma corrida que esperou na fila
+          # partia do estado antigo e entrava em conflito no push.
+          ref: ${{ github.ref }}
           fetch-depth: 2
 
       - name: Setup Python
@@ -669,6 +673,7 @@ jobs:
 
             const wf_info = {
               'pipeline-diario.yml': { cron: '`0 6 * * *` (diário 06:00 UTC)', fn: 'Pipeline único: scrape + detectar mudanças + notícias + validar + README + push' },
+              'observador-dr.yml': { cron: '`17 9,12,15,18 * * *` (4 vezes por dia)', fn: 'Repete a leitura do Diário da República + Issues + push de `data/dr_observador/`' },
               'verificar-links.yml': { cron: '`0 7 * * 1` (segunda 07:00 UTC)', fn: 'lychee testa todos os links HTML + Issue se 404' },
               'validar-conteudo.yml': { cron: 'push para main (`**.html`)', fn: 'Valida GA4, OG tags, JSON-LD, disclaimer, data verificação + HTML5 validator' },
             };

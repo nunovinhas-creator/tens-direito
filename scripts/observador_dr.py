@@ -464,7 +464,11 @@ def actualizar_estado(estado: dict, resultados: dict[str, dict], novos: list[dic
             estado["ultima_data_completa"] = min(ultima, ontem)
     falhas = [d for d, r in resultados.items() if not r["ok"]]
     if falhas:
-        estado["falhas_consecutivas"] = estado.get("falhas_consecutivas", 0) + 1
+        # Conta dias, não corridas: há várias leituras por dia.
+        anteriores = estado.get("falhas_consecutivas", 0)
+        if not anteriores or estado.get("ultimo_dia_falha") != hoje.isoformat():
+            estado["falhas_consecutivas"] = anteriores + 1
+        estado["ultimo_dia_falha"] = hoje.isoformat()
         estado["ultima_falha"] = {"em": agora_iso, "datas": falhas,
                                   "motivos": [resultados[d]["erro"] for d in falhas][:5]}
     else:

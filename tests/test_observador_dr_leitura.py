@@ -309,7 +309,8 @@ def test_orcamento_cabe_no_limite_do_passo():
     """Se o passo for morto pelo GitHub, nada é gravado: o orçamento tem de
     acabar com folga para a última tentativa (abrir a página inicial: 150 s)."""
     import yaml
-    wf = yaml.safe_load((RAIZ / ".github" / "workflows" / "pipeline-diario.yml").read_text(encoding="utf-8"))
-    passo = next(p for p in wf["jobs"]["pipeline"]["steps"] if p.get("id") == "observador")
     assert o.ORCAMENTO_S == 20 * 60
-    assert o.ORCAMENTO_S + 5 * 60 <= passo["timeout-minutes"] * 60
+    for nome, job in (("pipeline-diario.yml", "pipeline"), ("observador-dr.yml", "observador")):
+        wf = yaml.safe_load((RAIZ / ".github" / "workflows" / nome).read_text(encoding="utf-8"))
+        passo = next(p for p in wf["jobs"][job]["steps"] if p.get("id") == "observador")
+        assert o.ORCAMENTO_S + 5 * 60 <= passo["timeout-minutes"] * 60, nome

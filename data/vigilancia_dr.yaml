@@ -219,8 +219,8 @@ regras:
     titulo: Família e crianças
     termos: ["abono de família", "abono pré-natal", "prestações familiares", "prestações por encargos familiares",
              "garantia para a infância", "creche", "subsídio parental", "subsídio social parental",
-             "assistência a filho", "bonificação por deficiência", "proteção na parentalidade"]
-    paginas: [p/familia.html]
+             "assistência a filho", "bonificação por deficiência", "licença parental", "parentalidade"]
+    paginas: [p/familia.html, subsidio-parental.html]
 
   - id: tema-idosos-incapacidade
     tipo: tema
