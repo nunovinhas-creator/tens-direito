@@ -1,67 +1,72 @@
 {
   "abono_familia": {
-    "dias_consecutivos_morto": 0,
-    "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "dias_consecutivos_morto": 1,
+    "estado": "MORTO",
+    "ultima_ok": "2026-12-30",
+    "ultimo_dia_contado": "2026-12-31"
   },
   "acao_social_escolar": {
-    "dias_consecutivos_morto": 0,
-    "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "dias_consecutivos_morto": 1,
+    "estado": "MORTO",
+    "ultima_ok": "2026-12-30",
+    "ultimo_dia_contado": "2026-12-31"
   },
   "calendario_pagamentos_seg_social": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "csi_idosos": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "cuidador_informal": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "habitacao_arrendamento": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "ias_valor_referencia": {
-    "dias_consecutivos_morto": 0,
-    "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "dias_consecutivos_morto": 1,
+    "estado": "MORTO",
+    "ultima_ok": "2026-12-30",
+    "ultimo_dia_contado": "2026-12-31"
   },
   "irs_fiscalidade": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "porta65_arrendamento": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "psu_pensoes": {
-    "dias_consecutivos_morto": 0,
-    "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "dias_consecutivos_morto": 1,
+    "estado": "MORTO",
+    "ultima_ok": "2026-12-30",
+    "ultimo_dia_contado": "2026-12-31"
   },
   "rsi": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   },
   "salario_minimo": {
-    "dias_consecutivos_morto": 0,
-    "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "dias_consecutivos_morto": 1,
+    "estado": "MORTO",
+    "ultima_ok": "2026-12-30",
+    "ultimo_dia_contado": "2026-12-31"
   },
   "subsidio_desemprego": {
     "dias_consecutivos_morto": 0,
     "estado": "OK",
-    "ultima_ok": "2026-12-30"
+    "ultima_ok": "2026-12-31"
   }
 }

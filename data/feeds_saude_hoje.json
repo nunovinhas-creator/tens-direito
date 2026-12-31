@@ -2,10 +2,10 @@
   {
     "nome": "abono_familia",
     "url": "https://news.google.com/rss/search?q=abono+de+fam%C3%ADlia+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
-    "estado": "OK",
-    "motivo": "",
-    "n_entradas": 100,
-    "data": "2026-12-30"
+    "estado": "MORTO",
+    "motivo": "erro_parsing_xml",
+    "n_entradas": 0,
+    "data": "2026-12-31"
   },
   {
     "nome": "subsidio_desemprego",
@@ -13,7 +13,7 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-30"
+    "data": "2026-12-31"
   },
   {
     "nome": "rsi",
@@ -21,55 +21,55 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 95,
-    "data": "2026-12-30"
+    "data": "2026-12-31"
   },
   {
     "nome": "psu_pensoes",
     "url": "https://news.google.com/rss/search?q=presta%C3%A7%C3%A3o+social+%C3%BAnica+pens%C3%B5es+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
-    "estado": "OK",
-    "motivo": "",
-    "n_entradas": 100,
-    "data": "2026-12-30"
+    "estado": "MORTO",
+    "motivo": "erro_parsing_xml",
+    "n_entradas": 0,
+    "data": "2026-12-31"
   },
   {
     "nome": "acao_social_escolar",
     "url": "https://news.google.com/rss/search?q=a%C3%A7%C3%A3o+social+escolar+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
-    "estado": "OK",
-    "motivo": "",
-    "n_entradas": 74,
-    "data": "2026-12-30"
+    "estado": "MORTO",
+    "motivo": "erro_parsing_xml",
+    "n_entradas": 0,
+    "data": "2026-12-31"
   },
   {
     "nome": "cuidador_informal",
     "url": "https://news.google.com/rss/search?q=cuidador+informal+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 63,
-    "data": "2026-12-30"
+    "n_entradas": 64,
+    "data": "2026-12-31"
   },
   {
     "nome": "porta65_arrendamento",
     "url": "https://news.google.com/rss/search?q=Porta+65+arrendamento+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 75,
-    "data": "2026-12-30"
+    "n_entradas": 68,
+    "data": "2026-12-31"
   },
   {
     "nome": "irs_fiscalidade",
     "url": "https://news.google.com/rss/search?q=IRS+declara%C3%A7%C3%A3o+de+rendimentos+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
     "estado": "OK",
     "motivo": "",
-    "n_entradas": 95,
-    "data": "2026-12-30"
+    "n_entradas": 93,
+    "data": "2026-12-31"
   },
   {
     "nome": "ias_valor_referencia",
     "url": "https://news.google.com/rss/search?q=IAS+indexante+apoios+sociais+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
-    "estado": "OK",
-    "motivo": "",
-    "n_entradas": 53,
-    "data": "2026-12-30"
+    "estado": "MORTO",
+    "motivo": "erro_parsing_xml",
+    "n_entradas": 0,
+    "data": "2026-12-31"
   },
   {
     "nome": "calendario_pagamentos_seg_social",
@@ -77,7 +77,7 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-30"
+    "data": "2026-12-31"
   },
   {
     "nome": "habitacao_arrendamento",
@@ -85,15 +85,15 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 77,
-    "data": "2026-12-30"
+    "data": "2026-12-31"
   },
   {
     "nome": "salario_minimo",
     "url": "https://news.google.com/rss/search?q=sal%C3%A1rio+m%C3%ADnimo+nacional+portugal&hl=pt-PT&gl=PT&ceid=PT:pt",
-    "estado": "OK",
-    "motivo": "",
-    "n_entradas": 100,
-    "data": "2026-12-30"
+    "estado": "MORTO",
+    "motivo": "erro_parsing_xml",
+    "n_entradas": 0,
+    "data": "2026-12-31"
   },
   {
     "nome": "csi_idosos",
@@ -101,6 +101,6 @@
     "estado": "OK",
     "motivo": "",
     "n_entradas": 100,
-    "data": "2026-12-30"
+    "data": "2026-12-31"
   }
 ]

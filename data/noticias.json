@@ -1,6 +1,15 @@
 {
   "itens": [
     {
+      "data_iso": "2026-12-31",
+      "titulo": "Pagamentos Segurança Social janeiro 2027: pensões e subsídios",
+      "fonte_nome": "CA Notícias",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9fRG1xZVMwX1RRUVEtcTZRNHBxZW1TMUJQVFFtZFNhekIzb1JTYkxxSU9pUHFyTndjS3MxdGUxa2dZV3dmcHZBQlJ2ZGcyOGZuYV92aG9WUjJ2aTNnT1MxTTNzOHpaUnJaU0RrTG9VQUU?oc=5",
+      "resumo": "Pagamentos Segurança Social janeiro 2027: pensões e subsídios CA Notícias",
+      "categoria": "apoios",
+      "cluster_id": null
+    },
+    {
       "data_iso": "2026-12-29",
       "titulo": "Salário mínimo e pensões sobem em 2027, mas o suficiente para pagar as despesas?",
       "fonte_nome": "SIC Notícias",

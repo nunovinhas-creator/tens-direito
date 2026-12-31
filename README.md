@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **30 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **31 de dezembro de 2026**.
 
 ### Páginas publicadas
 
@@ -282,6 +282,7 @@ tens-direito/
 │       ├── indexnow.yml
 │       ├── integridade.yml
 │       ├── limpar-branches.yml
+│       ├── observador-dr.yml
 │       ├── pipeline-diario.yml
 │       ├── publicar-site.yml
 │       ├── shadow-daily.yml
@@ -427,6 +428,7 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 | `indexnow.yml` | — | indexnow |
 | `integridade.yml` | — | integridade |
 | `limpar-branches.yml` | — | limpar-branches |
+| `observador-dr.yml` | `17 9,12,15,18 * * *` (4 vezes por dia) | Repete a leitura do Diário da República + Issues + push de `data/dr_observador/` |
 | `pipeline-diario.yml` | `0 6 * * *` (diário 06:00 UTC) | Pipeline único: scrape + detectar mudanças + notícias + validar + README + push |
 | `publicar-site.yml` | — | publicar-site |
 | `shadow-daily.yml` | — | shadow-daily |
@@ -503,6 +505,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 30 de dezembro de 2026 às 13:55 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 31 de dezembro de 2026 às 14:11 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->

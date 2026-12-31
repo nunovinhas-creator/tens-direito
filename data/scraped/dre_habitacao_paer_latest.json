@@ -1,7 +1,7 @@
 {
   "url": "https://diariodarepublica.pt/dr/pesquisa",
   "url_original": "https://diariodarepublica.pt/dr/home",
-  "data_acesso": "2026-12-18T12:07:11.815301+00:00",
+  "data_acesso": "2026-12-31T14:10:45.057386+00:00",
   "status": "ok",
   "conteudo_extraido": {
     "titulo": "Resultados de pesquisa: \"apoio extraordinário à renda\"",
@@ -17,10 +17,10 @@
       "Decreto-Lei n.º 105/2026 - Diário da República n.º 101/2026, Série I de 2026-05-26",
       "Lei n.º 73-A/2025 - Diário da República n.º 250/2025, Suplemento, Série I de 2025-12-30",
       "Lei n.º 45-A/2024 - Diário da República n.º 253/2024, Suplemento, Série I de 2024-12-31",
+      "Lei n.º 71-D/2026 - Diário da República n.º 252/2026, Suplemento, Série I de 2026-12-31",
       "Lei n.º 82/2023 - Diário da República n.º 250/2023, Série I de 2023-12-29",
       "Regulamento n.º 576/2021 - Diário da República n.º 121/2021, Série II de 2021-06-24",
-      "Regulamento n.º 275/2025 - Diário da República n.º 39/2025, Série II de 2025-02-25",
-      "Regulamento n.º 791/2023 - Diário da República n.º 140/2023, Série II de 2023-07-20"
+      "Regulamento n.º 275/2025 - Diário da República n.º 39/2025, Série II de 2025-02-25"
     ],
     "itens_lista": [
       "Decreto-Lei n.º 130/2023 - Diário da República n.º 248/2023, Série I de 2023-12-27",
@@ -28,6 +28,7 @@
       "Decreto-Lei n.º 13-A/2025 - Diário da República n.º 48/2025, Suplemento, Série I de 2025-03-10",
       "Decreto-Lei n.º 105/2026 - Diário da República n.º 101/2026, Série I de 2026-05-26",
       "Lei n.º 73-A/2025 - Diário da República n.º 250/2025, Suplemento, Série I de 2025-12-30",
+      "Lei n.º 71-D/2026 - Diário da República n.º 252/2026, Suplemento, Série I de 2026-12-31",
       "Regulamento n.º 576/2021 - Diário da República n.º 121/2021, Série II de 2021-06-24",
       "Regulamento n.º 275/2025 - Diário da República n.º 39/2025, Série II de 2025-02-25",
       "Regulamento n.º 791/2023 - Diário da República n.º 140/2023, Série II de 2023-07-20",
@@ -40,10 +41,9 @@
       "Regulamento n.º 1124-A/2026 - Diário da República n.º 160/2026, Suplemento, Série II de 2026-08-19",
       "Parecer n.º 3/2024 - Diário da República n.º 215/2024, Série II de 2024-11-06",
       "Aviso n.º 9716/2026/2 - Diário da República n.º 82/2026, Série II de 2026-04-28",
-      "Aviso n.º 3384/2026/2 - Diário da República n.º 32/2026, Série II de 2026-02-16",
-      "Parecer n.º 1/2026 - Diário da República n.º 15/2026, Série II de 2026-01-22"
+      "Aviso n.º 3384/2026/2 - Diário da República n.º 32/2026, Série II de 2026-02-16"
     ]
   },
   "nota": "DRE — vigiar revogação do PAER ou reforma dos apoios ao arrendamento",
-  "hash_conteudo": "79f3bf18063d9622fb54ab2ed38bd2319f28279b47b5e87296ec85f8215c90a4"
+  "hash_conteudo": "98236812fe7b0c94f96c46793b9094afe75b3419e26047028c913031bf6304f4"
 }
