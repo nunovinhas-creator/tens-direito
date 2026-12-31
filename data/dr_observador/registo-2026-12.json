@@ -1506,7 +1506,7 @@
  {
   "data": "2026-12-31",
   "serie_I": {
-   "actos": 21,
+   "actos": 28,
    "diarios": [
     "Diário da República n.º 252/2026, de 31 de dezembro de 2026",
     "Suplemento do Diário da República n.º 252/2026"
@@ -1637,6 +1637,48 @@
      "titulo": "Lei n.º 71-D/2026",
      "sumario": "Orçamento do Estado para 2027.",
      "link": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 236-A/2026",
+     "sumario": "Atualiza a base remuneratória da Administração Pública, os montantes pecuniários dos níveis remuneratórios da tabela remuneratória única, as remunerações base e determinados suplementos remuneratórios, bem como os montantes das ajudas de custo e dos subsídios de transporte dos trabalhadores da Administração Pública.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-a-2026-1208661858"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 236-B/2026",
+     "sumario": "Atualiza o valor da retribuição mínima mensal garantida para 2027 e estabelece um regime excecional de atualização extraordinária do preço de determinados contratos de aquisição de serviços com duração plurianual.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859"
+    },
+    {
+     "tipo": "Decreto-Lei",
+     "titulo": "Decreto-Lei n.º 236-C/2026",
+     "sumario": "Estabelece um regime excecional e temporário de gestão de lamas de estações de tratamento de águas residuais e outros resíduos biodegradáveis, cujo tratamento tenha sido comprometido pela indisponibilidade súbita dos operadores de gestão de resíduos.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-c-2026-1208661860"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 620-B/2026/1",
+     "sumario": "Procede à atualização do valor de referência do complemento solidário para idosos e do montante do complemento solidário para idosos que se encontra a ser atribuído.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-b-2026-1208661861"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 620-C/2026/1",
+     "sumario": "Procede à atualização anual das pensões e de outras prestações sociais atribuídas pelo sistema de segurança social, das pensões do regime de proteção social convergente atribuídas pela CGA e das pensões por incapacidade permanente para o trabalho e por morte decorrentes de doença profissional, para o ano de 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-c-2026-1208661862"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 620-D/2026/1",
+     "sumario": "Fixa o valor de referência da prestação social única, o valor da renda de referência e o montante do teto máximo de base não contributiva, para o ano de 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-d-2026-1208661863"
+    },
+    {
+     "tipo": "Portaria",
+     "titulo": "Portaria n.º 620-E/2026/1",
+     "sumario": "Procede à atualização anual do valor do indexante dos apoios sociais (IAS), para o ano de 2027.",
+     "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
     }
    ]
   },
@@ -1650,12 +1692,48 @@
   },
   "correspondencias": [
    {
-    "titulo": "Lei n.º 71-D/2026",
+    "titulo": "Decreto-Lei n.º 236-B/2026",
     "serie": "I",
     "regras": [
-     "oe-2027"
+     "salario-minimo-2027",
+     "tema-trabalho-rendimento"
     ],
-    "link": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855"
+    "link": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859"
+   },
+   {
+    "titulo": "Portaria n.º 620-B/2026/1",
+    "serie": "I",
+    "regras": [
+     "tema-idosos-incapacidade"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-b-2026-1208661861"
+   },
+   {
+    "titulo": "Portaria n.º 620-C/2026/1",
+    "serie": "I",
+    "regras": [
+     "pensoes-2027",
+     "tema-seguranca-social"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-c-2026-1208661862"
+   },
+   {
+    "titulo": "Portaria n.º 620-D/2026/1",
+    "serie": "I",
+    "regras": [
+     "psu-regulamentacao",
+     "tema-psu"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-d-2026-1208661863"
+   },
+   {
+    "titulo": "Portaria n.º 620-E/2026/1",
+    "serie": "I",
+    "regras": [
+     "ias-2027",
+     "tema-trabalho-rendimento"
+    ],
+    "link": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
    }
   ]
  }
