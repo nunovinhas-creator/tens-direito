@@ -813,11 +813,11 @@
         "verificado_em": "2026-10-05"
       },
       "tarifa_social_luz_rendimento_anual_max_eur": {
-        "descricao": "Tarifa social da luz — rendimento anual máximo do agregado (critério de rendimento, só na luz); valor fixo na lei, não indexado ao IAS",
+        "descricao": "Tarifa social da luz — rendimento anual máximo do agregado (critério de rendimento, desde 1/1/2027 vale também para o gás natural, Lei n.º 71-D/2026, art. 360.º); até 2026, valor fixo na lei; desde 2027, atualizado todos os anos com o IAS",
         "unidade": "EUR/ano",
         "valor": 6272.64,
         "vigencia_inicio": "2023-01-01",
-        "referencia_legal": "Decreto-Lei n.º 15/2022, art. 199.º, n.º 4, na redação da Lei n.º 24-D/2022 (substituiu os 5.808 €, com efeitos a 1 de janeiro de 2023)",
+        "referencia_legal": "Decreto-Lei n.º 15/2022, art. 196.º, n.º 4, na redação da Lei n.º 24-D/2022 (substituiu os 5.808 €, com efeitos a 1 de janeiro de 2023)",
         "fonte_url": "https://diariodarepublica.pt",
         "fonte_url_complementar": null,
         "verificado_em": "2026-10-05"
@@ -827,7 +827,7 @@
         "unidade": "ratio (0-1)",
         "valor": 0.5,
         "vigencia_inicio": "2022-01-14",
-        "referencia_legal": "Decreto-Lei n.º 15/2022, art. 199.º, n.º 4, na redação em vigor",
+        "referencia_legal": "Decreto-Lei n.º 15/2022, art. 196.º, n.º 4, na redação em vigor",
         "fonte_url": "https://diariodarepublica.pt",
         "fonte_url_complementar": null,
         "verificado_em": "2026-10-05"
@@ -837,7 +837,7 @@
         "unidade": "pessoas",
         "valor": 10,
         "vigencia_inicio": "2022-01-14",
-        "referencia_legal": "Decreto-Lei n.º 15/2022, art. 199.º, n.º 4, na redação em vigor",
+        "referencia_legal": "Decreto-Lei n.º 15/2022, art. 196.º, n.º 4, na redação em vigor",
         "fonte_url": "https://diariodarepublica.pt",
         "fonte_url_complementar": null,
         "verificado_em": "2026-10-05"

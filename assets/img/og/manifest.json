@@ -277,7 +277,7 @@
   "escaloes-irs-2027": {
     "chip": "Trabalho e Rendimento",
     "pagina": "escaloes-irs-2027.html",
-    "titulo": "Escalões de IRS 2027 e mínimo de existência: a tabela aprovada"
+    "titulo": "Escalões de IRS 2027 e mínimo de existência: a tabela em vigor"
   },
   "fontes": {
     "chip": null,
@@ -292,7 +292,7 @@
   "garantia-publica-credito-habitacao": {
     "chip": "Habitação",
     "pagina": "garantia-publica-credito-habitacao.html",
-    "titulo": "Garantia Pública 2026: crédito habitação jovem até 100%"
+    "titulo": "Garantia Pública 2027: crédito habitação jovem até 100%"
   },
   "ias-2027": {
     "chip": "Trabalho e Rendimento",
@@ -317,7 +317,7 @@
   "imt-jovem": {
     "chip": "Habitação",
     "pagina": "imt-jovem.html",
-    "titulo": "IMT Jovem 2026: isenção até 330.539 € na 1.ª casa"
+    "titulo": "IMT Jovem 2027: isenção até 338.141 € na 1.ª casa"
   },
   "index": {
     "chip": null,
@@ -577,7 +577,7 @@
   "simulador-imt-jovem": {
     "chip": "Habitação",
     "pagina": "simulador-imt-jovem.html",
-    "titulo": "Simulador de IMT Jovem 2026 — quanto poupas na primeira casa"
+    "titulo": "Simulador de IMT Jovem 2027 — quanto poupas na primeira casa"
   },
   "simulador-psu": {
     "chip": "Prestação Social Única",
@@ -627,7 +627,7 @@
   "subsidio-parental": {
     "chip": "Família e Crianças",
     "pagina": "subsidio-parental.html",
-    "titulo": "Licença parental 2026: dias, valores e como pedir o subsídio parental"
+    "titulo": "Licença parental 2027: dias, valores e como pedir o subsídio parental"
   },
   "subsidio-por-morte": {
     "chip": "Reformas e Pensões",

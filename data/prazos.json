@@ -47,17 +47,6 @@
       "frase": "O regime produz efeitos a 31 de dezembro de 2026"
     },
     {
-      "id": "o-que-muda-em-2027",
-      "pagina": "o-que-muda-em-2027.html",
-      "tipo": "data",
-      "inicio": null,
-      "fim": "2026-12-31",
-      "icone": "🗓️",
-      "titulo": "O que muda em 2027",
-      "texto": "PSU, idade da reforma, pensões e salário mínimo: o que já está decidido e o que fica fixado no fim de dezembro de 2026.",
-      "frase": "os valores finais só ficam fixados no fim de dezembro de 2026"
-    },
-    {
       "id": "passe-sub23",
       "pagina": "passe-sub23.html",
       "tipo": "permanente",

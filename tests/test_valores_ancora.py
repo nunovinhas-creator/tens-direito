@@ -843,16 +843,37 @@ def _param_habitacao(nome: str):
     return _HABITACAO[nome]["valor"]
 
 
+def _param_habitacao_em(nome: str, dia: date):
+    """Valor vigente num dia concreto, lido do YAML — para comparar com
+    documentos de um ano fixo (ex.: o folheto da AT de janeiro de 2026)."""
+    bruto = yaml.safe_load((PARAMETROS_DIR / "habitacao.yaml").read_text(encoding="utf-8"))
+    entradas = sorted(
+        (date.fromisoformat(str(v["vigencia_inicio"])), v["valor"]) for v in bruto[nome]["valores"]
+    )
+    return [valor for inicio, valor in entradas if inicio <= dia][-1]
+
+
+def _param_habitacao_publicado(nome: str):
+    """O valor mais recente já publicado em lei, mesmo que só entre em vigor
+    a 1 de janeiro: é o que o título e a descrição mostram. Os testes do
+    corpo exigem também o valor vigente no dia, por isso a página é verdadeira
+    antes e depois da viragem do ano."""
+    return _param_habitacao_em(nome, date.max)
+
+
+FIM_DE_2026 = date(2026, 12, 31)
+
+
 def test_imt_jovem_title_valor_isencao_total():
     title = _title("imt-jovem.html")
-    assert _valores_eur_inteiros(title) == [_param_habitacao("imt_isencao_total_limite_eur")], title
+    assert _valores_eur_inteiros(title) == [_param_habitacao_publicado("imt_isencao_total_limite_eur")], title
 
 
 def test_imt_jovem_meta_description_isencao_total_e_parcial():
     desc = _meta_description("imt-jovem.html")
     valores = _valores_eur_inteiros(desc)
-    assert _param_habitacao("imt_isencao_total_limite_eur") in valores, desc
-    assert _param_habitacao("imt_isencao_parcial_limite_eur") in valores, desc
+    assert _param_habitacao_publicado("imt_isencao_total_limite_eur") in valores, desc
+    assert _param_habitacao_publicado("imt_isencao_parcial_limite_eur") in valores, desc
     assert _param_habitacao("imt_taxa_sobre_excedente_pct") in _percentagens(desc), desc
 
 
@@ -861,13 +882,15 @@ def test_imt_jovem_og_tags_espelham_title_e_description():
     assert _meta_og("imt-jovem.html", "og:description") == _meta_description("imt-jovem.html")
 
 
-def test_imt_jovem_escaloes_2026_no_corpo_batem_com_o_yaml():
+def test_imt_jovem_escaloes_no_corpo_batem_com_o_yaml():
     html = _ler("imt-jovem.html")
     total = _param_habitacao("imt_isencao_total_limite_eur")
     parcial = _param_habitacao("imt_isencao_parcial_limite_eur")
     # Formata como PT (milhares com ponto) para comparar com o texto real.
     assert f"{total:,}".replace(",", ".") in html
     assert f"{parcial:,}".replace(",", ".") in html
+    for nome in ("imt_isencao_total_limite_eur", "imt_isencao_parcial_limite_eur"):
+        assert f"{_param_habitacao_publicado(nome):,}".replace(",", ".") in html, nome
     assert f"{_param_habitacao('imt_prazo_afetacao_meses')} meses" in html
     assert f"{_param_habitacao('imt_prazo_manutencao_anos')} anos" in html
 
@@ -914,8 +937,8 @@ def test_imt_jovem_parcela_a_abater_bate_com_o_folheto_da_at():
     n.º 40129/2026, de 6 de janeiro): 26.443,12€ (Continente) e
     33.053,92€ (Regiões Autónomas)."""
     taxa = _param_habitacao("imt_taxa_sobre_excedente_pct") / 100
-    assert round(_param_habitacao("imt_isencao_total_limite_eur") * taxa, 2) == 26443.12
-    assert round(_param_habitacao("imt_ra_isencao_total_limite_eur") * taxa, 2) == 33053.92
+    assert round(_param_habitacao_em("imt_isencao_total_limite_eur", FIM_DE_2026) * taxa, 2) == 26443.12
+    assert round(_param_habitacao_em("imt_ra_isencao_total_limite_eur", FIM_DE_2026) * taxa, 2) == 33053.92
 
 
 def test_imt_jovem_exclusao_de_terrenos_presente_na_pagina():
@@ -938,12 +961,16 @@ def test_imt_jovem_deducao_selo_bate_com_o_folheto_da_at():
     isenção total × a taxa do Selo já parametrizados. Falha sozinho se
     qualquer um dos dois divergir do valor publicado pela AT."""
     taxa_selo = _param_habitacao("is_aquisicao_taxa_pct") / 100
-    deducao_maxima = round(_param_habitacao("imt_isencao_total_limite_eur") * taxa_selo, 2)
-    assert deducao_maxima == 2644.31
+    assert round(_param_habitacao_em("imt_isencao_total_limite_eur", FIM_DE_2026) * taxa_selo, 2) == 2644.31
     html = _ler("imt-jovem.html")
-    assert deducao_maxima in _valores_eur(html), (
-        f"dedução máxima do Selo ({deducao_maxima}€) ausente do corpo de imt-jovem.html"
-    )
+    for limite in (
+        _param_habitacao("imt_isencao_total_limite_eur"),
+        _param_habitacao_publicado("imt_isencao_total_limite_eur"),
+    ):
+        deducao_maxima = round(limite * taxa_selo, 2)
+        assert deducao_maxima in _valores_eur(html), (
+            f"dedução máxima do Selo ({deducao_maxima}€) ausente do corpo de imt-jovem.html"
+        )
 
 
 def test_garantia_publica_meta_description_percentagem_e_valor_imovel():
@@ -967,6 +994,8 @@ def test_garantia_publica_prazo_e_condicoes_no_corpo_batem_com_o_yaml():
     assert f"{_param_habitacao('garantia_duracao_anos')} anos" in html
     rendimento = _param_habitacao("garantia_rendimento_max_anual_eur")
     assert f"{rendimento:,}".replace(",", ".") in html
+    publicado = _param_habitacao_publicado("garantia_rendimento_max_anual_eur")
+    assert f"{publicado:,}".replace(",", ".") in html
 
 
 def test_habitacao_pillar_menciona_os_mesmos_limiares_das_paginas_filhas():
@@ -975,7 +1004,7 @@ def test_habitacao_pillar_menciona_os_mesmos_limiares_das_paginas_filhas():
     garantia-publica-credito-habitacao.html — canário de consistência
     entre o resumo do hub e o detalhe de cada guia."""
     pillar = _ler("p/habitacao.html")
-    assert f"{_param_habitacao('imt_isencao_total_limite_eur'):,}".replace(",", ".") in pillar
+    assert f"{_param_habitacao_publicado('imt_isencao_total_limite_eur'):,}".replace(",", ".") in pillar
     assert _param_habitacao("garantia_percentagem_max_pct") in _percentagens(pillar)
 
 
@@ -994,7 +1023,9 @@ def test_imt_geral_hpp_ra_bate_com_o_folheto_da_at_janeiro_2026():
     reutilizados de parâmetros já existentes (nunca duplicados) — por
     isso não são reafirmados aqui, só os valores genuinamente novos
     desta sessão."""
-    p = _param_habitacao
+    def p(nome):
+        return _param_habitacao_em(nome, FIM_DE_2026)
+
     assert p("imt_geral_hpp_ra_limite_isento_eur") == 132933
     assert p("imt_geral_hpp_ra_esc2_limite_eur") == 181838
     assert p("imt_geral_hpp_ra_esc2_abater_eur") == 2658.66

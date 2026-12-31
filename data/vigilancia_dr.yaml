@@ -134,15 +134,6 @@ regras:
     excluir: ["acidentes de trabalho"]
     paginas: [aumento-pensoes-2027.html, o-que-muda-em-2027.html, decimo-quarto-mes-pensoes.html, p/reformas.html]
 
-  - id: oe-2027
-    tipo: pendente
-    titulo: Lei do Orçamento do Estado para 2027
-    tipos_acto: ["Lei"]
-    termos: ["orçamento do estado para 2027"]
-    paginas: [o-que-muda-em-2027.html, escaloes-irs-2027.html, irs-jovem.html, imt-jovem.html, simulador-imt-jovem.html,
-              deducao-rendas-irs.html, garantia-publica-credito-habitacao.html, subsidio-parental.html, p/familia.html]
-    nota: "A Lei n.º 71-C/2026 (licença parental) entra em vigor com esta lei: passar as páginas a regras em vigor (issue #331)."
-
   - id: psu-regulamentacao
     tipo: pendente
     titulo: Portaria de regulamentação da PSU (art. 17.º; arts. 32.º/59.º)
