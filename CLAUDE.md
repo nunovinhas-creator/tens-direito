@@ -1699,14 +1699,11 @@ homepage (`.cal-topo-regiao`); na homepage a zona `CAL-HOME` fica logo a
 seguir aos marcadores, fora deles — os dois scripts nunca escrevem um por
 cima do outro.
 
-- **Duas mensagens**, alternadas com fade (6 s cada): «🔔 Recebe no
-  WhatsApp o aviso na véspera de cada pagamento da Segurança Social →»
-  (canal, `utm_content=barra_topo`, `target="_blank" rel="noopener"`) e
+- **Duas mensagens**, alternadas com fade (6 s cada): «🔔 Canal de
+  WhatsApp do Tens Direito →» (igual em todas as larguras, 2026-12-30;
+  canal, `utm_content=barra_topo`, `target="_blank" rel="noopener"`) e
   «📅 Próximo pagamento: 16 de novembro — <resumo> →» (calendário). No
-  telemóvel (≤760px) há textos curtos: «🔔 Aviso na véspera, no WhatsApp →»
-  e «📅 Próximo pagamento: dia 16 →». «da Segurança Social» é deliberado: o
-  canal ainda não avisa as pensões da CGA (ver "CANAL DE WHATSAPP"), que a
-  mensagem do calendário mostra.
+  telemóvel (≤760px) a do calendário encurta: «📅 Próximo pagamento: dia 16 →».
 - **Datas**: `data/calendario_barra.json`, gerado por
   `atualizar_calendario.py` com a mesma `_dados_por_mes()` de
   `#cal-home-dados` (mês corrente e seguinte) — o `nav.js` lê o inline na
@@ -2762,8 +2759,7 @@ publicadas pela CGA; revisão anual em `docs/FONTE-CALENDARIO.md`. No estado
 degradado (sem mês da Segurança Social) a página continua a dar a data da
 CGA, numa frase, nunca numa tabela. **Por fazer**: aviso de véspera da CGA
 no canal de WhatsApp (o canal só lê o JSON da Segurança Social). Quando
-existir, a mensagem do canal na barra do topo pode deixar cair «da
-Segurança Social» (`render_barra_topo()` em `sincronizar_nav.py`).
+existir, o convite do canal pode deixar cair «da Segurança Social».
 
 Para o `pipeline-diario.yml`, esta página continua a ser HTML manual
 protegido como qualquer outra. `pagamento-apos-deferimento.html`
@@ -4174,8 +4170,10 @@ Quando (e se) links de afiliados forem introduzidos:
 ## ARTIGO CERTO — PROJETO IRMÃO (2026-12-30)
 
 Site à parte, de treino para provas de conhecimentos de concursos públicos. A
-ligação existe só em dois sítios: o cartão `#artigo-certo` de `sobre.html` e o
-bloco antes das fontes de `p/trabalho-rendimento.html`. Nunca a espalhar por
+ligação existe só em três sítios: o cartão `#artigo-certo` de `sobre.html`, o
+bloco antes das fontes de `p/trabalho-rendimento.html` e, desde o mesmo dia, o
+cartão a seguir ao convite do WhatsApp na página inicial (`.artigo-certo-home`).
+Quando as compras abrirem, «está previsto» muda nos três. Nunca a espalhar por
 menu, barra do topo, rodapé, simuladores, `comecar-aqui.html` ou páginas de
 apoios. O texto diz sempre que o treino completo é pago, e nunca que garante a
 aprovação ou tem ligação a entidades públicas. Guarda:
@@ -4193,10 +4191,9 @@ promete ao leitor: **"Avisamos na véspera de cada pagamento da
 Segurança Social e quando uma regra muda a sério — sem grupo, sem
 responderes a nada."** (texto actualizado a 2026-09-25, com os avisos
 de véspera — antes: "Avisamos só quando uma regra muda a sério").
-Desde 2026-11-13 a barra do topo de todas as páginas repete o convite
-(«Recebe no WhatsApp o aviso na véspera de cada pagamento da Segurança
-Social», `utm_content=barra_topo` — ver "NAVEGAÇÃO PRINCIPAL" → "Barra do
-topo"). «da Segurança Social» fica enquanto o canal não avisar as pensões
+Desde 2026-11-13 a barra do topo de todas as páginas leva ao canal
+(«Canal de WhatsApp do Tens Direito», `utm_content=barra_topo` — ver
+"NAVEGAÇÃO PRINCIPAL" → "Barra do topo"). No convite, «da Segurança Social» fica enquanto o canal não avisar as pensões
 da CGA (ver "CALENDÁRIO DE PAGAMENTOS" → "Pensões da CGA" → "Por fazer").
 A partir do 1.º seguidor essa frase é
 uma obrigação editorial, não só copy — sem um critério explícito do que

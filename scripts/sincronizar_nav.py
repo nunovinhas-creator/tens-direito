@@ -208,8 +208,7 @@ def render_barra_topo(estatica: bool = False, grupo: str = GRUPO_SEM_CLUSTER) ->
     mês corrente."""
     whatsapp = (
         f'      <a class="barra-topo-msg" data-destino="whatsapp" href="{URL_CANAL_WHATSAPP_BARRA}" target="_blank" rel="noopener">\n'
-        '        <span class="barra-topo-texto">🔔 <span class="barra-topo-longo">Recebe no WhatsApp o aviso na véspera de cada pagamento da Segurança Social</span>'
-        '<span class="barra-topo-curto">Aviso na véspera, no WhatsApp</span></span> <span class="barra-topo-seta" aria-hidden="true">→</span>\n'
+        '        <span class="barra-topo-texto">🔔 Canal de WhatsApp do Tens Direito</span> <span class="barra-topo-seta" aria-hidden="true">→</span>\n'
         '      </a>'
     )
     if estatica:

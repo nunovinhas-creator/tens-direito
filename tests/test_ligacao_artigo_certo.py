@@ -1,4 +1,4 @@
-"""A ligação ao Artigo Certo vive em duas páginas e em mais nenhuma, e diz
+"""A ligação ao Artigo Certo vive nas páginas de LIGACOES e em mais nenhuma, e diz
 sempre que o treino completo é pago (CLAUDE.md, "ARTIGO CERTO")."""
 from pathlib import Path
 
@@ -10,12 +10,13 @@ DOMINIO = "artigo-certo.treino-provas.workers.dev"
 BASE = f"https://{DOMINIO}"
 UTM = "utm_source=tensdireito&utm_medium=site&utm_campaign="
 LIGACOES = {
+    "index.html": f"{BASE}/diagnostico/geral?{UTM}home",
     "sobre.html": f"{BASE}/?{UTM}sobre",
     "p/trabalho-rendimento.html": f"{BASE}/diagnostico/geral?{UTM}trabalho",
 }
 
 
-def test_so_nas_duas_paginas():
+def test_so_nas_paginas_previstas():
     # Também em assets/ e data/: o menu, a barra e os cartões vêm de lá.
     ficheiros = [f for padrao in ("*.html", "p/*.html", "documentos/*.html", "assets/**/*.js",
                                   "scripts/*.js", "scripts/*.py", "data/*.json") for f in RAIZ.glob(padrao)]
