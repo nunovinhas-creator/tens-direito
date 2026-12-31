@@ -8428,4 +8428,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 ---
 
+*Última revisão: 2026-12-31 (2) — Orçamento do Estado para 2027 publicado: Lei n.º 71-D/2026 (Diário da República n.º 252/2026, Suplemento, 1.ª série), lida no texto oficial. Passa a regras em vigor a 1/1/2027: licença parental (Lei n.º 71-C/2026), escalões de IRS e mínimo de existência (regra própria para Açores e Madeira), IMT Jovem (338.141 €/676.185 €), 8.º escalão na garantia pública (89.995 €), tarifa social (8.640 €, critério de rendimento também no gás), suplemento das pensões, propinas e bolsas, amas, agregado monoparental, licença por doença oncológica. Valores com vigência futura em `habitacao.yaml` e `energia.yaml`; as parcelas a abater e os limites das Regiões Autónomas são calculados, a conferir com as tabelas da AT. Citação corrigida: o acesso à tarifa social da luz está no artigo 196.º do Decreto-Lei n.º 15/2022, não no 199.º. Observador do DR: saiu a regra `oe-2027`. Continuam por publicar o IAS, as pensões e o salário mínimo de 2027.*
+
+---
+
 *Última revisão automática: 2026-12-31*

@@ -1,6 +1,6 @@
 # Tarifa social de energia — luz (eletricidade) e gás natural.
 #
-# Luz: Decreto-Lei n.º 15/2022, de 14 de janeiro, arts. 199.º e 200.º, na
+# Luz: Decreto-Lei n.º 15/2022, de 14 de janeiro, arts. 196.º e 200.º, na
 # redação em vigor. Gás natural: Decreto-Lei n.º 101/2011, de 30 de
 # setembro, na redação em vigor. Os dois regimes têm critérios diferentes —
 # nunca tratar um parâmetro de um como válido para o outro.
@@ -52,14 +52,19 @@ tarifa_social_luz_potencia_max_kva:
       verificado_em: "2026-10-05"
 
 tarifa_social_luz_rendimento_anual_max_eur:
-  descricao: "Tarifa social da luz — rendimento anual máximo do agregado (critério de rendimento, só na luz); valor fixo na lei, não indexado ao IAS"
+  descricao: "Tarifa social da luz — rendimento anual máximo do agregado (critério de rendimento, desde 1/1/2027 vale também para o gás natural, Lei n.º 71-D/2026, art. 360.º); até 2026, valor fixo na lei; desde 2027, atualizado todos os anos com o IAS"
   unidade: "EUR/ano"
   valores:
     - vigencia_inicio: "2023-01-01"
       valor: 6272.64
-      referencia_legal: "Decreto-Lei n.º 15/2022, art. 199.º, n.º 4, na redação da Lei n.º 24-D/2022 (substituiu os 5.808 €, com efeitos a 1 de janeiro de 2023)"
+      referencia_legal: "Decreto-Lei n.º 15/2022, art. 196.º, n.º 4, na redação da Lei n.º 24-D/2022 (substituiu os 5.808 €, com efeitos a 1 de janeiro de 2023)"
       fonte_url: "https://diariodarepublica.pt"
       verificado_em: "2026-10-05"
+    - vigencia_inicio: "2027-01-01"
+      valor: 8640
+      referencia_legal: "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 372.º — nova redação do art. 196.º, n.º 4, do Decreto-Lei n.º 15/2022; texto oficial lido no Diário da República (GRAU 1). O n.º 7 manda atualizar o valor todos os anos, a 1 de janeiro, com o IAS"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855"
+      verificado_em: "2026-12-31"
 
 tarifa_social_luz_acrescimo_por_elemento:
   descricao: "Tarifa social da luz — acréscimo ao rendimento máximo por cada elemento do agregado sem rendimentos, incluindo o próprio"
@@ -67,7 +72,7 @@ tarifa_social_luz_acrescimo_por_elemento:
   valores:
     - vigencia_inicio: "2022-01-14"
       valor: 0.5
-      referencia_legal: "Decreto-Lei n.º 15/2022, art. 199.º, n.º 4, na redação em vigor"
+      referencia_legal: "Decreto-Lei n.º 15/2022, art. 196.º, n.º 4, na redação em vigor"
       fonte_url: "https://diariodarepublica.pt"
       verificado_em: "2026-10-05"
 
@@ -77,7 +82,7 @@ tarifa_social_luz_max_elementos:
   valores:
     - vigencia_inicio: "2022-01-14"
       valor: 10
-      referencia_legal: "Decreto-Lei n.º 15/2022, art. 199.º, n.º 4, na redação em vigor"
+      referencia_legal: "Decreto-Lei n.º 15/2022, art. 196.º, n.º 4, na redação em vigor"
       fonte_url: "https://diariodarepublica.pt"
       verificado_em: "2026-10-05"
 

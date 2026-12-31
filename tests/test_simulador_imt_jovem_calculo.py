@@ -46,7 +46,9 @@ import json
 import os
 import re
 import socket
+import sys
 import threading
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -54,6 +56,9 @@ import pytest
 RAIZ = Path(__file__).parent.parent
 SIMULADOR_HTML = (RAIZ / "simulador-imt-jovem.html").read_text(encoding="utf-8")
 PARAMETROS_JSON = RAIZ / "dados" / "parametros.json"
+sys.path.insert(0, str(RAIZ / "scripts"))
+
+from gerar_parametros_json import consolidar  # noqa: E402
 
 
 def _extrair_script_inline(marcador: str) -> str:
@@ -68,11 +73,12 @@ def _extrair_script_inline(marcador: str) -> str:
 CALCULO_JS = _extrair_script_inline("function calcularIMTJovem")
 
 
-def _parametros_de_producao() -> dict:
-    """Lê dados/parametros.json e monta o mesmo formato que
-    PARAMETROS_IMT_JOVEM tem em runtime — nunca valores hardcoded aqui."""
-    todos = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))
-    hab = todos["prestacoes"]["habitacao"]
+def _parametros_de_producao(dia: date = date(2026, 12, 31)) -> dict:
+    """Parâmetros vigentes em `dia`, no formato que PARAMETROS_IMT_JOVEM tem em
+    runtime, consolidados dos YAML — nunca valores hardcoded aqui. Os casos
+    calculados à mão são de 2026, por isso o dia é fixo; os de 2027 pedem
+    2027-01-01. Sem dia fixo, partiam todos na viragem do ano."""
+    hab = consolidar(dia)["prestacoes"]["habitacao"]
     return {
         "isencaoTotalLimite": hab["imt_isencao_total_limite_eur"],
         "isencaoParcialLimite": hab["imt_isencao_parcial_limite_eur"],
@@ -134,20 +140,21 @@ def pagina():
         browser.close()
 
 
-def _calcular(pagina, entrada):
+def _calcular(pagina, entrada, dia=date(2026, 12, 31)):
     return pagina.evaluate(
         "([params, entrada]) => calcularIMTJovem(params, entrada)",
-        [_parametros_de_producao(), entrada],
+        [_parametros_de_producao(dia), entrada],
     )
 
 
 # ── Coerência interna dos parâmetros (a própria tabela é auto-consistente) ──
-def test_parcelas_a_abater_derivam_exactamente_dos_limites(pagina):
+@pytest.mark.parametrize("dia", [date(2026, 12, 31), date(2027, 1, 1)])
+def test_parcelas_a_abater_derivam_exactamente_dos_limites(pagina, dia):
     """A tabela prática oficial é matematicamente auto-consistente:
     abater_n = abater_{n-1} + limite_{n-1} × (taxa_n − taxa_{n-1}). Se a
     actualização anual mudar um limite sem recalcular as parcelas (ou
     vice-versa), este teste falha sozinho."""
-    p = _parametros_de_producao()
+    p = _parametros_de_producao(dia)
     v = lambda nome: p[nome]["valor"]  # noqa: E731
     assert round(v("esc2Abater"), 2) == round(v("limiteIsento") * v("esc2Taxa") / 100, 2)
     assert round(v("esc3Abater"), 2) == round(
@@ -222,21 +229,51 @@ def test_400000_isencao_parcial_caso_ancora_da_spec(pagina):
     assert r["poupancaTotal"] == 15324.08
 
 
-def test_exemplo_publicado_340000_reproduzido_ao_centimo(pagina):
-    """imt-jovem.html publica desde a Sessão 1 (fonte: Doutor Finanças):
-    340.000€ → 832,57€ pagos com a isenção vs 16.156,65€ sem ela —
-    poupança de 15.324,08€. A tabela verificada nesta sessão tem de
-    reproduzir os três números ao cêntimo; e a página tem de continuar a
-    dizer o mesmo (coerência artigo↔simulador, nunca divergem)."""
+def test_exemplo_340000_em_2026_reproduzido_ao_centimo(pagina):
+    """Exemplo publicado até 31/12/2026 (fonte: Doutor Finanças): 832,57€
+    com a isenção vs 16.156,65€ sem ela."""
     r = _calcular(pagina, {"valorCompra": 340000, **TODAS_AS_CONDICOES})
-    total_com = round(r["imtComIsencao"] + r["isComIsencao"], 2)
-    total_sem = round(r["imtSemIsencao"] + r["isSemIsencao"], 2)
-    assert total_com == 832.57
-    assert total_sem == 16156.65
+    assert round(r["imtComIsencao"] + r["isComIsencao"], 2) == 832.57
+    assert round(r["imtSemIsencao"] + r["isSemIsencao"], 2) == 16156.65
     assert r["poupancaTotal"] == 15324.08
+
+
+INICIO_DE_2027 = date(2027, 1, 1)
+
+
+def test_exemplo_publicado_340000_em_2027_reproduzido_ao_centimo(pagina):
+    """imt-jovem.html publica os dois exemplos com os escalões de 2027 (Lei
+    n.º 71-D/2026, art. 110.º): o simulador tem de dar os mesmos números."""
+    r = _calcular(pagina, {"valorCompra": 340000, **TODAS_AS_CONDICOES}, INICIO_DE_2027)
+    assert round(r["imtComIsencao"] + r["isComIsencao"], 2) == 163.59
+    assert round(r["imtSemIsencao"] + r["isSemIsencao"], 2) == 15840.09
+    assert r["poupancaTotal"] == 15676.50
     artigo = (RAIZ / "imt-jovem.html").read_text(encoding="utf-8")
-    for publicado in ("832,57", "16.156,65", "15.324,08"):
+    for publicado in ("163,59", "15.840,09", "15.676,50"):
         assert publicado in artigo, f"exemplo publicado ({publicado}) desapareceu do artigo"
+
+
+def test_400000_em_2027_bate_com_a_pergunta_frequente(pagina):
+    r = _calcular(pagina, {"valorCompra": 400000, **TODAS_AS_CONDICOES}, INICIO_DE_2027)
+    assert r["excedente"] == 61859
+    assert r["imtComIsencao"] == 4948.72
+    assert r["isComIsencao"] == 494.87
+    artigo = (RAIZ / "imt-jovem.html").read_text(encoding="utf-8")
+    for publicado in ("61.859", "4.948,72", "494,87", "5.443,59"):
+        assert publicado in artigo, publicado
+
+
+def test_escaloes_de_2027_fronteiras(pagina):
+    def calc(valor):
+        return _calcular(pagina, {"valorCompra": valor, **TODAS_AS_CONDICOES}, INICIO_DE_2027)
+
+    assert calc(108792)["imtSemIsencao"] == 0
+    assert calc(338141)["escalao"] == "total"
+    assert calc(338142)["escalao"] == "parcial"
+    assert calc(676185)["escalao"] == "parcial"
+    assert calc(676186)["escalao"] == "sem_isencao"
+    assert calc(1177323)["imtSemIsencao"] == round(1177323 * 0.06, 2)
+    assert calc(1200000)["imtSemIsencao"] == 90000.00
 
 
 def test_fronteira_exacta_660982_ultimo_euro_com_isencao_parcial(pagina):
@@ -374,6 +411,16 @@ def _preencher_e_submeter(page, valor, vpt=None, marcar=("chkIdade", "chkNaoDepe
     return page.inner_text("#resultado")
 
 
+def _esperado_400000_hoje() -> tuple[str, str, str]:
+    """IMT com isenção, IMT sem isenção e poupança para 400.000 €, pelos
+    parâmetros do ficheiro publicado: mudam sozinhos com o ano."""
+    hab = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))["prestacoes"]["habitacao"]
+    return {
+        330539: ("5.556,88", "18.236,65", "15.324,08"),
+        338141: ("4.948,72", "17.920,09", "15.676,50"),
+    }[hab["imt_isencao_total_limite_eur"]["valor"]]
+
+
 def test_runtime_fetch_com_sucesso_calcula_o_caso_400000(pagina_real):
     page, servidor = pagina_real
     page.goto(f"{servidor}/simulador-imt-jovem.html")
@@ -382,9 +429,8 @@ def test_runtime_fetch_com_sucesso_calcula_o_caso_400000(pagina_real):
     assert page.evaluate("document.getElementById('avisoParametrosErro').style.display") != "block"
 
     texto = _preencher_e_submeter(page, 400000)
-    assert "5.556,88" in texto      # IMT com isenção
-    assert "18.236,65" in texto     # IMT sem isenção
-    assert "15.324,08" in texto     # poupança total
+    for valor in _esperado_400000_hoje():
+        assert valor in texto, valor
 
 
 def test_runtime_checklist_incompleta_nunca_mostra_poupanca(pagina_real):
@@ -398,7 +444,7 @@ def test_runtime_checklist_incompleta_nunca_mostra_poupanca(pagina_real):
     texto = _preencher_e_submeter(page, 400000, marcar=("chkIdade", "chkNaoDependente"))
     assert "Sem direito à isenção" in texto
     assert "Poupas" not in texto
-    for valor in ("5.556,88", "18.236,65", "15.324,08"):
+    for valor in _esperado_400000_hoje():
         assert valor not in texto, f"valor de poupança ({valor}) mostrado a um inelegível"
 
 
