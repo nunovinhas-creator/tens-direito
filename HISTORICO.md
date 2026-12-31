@@ -8425,3 +8425,7 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 ---
 
 *Última revisão: 2026-12-30 (4) — Barra do topo passa a dizer «Canal de WhatsApp do Tens Direito», em todas as páginas e larguras. O cartão do Artigo Certo entra também na página inicial, a seguir ao convite do canal.*
+
+---
+
+*Última revisão: 2026-12-31 — Calendário de pagamentos de janeiro de 2027, das capturas do Nuno de `/ptss/pssd/pagamentos` (o portal recusa os runners, issue #493). A Segurança Social não publicou datas para o RSI nem para a PSU, o Fundo de Garantia de Alimentos, o Fundo de Garantia Salarial e a Suspensão da Atividade Cultural: o RSI aparece «sem data» e os outros não aparecem. Voltar a ver a página em janeiro; a PSU, quando lá estiver, precisa de um slug novo em `PRESTACOES`.*

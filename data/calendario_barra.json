@@ -24,5 +24,31 @@
       "dia": 23,
       "resumo": "Fundo de Garantia Salarial"
     }
+  ],
+  "2027-01": [
+    {
+      "dia": 4,
+      "resumo": "Doença profissional"
+    },
+    {
+      "dia": 7,
+      "resumo": "Apoio à renda"
+    },
+    {
+      "dia": 8,
+      "resumo": "Pensões da Segurança Social · CSI · Reembolso de funeral · PSI"
+    },
+    {
+      "dia": 15,
+      "resumo": "Abono e prestações familiares · 1.º desemprego/doença/parentalidade"
+    },
+    {
+      "dia": 19,
+      "resumo": "Pensões da CGA"
+    },
+    {
+      "dia": 28,
+      "resumo": "2.º desemprego/doença/parentalidade · Cuidador informal"
+    }
   ]
 }
