@@ -8432,4 +8432,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 ---
 
+*Última revisão: 2026-12-31 (3) — Vigia do IAS, das pensões e do salário mínimo de 2027, pedida pelo Nuno. A regra `pensoes-2027` do Observador do DR passa a apanhar também um decreto-lei e outras redacções («Atualiza as pensões…»): só com portarias, um decreto-lei passava sem aviso. Medido nos 188 actos da 1.ª Série de dezembro: nenhum falso alarme. As regras do IAS e do salário mínimo já serviam. A tarefa agendada diária do Nuno passa a cobrir também o salário mínimo.*
+
+---
+
 *Última revisão automática: 2026-12-31*

@@ -127,10 +127,13 @@ regras:
 
   - id: pensoes-2027
     tipo: pendente
-    titulo: Portaria de actualização das pensões
-    tipos_acto: ["Portaria"]
+    titulo: Diploma de actualização das pensões
+    # Costuma ser uma portaria, mas só com esse tipo um decreto-lei passava
+    # sem aviso nenhum: nem o tema o apanhava.
+    tipos_acto: ["Portaria", "Decreto-Lei"]
     termos: ["atualização anual das pensões", "atualização das pensões", "actualização das pensões",
-             "pensões e de outras prestações", "pensões e outras prestações"]
+             "pensões e de outras prestações", "pensões e outras prestações",
+             "atualiza as pensões", "atualiza o valor das pensões", "atualização do valor das pensões"]
     excluir: ["acidentes de trabalho"]
     paginas: [aumento-pensoes-2027.html, o-que-muda-em-2027.html, decimo-quarto-mes-pensoes.html, p/reformas.html]
 

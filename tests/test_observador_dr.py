@@ -220,6 +220,20 @@ def test_pendentes_oe2027_apanham_o_acto_esperado(regras, a, regra):
     assert res and regra in res[0]["regras"], res
 
 
+# IAS, pensões e salário mínimo de 2027 (pedido do Nuno, 2026-12-31): sumários
+# sintéticos, com o tipo de acto e a redacção que podem variar de ano para ano.
+@pytest.mark.parametrize("a,regra", [
+    (acto("Portaria n.º 5/2027", "Procede à atualização anual do valor do indexante dos apoios sociais."), "ias-2027"),
+    (acto("Decreto-Lei n.º 5/2027", "Atualiza o valor da retribuição mínima mensal garantida para 2027."),
+     "salario-minimo-2027"),
+    (acto("Decreto-Lei n.º 6/2027", "Procede à atualização das pensões para 2027."), "pensoes-2027"),
+    (acto("Portaria n.º 6/2027", "Atualiza as pensões de invalidez e de velhice para 2027."), "pensoes-2027"),
+], ids=["ias", "salario-minimo", "pensoes-por-decreto-lei", "pensoes-outra-redaccao"])
+def test_valores_de_2027_chegam_como_pendentes(regras, a, regra):
+    res = o.classificar([a], regras)
+    assert res and regra in res[0]["regras"], res
+
+
 def test_garantia_do_credito_nao_e_a_do_arrendamento(regras):
     # A garantia pública do crédito à habitação (DL 44/2024) é outra medida.
     a = acto("Portaria n.º 3/2027", "Prorroga a garantia pública no crédito à habitação, incluindo imóveis "
