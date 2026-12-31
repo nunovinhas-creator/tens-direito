@@ -67,9 +67,10 @@ pytestmark = pytest.mark.skipif(
 def _parametros_do_simulador() -> dict:
     """Constrói os parâmetros exactamente como carregarParametrosPSU() o faz."""
     psu = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))["prestacoes"]["psu"]
-    ias = psu["ias_2026"]["valor"]
+    ias = psu["ias"]["valor"]
     return {
-        "valorReferencia": psu["valor_referencia_multiplicador_ias"]["valor"] * ias,
+        "ias": ias,
+        "valorReferencia": psu["valor_referencia_eur"]["valor"],
         "teto": psu["teto_maximo_multiplicador_ias"]["valor"] * ias,
         "valorMinimo": psu["valor_minimo_euros"]["valor"],
         "ponderacaoTitular": psu["ponderacao_titular"]["valor"],

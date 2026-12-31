@@ -154,7 +154,7 @@ teto_duracao_independente_ssv_dias:
       fonte_url: "https://dre.pt"
       verificado_em: "2026-07-19"
 
-remuneracao_minima_mensal_garantida_2026:
+remuneracao_minima_mensal_garantida:
   descricao: "Remuneração Mínima Mensal Garantida (RMMG/salário mínimo) 2026 — base do piso diário mínimo do subsídio de doença"
   unidade: EUR/mês
   valores:
@@ -163,6 +163,11 @@ remuneracao_minima_mensal_garantida_2026:
       referencia_legal: "Decreto-Lei n.º 139/2025 — Remuneração Mínima Mensal Garantida para 2026"
       fonte_url: "https://dre.pt"
       verificado_em: "2026-07-19"
+    - vigencia_inicio: "2027-01-01"
+      valor: 970.00
+      referencia_legal: "Decreto-Lei n.º 236-B/2026, de 31 de dezembro, art. 3.º"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859"
+      verificado_em: "2026-12-31"
 
 piso_diario_minimo:
   descricao: "Valor mínimo garantido por dia pago — 30% da RMMG 2026 ÷ 30, excepto se a RR diária da pessoa for inferior (recebe a sua RR, nunca um valor superior ao que realmente ganha); o valor pago nunca pode ultrapassar a RR líquida (após descontos SS+IRS), não calculável neste simulador"
@@ -173,6 +178,11 @@ piso_diario_minimo:
       referencia_legal: "30% × Remuneração Mínima Mensal Garantida 2026 (920 €) ÷ 30 — confirmado no Guia Prático 5001 do ISS, I.P., v4.55, de 14/07/2026 (CORRIGE um piso anterior calculado sobre o IAS, 5,37 €, que não corresponde ao Guia Prático)"
       fonte_url: "https://dre.pt"
       verificado_em: "2026-07-19"
+    - vigencia_inicio: "2027-01-01"
+      valor: 9.70
+      referencia_legal: "30% da RMMG de 2027 (970€, Decreto-Lei n.º 236-B/2026, art. 3.º) ÷ 30 dias = 9,70€ — mesma regra do valor de 2026"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859"
+      verificado_em: "2026-12-31"
 
 # ── Condições de acesso (sessão 27/09/2026, série "simulador universal",
 # correcção após PR 8) ──────────────────────────────────────────────────────

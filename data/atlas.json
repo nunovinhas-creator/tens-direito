@@ -1,6 +1,6 @@
 {
  "aviso": "O mapa não tem tudo: faltam apoios, condições e leis.",
- "revisto": "2026-12-23",
+ "revisto": "2026-12-31",
  "leis": {
   "dl220": {
    "nome": "Decreto-Lei n.º 220/2006",
@@ -631,10 +631,10 @@
    "curto": "IAS",
    "tipo": "valor",
    "area": "protecao",
-   "desc": "Valor que a lei usa nas contas de muitos apoios. Em 2026 é de 537,13 €. O de 2027 ainda não foi publicado.",
+   "desc": "Valor que a lei usa nas contas de muitos apoios. Em 2027 é de 555,39 €. Em 2026 era de 537,13 €.",
    "pagina": "ias-2027.html",
-   "verificado": "14 de dezembro de 2026",
-   "frase": "Portaria ainda por publicar",
+   "verificado": "31 de dezembro de 2026",
+   "frase": "o IAS é de 555,39 €",
    "peso": 3,
    "estado": "vigente"
   },
@@ -2048,6 +2048,56 @@
   }
  ],
  "eventos": [
+  {
+   "id": "ias-2027",
+   "data": "2026-12-31",
+   "efeitos": "2027-01-01",
+   "estado": "confirmada",
+   "titulo": "Indexante dos Apoios Sociais: 555,39 € em 2027",
+   "resumo": "O Indexante dos Apoios Sociais (IAS) entra nas contas destes apoios.",
+   "antes": "537,13 € em 2026.",
+   "fonte": "Portaria n.º 620-E/2026/1",
+   "artigo": null,
+   "pagina": "ias-2027.html",
+   "de": "ias",
+   "nos": [
+    "ias",
+    "subsidio-desemprego",
+    "psu",
+    "cuidador",
+    "complemento-dependencia",
+    "subsidio-parental",
+    "assistencia-filhos",
+    "pensao-velhice"
+   ],
+   "arestas": [
+    "subsidio-desemprego--CALCULATED_WITH--ias",
+    "psu--CALCULATED_WITH--ias",
+    "cuidador--CALCULATED_WITH--ias",
+    "complemento-dependencia--CALCULATED_WITH--ias",
+    "subsidio-parental--CALCULATED_WITH--ias",
+    "assistencia-filhos--CALCULATED_WITH--ias",
+    "pensao-velhice--CALCULATED_WITH--ias"
+   ]
+  },
+  {
+   "id": "pensoes-2027",
+   "data": "2026-12-31",
+   "efeitos": "2027-01-01",
+   "estado": "confirmada",
+   "titulo": "Pensões: aumento de 2027",
+   "resumo": "As pensões até 1.110,78 € por mês têm o maior aumento; as mais altas sobem menos. É automático: não é preciso pedir.",
+   "antes": null,
+   "fonte": "Portaria n.º 620-C/2026/1",
+   "artigo": null,
+   "pagina": "aumento-pensoes-2027.html",
+   "de": null,
+   "nos": [
+    "pensao-velhice",
+    "pensao-invalidez"
+   ],
+   "arestas": []
+  },
   {
    "id": "parental-2027",
    "data": "2026-12-30",

@@ -23,9 +23,19 @@ _ENSAIO = os.environ.get("ENSAIO_DATA")
 _DIA = _ENSAIO or os.environ.get("PIPELINE_HOJE")
 HOJE = date.fromisoformat(_DIA) if _DIA else date.today()
 
-if _ENSAIO:
-    sys.path.insert(0, str(RAIZ / "scripts"))
-    from gerar_parametros_json import consolidar
+sys.path.insert(0, str(RAIZ / "scripts"))
+from gerar_parametros_json import consolidar  # noqa: E402
 
+FIM_DE_2026 = date(2026, 12, 31)
+INICIO_DE_2027 = date(2027, 1, 1)
+
+
+def parametros_em(dia: date) -> dict:
+    """As prestações do parametros.json tal como o pipeline o gera nesse dia.
+    Os casos com contas feitas à mão usam um dia fixo: não mudam na viragem do ano."""
+    return consolidar(dia)["prestacoes"]
+
+
+if _ENSAIO:
     PARAMETROS_JSON = Path(tempfile.mkdtemp(prefix="ensaio-")) / "parametros.json"
     PARAMETROS_JSON.write_text(json.dumps(consolidar(HOJE), ensure_ascii=False), encoding="utf-8")

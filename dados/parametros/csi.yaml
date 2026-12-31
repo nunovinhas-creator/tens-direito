@@ -38,6 +38,11 @@ valor_referencia_individual_anual:
       fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/480-d-2025-993056225"
       fonte_url_complementar: "https://www.seg-social.pt/ptss/pssd/documento/cmc20buk100owkl2yi68k318c"
       verificado_em: "2026-07-19"
+    - vigencia_inicio: "2027-01-01"
+      valor: 8640
+      referencia_legal: "Portaria n.º 620-B/2026/1, de 31 de dezembro, art. 2.º n.º 1 (nos termos do art. 9.º n.º 1 do Decreto-Lei n.º 232/2005, de 29 de dezembro)"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-b-2026-1208661861"
+      verificado_em: "2026-12-31"
 
 valor_referencia_casal_anual:
   descricao: "Valor de referência do CSI — casal / união de facto"
@@ -49,6 +54,11 @@ valor_referencia_casal_anual:
       fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/35-2024-865433933"
       fonte_url_complementar: "https://www.seg-social.pt/ptss/pssd/documento/cmc20buk100owkl2yi68k318c"
       verificado_em: "2026-07-19"
+    - vigencia_inicio: "2027-01-01"
+      valor: 15120
+      referencia_legal: "Coeficiente de equivalência 1,75 × valor individual (8.640 €, Portaria n.º 620-B/2026/1) — art. 9.º n.º 2 do Decreto-Lei n.º 232/2005, na redação do Decreto-Lei n.º 35/2024"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-b-2026-1208661861"
+      verificado_em: "2026-12-31"
 
 # Idade mínima em MESES TOTAIS (nunca só anos completos) — correcção
 # substantiva: 66 anos e 9 meses = 66*12 + 9 = 801 meses. A versão

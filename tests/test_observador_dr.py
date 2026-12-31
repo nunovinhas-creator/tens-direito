@@ -126,14 +126,14 @@ def acto(titulo, sumario, serie="I", tipo=None, emissor="", i=None):
 # Actos reais lidos pelo observador num runner (2026-12-09), por data de publicação.
 ACTOS_QUE_TEM_DE_APANHAR = [
     (acto("Portaria n.º 480-A/2025/1", "Procede à atualização anual do valor do indexante dos apoios sociais (IAS)."),
-     "ias-2027"),
+     "ias-anual"),
     (acto("Portaria n.º 480-B/2025/1", "Procede à atualização anual das pensões e de outras prestações sociais "
-          "atribuídas pelo sistema de segurança social."), "pensoes-2027"),
+          "atribuídas pelo sistema de segurança social."), "pensoes-anual"),
     (acto("Portaria n.º 480-D/2025/1", "Procede à atualização do valor de referência do complemento solidário "
           "para idosos e do montante do complemento solidário para idosos que se encontra a ser atribuído."),
      "tema-idosos-incapacidade"),
     (acto("Decreto-Lei n.º 139/2025", "Atualiza o valor da retribuição mínima mensal garantida para 2026."),
-     "salario-minimo-2027"),
+     "salario-minimo-anual"),
     (acto("Lei n.º 36/2026", "Autoriza o Governo a criar a prestação social única no âmbito do subsistema de "
           "solidariedade da segurança social."), "psu-regulamentacao"),
     (acto("Decreto-Lei n.º 166/2026", "No uso da autorização legislativa concedida pela Lei n.º 36/2026, de 27 de "
@@ -223,11 +223,11 @@ def test_pendentes_oe2027_apanham_o_acto_esperado(regras, a, regra):
 # IAS, pensões e salário mínimo de 2027 (pedido do Nuno, 2026-12-31): sumários
 # sintéticos, com o tipo de acto e a redacção que podem variar de ano para ano.
 @pytest.mark.parametrize("a,regra", [
-    (acto("Portaria n.º 5/2027", "Procede à atualização anual do valor do indexante dos apoios sociais."), "ias-2027"),
+    (acto("Portaria n.º 5/2027", "Procede à atualização anual do valor do indexante dos apoios sociais."), "ias-anual"),
     (acto("Decreto-Lei n.º 5/2027", "Atualiza o valor da retribuição mínima mensal garantida para 2027."),
-     "salario-minimo-2027"),
-    (acto("Decreto-Lei n.º 6/2027", "Procede à atualização das pensões para 2027."), "pensoes-2027"),
-    (acto("Portaria n.º 6/2027", "Atualiza as pensões de invalidez e de velhice para 2027."), "pensoes-2027"),
+     "salario-minimo-anual"),
+    (acto("Decreto-Lei n.º 6/2027", "Procede à atualização das pensões para 2027."), "pensoes-anual"),
+    (acto("Portaria n.º 6/2027", "Atualiza as pensões de invalidez e de velhice para 2027."), "pensoes-anual"),
 ], ids=["ias", "salario-minimo", "pensoes-por-decreto-lei", "pensoes-outra-redaccao"])
 def test_valores_de_2027_chegam_como_pendentes(regras, a, regra):
     res = o.classificar([a], regras)
@@ -253,7 +253,7 @@ def test_tipo_de_acto_restringe_pendente(regras):
     a = acto("Despacho n.º 1/2026", "Esclarece a aplicação do indexante dos apoios sociais.", serie="II",
              tipo="Despacho", emissor="Trabalho")
     res = o.classificar([a], regras)
-    assert res and "ias-2027" not in res[0]["regras"] and "tema-trabalho-rendimento" in res[0]["regras"]
+    assert res and "ias-anual" not in res[0]["regras"] and "tema-trabalho-rendimento" in res[0]["regras"]
 
 
 def test_fronteira_de_palavra_a_esquerda(regras):
@@ -332,7 +332,7 @@ def test_cobertura_das_sentinelas_dre(regras):
     ({"tema-garantia-publica"}, ["dre_habitacao_garantia", "dre_habitacao_garantia_portaria"]),
     ({"paer-revogacao"}, ["dre_habitacao_paer"]),
     ({"psu-regulamentacao", "tema-psu"}, ["dre_psu", "dre_psu_regulamentacao"]),
-    ({"ias-2027", "tema-trabalho-rendimento"}, ["dre_ias"]),
+    ({"ias-anual", "tema-trabalho-rendimento"}, ["dre_ias"]),
 ])
 def test_cobertura_falha_se_a_regra_sair_com_a_pagina_publicada(regras, tmp_path, retiradas, sem_cobertura):
     sem = o.Regras([r for r in regras.regras if r.id not in retiradas], regras.excluir_serie2_tipos,
@@ -363,7 +363,7 @@ def test_sentinela_dre_smn_retirada_e_coberta_pelo_observador():
     assert '"slug": "dre_smn"' not in fontes and '"dre_smn": FonteConfig' not in fontes
     assert "dre_smn" not in gerir_estado_fontes.SLUGS_MONITORIZADOS
     assert "dre_smn" not in WORKFLOW.read_text(encoding="utf-8")
-    regra = next(r for r in o.carregar_regras().regras if r.id == "salario-minimo-2027")
+    regra = next(r for r in o.carregar_regras().regras if r.id == "salario-minimo-anual")
     assert regra.tipo == "pendente" and "salario-minimo-2027.html" in regra.paginas
 
 
@@ -490,7 +490,7 @@ def test_main_com_sucesso_grava_estado_registo_e_correspondencias(tmp_path, monk
     assert o.main([]) == 0
     saida = json.loads((tmp_path / "saida.json").read_text())
     c = saida["correspondencias"][0]
-    assert c["titulo"] == "Portaria n.º 600/2026/1" and "ias-2027" in c["regras"]
+    assert c["titulo"] == "Portaria n.º 600/2026/1" and "ias-anual" in c["regras"]
     assert any(r["tipo"] == "pendente" and "ias-2027.html" in r["paginas"] for r in c["regras_detalhe"])
     assert json.loads((tmp_path / "estado.json").read_text())["estado"] == "OK"
     assert (tmp_path / "registo-2026-12.json").exists()

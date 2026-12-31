@@ -17,6 +17,7 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 from auditar_marcadores_historicos import supressoes_da_pagina  # noqa: E402
 from sincronizar_clusters import verificado_em_do_texto  # noqa: E402
 from verificar_datas import (  # noqa: E402
+    REGEX_CARIMBO,
     MARCADORES_HISTORICOS,
     MARCADORES_ISENTOS_DO_PORTAO,
     PADROES,
@@ -39,12 +40,16 @@ def _ler(nome: str) -> str:
 
 def _ocorrencias(conteudo: str, contexto: str | None = None):
     """(padrao, match) de 31/12/2026 e variantes, opcionalmente só as que têm
-    `contexto` nos 200 caracteres à volta."""
+    `contexto` nos 200 caracteres à volta. A data do carimbo «Verificado a»
+    tem regra própria (carimbo_antigo) e não conta."""
+    carimbos = [m.span() for m in re.finditer(REGEX_CARIMBO, conteudo, re.IGNORECASE)]
     for padrao in PADROES:
         if padrao["tipo"] not in TIPOS_COM_DATA:
             continue
         for m in re.finditer(padrao["regex"], conteudo, re.IGNORECASE):
             if "2026" not in m.group(0) or not ("dezembro" in m.group(0).lower() or "31/12" in m.group(0)):
+                continue
+            if any(i <= m.start() < f for i, f in carimbos):
                 continue
             if contexto is not None and contexto not in conteudo[max(0, m.start() - 200):m.end() + 200]:
                 continue

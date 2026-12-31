@@ -1,6 +1,6 @@
 {
   "gerado_em": "2026-12-31",
-  "verificado_em": "2026-12-22",
+  "verificado_em": "2026-12-31",
   "perguntas": {
     "data_nascimento_requerente": {
       "descricao": "Data de nascimento da pessoa que faz o pedido, quando é também a própria beneficiária do apoio (ex.: CSI, subsídios individuais)",
@@ -1431,7 +1431,7 @@
           "campo_outros_rendimentos": "outros_rendimentos_mensais_agregado",
           "campo_adultos_adicionais": "numero_adultos_adicionais_agregado",
           "campo_menores": "numero_menores_agregado",
-          "valor_referencia": 268.565,
+          "valor_referencia": 268.57,
           "ponderacao_titular": 1,
           "ponderacao_maior": 0.7,
           "ponderacao_menor": 0.5,
@@ -1441,8 +1441,8 @@
           "fonte": {
             "tipo": "parametro_multiplo",
             "referencias": [
-              "psu.ias_2026",
-              "psu.valor_referencia_multiplicador_ias",
+              "psu.ias",
+              "psu.valor_referencia_eur",
               "psu.ponderacao_titular",
               "psu.ponderacao_maior",
               "psu.ponderacao_menor",
@@ -1451,7 +1451,7 @@
               "psu.valor_minimo_euros"
             ]
           },
-          "verificado_em": "2026-10-04"
+          "verificado_em": "2026-12-31"
         },
         {
           "id": "patrimonio_dentro_do_limite",
@@ -1467,7 +1467,7 @@
           "verificado_em": "2026-09-27"
         }
       ],
-      "verificado_em": "2026-10-04"
+      "verificado_em": "2026-12-31"
     },
     "rsi": {
       "pagina": "rsi.html",

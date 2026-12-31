@@ -1936,38 +1936,6 @@
     "ordinal": 1
   },
   {
-    "pagina": "ias-2027.html",
-    "marcador": "portaria",
-    "tipo": "data_mes_ano",
-    "correspondencia": "dezembro de 2025",
-    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "ias-2027.html",
-    "marcador": "portaria",
-    "tipo": "data_mes_ano",
-    "correspondencia": "dezembro de 2025",
-    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "ias-2027.html",
-    "marcador": "portaria",
-    "tipo": "prazo_outono",
-    "correspondencia": "30 de dezembro de 2025",
-    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "ias-2027.html",
-    "marcador": "portaria",
-    "tipo": "prazo_outono",
-    "correspondencia": "30 de dezembro de 2025",
-    "frase": "O valor de 2026 foi fixado pela Portaria n.º 480-A/2025/1, de 30 de dezembro de 2025.",
-    "ordinal": 2
-  },
-  {
     "pagina": "imt-jovem.html",
     "marcador": "informa[çc][ãa]o\\s+vinculativa",
     "tipo": "data_mes_ano",
@@ -2204,7 +2172,7 @@
     "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos:\\s+31/12/2026",
     "tipo": "data_numerica",
     "correspondencia": "31/12/2026",
-    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
+    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2718,78 +2686,6 @@
     "correspondencia": "outubro de 2025",
     "frase": "A Autoridade Tributária esclareceu, em informação vinculativa divulgada em outubro de 2025, que a compra de terreno para construção está excluída do IMT Jovem — mesmo que a construção da casa já esteja em curso à data da escritura.",
     "ordinal": 2
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "data_mes_ano",
-    "correspondencia": "dezembro de 2026",
-    "frase": "O artigo 63.º fixa 31 de dezembro de 2026 como a data de produção de efeitos — confirma na Segurança Social Direta se, no teu caso, a PSU já está a ser paga.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "data_mes_ano",
-    "correspondencia": "dezembro de 2026",
-    "frase": "O resultado é sempre uma simulação informativa — o artigo 63.º do Decreto-Lei n.º 166/2026 fixa 31 de dezembro de 2026 como a data de produção de efeitos.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "data_mes_ano",
-    "correspondencia": "dezembro de 2026",
-    "frase": "O resultado é sempre uma simulação informativa — o artigo 63.º do Decreto-Lei n.º 166/2026 fixa 31 de dezembro de 2026 como a data de produção de efeitos.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "data_mes_ano",
-    "correspondencia": "dezembro de 2026",
-    "frase": "O resultado é sempre uma simulação — o artigo 63.º fixa 31 de dezembro de 2026 como a data de produção de efeitos do decreto-lei; confirma na Segurança Social Direta se, no teu caso, o pagamento já está em curso.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "data_numerica",
-    "correspondencia": "31/12/2026",
-    "frase": "Ver aviso de vigência no corpo: o artigo 63.º fixa 31/12/2026 como data de produção de efeitos (facto legal, permanente); se o pagamento já está a acontecer é sempre confirmado na Segurança Social Direta, nunca assumido aqui (Issue #186).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "prazo_outono",
-    "correspondencia": "31 de dezembro de 2026",
-    "frase": "O artigo 63.º fixa 31 de dezembro de 2026 como a data de produção de efeitos — confirma na Segurança Social Direta se, no teu caso, a PSU já está a ser paga.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "prazo_outono",
-    "correspondencia": "31 de dezembro de 2026",
-    "frase": "O resultado é sempre uma simulação informativa — o artigo 63.º do Decreto-Lei n.º 166/2026 fixa 31 de dezembro de 2026 como a data de produção de efeitos.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "prazo_outono",
-    "correspondencia": "31 de dezembro de 2026",
-    "frase": "O resultado é sempre uma simulação informativa — o artigo 63.º do Decreto-Lei n.º 166/2026 fixa 31 de dezembro de 2026 como a data de produção de efeitos.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "simulador-psu.html",
-    "marcador": "como\\s+(?:a\\s+)?data\\s+de\\s+produ[çc][ãa]o\\s+de\\s+efeitos",
-    "tipo": "prazo_outono",
-    "correspondencia": "31 de dezembro de 2026",
-    "frase": "O resultado é sempre uma simulação — o artigo 63.º fixa 31 de dezembro de 2026 como a data de produção de efeitos do decreto-lei; confirma na Segurança Social Direta se, no teu caso, o pagamento já está em curso.",
-    "ordinal": 1
   },
   {
     "pagina": "simulador-subsidio-desemprego.html",

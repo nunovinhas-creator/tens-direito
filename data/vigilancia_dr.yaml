@@ -105,29 +105,32 @@ regras:
 
   # ── Pendentes: actos que o site espera ────────────────────────────────
 
-  - id: ias-2027
+  # Os três valores saem todos os anos no fim de dezembro. Os de 2027 já estão
+  # no site (portarias 620-C e 620-E/2026/1 e DL 236-B/2026): ficam à espera
+  # dos de 2028, ou de uma rectificação.
+  - id: ias-anual
     tipo: pendente
-    titulo: Portaria do IAS de 2027
+    titulo: Portaria anual do IAS
     tipos_acto: ["Portaria"]
     termos: ["indexante dos apoios sociais"]
     paginas: [ias-2027.html, o-que-muda-em-2027.html, subsidio-desemprego.html, cuidador-informal.html,
               bolsa-de-merito.html, abono-de-familia.html, rsi.html, complemento-solidario-idosos.html,
               irs-jovem.html, primeiro-direito.html]
-    nota: "Correr scripts/projetar_ias.py --ias-novo <valor> e rever tests/test_valores_ancora.py (IAS_2026)."
+    nota: "Correr scripts/projetar_ias.py --ias-novo <valor> e acrescentar o ano novo em tests/test_valores_ancora.py e em dados/parametros/*.yaml."
 
-  - id: salario-minimo-2027
+  - id: salario-minimo-anual
     tipo: pendente
-    titulo: Decreto-lei do salário mínimo de 2027
+    titulo: Decreto-lei anual do salário mínimo
     tipos_acto: ["Decreto-Lei"]
     termos: ["retribuição mínima mensal garantida", "salário mínimo"]
     paginas: [salario-minimo-2027.html, o-que-muda-em-2027.html, baixa-medica-subsidio-doenca.html]
     # Único vigia deste decreto-lei desde 2026-12-09 (sentinela dre_smn
     # retirada: estava cega). Lista de revisão herdada da issue da sentinela.
-    nota: "Confirmar número, valor e data de efeitos. Rever: salario-minimo-2027.html (valor, líquido −11%, ×14, retirar «previsto» e ESPERA-LEGAL); SMN_2027_PREVISTO em tests/test_valores_ancora.py; cartão em fontes.html; o-que-muda-em-2027.html; piso RMMG em dados/parametros/subsidio-doenca.yaml; sincronizar_sitemap_lastmod.py; entrada em data/canal_pendente.json se confirmado."
+    nota: "Confirmar número, valor e data de efeitos. Rever: página do salário mínimo (valor, líquido −11%, ×14); salario_minimo em desemprego.yaml e piso em subsidio-doenca.yaml; tests/test_valores_ancora.py; cartão em fontes.html; porta-65.html (4 × salário mínimo)."
 
-  - id: pensoes-2027
+  - id: pensoes-anual
     tipo: pendente
-    titulo: Diploma de actualização das pensões
+    titulo: Diploma anual de actualização das pensões
     # Costuma ser uma portaria, mas só com esse tipo um decreto-lei passava
     # sem aviso nenhum: nem o tema o apanhava.
     tipos_acto: ["Portaria", "Decreto-Lei"]
@@ -135,15 +138,15 @@ regras:
              "pensões e de outras prestações", "pensões e outras prestações",
              "atualiza as pensões", "atualiza o valor das pensões", "atualização do valor das pensões"]
     excluir: ["acidentes de trabalho"]
-    paginas: [aumento-pensoes-2027.html, o-que-muda-em-2027.html, decimo-quarto-mes-pensoes.html, p/reformas.html]
+    paginas: [aumento-pensoes-2027.html, pensao-minima.html, complemento-dependencia.html, decimo-quarto-mes-pensoes.html, p/reformas.html]
 
   - id: psu-regulamentacao
     tipo: pendente
-    titulo: Portaria de regulamentação da PSU (art. 17.º; arts. 32.º/59.º)
+    titulo: Portarias da PSU (valores do ano, art. 17.º/5; regulamentação)
     termos: ["prestação social única", "decreto-lei n.o 166/2026"]
     paginas: [prestacao-social-unica.html, psu-quando-entra-em-vigor.html, como-pedir-psu.html,
               simulador-psu.html, calendario-pagamentos-psu.html]
-    nota: "Art. 17.º → preencher art17_* em dados/parametros/psu.yaml (ver CLAUDE.md → IMPACTO DA PSU)."
+    nota: "Valores do ano → valor_referencia_eur, limite_patrimonio_eur e art17_renda_referencia_eur em dados/parametros/psu.yaml."
 
   - id: psi
     tipo: pendente

@@ -14,6 +14,7 @@ testes correm, o módulo inteiro é ignorado (skip) em vez de falhar.
 """
 import glob
 import http.server
+import json
 import os
 import re
 import socket
@@ -21,6 +22,8 @@ import threading
 from pathlib import Path
 
 import pytest
+
+from dia_dos_testes import FIM_DE_2026, INICIO_DE_2027, consolidar
 
 RAIZ = Path(__file__).parent.parent
 SIMULADOR_HTML = (RAIZ / "simulador-psu.html").read_text(encoding="utf-8")
@@ -50,16 +53,13 @@ PONDERACAO_MENOR = 0.5
 CIT_LIMIAR = 0.20 * IAS_2026
 CIT_TAXA_ACIMA_LIMIAR = 0.50
 
-# Artigo 17.º (habitação) — os 3 valores FIXOS na lei (nunca dependem do
-# INE nem de portaria, ao contrário dos 3 pendentes); "pronto: False"
-# reflecte o estado REAL de produção enquanto dados/parametros/psu.yaml
-# tiver art17_mediana_renda_m2_ine/art17_portaria_habitacao a null (ver
-# tests/test_valores_ancora.py::test_art17_habitacao_pendente_ate_portaria).
-ART17_AREA_REFERENCIA = 112.50
+# Artigo 17.º (habitação) — sem renda de referência fixada por portaria para o
+# ano ("pronto: False", o que acontece até 31/12/2026) o apoio não conta; com
+# ela (366 € em 2027) conta metade da diferença para a renda paga.
 ART17_COEFICIENTE_IMPUTACAO = 0.5
-ART17_DIVISOR_RENDA_REFERENCIA = 3
 
 PARAMETROS_PRODUCAO = {
+    "ias": IAS_2026,
     "valorReferencia": VRP,
     "teto": TETO,
     "valorMinimo": VALOR_MINIMO,
@@ -71,12 +71,8 @@ PARAMETROS_PRODUCAO = {
     "dataProducaoEfeitos": "2026-12-31",
     "art17Habitacao": {
         "pronto": False,
-        "medianaRendaM2": None,
-        "medianaReferencia": None,
-        "portaria": None,
-        "areaReferencia": ART17_AREA_REFERENCIA,
+        "rendaReferencia": None,
         "coeficienteImputacao": ART17_COEFICIENTE_IMPUTACAO,
-        "divisorRendaReferencia": ART17_DIVISOR_RENDA_REFERENCIA,
     },
 }
 
@@ -319,17 +315,9 @@ def test_majoracao_valor_nao_reconhecido_aplica_zero_por_omissao(pagina):
         )
 
 
-# ── Artigo 17.º — apoios à habitação, GATE DE SEGURANÇA (2026-08-16) ────
-# Estrutura implementada, nunca activada nesta sessão. Dois golden tests
-# obrigatórios: (a) com o estado REAL de produção (mediana null, "pronto"
-# false) — habitação nunca entra no cálculo, seja qual for o input; (b)
-# com um valor de mediana FICTÍCIO, construído só dentro deste ficheiro de
-# teste (nunca em dados/parametros/psu.yaml nem em produção) — confirma
-# que a fórmula em si está correcta, para o dia em que a portaria sair.
-
+# ── Artigo 17.º — apoios à habitação ────────────────────────────────────
 def test_gate_fechado_habitacao_nunca_entra_no_calculo_mesmo_com_input(pagina):
-    """Estado real de produção (PARAMETROS_PRODUCAO.art17Habitacao.pronto
-    é False, porque dados/parametros/psu.yaml tem os 3 pendentes a null).
+    """Sem renda de referência fixada por portaria (pronto: False).
     Mesmo pedindo explicitamente para contar o apoio à habitação (checkbox
     marcado + renda paga preenchida), o resultado tem de ser EXACTAMENTE
     igual a não pedir nada — a função calcularHabitacao() nunca soma
@@ -367,78 +355,31 @@ def test_gate_fechado_mesmo_sem_a_chave_art17habitacao_no_objecto_parametros(pag
     assert _aprox(resultado["valor"], VRP)
 
 
-def test_formula_do_artigo_17_com_mediana_ficticia_valor_so_neste_teste(pagina):
-    """Valor de mediana FICTÍCIO (1000 €/m², claramente irreal — nunca um
-    número que possa ser confundido com um valor real do INE), construído
-    só aqui, para provar que a fórmula legal (renda de referência =
-    mediana÷3 × 112,50 m²; imputado = 0,5 × max(0, renda_ref − renda_paga))
-    está correcta e pronta a usar no dia em que a portaria sair. Este
-    valor NUNCA deve aparecer em dados/parametros/psu.yaml nem em
-    simulador-psu.html — só neste ficheiro de teste."""
-    mediana_ficticia = 1000.0
-    renda_referencia_esperada = (mediana_ficticia / ART17_DIVISOR_RENDA_REFERENCIA) * ART17_AREA_REFERENCIA
-    assert _aprox(renda_referencia_esperada, 37500.0), "pré-condição do teste: renda de referência esperada"
+def _com_renda_de_2027() -> dict:
+    return {**PARAMETROS_PRODUCAO, "art17Habitacao": {**PARAMETROS_PRODUCAO["art17Habitacao"], "pronto": True, "rendaReferencia": 366.00}}
 
-    parametros_ficticios = {
-        **PARAMETROS_PRODUCAO,
-        "art17Habitacao": {
-            **PARAMETROS_PRODUCAO["art17Habitacao"],
-            "pronto": True,
-            "medianaRendaM2": mediana_ficticia,
-        },
-    }
-    renda_paga = 300.0
-    imputado_esperado = ART17_COEFICIENTE_IMPUTACAO * max(0, renda_referencia_esperada - renda_paga)
 
-    resultado = _calcular(pagina, parametros_ficticios, {
-        "numAdultos": 1, "numMenores": 0,
-        "recebeApoioHabitacao": True, "rendaPagaHabitacao": renda_paga,
+def test_artigo_17_conta_metade_da_diferenca_para_a_renda_de_referencia(pagina):
+    """Portaria n.º 620-D/2026/1, art. 3.º: 366 €. Quem paga 66 € de renda
+    social: 0,5 × (366 − 66) = 150 €, somados aos rendimentos sem passar pela CIT."""
+    resultado = _calcular(pagina, _com_renda_de_2027(), {
+        "numAdultos": 1, "numMenores": 0, "recebeApoioHabitacao": True, "rendaPagaHabitacao": 66,
     })
-    assert _aprox(resultado["habitacao"], imputado_esperado)
-    # Soma directamente a R, nunca passa pela CIT — mesmo tratamento de outrosRendimentos.
-    assert _aprox(resultado["valor"], max(0, min(VRP - imputado_esperado, TETO)))
+    assert _aprox(resultado["habitacao"], 150)
+    assert _aprox(resultado["valor"], VRP - 150)
 
 
-def test_formula_do_artigo_17_gate_aberto_mas_checkbox_desmarcado_nao_soma(pagina):
-    """Mesmo com o gate aberto (pronto=True, mediana fictícia preenchida),
-    se o utilizador não marcar o checkbox (recebeApoioHabitacao=False),
-    a habitação continua a não entrar no cálculo — o gate autoriza o
-    cálculo, nunca o força."""
-    parametros_ficticios = {
-        **PARAMETROS_PRODUCAO,
-        "art17Habitacao": {
-            **PARAMETROS_PRODUCAO["art17Habitacao"],
-            "pronto": True,
-            "medianaRendaM2": 1000.0,
-        },
-    }
-    resultado = _calcular(pagina, parametros_ficticios, {
-        "numAdultos": 1, "numMenores": 0,
-        "recebeApoioHabitacao": False, "rendaPagaHabitacao": 300,
+def test_artigo_17_nao_soma_se_a_pessoa_nao_tem_o_apoio(pagina):
+    resultado = _calcular(pagina, _com_renda_de_2027(), {
+        "numAdultos": 1, "numMenores": 0, "recebeApoioHabitacao": False, "rendaPagaHabitacao": 66,
     })
     assert resultado["habitacao"] == 0
     assert _aprox(resultado["valor"], VRP)
 
 
-def test_formula_do_artigo_17_renda_paga_acima_da_referencia_nunca_fica_negativa(pagina):
-    """Se a renda paga pelo beneficiário for maior do que a renda de
-    referência, o imputado tem de ficar em 0 (max(0, ...)) — nunca um
-    valor negativo a "aumentar" artificialmente a PSU."""
-    mediana_ficticia = 5.0  # deliberadamente baixa, para a renda de referência ficar pequena
-    renda_referencia = (mediana_ficticia / ART17_DIVISOR_RENDA_REFERENCIA) * ART17_AREA_REFERENCIA
-    assert renda_referencia < 500, "pré-condição do teste: renda de referência tem de ser baixa"
-
-    parametros_ficticios = {
-        **PARAMETROS_PRODUCAO,
-        "art17Habitacao": {
-            **PARAMETROS_PRODUCAO["art17Habitacao"],
-            "pronto": True,
-            "medianaRendaM2": mediana_ficticia,
-        },
-    }
-    resultado = _calcular(pagina, parametros_ficticios, {
-        "numAdultos": 1, "numMenores": 0,
-        "recebeApoioHabitacao": True, "rendaPagaHabitacao": 5000,  # muito acima da renda de referência
+def test_artigo_17_renda_paga_acima_da_referencia_nunca_fica_negativa(pagina):
+    resultado = _calcular(pagina, _com_renda_de_2027(), {
+        "numAdultos": 1, "numMenores": 0, "recebeApoioHabitacao": True, "rendaPagaHabitacao": 5000,
     })
     assert resultado["habitacao"] == 0
     assert _aprox(resultado["valor"], VRP)
@@ -456,12 +397,8 @@ def test_nenhum_valor_de_producao_fica_null(pagina):
 
 # ── Runtime real: página servida por http.server, fetch real de
 # /dados/parametros.json — mesma filosofia de test_simulador_csi_calculo.py.
-# Confirma, contra a página REAL (não a fixture com JS extraído), que o
-# estado de produção de hoje nunca mostra nenhum valor de habitação: o
-# checkbox nasce disabled, o aviso "aguarda portaria" fica visível, e
-# mesmo uma tentativa deliberada de bypass (remover o disabled via JS)
-# nunca produz um resultado com habitação > 0 — a última linha de defesa
-# é sempre calcularHabitacao(), nunca o atributo disabled do HTML.
+# Os parâmetros são os que o pipeline gera em cada dia: a 31/12/2026 o campo da
+# habitação está desligado; a 1/1/2027, com a renda de referência, funciona.
 def _porta_livre() -> int:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
         s.bind(("127.0.0.1", 0))
@@ -489,38 +426,41 @@ def pagina_real(servidor):
         browser.close()
 
 
-def test_producao_real_checkbox_habitacao_nasce_desactivado_e_aviso_visivel(pagina_real):
-    page, servidor = pagina_real
+def _abre_no_dia(page, servidor, dia):
+    corpo = json.dumps(consolidar(dia), ensure_ascii=False)
+    page.route("**/dados/parametros.json", lambda r: r.fulfill(status=200, content_type="application/json", body=corpo))
     page.goto(f"{servidor}/simulador-psu.html")
     page.wait_for_function("document.getElementById('botaoCalcularPSU').disabled === false", timeout=5000)
 
-    assert page.evaluate("document.getElementById('recebeApoioHabitacao').disabled") is True, (
-        "o checkbox de habitação nunca pode nascer activo enquanto a mediana do INE "
-        "e a portaria continuarem null em dados/parametros/psu.yaml"
-    )
+
+def _linha_da_habitacao(page) -> str:
+    page.click("#botaoCalcularPSU")
+    page.wait_for_selector("#resultado.show", timeout=5000)
+    linhas = page.inner_text("#resultado").split("\n")
+    return linhas[next(i for i, linha in enumerate(linhas) if "Apoios à habitação considerados" in linha) + 1]
+
+
+def test_pagina_real_em_2026_sem_renda_de_referencia_nao_conta_a_habitacao(pagina_real):
+    page, servidor = pagina_real
+    _abre_no_dia(page, servidor, FIM_DE_2026)
+    assert page.evaluate("document.getElementById('recebeApoioHabitacao').disabled") is True
     assert page.evaluate("document.getElementById('avisoHabitacaoIndisponivel').style.display") == "block"
-    assert page.evaluate("PARAMETROS_PSU.art17Habitacao.pronto") is False
-
-
-def test_producao_real_bypass_do_disabled_nunca_produz_habitacao_no_resultado(pagina_real):
-    page, servidor = pagina_real
-    page.goto(f"{servidor}/simulador-psu.html")
-    page.wait_for_function("document.getElementById('botaoCalcularPSU').disabled === false", timeout=5000)
-
-    # Bypass deliberado do disabled do browser (DevTools simulado) — a
-    # garantia real tem de vir de calcularHabitacao(), nunca do atributo.
+    # tirar o disabled à mão não chega: a conta é que manda
     page.evaluate("document.getElementById('recebeApoioHabitacao').removeAttribute('disabled')")
     page.check("#recebeApoioHabitacao")
     page.evaluate("document.getElementById('rendaPagaHabitacao').removeAttribute('disabled')")
     page.fill("#rendaPagaHabitacao", "0")
+    assert "0,00\u00a0€" == _linha_da_habitacao(page).strip()
 
-    page.click("#botaoCalcularPSU")
-    page.wait_for_selector("#resultado.show", timeout=5000)
-    texto = page.inner_text("#resultado")
-    linhas = texto.split("\n")
-    idx = next(i for i, linha in enumerate(linhas) if "Apoios à habitação considerados" in linha)
-    valor_linha = linhas[idx + 1]
-    assert "0,00\u00a0€" in valor_linha, (
-        f"mesmo com bypass do disabled, o valor de habitação no resultado tem de continuar "
-        f"0,00 € (gate fechado em PARAMETROS_PSU.art17Habitacao.pronto) — resultado real: {texto}"
-    )
+
+def test_pagina_real_em_2027_conta_a_habitacao_social(pagina_real):
+    page, servidor = pagina_real
+    _abre_no_dia(page, servidor, INICIO_DE_2027)
+    assert page.evaluate("document.getElementById('recebeApoioHabitacao').disabled") is False
+    assert page.evaluate("document.getElementById('avisoHabitacaoIndisponivel').style.display") == "none"
+    assert page.evaluate("PARAMETROS_PSU.valorReferencia") == 277.70
+    assert _aprox(page.evaluate("PARAMETROS_PSU.teto"), 3332.34)
+    page.check("#recebeApoioHabitacao")
+    page.fill("#rendaPagaHabitacao", "66")
+    assert "150,00\u00a0€" in _linha_da_habitacao(page)
+    assert "127,70\u00a0€" in page.inner_text("#resultado")  # 277,70 − 150

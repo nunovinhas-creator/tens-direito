@@ -43,6 +43,8 @@ from pathlib import Path
 
 import pytest
 
+from dia_dos_testes import FIM_DE_2026, HOJE, INICIO_DE_2027, parametros_em
+
 RAIZ = Path(__file__).parent.parent
 SIMULADOR_HTML = (RAIZ / "simulador-csi.html").read_text(encoding="utf-8")
 PARAMETROS_JSON = RAIZ / "dados" / "parametros.json"
@@ -58,11 +60,10 @@ def _extrair_script_inline(marcador: str) -> str:
 CALCULO_JS = _extrair_script_inline("function calcularCSI")
 
 
-def _parametros_csi_de_producao() -> dict:
-    """Lê dados/parametros.json (a "nova fonte") e monta o mesmo formato
-    que PARAMETROS_CSI tinha em runtime — nunca valores hardcoded aqui."""
-    todos = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))
-    csi = todos["prestacoes"]["csi"]
+def _parametros_csi_de_producao(dia=FIM_DE_2026) -> dict:
+    """Os parâmetros em vigor em `dia`, no formato que PARAMETROS_CSI tem em
+    runtime — nunca valores hardcoded aqui."""
+    csi = parametros_em(dia)["csi"]
     return {
         "valorReferenciaIndividual": csi["valor_referencia_individual_anual"],
         "valorReferenciaCasal": csi["valor_referencia_casal_anual"],
@@ -257,12 +258,12 @@ def test_rendimento_acima_do_valor_de_referencia_nunca_fica_negativo(pagina):
 
 
 # ── Estado de produção nunca inventa valores ────────────────────────────────
-def test_parametros_producao_tem_todos_os_valores_confirmados(pagina):
-    params = _parametros_csi_de_producao()
-    assert params["valorReferenciaIndividual"]["valor"] == 8040
-    assert params["valorReferenciaCasal"]["valor"] == 14070
-    idade = params["idadeMinimaMesesTotais"]
-    assert idade["valor"] == {"2026": 801, "2027": 803}[idade["vigencia_inicio"][:4]]
+@pytest.mark.parametrize("dia,individual,casal,idade", [(FIM_DE_2026, 8040, 14070, 801), (INICIO_DE_2027, 8640, 15120, 803)])
+def test_parametros_producao_tem_todos_os_valores_confirmados(pagina, dia, individual, casal, idade):
+    params = _parametros_csi_de_producao(dia)
+    assert params["valorReferenciaIndividual"]["valor"] == individual
+    assert params["valorReferenciaCasal"]["valor"] == casal
+    assert params["idadeMinimaMesesTotais"]["valor"] == idade
     for chave in params:
         assert params[chave]["verificado_em"], f"{chave} sem verificado_em"
         assert params[chave]["referencia_legal"], f"{chave} sem referencia_legal"
@@ -321,7 +322,8 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     page.click("#btnCalcularCSI")
     page.wait_for_selector("#resultado.show", timeout=5000)
     texto = page.inner_text("#resultado")
-    assert "203" in texto  # 8040-5600=2440/ano -> 203,33/mês, mesmo exemplo do golden test
+    # 2026: (8040-5600)/12 = 203,33; 2027: (8640-5600)/12 = 253,33 (exemplo do guia)
+    assert {2026: "203,33", 2027: "253,33"}[HOJE.year] in texto
 
 
 def test_runtime_fetch_com_idade_insuficiente_mostra_falta_de_direito(pagina_real):

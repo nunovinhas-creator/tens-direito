@@ -1,9 +1,9 @@
 """
-Canário de valores-âncora — 2026.
+Canário de valores-âncora — 2026 e 2027.
 
 Este teste NÃO verifica lógica de cálculo (isso já é feito por
 tests/test_simulador_*_calculo.py). Afirma explicitamente, com fonte e
-data, os valores-base de 2026 que atravessam vários simuladores e
+data, os valores-base que atravessam vários simuladores e
 páginas do site. Extrai os valores reais dos ficheiros HTML publicados
 (nunca uma cópia) — o mesmo princípio de test_pesquisa_indice.py.
 
@@ -15,18 +15,49 @@ sem que nenhuma "data de validade" de página a apanhe. Ao subir os
 valores para o ano seguinte, actualizar também os `verificado_em` e a
 fonte de cada simulador — nunca só este ficheiro.
 
-Fonte: Portaria n.º 480-A/2025/1, de 30 de dezembro (IAS 2026) e
+Fonte: Portaria n.º 480-A/2025/1, de 30 de dezembro (IAS 2026), Portaria
+n.º 620-E/2026/1, de 31 de dezembro (IAS 2027), Decreto-Lei n.º 236-B/2026,
+de 31 de dezembro (salário mínimo de 2027) e
 Decreto-Lei n.º 28/2004, na redação atual (subsídio de doença) — ver
 CLAUDE.md secção "FONTES VERIFICADAS E APROVADAS".
 """
 import re
+from datetime import date
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
+
+import yaml
 
 from dia_dos_testes import HOJE, PARAMETROS_JSON
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 IAS_2026 = 537.13
+IAS_2027 = 555.39
+SMN_2026 = 920.0
+SMN_2027 = 970.0
+
+
+def _euros(valor: float) -> str:
+    """1234.5 → «1.234,50», com o meio cêntimo para cima, como nas tabelas oficiais."""
+    d = Decimal(str(round(valor, 6))).quantize(Decimal("0.01"), ROUND_HALF_UP)
+    return f"{d:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+
+
+def _param_publicado(prestacao: str, nome: str, dia: date = date.max):
+    """Valor em vigor em `dia`, lido do YAML. Sem `dia`, o mais recente já
+    publicado: é esse que as páginas mostram desde que o diploma sai, mesmo
+    antes de 1 de janeiro. O `parametros.json` só tem o de hoje."""
+    bruto = yaml.safe_load((BASE_DIR / "dados" / "parametros" / f"{prestacao}.yaml").read_text(encoding="utf-8"))
+    entradas = sorted((date.fromisoformat(str(v["vigencia_inicio"])), i, v["valor"]) for i, v in enumerate(bruto[nome]["valores"]))
+    return [valor for inicio, _, valor in entradas if inicio <= dia][-1]
+
+
+FIM_DE_2026 = date(2026, 12, 31)
+
+
+def _ias_de_hoje() -> float:
+    return {2026: IAS_2026, 2027: IAS_2027}[HOJE.year]
 
 
 def _ler(nome: str) -> str:
@@ -81,13 +112,14 @@ def _percentagens(texto: str) -> list:
 
 # ── IAS 2026 ─────────────────────────────────────────────────────────────────
 
-def test_ias_2026_simulador_abono():
-    # Migrado para ler dados/parametros.json na sessão de 2026-07-19 —
-    # PARAMETROS_ABONO deixou de ser um objecto JS inline (CONFIG); o
-    # helper _param_abono() está definido mais abaixo, na secção
-    # "Abono de família".
-    todos = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))
-    assert todos["prestacoes"]["abono"]["ias_2026"]["valor"] == IAS_2026
+def test_ias_dos_parametros_e_o_do_ano():
+    """Abono, desemprego e PSU guardam o IAS com vigência: 2026 até 31/12,
+    2027 a partir de 1/1. O `parametros.json` tem o do dia."""
+    todos = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))["prestacoes"]
+    for prestacao in ("abono", "desemprego", "psu"):
+        assert todos[prestacao]["ias"]["valor"] == _ias_de_hoje(), prestacao
+        assert _param_publicado(prestacao, "ias", FIM_DE_2026) == IAS_2026, prestacao
+        assert _param_publicado(prestacao, "ias") == IAS_2027, prestacao
 
 
 def test_simulador_ase_nao_usa_ias_nem_rendimento_por_pessoa():
@@ -143,12 +175,13 @@ def test_percentagens_tuberculose():
 # ── Subsídio de doença — piso diário mínimo ─────────────────────────────────
 
 def test_piso_diario_minimo_baseado_na_rmmg_nunca_no_ias():
-    """O piso é 30% da RMMG 2026 (920€) ÷ 30 = 9,20€ — nunca 30% do IAS
-    (que daria 5,37€, o valor errado corrigido nesta sessão)."""
-    assert _param_subsidio_doenca("remuneracao_minima_mensal_garantida_2026") == 920.00
-    piso = _param_subsidio_doenca("piso_diario_minimo")
-    assert abs(piso - round(0.30 * 920.00 / 30, 2)) < 1e-9
-    assert piso == 9.20
+    """O piso é 30% do salário mínimo ÷ 30 — nunca 30% do IAS (que em 2026
+    daria 5,37€, o valor errado corrigido a 2026-07-19)."""
+    for dia, smn in ((FIM_DE_2026, SMN_2026), (date.max, SMN_2027)):
+        assert _param_publicado("subsidio-doenca", "remuneracao_minima_mensal_garantida", dia) == smn
+        assert _param_publicado("subsidio-doenca", "piso_diario_minimo", dia) == round(0.30 * smn / 30, 2)
+    for pagina in ("baixa-medica-subsidio-doenca.html", "simulador-subsidio-doenca.html"):
+        assert re.search(r"9,70 ?€", _ler(pagina)), pagina
 
 
 def test_piso_300_325_nunca_reaparece_sem_confirmacao():
@@ -198,7 +231,7 @@ def test_subsidio_desemprego_meta_description_piso_ias():
     # A description cita o piso (2026-07-06, revisão de CTR); o teto de
     # 2,5x IAS já não é citado em title nem description (2026-08-17).
     desc = _meta_description("subsidio-desemprego.html")
-    assert _valores_eur(desc) == [IAS_2026], desc
+    assert _valores_eur(desc) == [IAS_2027], desc
 
 
 def test_subsidio_desemprego_og_tags_espelham_title_e_description():
@@ -214,10 +247,10 @@ def test_cuidador_informal_tabela_desconta_o_apoio_por_dependencia():
     referência descontam-se os rendimentos do cuidador E o apoio por
     dependência da pessoa cuidada. A tabela só descontava os primeiros."""
     texto = re.sub(r"<[^>]+>", " ", _ler("cuidador-informal.html"))
-    referencia = round(1.1 * IAS_2026, 2)
+    referencia = round(1.1 * IAS_2027, 2)
     linhas = re.findall(
         r"(Subsídio por assistência de terceira pessoa|Complemento por dependência de [12]\.º grau): "
-        r"([\d,]+) €\s+([\d,]+) €",
+        r"([\d,]+) €(?: \(valor de 2026\))?\s+([\d,]+) €",
         texto,
     )
     assert len(linhas) == 3
@@ -247,7 +280,7 @@ def test_cuidador_informal_estatuto_e_subsidio_tem_pedidos_diferentes():
 
 def test_cuidador_informal_meta_description_valor_1_1x_ias():
     desc = _meta_description("cuidador-informal.html")
-    assert _valores_eur(desc) == [round(IAS_2026 * 1.1, 2)], desc
+    assert _valores_eur(desc) == [round(IAS_2027 * 1.1, 2)], desc
 
 
 def test_acao_social_escolar_meta_description_sem_valor_legal():
@@ -631,15 +664,12 @@ def test_assistencia_familia_dias_e_formularios():
 
 def test_assistencia_familia_minimo_diario_e_teto_derivados_do_ias():
     html = _ler("assistencia-familia-filhos.html")
-    # Mínimo diário = 80% de 1/30 do IAS — falha sozinho quando o IAS mudar.
-    minimo = round(IAS_2026 / 30 * 0.8, 2)
-    assert minimo == 14.32
-    assert html.count("14,32 €") >= 2, "mínimo diário de 14,32 € em falta (subsídio filho + avós)"
-    assert "537,13 €" in html, "IAS 2026 em falta"
+    # Mínimo diário = 80% de 1/30 do IAS (subsídio por filho e por neto).
+    assert html.count(f"{_euros(IAS_2027 / 30 * 0.8)} €") >= 2, "mínimo diário em falta (subsídio filho + avós)"
+    assert f"{_euros(IAS_2027)} €" in html, "IAS 2027 em falta"
     # Tecto do subsídio deficiência/doença crónica/oncológica = 3 × IAS.
-    teto = round(IAS_2026 * 3, 2)
-    assert teto == 1611.39
-    assert "1.611,39 €" in html, "tecto de 3 × IAS em falta"
+    assert f"{_euros(IAS_2027 * 3)} €" in html, "tecto de 3 × IAS em falta"
+    assert "14,32" not in html and "1.611,39" not in html, "ficaram valores de 2026"
 
 
 def test_assistencia_familia_percentagens_pos_loe2026():
@@ -692,9 +722,6 @@ def test_renovar_cc_precos_completos_por_idade_e_urgencia():
 # runtime (via fetch), nunca uma cópia. Quando um simulador novo migrar
 # para este padrão, os seus valores ganham a mesma cobertura aqui.
 import json  # noqa: E402
-from datetime import date  # noqa: E402
-
-import yaml  # noqa: E402
 
 PARAMETROS_DIR = BASE_DIR / "dados" / "parametros"
 
@@ -749,17 +776,18 @@ def test_csi_dados_parametros_json_bate_com_a_pagina_do_artigo():
     mais abaixo) — trabalho passa a contar a 100%."""
     todos = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))
     csi = todos["prestacoes"]["csi"]
-    assert csi["valor_referencia_individual_anual"]["valor"] == 8040
-    assert csi["valor_referencia_casal_anual"]["valor"] == 14070
+    individual, casal = {2026: (8040, 14070), 2027: (8640, 15120)}[HOJE.year]
+    assert csi["valor_referencia_individual_anual"]["valor"] == individual
+    assert csi["valor_referencia_casal_anual"]["valor"] == casal
+    assert _param_publicado("csi", "valor_referencia_individual_anual") == 8640
+    assert _param_publicado("csi", "valor_referencia_casal_anual") == 15120 == 8640 * 1.75
     idade = csi["idade_minima_meses_totais"]
     ano = idade["vigencia_inicio"][:4]
     assert idade["valor"] == {"2026": 801, "2027": 803}[ano]
     anos, meses = divmod(idade["valor"], 12)
 
-    artigo = _ler("complemento-solidario-idosos.html")
-    assert "8.040" in artigo
-    assert "14.070" in artigo
     for pagina in ("complemento-solidario-idosos.html", "simulador-csi.html"):
+        assert "8.640" in _ler(pagina) and "15.120" in _ler(pagina), f"{pagina}: valores do CSI de 2027 em falta"
         assert f"{anos} anos e {meses} meses em {ano}" in _ler(pagina), (
             f"{pagina}: falta a idade normal de {ano} ({anos} anos e {meses} meses)"
         )
@@ -859,9 +887,6 @@ def _param_habitacao_publicado(nome: str):
     corpo exigem também o valor vigente no dia, por isso a página é verdadeira
     antes e depois da viragem do ano."""
     return _param_habitacao_em(nome, date.max)
-
-
-FIM_DE_2026 = date(2026, 12, 31)
 
 
 def test_imt_jovem_title_valor_isencao_total():
@@ -1179,18 +1204,12 @@ def test_deducao_rendas_cronologia_completa_no_corpo_bate_com_o_yaml():
         )
 
 
-def test_primeiro_direito_limites_4x_e_60x_ias_batem_com_o_ias_2026():
-    """1.º Direito (Sessão 3): os limiares de rendimento (4×IAS) e
-    património (60×IAS) não têm YAML próprio (não aparecem em title/meta
-    description, só no corpo) — mas têm de bater sempre com o IAS_2026 já
-    afirmado no topo deste ficheiro, nunca hardcoded à parte."""
+def test_primeiro_direito_limites_4x_e_60x_ias():
+    """1.º Direito: os limiares de rendimento (4×IAS) e património (60×IAS)
+    não têm YAML próprio — têm de bater sempre com o IAS deste ficheiro."""
     html = _ler("primeiro-direito.html")
-    rendimento = round(4 * IAS_2026, 2)
-    patrimonio = round(60 * IAS_2026, 2)
-    rendimento_fmt = f"{rendimento:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-    patrimonio_fmt = f"{patrimonio:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-    assert rendimento_fmt in html, f"limiar de rendimento {rendimento_fmt}€ (4×IAS) ausente de primeiro-direito.html"
-    assert patrimonio_fmt in html, f"limiar de património {patrimonio_fmt}€ (60×IAS) ausente de primeiro-direito.html"
+    assert _euros(4 * IAS_2027) in html, "limiar de rendimento (4×IAS) ausente de primeiro-direito.html"
+    assert _euros(60 * IAS_2027) in html, "limiar de património (60×IAS) ausente de primeiro-direito.html"
 
 
 def test_deducao_rendas_nunca_afirma_900_como_ja_utilizavel_na_declaracao_2026():
@@ -1231,10 +1250,12 @@ def _param_psu(nome: str):
 
 
 def test_psu_valor_referencia_0_5x_ias():
-    """Art. 7.º do Decreto-Lei n.º 166/2026 — \"O valor de referência da
-    PSU corresponde a 50 % do valor do indexante dos apoios sociais
-    (IAS)\". Base da fórmula PSUbase = VRP × AE."""
+    """Art. 7.º do Decreto-Lei n.º 166/2026: 50% do IAS. O valor em euros é o
+    que a portaria anual fixa (277,70 € em 2027, Portaria n.º 620-D/2026/1),
+    porque metade do IAS dá meio cêntimo."""
     assert _param_psu("valor_referencia_multiplicador_ias") == 0.5
+    assert _euros(_param_publicado("psu", "valor_referencia_eur")) == _euros(0.5 * IAS_2027) == "277,70"
+    assert "277,70" in _ler("prestacao-social-unica.html")
 
 
 def test_psu_ponderacoes_adultos_equivalentes_1_0_7_0_5():
@@ -1269,16 +1290,15 @@ def test_psu_limite_patrimonio_60x_ias():
     n.º 166/2026 (antes só confirmado pela Lei n.º 36/2026, artigo
     2.º/d/v, como um limite único e combinado — agora separado do de
     bens móveis sujeitos a registo, ver o teste seguinte). Recalcula
-    multiplicador × IAS_2026 (nunca hardcoda "32.227,80") e confirma que
+    multiplicador × IAS_2027 (nunca hardcoda "33.323,40") e confirma que
     bate com o que já está publicado em psu-quem-tem-direito.html e
-    prestacao-social-unica.html. Se o IAS mudar (Portaria de janeiro) sem
+    prestacao-social-unica.html. Se o IAS mudar (portaria do fim do ano) sem
     ninguém rever estas páginas, este teste fica vermelho sozinho — mesmo
     princípio dos outros canários IAS-derivados deste ficheiro."""
     multiplicador = _param_psu("limite_patrimonio_mobiliario_multiplicador_ias")
     assert multiplicador == 60, "o multiplicador confirmado pelo Decreto-Lei n.º 166/2026 é 60× IAS — mudou sem rever a fonte legal?"
-    limite = round(multiplicador * IAS_2026, 2)
-    limite_fmt = f"{limite:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-    assert limite_fmt == "32.227,80", f"60 × IAS_2026 deveria dar 32.227,80 €, deu {limite_fmt} €"
+    limite_fmt = _euros(multiplicador * IAS_2027)
+    assert limite_fmt == "33.323,40" == _euros(_param_publicado("psu", "limite_patrimonio_eur"))
 
     for pagina in ("psu-quem-tem-direito.html", "prestacao-social-unica.html"):
         html = _ler(pagina)
@@ -1344,51 +1364,23 @@ def test_psu_majoracoes_continuam_null_por_desenho_nunca_um_euro_unico():
     )
 
 
-# ── Artigo 17.º — apoios à habitação como rendimento (2026-08-16) ────────
-# Estrutura de parâmetros criada nesta sessão, SEM valor de mediana do INE
-# e SEM activar o cálculo no simulador — ver o comentário completo em
-# dados/parametros/psu.yaml. Este teste é o análogo do canário dos `null`
-# já usado para as majorações acima, mas com um propósito diferente: aqui
-# trancar o estado "NÃO PRONTO" contra activação prematura, não a
-# impossibilidade estrutural de reduzir a um único valor. Falha (vermelho)
-# se alguém preencher UM dos 3 parâmetros pendentes sem os outros dois — o
-# gate de segurança (calcularHabitacao() em simulador-psu.html) exige os
-# 3 preenchidos em conjunto (mediana + trimestre de referência + portaria
-# que os fixa), nunca um valor "meio-confirmado".
-def test_art17_habitacao_pendente_ate_portaria():
-    """Os 3 insumos que dependem de fonte externa (INE) e confirmação
-    legal (portaria do artigo 17.º/5) continuam null — nenhum valor
-    estimado ou "provisório" pode ser publicado aqui sem essa dupla
-    confirmação. Se um dia só um dos três for preenchido (ex.: alguém
-    encontra a mediana do INE mas a portaria ainda não saiu), este teste
-    tem de continuar vermelho — os 3 só avançam para um valor real em
-    conjunto, nunca isoladamente."""
-    pendentes = (
-        "art17_mediana_renda_m2_ine",
-        "art17_mediana_renda_m2_referencia",
-        "art17_portaria_habitacao",
-    )
-    valores = {nome: _param_psu(nome) for nome in pendentes}
-    todos_none = all(v is None for v in valores.values())
-    assert todos_none, (
-        f"artigo 17.º/habitação: nem todos os parâmetros pendentes continuam null — {valores}. "
-        "Os 3 (mediana INE + trimestre de referência + portaria) só devem avançar para um valor "
-        "real EM CONJUNTO, com a portaria do artigo 17.º/5 confirmada — nunca um preenchido "
-        "isoladamente. Se a portaria já saiu e os 3 foram preenchidos correctamente, este teste "
-        "tem de ser reescrito para validar o valor real (nunca apenas apagado)."
-    )
+# ── Artigo 17.º — apoios à habitação como rendimento ─────────────────────
+# A renda de referência vem da mediana do INE (art. 17.º/3), mas quem a fixa,
+# em euros e para cada ano, é a portaria do art. 17.º/5. Antes de 1/1/2027 não
+# há valor (null) e calcularHabitacao(), em simulador-psu.html, devolve 0.
+# Um ano novo sem portaria: não acrescentar valor estimado ao YAML.
+
+def test_art17_renda_de_referencia_so_com_portaria():
+    assert _param_publicado("psu", "art17_renda_referencia_eur", FIM_DE_2026) is None
+    assert _param_publicado("psu", "art17_renda_referencia_eur") == 366.00
+    bruto = yaml.safe_load((BASE_DIR / "dados" / "parametros" / "psu.yaml").read_text(encoding="utf-8"))
+    for entrada in bruto["art17_renda_referencia_eur"]["valores"]:
+        assert entrada["valor"] is None or "Portaria n.º" in entrada["referencia_legal"]
 
 
-def test_art17_habitacao_constantes_fixas_na_lei():
-    """Os 3 parâmetros que o próprio Decreto-Lei n.º 166/2026 já fixa
-    directamente (nunca dependeram do INE nem de portaria) — artigo
-    17.º/2 (coeficiente de imputação) e artigo 17.º/3 (área de
-    referência e divisor da renda de referência, "um terço"). Confirmados
-    contra o texto legal extraído de dados/fontes/Decreto-Lei n.PDF
-    (artigo 17.º) nesta sessão."""
-    assert _param_psu("art17_area_referencia_m2") == 112.50
+def test_art17_coeficiente_de_imputacao():
+    """Artigo 17.º/2: metade da diferença entre a renda de referência e a paga."""
     assert _param_psu("art17_coeficiente_imputacao") == 0.5
-    assert _param_psu("art17_divisor_renda_referencia") == 3
 
 
 # ── Portaria n.º 394/2026/1, de 27 de agosto — normas de execução da PSU
@@ -1403,15 +1395,13 @@ def test_psu_senha_participacao_2_5_por_cento_ias():
     """Art. 22.º da Portaria n.º 394/2026/1 — senha de participação de 2,5%
     do IAS por cada 20 horas semanais de trabalho social (art. 21.º/1/c do
     decreto-lei) efectivamente realizadas. Recalcula multiplicador ×
-    IAS_2026 (nunca hardcoda "13,43") e confirma que o valor está publicado
+    IAS_2027 (nunca hardcoda "13,88") e confirma que o valor está publicado
     tanto no corpo como na FAQ de psu-trabalho-social.html."""
     multiplicador = _param_psu("senha_participacao_multiplicador_ias")
     assert multiplicador == 0.025, "o valor confirmado pela Portaria n.º 394/2026/1 é 2,5% do IAS — mudou sem rever a fonte legal?"
-    valor = round(multiplicador * IAS_2026, 2)
-    assert valor == 13.43, f"2,5% × IAS_2026 deveria dar 13,43 €, deu {valor} €"
+    valor_fmt = _euros(multiplicador * IAS_2027)
 
     html = _ler("psu-trabalho-social.html")
-    valor_fmt = f"{valor:.2f}".replace(".", ",")
     assert html.count(valor_fmt) >= 2, (
         f"{valor_fmt} € tem de aparecer no corpo E na FAQ de psu-trabalho-social.html — só apareceu "
         f"{html.count(valor_fmt)}×"
@@ -1738,10 +1728,6 @@ def _param_desemprego(nome: str):
     return _DESEMPREGO[nome]["valor"]
 
 
-def test_desemprego_ias_2026_no_yaml():
-    assert _param_desemprego("ias") == IAS_2026
-
-
 def test_desemprego_valores_base_batem_com_o_artigo():
     """Art. 28.º do DL 220/2006 — 65% RR, RR = R/360, base de 30 dias
     por mês, mínimo 1×IAS, máximo 2,5×IAS — todos confirmados pela
@@ -1750,29 +1736,31 @@ def test_desemprego_valores_base_batem_com_o_artigo():
     assert _param_desemprego("percentagem_rr") == 0.65
     assert _param_desemprego("divisor_rr") == 360
     assert _param_desemprego("dias_por_mes") == 30
-    assert _param_desemprego("minimo") == 537.13 == IAS_2026
-    assert _param_desemprego("maximo") == round(2.5 * IAS_2026, 2) == 1342.83
+    for dia, ias in ((FIM_DE_2026, IAS_2026), (date.max, IAS_2027)):
+        assert _param_publicado("desemprego", "minimo", dia) == ias
+        assert _euros(_param_publicado("desemprego", "maximo", dia)) == _euros(2.5 * ias)
 
     html = _ler("subsidio-desemprego.html")
-    for valor in ("65%", "537,13", "1.342,83"):
+    for valor in ("65%", _euros(IAS_2027), _euros(2.5 * IAS_2027), _euros(0.65 * IAS_2027)):
         assert valor in html, f"{valor} em falta no artigo subsidio-desemprego.html"
 
 
-def test_desemprego_salario_minimo_dl_139_2025():
-    """Decreto-Lei n.º 139/2025, de 29 de dezembro — RMMG 2026, mesmo
-    diploma já usado em dados/parametros/subsidio-doenca.yaml."""
-    assert _param_desemprego("salario_minimo") == 920.00
-    assert "920" in _ler("subsidio-desemprego.html")
+def test_desemprego_salario_minimo():
+    """Decreto-Lei n.º 139/2025 (2026) e Decreto-Lei n.º 236-B/2026 (2027)."""
+    assert _param_publicado("desemprego", "salario_minimo", FIM_DE_2026) == SMN_2026
+    assert _param_publicado("desemprego", "salario_minimo") == SMN_2027
+    assert "970 €" in _ler("subsidio-desemprego.html")
 
 
 def test_desemprego_majoracao_minimo_batem_com_o_artigo():
     """DL 220/2006, na redação do DL n.º 64/2012 — mecanismo/percentagem
     do mínimo majorado confirmados, sem número de artigo confirmado com
     confiança nesta sessão (ver comentário no YAML — nunca inventado)."""
-    assert _param_desemprego("minimo_majorado") == round(1.15 * IAS_2026, 2) == 617.70
+    for dia, ias in ((FIM_DE_2026, IAS_2026), (date.max, IAS_2027)):
+        assert _euros(_param_publicado("desemprego", "minimo_majorado", dia)) == _euros(1.15 * ias)
 
     html = _ler("subsidio-desemprego.html")
-    assert "617,70" in html, "617,70 em falta no artigo subsidio-desemprego.html"
+    assert _euros(1.15 * IAS_2027) in html, "mínimo majorado em falta no artigo subsidio-desemprego.html"
 
 
 def test_desemprego_maximo_majorado_ausente_da_redacao_actual():
@@ -1820,7 +1808,7 @@ def test_desemprego_majoracao_conjuges_percentagem_bate_com_a_pagina_nova():
     html = _ler("majoracao-subsidio-desemprego.html")
     assert "Majoração de 10%" in html, "'Majoração de 10%' em falta no <title> de majoracao-subsidio-desemprego.html"
     assert "10%" in html
-    assert "1.342,83" in html, "máximo (1.342,83€) em falta — o tecto aplicável nunca muda com a majoração"
+    assert _euros(2.5 * IAS_2027) in html, "máximo em falta — o tecto aplicável nunca muda com a majoração"
 
 
 def test_desemprego_prazos_de_garantia_e_requerimento_batem_com_o_artigo():
@@ -2300,21 +2288,14 @@ def test_irs_jovem_corpo_limite_e_exemplo_acima_do_limite():
     assert _fmt_eur(round(40000 - limite, 2)) in html
 
 
-# ── IAS 2027 e salário mínimo 2027 (2026-12-02) ──
-# Valores PREVISTOS (contas da Lusa com dados do INE de 30/11/2026; acordo de
-# concertação social e relatório do OE 2027). No dia da portaria do IAS e do
-# decreto-lei do salário mínimo: confirmar estes valores, retirar «previsto» e
-# os avisos ESPERA-LEGAL das duas páginas.
-IAS_2027_PREVISTO = 555.39
-SMN_2026 = 920.0
-SMN_2027_PREVISTO = 970.0
-
+# ── IAS 2027 e salário mínimo 2027 ──
+# Portaria n.º 620-E/2026/1 e Decreto-Lei n.º 236-B/2026, de 31 de dezembro.
 
 def test_ias_2027_title_e_description_batem_com_os_valores():
-    assert _valores_eur(_title("ias-2027.html")) == [IAS_2027_PREVISTO]
-    assert _valores_eur(_meta_description("ias-2027.html")) == [IAS_2026, IAS_2027_PREVISTO]
+    assert _valores_eur(_title("ias-2027.html")) == [IAS_2027]
+    assert _valores_eur(_meta_description("ias-2027.html")) == [IAS_2026, IAS_2027]
     assert _percentagens(_meta_description("ias-2027.html")) == [3.4]
-    assert round((IAS_2027_PREVISTO / IAS_2026 - 1) * 100, 1) == 3.4
+    assert round((IAS_2027 / IAS_2026 - 1) * 100, 1) == 3.4
     assert _meta_og("ias-2027.html", "og:title") == _title("ias-2027.html")
     assert _meta_og("ias-2027.html", "og:description") == _meta_description("ias-2027.html")
 
@@ -2322,17 +2303,19 @@ def test_ias_2027_title_e_description_batem_com_os_valores():
 def test_ias_2027_tabela_de_multiplos_bate_com_o_ias():
     html = _ler("ias-2027.html")
     for mult in (2.5, 2, 60, 240):
-        for ias in (IAS_2026, IAS_2027_PREVISTO):
-            from decimal import ROUND_HALF_UP, Decimal
-            d = (Decimal(str(mult)) * Decimal(str(ias))).quantize(Decimal("0.01"), ROUND_HALF_UP)
-            valor = f"{d:,.2f}".replace(",", " ").replace(".", ",").replace(" ", ".")
+        for ias in (IAS_2026, IAS_2027):
+            valor = _euros(mult * ias)
             assert valor in html, f"{mult} × {ias} = {valor} em falta"
 
 
-def test_ias_2027_continua_marcado_como_previsto_ate_a_portaria():
-    html = _ler("ias-2027.html")
-    assert "555,39 €</strong> (previsto)" in html
-    assert "Portaria ainda por publicar" in html
+def test_valores_de_2027_citam_o_diploma_e_ja_nao_sao_previsoes():
+    for pagina, diploma in (("ias-2027.html", "620-E/2026/1"), ("salario-minimo-2027.html", "236-B/2026"),
+                            ("aumento-pensoes-2027.html", "620-C/2026/1"), ("pensao-minima.html", "620-C/2026/1"),
+                            ("complemento-dependencia.html", "620-C/2026/1"), ("complemento-solidario-idosos.html", "620-B/2026/1"),
+                            ("prestacao-social-unica.html", "620-D/2026/1")):
+        html = _ler(pagina)
+        assert diploma in html, f"{pagina} não cita {diploma}"
+        assert "(previsto)" not in html.replace("1.020 € (previsto)", "") and "ainda por publicar" not in html, pagina  # 1.020 €: 2028, no acordo
 
 
 def _valores_eur_inteiros(texto: str) -> list:
@@ -2343,12 +2326,11 @@ def _valores_eur_inteiros(texto: str) -> list:
 
 
 def test_salario_minimo_2027_title_description_e_corpo():
-    assert _valores_eur_inteiros(_title("salario-minimo-2027.html")) == [SMN_2027_PREVISTO]
-    assert _valores_eur_inteiros(_meta_description("salario-minimo-2027.html")) == [SMN_2026, SMN_2027_PREVISTO]
+    assert _valores_eur_inteiros(_title("salario-minimo-2027.html")) == [SMN_2027]
+    assert _valores_eur_inteiros(_meta_description("salario-minimo-2027.html")) == [SMN_2026, SMN_2027]
     assert _meta_og("salario-minimo-2027.html", "og:title") == _title("salario-minimo-2027.html")
     assert _meta_og("salario-minimo-2027.html", "og:description") == _meta_description("salario-minimo-2027.html")
     html = _ler("salario-minimo-2027.html")
-    liquido = f"{SMN_2027_PREVISTO * 0.89:.2f}".replace(".", ",")
+    liquido = f"{SMN_2027 * 0.89:.2f}".replace(".", ",")
     assert liquido in html
-    assert f"{SMN_2027_PREVISTO * 14:,.0f}".replace(",", ".") + " €" in html
-    assert "970 €</strong> (previsto)" in html
+    assert f"{SMN_2027 * 14:,.0f}".replace(",", ".") + " €" in html

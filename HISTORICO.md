@@ -8436,4 +8436,8 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 
 ---
 
+*Última revisão: 2026-12-31 (4) — Valores oficiais de 2027, lidos no Diário da República n.º 252/2026, Suplemento: IAS 555,39 € (Portaria n.º 620-E/2026/1), pensões, pensão mínima e complemento por dependência (620-C), CSI 8.640 €/ano (620-B), PSU (620-D: 277,70 €, renda de referência 366 €, teto 3.332,34 €) e salário mínimo 970 € (Decreto-Lei n.º 236-B/2026). Entram nas páginas, nos YAML com vigência a 1/1/2027, no Atlas e em `fontes.html`. **Simulador da PSU**: passa a contar a habitação social (artigo 17.º), que estava desligada à espera da portaria. Ficam com valores de 2026: abono, PSI e RSI (portarias por sair), bolsas do ano letivo 2026/2027, IRS dos rendimentos de 2026 e subsídio social de desemprego (só se pediu até 30/12). Os testes dos simuladores usam os dados de um dia fixo, de 2026 e de 2027, e deixam de partir na viragem do ano. Vigilância: as regras do IAS, das pensões e do salário mínimo passam a anuais. **Calendário de pagamentos**: com o RSI «sem data» em janeiro, a página ficava mais larga do que o ecrã do telemóvel a partir da meia-noite; corrigido, com teste sobre o mês seguinte.*
+
+---
+
 *Última revisão automática: 2026-12-31*
