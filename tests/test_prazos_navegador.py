@@ -123,7 +123,7 @@ def test_novembro_mostra_os_prazos_em_curso_e_o_proximo_pagamento(browser, servi
     assert visiveis[0] == "Próximo pagamento: 16 de novembro"
     assert set(visiveis[1:]) == {
         "Prova Escolar", "Garantia pública na compra de casa",
-        "Prestação Social Única", "Bolsa de estudo do ensino superior", "Passe sub-23",
+        "Bolsa de estudo do ensino superior", "Passe sub-23",
     }
     texto = page.locator("[data-cartao-pagamento] p").inner_text()
     assert texto == "Abono e prestações familiares"
@@ -135,8 +135,7 @@ def test_janeiro_esconde_o_que_acabou_e_mantem_o_que_continua(browser, servidor)
     assert "Bolsa de estudo do ensino superior" in visiveis
     # prorrogada até 31/12/2027 pela Portaria n.º 564/2026
     assert "Garantia pública na compra de casa" in visiveis
-    for acabou in ("Prova Escolar", "Prestação Social Única"):
-        assert acabou not in visiveis
+    assert "Prova Escolar" not in visiveis
     # sem dados de janeiro de 2027: o cartão do pagamento fica a ligação ao calendário
     assert visiveis[0] == "Calendário de pagamentos"
 

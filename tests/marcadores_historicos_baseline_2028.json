@@ -1201,43 +1201,11 @@
   },
   {
     "pagina": "calendario-pagamentos-psu.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — é a partir dessa data que os pagamentos começam de facto, quer para novos requerimentos aprovados, quer para a conversão oficiosa de quem já recebe outra prestação.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "calendario-pagamentos-psu.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — é a partir dessa data que os pagamentos começam de facto, quer para novos requerimentos aprovados, quer para a conversão oficiosa de quem já recebe outra prestação.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "calendario-pagamentos-psu.html",
     "marcador": "em vigor desde",
     "tipo": "data_mes_ano",
     "correspondencia": "agosto de 2026",
     "frase": "A informação baseia-se no Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I), em vigor desde 14 de agosto de 2026.",
     "ordinal": 1
-  },
-  {
-    "pagina": "calendario-pagamentos-psu.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — é a partir dessa data que os pagamentos começam de facto, quer para novos requerimentos aprovados, quer para a conversão oficiosa de quem já recebe outra prestação.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "calendario-pagamentos-psu.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — é a partir dessa data que os pagamentos começam de facto, quer para novos requerimentos aprovados, quer para a conversão oficiosa de quem já recebe outra prestação.",
-    "ordinal": 2
   },
   {
     "pagina": "calendario-pagamentos-psu.html",
@@ -1314,33 +1282,9 @@
   {
     "pagina": "como-pedir-psu.html",
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O Decreto-Lei n.º 166/2026 está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O Decreto-Lei n.º 166/2026 está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º).",
-    "ordinal": 2
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
     "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 30 de agosto de 2026 pela redação do Tens Direito",
-    "ordinal": 1
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026; pagamento da PSU a partir de 31/12/2026 (art. 63.º) A Segurança Social aceita pedidos a partir de 1 de janeiro de 2027.",
     "ordinal": 1
   },
   {
@@ -1354,33 +1298,9 @@
   {
     "pagina": "como-pedir-psu.html",
     "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O Decreto-Lei n.º 166/2026 está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O Decreto-Lei n.º 166/2026 está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º).",
-    "ordinal": 2
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "em vigor desde",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
     "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 30 de agosto de 2026 pela redação do Tens Direito",
-    "ordinal": 1
-  },
-  {
-    "pagina": "como-pedir-psu.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026; pagamento da PSU a partir de 31/12/2026 (art. 63.º) A Segurança Social aceita pedidos a partir de 1 de janeiro de 2027.",
     "ordinal": 1
   },
   {
@@ -2568,6 +2488,38 @@
     "ordinal": 1
   },
   {
+    "pagina": "o-que-muda-em-2027.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Desde 31 de dezembro de 2026, o RSI passa para a PSU automaticamente.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "o-que-muda-em-2027.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Desde 31 de dezembro de 2026, o RSI passa para a PSU automaticamente.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "o-que-muda-em-2027.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "Desde 31 de dezembro de 2026, o RSI passa para a PSU automaticamente.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "o-que-muda-em-2027.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "Desde 31 de dezembro de 2026, o RSI passa para a PSU automaticamente.",
+    "ordinal": 2
+  },
+  {
     "pagina": "p/familia.html",
     "marcador": "nasc\\w*\\s+a\\s+partir\\s+de\\b",
     "tipo": "data_mes_ano",
@@ -2730,33 +2682,9 @@
   {
     "pagina": "prestacao-social-unica.html",
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — até lá, quem já recebe qualquer um dos 13 apoios extintos mantém a prestação actual sem qualquer alteração.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — até lá, quem já recebe qualquer um dos 13 apoios extintos mantém a prestação actual sem qualquer alteração.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
     "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
-    "ordinal": 1
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026 O Decreto-Lei n.º 166/2026 já está em vigor.",
     "ordinal": 1
   },
   {
@@ -2770,33 +2698,9 @@
   {
     "pagina": "prestacao-social-unica.html",
     "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — até lá, quem já recebe qualquer um dos 13 apoios extintos mantém a prestação actual sem qualquer alteração.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "O decreto-lei está em vigor desde 14 de agosto de 2026, mas só produz efeitos a 31 de dezembro de 2026 (artigo 63.º) — até lá, quem já recebe qualquer um dos 13 apoios extintos mantém a prestação actual sem qualquer alteração.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "em vigor desde",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
     "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
-    "ordinal": 1
-  },
-  {
-    "pagina": "prestacao-social-unica.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026 O Decreto-Lei n.º 166/2026 já está em vigor.",
     "ordinal": 1
   },
   {
@@ -2905,14 +2809,6 @@
   },
   {
     "pagina": "psu-lista-13-apoios.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026; pagamento da PSU a partir de 31/12/2026 (art. 63.º) Os 13 apoios abaixo constam do preâmbulo do Decreto-Lei n.º 166/2026, de 13 de agosto, sem qualquer alteração face à lista já fechada em 25 de junho de 2026.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-lista-13-apoios.html",
     "marcador": "em vigor desde",
     "tipo": "data_mes_ano",
     "correspondencia": "agosto de 2026",
@@ -2925,14 +2821,6 @@
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
     "frase": "Esta lista é definitiva — confirmada ao pormenor no preâmbulo do Decreto-Lei n.º 166/2026, em vigor desde 14/08/2026.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-lista-13-apoios.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026; pagamento da PSU a partir de 31/12/2026 (art. 63.º) Os 13 apoios abaixo constam do preâmbulo do Decreto-Lei n.º 166/2026, de 13 de agosto, sem qualquer alteração face à lista já fechada em 25 de junho de 2026.",
     "ordinal": 1
   },
   {
@@ -2956,7 +2844,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Produção de efeitos a 31/12/2026 (art. 63.º).",
+    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Substitui 13 apoios desde 31/12/2026 (art. 63.º).",
     "ordinal": 1
   },
   {
@@ -2964,7 +2852,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Produção de efeitos a 31/12/2026 (art. 63.º).",
+    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Substitui 13 apoios desde 31/12/2026 (art. 63.º).",
     "ordinal": 2
   },
   {
@@ -3024,22 +2912,6 @@
     "ordinal": 1
   },
   {
-    "pagina": "psu-quando-entra-em-vigor.html",
-    "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos\\s+a\\s+31/12/2026\\s+\\(art(?:igo|\\.)\\s*63\\.º\\)",
-    "tipo": "data_numerica",
-    "correspondencia": "31/12/2026",
-    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Produção de efeitos a 31/12/2026 (art. 63.º).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-quando-entra-em-vigor.html",
-    "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos\\s+a\\s+31/12/2026\\s+\\(art(?:igo|\\.)\\s*63\\.º\\)",
-    "tipo": "data_numerica",
-    "correspondencia": "31/12/2026",
-    "frase": "Datas da PSU: Decreto-Lei n.º 166/2026 publicado a 13/08/2026 e em vigor desde 14/08/2026. Produção de efeitos a 31/12/2026 (art. 63.º).",
-    "ordinal": 2
-  },
-  {
     "pagina": "psu-quem-tem-direito.html",
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
@@ -3244,31 +3116,7 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_mes_ano",
     "correspondencia": "agosto de 2026",
-    "frase": "Só passa a ser paga a partir de 31 de dezembro de 2026, quando a PSU em si começa a ser paga — a portaria já está em vigor desde 28 de agosto de 2026, mas só produz efeitos nessa data.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-trabalho-social.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "Só passa a ser paga a partir de 31 de dezembro de 2026, quando a PSU em si começa a ser paga — a portaria já está em vigor desde 28 de agosto de 2026, mas só produz efeitos nessa data.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "psu-trabalho-social.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "📌 Só aplicável a partir de 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — mas, tal como toda a PSU, só produz efeitos a 31 de dezembro de 2026, o mesmo dia em que a prestação em si começa a ser paga (artigo 63.º do decreto-lei).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-trabalho-social.html",
-    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026; pagamento da PSU a partir de 31/12/2026 (art. 63.º) As regras descritas nesta página já estão fixadas pelo Decreto-Lei n.º 166/2026, de 13 de agosto.",
+    "frase": "📌 Aplica-se desde 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — e, tal como toda a PSU, aplica-se desde 31 de dezembro de 2026 (artigo 63.º do decreto-lei).",
     "ordinal": 1
   },
   {
@@ -3292,31 +3140,7 @@
     "marcador": "em vigor desde",
     "tipo": "data_mes_ano",
     "correspondencia": "agosto de 2026",
-    "frase": "Só passa a ser paga a partir de 31 de dezembro de 2026, quando a PSU em si começa a ser paga — a portaria já está em vigor desde 28 de agosto de 2026, mas só produz efeitos nessa data.",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-trabalho-social.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "Só passa a ser paga a partir de 31 de dezembro de 2026, quando a PSU em si começa a ser paga — a portaria já está em vigor desde 28 de agosto de 2026, mas só produz efeitos nessa data.",
-    "ordinal": 2
-  },
-  {
-    "pagina": "psu-trabalho-social.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_mes_ano",
-    "correspondencia": "agosto de 2026",
-    "frase": "📌 Só aplicável a partir de 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — mas, tal como toda a PSU, só produz efeitos a 31 de dezembro de 2026, o mesmo dia em que a prestação em si começa a ser paga (artigo 63.º do decreto-lei).",
-    "ordinal": 1
-  },
-  {
-    "pagina": "psu-trabalho-social.html",
-    "marcador": "em vigor desde",
-    "tipo": "data_numerica",
-    "correspondencia": "14/08/2026",
-    "frase": "📌 Regime em vigor desde 14/08/2026; pagamento da PSU a partir de 31/12/2026 (art. 63.º) As regras descritas nesta página já estão fixadas pelo Decreto-Lei n.º 166/2026, de 13 de agosto.",
+    "frase": "📌 Aplica-se desde 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — e, tal como toda a PSU, aplica-se desde 31 de dezembro de 2026 (artigo 63.º do decreto-lei).",
     "ordinal": 1
   },
   {

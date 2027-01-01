@@ -160,7 +160,7 @@
     "data": "2026-12-31",
     "antes": "Aplica-se a partir de 31 de dezembro de 2026. Os pedidos são aceites a partir de 1 de janeiro de 2027.",
     "depois": "Aplica-se desde 31 de dezembro de 2026. Os pedidos são aceites a partir de 1 de janeiro de 2027.",
-    "frase": "A PSU só é paga a partir de 31 de dezembro de 2026 (artigo 63.º)"
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º)"
    },
    "lei": [
     {
@@ -214,7 +214,7 @@
     "acaba": true,
     "antes": "Só se pode pedir até 30 de dezembro de 2026. A partir de 31 de dezembro de 2026 dá lugar à Prestação Social Única. Quem já o recebe passa para ela sem pedir e mantém o valor até ao fim do período em curso.",
     "depois": "Desde 31 de dezembro de 2026 já não se pode pedir: existe a Prestação Social Única. A lei passa para ela quem já o recebia, sem ser preciso pedir, e garante o valor até ao fim do período que estava em curso.",
-    "frase": "só produz efeitos a partir de 31 de dezembro de 2026"
+    "frase": "Desde 31 de dezembro de 2026 já não se pode pedir o RSI"
    },
    "lei": [
     {

@@ -201,12 +201,13 @@ PSU_MARCA = {"rsi", "pensoes", "subsidio-desemprego", "parentalidade-social"}
 # aponta para ela) — antes eram 4 notas longas repetidas linha a linha.
 PSU_NOTA = (
     'Muda com a <a href="/prestacao-social-unica.html">Prestação Social '
-    "Única</a> a partir de 31 de dezembro de 2026, se recebes a versão social, "
+    "Única</a> desde 31 de dezembro de 2026, se recebes a versão social, "
     "não contributiva: a pensão social de velhice ou invalidez e o RSI são "
     "convertidos oficiosamente em PSU (artigo 57.º do Decreto-Lei n.º "
     "166/2026); o subsídio social de desemprego e os subsídios sociais de "
     "parentalidade em curso continuam até ao fim do período de concessão "
-    "(artigo 61.º, n.º 2). O pagamento continua normal até lá. "
+    "(artigo 61.º, n.º 2). Ainda não encontrámos o dia de pagamento da PSU "
+    "publicado pela Segurança Social. "
     'Vê <a href="/calendario-pagamentos-psu.html">quando é paga a PSU</a>. '
     '<span class="fonte-inline">Verificado a 19/10/2026 no Decreto-Lei n.º '
     "166/2026, arts. 57.º e 61.º.</span>"
