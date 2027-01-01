@@ -300,6 +300,9 @@ a ocupar o ecrã inteiro em mobile. Agora:
    inexistente, nome errado, tipo errado, página de cluster sem
    `cluster` atribuído, ou vice-versa). Título/descrição/keywords
    continuam curados à mão — `clusters.json` não guarda essa riqueza.
+   Desde 2027-01-01, o mesmo teste falha se o título tiver um ano que não está
+   no `<title>` da página, ou se houver um valor em € que não está no
+   `<title>`/description dela: mudar esses dois obriga a mudar o índice.
 2. **Ranking em 3 camadas, nunca misturadas**: 1) termo no título,
    2) termo na descrição, 3) termo nas keywords. Dentro de cada
    camada, ordem alfabética (determinística, nunca aleatória).
