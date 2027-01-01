@@ -603,7 +603,7 @@ para esses três casos.
 | Ficheiro | Título | Publicada |
 |---|---|---|
 | `index.html` | Tens Direito — Apoios sociais em Portugal | jun. 2026 |
-| `abono-de-familia.html` | Abono de Família 2026 | jun. 2026 |
+| `abono-de-familia.html` | Abono de Família 2027 | jun. 2026 |
 | `acao-social-escolar.html` | Ação Social Escolar 2026/2027 | jun. 2026 |
 | `bolsa-de-merito.html` | Bolsa de Mérito 2026 | jun. 2026 |
 | `manuais-escolares-mega.html` | Manuais Escolares Gratuitos MEGA | jun. 2026 |
@@ -621,7 +621,7 @@ para esses três casos.
 | `subsidio-parental.html` | Licença Parental 2027 | jun. 2026 |
 | `cuidador-informal.html` | Estatuto do Cuidador Informal 2027 | jun. 2026 |
 | `comecar-aqui.html` | Começa Aqui — encontra o teu apoio | jun. 2026 |
-| `simulador-abono.html` | Simulador de Abono de Família 2026 | jun. 2026 |
+| `simulador-abono.html` | Simulador de Abono de Família 2027 | jun. 2026 |
 | `simulador-ase.html` | Simulador de Ação Social Escolar (ASE) 2026/2027 | jun. 2026 |
 | `simulador-csi.html` | Simulador do Complemento Solidário para Idosos (CSI) 2027 | 4 jul. 2026 |
 | `simuladores.html` | Simuladores e Calculadoras (hub) | 4 jul. 2026 |
@@ -667,7 +667,7 @@ para esses três casos.
 | `simulador-imt-jovem.html` | Simulador de IMT Jovem 2027 — quanto poupas na primeira casa | 20 jul. 2026 |
 | `deducao-rendas-irs.html` | Dedução de rendas no IRS 2026: até 900 € por ano | 20 jul. 2026 |
 | `primeiro-direito.html` | 1.º Direito 2026: apoio a quem vive em habitação indigna | 20 jul. 2026 |
-| `garantia-para-a-infancia.html` | Garantia para a Infância 2026: 127,33€/mês, sem pedido | 2 set. 2026 |
+| `garantia-para-a-infancia.html` | Garantia para a Infância 2027: 131,01€/mês, sem pedido | 2 set. 2026 |
 | `p/reformas.html` | Reformas e Pensões — Guia Completo das Regras 2026 | 4 set. 2026 |
 | `idade-normal.html` | Idade Normal de Reforma: porque sobe todos os anos | 4 set. 2026 |
 | `idade-pessoal.html` | Idade Pessoal de Reforma: carreira longa reduz a idade | 4 set. 2026 |
@@ -708,8 +708,8 @@ para esses três casos.
 | `tarifa-social-energia.html` | Tarifa Social de Energia 2026: luz e gás, quem tem direito | 5 out. 2026 |
 | `o-que-muda-em-2027.html` | O que muda em 2027: apoios sociais, pensões e salário mínimo | 13 nov. 2026 |
 | `irs-jovem.html` | IRS Jovem 2026: quem tem direito, quanto fica isento e como pedir | 17 nov. 2026 |
-| `abono-pre-natal.html` | Abono pré-natal 2026: quem tem direito, quanto recebe e como pedir | 22 nov. 2026 |
-| `bonificacao-deficiencia-abono.html` | Bonificação por deficiência do abono de família 2026: valores e como pedir | 22 nov. 2026 |
+| `abono-pre-natal.html` | Abono pré-natal 2027: quem tem direito, quanto recebe e como pedir | 22 nov. 2026 |
+| `bonificacao-deficiencia-abono.html` | Bonificação por deficiência do abono de família 2027: valores e como pedir | 22 nov. 2026 |
 | `complemento-dependencia.html` | Complemento por dependência 2027: quem tem direito e quanto recebe | 22 nov. 2026 |
 | `subsidio-natal.html` | Subsídio de Natal 2026: quando é pago no privado e na função pública | 22 nov. 2026 |
 | `decimo-quarto-mes-pensoes.html` | 14.º mês das pensões 2026: quando é pago e diferença para o subsídio de Natal | 22 nov. 2026 |
@@ -971,6 +971,7 @@ Se a fonte não confirmar o facto, o facto não entra no site.
 
 | Diploma | Tema | Nota |
 |---|---|---|
+| Portaria n.º 620-F/2026/1 | Abono de família, pré-natal, bonificação, Garantia para a Infância e funeral de 2027 | 31 dez 2026 |
 | Portaria n.º 620-E/2026/1 | IAS 2027 = 555,39 € | 31 dez 2026 |
 | Portaria n.º 620-C/2026/1 | Pensões, pensão mínima e complemento por dependência de 2027 | 31 dez 2026 |
 | Portaria n.º 620-B/2026/1 | CSI 2027 = 8.640 €/ano | 31 dez 2026 |
@@ -987,7 +988,7 @@ Se a fonte não confirmar o facto, o facto não entra no site.
 | Portaria n.º 7-A/2024 | Passe sub-23 gratuito | 5 jan 2024 |
 
 ### Valores de referência (2027)
-Lidos no texto oficial a 31/12/2026: IAS 555,39 €; salário mínimo 970 €; subsídio de desemprego de 555,39 € a 1.388,48 €; CSI 8.640 €/ano; PSU 277,70 €. Abono, PSI e RSI mantêm os valores de 2026 até saírem as portarias próprias. **Bolsa de mérito e ano letivo 2026/2027: IAS de 2026.**
+Lidos no texto oficial a 31/12/2026: IAS 555,39 €; salário mínimo 970 €; subsídio de desemprego de 555,39 € a 1.388,48 €; CSI 8.640 €/ano; PSU 277,70 €; abono do 1.º escalão até 36 meses 196,50 € (Portaria n.º 620-F/2026/1). A PSI mantém os valores de 2026 até sair a portaria própria. **Bolsa de mérito e ano letivo 2026/2027: IAS de 2026.**
 
 ### Valores de referência (2026)
 - **IAS 2026**: 537,13 € (Portaria n.º 480-A/2025/1, de 30 de dezembro)
@@ -3149,7 +3150,7 @@ Páginas que têm datas que expiram e precisam de revisão manual anual:
 | `imt-jovem.html`, `simulador-imt-jovem.html`, `p/habitacao.html` | **Janeiro de 2027**: tabelas práticas do IMT de 2027 da AT — conferir as parcelas a abater e os limites dos Açores e da Madeira, calculados por nós a partir da Lei n.º 71-D/2026, art. 110.º (`dados/parametros/habitacao.yaml`, entradas «Calculado»). O simulador muda sozinho de ano: lê `dados/parametros.json` | Verificação manual em info.portaldasfinancas.gov.pt |
 | `pensao-minima.html`, `aumento-pensoes-2027.html`, `complemento-dependencia.html` | **Fim de dezembro** — portaria anual das pensões (2027: n.º 620-C/2026/1) | Regra `pensoes-anual` do observador do DR |
 | `amim.html` | Janeiro (novo IAS: afeta IRS 4×/2,5×IAS e valor PSI) | Issue automática do scraper |
-| `o-que-muda-em-2027.html` | Falta o que ainda não tem valor: abono, PSI e suplemento das pensões. Medidas do OE ainda sem regras: Chave Sénior, amas, lista do IVA zero, garantia pública no arrendamento. Em 2027, decidir se a página passa a «o que mudou» ou dá lugar a uma de 2028. É o banner de destaque da homepage (`data/destaque_evento.json`, id `o-que-muda-2027`) e tem uma ligação no topo de guias relacionados (bloco `<!-- VER-2027:INICIO/FIM -->`, estilo `.ver-2027` em `nav.css`): rever os dois quando a página mudar | Observador do DR; `verificar_datas.py` |
+| `o-que-muda-em-2027.html` | Falta o que ainda não tem valor: PSI e suplemento das pensões. Medidas do OE ainda sem regras: Chave Sénior, amas, lista do IVA zero, garantia pública no arrendamento. Em 2027, decidir se a página passa a «o que mudou» ou dá lugar a uma de 2028. É o banner de destaque da homepage (`data/destaque_evento.json`, id `o-que-muda-2027`) e tem uma ligação no topo de guias relacionados (bloco `<!-- VER-2027:INICIO/FIM -->`, estilo `.ver-2027` em `nav.css`): rever os dois quando a página mudar | Observador do DR; `verificar_datas.py` |
 | `irs-jovem.html` | **Antes da entrega do IRS de 2027 (abril de 2028)**: passar a página aos rendimentos de 2027 — o limite novo (30.546,45 €, 55 × 555,39 €) já lá está ao lado do de 2026. O `<title>` leva «2026» de propósito: a página trata os rendimentos de 2026, declarados entre abril e junho de 2027 — grupo C em `scripts/virar_ano.py` | `tests/test_valores_ancora.py` (`test_irs_jovem_*`) |
 | `prestacao-social-para-a-inclusao.html` | Janeiro/Fevereiro (nova portaria de actualização da PSI) | Verificação manual/news dre.pt |
 | `prova-escolar.html` | Junho (ano letivo seguinte) | Calendário anual — ver nota abaixo |

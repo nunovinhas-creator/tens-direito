@@ -7,12 +7,12 @@
   "abono-de-familia": {
     "chip": "Família e Crianças",
     "pagina": "abono-de-familia.html",
-    "titulo": "Abono de Família 2026: até 190,98 €, escalões e aumento em 2027"
+    "titulo": "Abono de Família 2027: até 196,50 €, escalões e valores"
   },
   "abono-pre-natal": {
     "chip": "Família e Crianças",
     "pagina": "abono-pre-natal.html",
-    "titulo": "Abono pré-natal 2026: quem tem direito, quanto recebe e como pedir"
+    "titulo": "Abono pré-natal 2027: quem tem direito, quanto recebe e como pedir"
   },
   "acao-social-escolar": {
     "chip": "Apoios Escolares",
@@ -87,7 +87,7 @@
   "bonificacao-deficiencia-abono": {
     "chip": "Família e Crianças",
     "pagina": "bonificacao-deficiencia-abono.html",
-    "titulo": "Bonificação por deficiência do abono 2026: valores e como pedir"
+    "titulo": "Bonificação por deficiência do abono 2027: valores e como pedir"
   },
   "caixa-geral-aposentacoes": {
     "chip": "Reformas e Pensões",
@@ -287,7 +287,7 @@
   "garantia-para-a-infancia": {
     "chip": "Família e Crianças",
     "pagina": "garantia-para-a-infancia.html",
-    "titulo": "Garantia para a Infância 2026: 127,33€/mês, sem pedido"
+    "titulo": "Garantia para a Infância 2027: 131,01€/mês, sem pedido"
   },
   "garantia-publica-credito-habitacao": {
     "chip": "Habitação",
@@ -557,7 +557,7 @@
   "simulador-abono": {
     "chip": "Família e Crianças",
     "pagina": "simulador-abono.html",
-    "titulo": "Simulador de Abono de Família 2026"
+    "titulo": "Simulador de Abono de Família 2027"
   },
   "simulador-ase": {
     "chip": "Apoios Escolares",

@@ -146,7 +146,7 @@ condicoes:
     tipo: limiar
     campo: rendimento_referencia_anual_agregado
     operador_comparacao: lte
-    parametro: abono.escalao4_limite_cenario_pedidos_novos_2026
+    parametro: abono.escalao4_limite_cenario_pedidos_novos
 
   - id: situacao_contributiva_ok
     tipo: categorica
