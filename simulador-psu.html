@@ -120,7 +120,7 @@
     "author": {"@type": "Organization", "@id": "https://tensdireito.com/sobre.html#nvlabs", "name": "NV Labs", "url": "https://tensdireito.com/sobre.html#nvlabs"},
     "publisher": {"@id": "https://tensdireito.com/sobre.html#nvlabs"},
     "datePublished": "2026-07-03",
-    "dateModified": "2026-12-31"
+    "dateModified": "2027-01-01"
   }
   </script>
 
@@ -314,7 +314,7 @@
 
   <main id="main-content">
     <div class="info-box">
-      💡 <strong>Valores 2027</strong> — Valor de Referência 277,70 € (0,5×IAS), teto 3.332,34 € (6×IAS), mínimo 10 €, IAS 555,39 € · <strong>Verificado a 31/12/2026</strong> pela redação do <a href="/sobre.html#metodo">Tens Direito</a><!-- REPORTAR-ERRO:INICIO --> · <a class="reportar-erro" href="/sobre.html#contacto">Reportar um erro nesta página</a><!-- REPORTAR-ERRO:FIM --> · <a href="/prestacao-social-unica.html">ver guia completo da PSU</a>
+      💡 <strong>Valores 2027</strong> — Valor de Referência 277,70 € (0,5×IAS), teto 3.332,34 € (6×IAS), mínimo 10 €, IAS 555,39 € · <strong>Verificado a 01/01/2027</strong> pela redação do <a href="/sobre.html#metodo">Tens Direito</a><!-- REPORTAR-ERRO:INICIO --> · <a class="reportar-erro" href="/sobre.html#contacto">Reportar um erro nesta página</a><!-- REPORTAR-ERRO:FIM --> · <a href="/prestacao-social-unica.html">ver guia completo da PSU</a>
     </div>
 
     <div id="avisoParametrosErroPSU" class="erro-parametros" role="alert">
@@ -333,7 +333,7 @@
           <div class="form-group">
             <label for="numAdultos">Adultos no agregado (18+), incluindo-te a ti</label>
             <input type="number" id="numAdultos" min="1" step="1" value="1">
-            <small>O titular conta sempre 1; cada adulto além desse conta 0,7.</small>
+            <small>O titular conta sempre 1; cada adulto além desse conta 0,7. Se já tens a idade normal da reforma, só contas tu e o teu cônjuge ou unido de facto.</small>
           </div>
           <div class="form-group">
             <label for="numMenores">Menores no agregado (menos de 18 anos)</label>
@@ -667,9 +667,16 @@
       const habitacao = calcularHabitacao(parametros, input.recebeApoioHabitacao, input.rendaPagaHabitacao);
       const rendimentosTotais = (input.rendimentoTrabalho || 0) + (input.outrosRendimentos || 0) + habitacao;
       const psuGlobalSemMajoracao = Math.max(0, psuBase + cit - rendimentosTotais);
+      // Sem direito à PSU não há majoração (artigos 8.º/1/b e 25.º/2).
+      const semDireito = rendimentosTotais > 0 && psuGlobalSemMajoracao === 0;
+      // O artigo 8.º/1/b compara os rendimentos com a PSUbase; o artigo 3.º
+      // remete também para o 25.º (com CIT). Entre os dois, só se avisa.
+      const acimaDoBase = !semDireito && rendimentosTotais >= psuBase;
 
       let majoracao = 0;
-      if (input.majoracao === 'parentalidade') {
+      if (semDireito) {
+        majoracao = 0;
+      } else if (input.majoracao === 'parentalidade') {
         majoracao = calcularMajoracaoParentalidade(parametros, input.beneficiarioMajoracao);
       } else if (input.majoracao === 'desemprego') {
         majoracao = calcularMajoracaoDesemprego(parametros, psuGlobalSemMajoracao);
@@ -679,7 +686,7 @@
       const abaixoDoMinimo = valor > 0 && valor < parametros.valorMinimo;
       if (abaixoDoMinimo) valor = 0;
 
-      return { adultosEquivalentes, psuBase, cit, habitacao, majoracao, valor, abaixoDoMinimo };
+      return { adultosEquivalentes, psuBase, cit, habitacao, majoracao, valor, abaixoDoMinimo, semDireito, acimaDoBase };
     }
 
     // Euros à portuguesa: 1234.5 → "1.234,50 €", com espaço que não quebra
@@ -721,7 +728,13 @@
       if (!div) return;
       div.classList.add('show');
       const avisoMinimo = r.abaixoDoMinimo
-        ? '<p class="resultado-aviso">⚠️ O valor calculado é inferior a 10 € — não há lugar à prestação (artigo 25.º/5).</p>'
+        ? '<p class="resultado-aviso">⚠️ A conta dá menos de 10 €, por isso não recebes nada. A lei diz que a PSU não é atribuída (artigo 25.º/5); o guia da Segurança Social diz que é atribuída, mas sem pagamento.</p>'
+        : '';
+      const avisoSemDireito = r.semDireito
+        ? '<p class="resultado-aviso">Com estes rendimentos, não há direito à PSU. Por isso, também não há majoração.</p>'
+        : '';
+      const avisoLimite = r.acimaDoBase
+        ? `<p class="resultado-aviso">⚠️ <strong>Podes não ter direito.</strong> Os teus rendimentos não ficam abaixo do montante base da PSU do teu agregado (${formatarEuro(r.psuBase)}). A lei e o guia da Segurança Social não descrevem este limite da mesma forma. Confirma na Segurança Social antes de contares com este valor.</p>`
         : '';
       div.innerHTML = `
         <div class="resultado-valor">${formatarEuro(r.valor)}<span style="font-size:1rem;font-weight:400;color:var(--muted)">/mês (estimativa)</span></div>
@@ -730,7 +743,7 @@
         <div class="resultado-linha"><span>Componente de Incentivo ao Trabalho (CIT)</span><span>${formatarEuro(r.cit)}</span></div>
         <div class="resultado-linha"><span>Apoios à habitação considerados (art. 17.º)</span><span>${formatarEuro(r.habitacao)}</span></div>
         <div class="resultado-linha"><span>Majoração aplicada</span><span>${formatarEuro(r.majoracao)}</span></div>
-        ${avisoMinimo}`;
+        ${avisoSemDireito}${avisoLimite}${avisoMinimo}`;
       div.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 

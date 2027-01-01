@@ -464,3 +464,25 @@ def test_pagina_real_em_2027_conta_a_habitacao_social(pagina_real):
     page.fill("#rendaPagaHabitacao", "66")
     assert "150,00\u00a0€" in _linha_da_habitacao(page)
     assert "127,70\u00a0€" in page.inner_text("#resultado")  # 277,70 − 150
+
+
+# ── Condição de rendimentos (artigos 3.º e 8.º/1/b) ───────────────────────
+@pytest.mark.parametrize("majoracao", ["desemprego", "parentalidade"])
+def test_sem_direito_por_rendimentos_nunca_ha_majoracao(pagina, majoracao):
+    r = _calcular(pagina, PARAMETROS_PRODUCAO, {
+        "numAdultos": 1, "numMenores": 0, "outrosRendimentos": 2000, "majoracao": majoracao,
+    })
+    assert r["semDireito"] is True
+    assert r["majoracao"] == 0 and r["valor"] == 0
+
+
+def test_rendimentos_acima_da_psubase_avisam_sem_mudar_a_conta(pagina):
+    r = _calcular(pagina, PARAMETROS_PRODUCAO, {"numAdultos": 1, "numMenores": 0, "rendimentoTrabalho": 300})
+    assert r["acimaDoBase"] is True and r["semDireito"] is False and r["valor"] > 0
+    r = _calcular(pagina, PARAMETROS_PRODUCAO, {"numAdultos": 1, "numMenores": 0, "rendimentoTrabalho": 200})
+    assert r["acimaDoBase"] is False
+
+
+def test_sem_rendimentos_nunca_e_sem_direito(pagina):
+    r = _calcular(pagina, PARAMETROS_PRODUCAO, {"numAdultos": 1, "numMenores": 0})
+    assert r["semDireito"] is False and r["acimaDoBase"] is False

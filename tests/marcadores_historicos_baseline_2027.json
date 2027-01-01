@@ -1188,7 +1188,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º, 61.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 13 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º, 61.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -1201,6 +1201,118 @@
   },
   {
     "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (art. 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 2
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 3
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "14/08/2026",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º, 61.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "A PSU é atribuída por 12 meses, renovável (art. 30.º). A lei aplica-se desde 31/12/2026 (art. 63.º). RSI e pensões sociais convertidos sem pedido (art. 57.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "A PSU é atribuída por 12 meses, renovável (art. 30.º). A lei aplica-se desde 31/12/2026 (art. 63.º). RSI e pensões sociais convertidos sem pedido (art. 57.º).",
+    "ordinal": 2
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "RSI e pensões sociais: conversão automática desde 31/12/2026 (artigo 57.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "RSI e pensões sociais: passam para a PSU desde 31/12/2026, sem pedido (artigo 57.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "📌 PSU em vigor: substitui 13 apoios desde 31/12/2026 (art. 63.º) Ainda não encontrámos o dia de pagamento publicado pela Segurança Social.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (art. 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 2
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A lei aplica-se desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 3
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
     "marcador": "em vigor desde",
     "tipo": "data_mes_ano",
     "correspondencia": "agosto de 2026",
@@ -1209,10 +1321,18 @@
   },
   {
     "pagina": "calendario-pagamentos-psu.html",
+    "marcador": "em vigor desde",
+    "tipo": "data_numerica",
+    "correspondencia": "14/08/2026",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º, 61.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
+    "ordinal": 1
+  },
+  {
+    "pagina": "calendario-pagamentos-psu.html",
     "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos:\\s+31/12/2026",
     "tipo": "data_numerica",
     "correspondencia": "31/12/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º, 61.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 13 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 33.º, 57.º, 61.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, verificada a 23/12/2026) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -1268,7 +1388,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 30 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -1282,10 +1402,66 @@
   {
     "pagina": "como-pedir-psu.html",
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "O artigo 57.º do decreto-lei garante a conversão oficiosa — sem qualquer requerimento — desde 31 de dezembro de 2026, para quem já recebe RSI, pensão social de velhice, complemento extraordinário de solidariedade, pensão social de invalidez especial, pensão de viuvez ou pensão de orfandade (quando o órfão integra o agregado do pensionista de viuvez).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "como-pedir-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Quem já recebe RSI não precisa de fazer nenhum requerimento novo — a conversão para PSU é oficiosa desde 31 de dezembro de 2026, com garantia do valor de RSI que já recebe durante o período de atribuição em curso (artigo 57.º, n.º 1).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "como-pedir-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Quem já recebe RSI não precisa de fazer nenhum requerimento novo — a conversão para PSU é oficiosa desde 31 de dezembro de 2026, com garantia do valor de RSI que já recebe durante o período de atribuição em curso (artigo 57.º, n.º 1).",
+    "ordinal": 2
+  },
+  {
+    "pagina": "como-pedir-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 30 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
+  },
+  {
+    "pagina": "como-pedir-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "📌 PSU em vigor: substitui 13 apoios desde 31/12/2026 (art. 63.º) Os pedidos fazem-se desde 1 de janeiro de 2027.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "como-pedir-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "O artigo 57.º do decreto-lei garante a conversão oficiosa — sem qualquer requerimento — desde 31 de dezembro de 2026, para quem já recebe RSI, pensão social de velhice, complemento extraordinário de solidariedade, pensão social de invalidez especial, pensão de viuvez ou pensão de orfandade (quando o órfão integra o agregado do pensionista de viuvez).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "como-pedir-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "Quem já recebe RSI não precisa de fazer nenhum requerimento novo — a conversão para PSU é oficiosa desde 31 de dezembro de 2026, com garantia do valor de RSI que já recebe durante o período de atribuição em curso (artigo 57.º, n.º 1).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "como-pedir-psu.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "Quem já recebe RSI não precisa de fazer nenhum requerimento novo — a conversão para PSU é oficiosa desde 31 de dezembro de 2026, com garantia do valor de RSI que já recebe durante o período de atribuição em curso (artigo 57.º, n.º 1).",
+    "ordinal": 2
   },
   {
     "pagina": "como-pedir-psu.html",
@@ -1300,7 +1476,7 @@
     "marcador": "em vigor desde",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 30 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -1308,7 +1484,7 @@
     "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos:\\s+31/12/2026",
     "tipo": "data_numerica",
     "correspondencia": "31/12/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 30 de agosto de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, artigos 30.º, 31.º, 57.º e 63.º, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigos 4.º a 6.º, Diário da República n.º 166/2026, Série I) · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2660,7 +2836,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
+    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 01/01/2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2668,7 +2844,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "30/07/2026",
-    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
+    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 01/01/2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2682,9 +2858,65 @@
   {
     "pagina": "prestacao-social-unica.html",
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º) e pede-se na Segurança Social desde 1 de janeiro de 2027.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "prestacao-social-unica.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º) e é isenta de IRS (artigo 29.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "prestacao-social-unica.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "prestacao-social-unica.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
+    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 01/01/2027 pela redação do Tens Direito",
+    "ordinal": 1
+  },
+  {
+    "pagina": "prestacao-social-unica.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "📌 PSU em vigor: substitui 13 apoios desde 31/12/2026 (art. 63.º) Os pedidos fazem-se desde 1 de janeiro de 2027.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "prestacao-social-unica.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º) e pede-se na Segurança Social desde 1 de janeiro de 2027.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "prestacao-social-unica.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º) e é isenta de IRS (artigo 29.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "prestacao-social-unica.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º).",
     "ordinal": 1
   },
   {
@@ -2700,7 +2932,7 @@
     "marcador": "em vigor desde",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
+    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 01/01/2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2708,7 +2940,7 @@
     "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos:\\s+31/12/2026",
     "tipo": "data_numerica",
     "correspondencia": "31/12/2026",
-    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15/09/2026 pela redação do Tens Direito",
+    "frase": "Diário da República — Decreto-Lei n.º 166/2026, de 13 de agosto (Diário da República n.º 156/2026, Série I) · Portaria n.º 620-D/2026/1, de 31 de dezembro (valores de 2027, verificados a 31/12/2026) · Assembleia da República — parlamento.pt · Aprovado em Conselho de Ministros 30/07/2026 · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 01/01/2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2802,9 +3034,65 @@
   {
     "pagina": "psu-lista-13-apoios.html",
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º) e é isenta de IRS (artigo 29.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-lista-13-apoios.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-lista-13-apoios.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "A PSU substitui-os desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-lista-13-apoios.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
     "frase": "Esta lista é definitiva — confirmada ao pormenor no preâmbulo do Decreto-Lei n.º 166/2026, em vigor desde 14/08/2026.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-lista-13-apoios.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "📌 PSU em vigor: substitui 13 apoios desde 31/12/2026 (art. 63.º) Os 13 apoios abaixo constam do preâmbulo do Decreto-Lei n.º 166/2026, de 13 de agosto, sem qualquer alteração face à lista já fechada em 25 de junho de 2026.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-lista-13-apoios.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º) e é isenta de IRS (artigo 29.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-lista-13-apoios.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A PSU substitui 13 apoios desde 31 de dezembro de 2026 (artigo 63.º).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-lista-13-apoios.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "A PSU substitui-os desde 31 de dezembro de 2026 (artigo 63.º).",
     "ordinal": 1
   },
   {
@@ -2916,7 +3204,7 @@
     "marcador": "DATAS_PERMANENTES",
     "tipo": "data_numerica",
     "correspondencia": "13/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15 de setembro de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2932,7 +3220,7 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15 de setembro de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -2980,7 +3268,7 @@
     "marcador": "em vigor desde",
     "tipo": "data_numerica",
     "correspondencia": "14/08/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15 de setembro de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -3084,7 +3372,7 @@
     "marcador": "produ[çc][ãa]o\\s+de\\s+efeitos:\\s+31/12/2026",
     "tipo": "data_numerica",
     "correspondencia": "31/12/2026",
-    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 15 de setembro de 2026 pela redação do Tens Direito",
+    "frase": "Diário da República — dre.pt (Decreto-Lei n.º 166/2026, de 13 de agosto, Diário da República n.º 156/2026, Série I; Portaria n.º 394/2026/1, de 27 de agosto, artigo 11.º, Diário da República n.º 166/2026, Série I) · Assembleia da República — parlamento.pt · Publicado em DR 13/08/2026 · Em vigor desde 14/08/2026 · Produção de efeitos: 31/12/2026 · Verificado a 1 de janeiro de 2027 pela redação do Tens Direito",
     "ordinal": 1
   },
   {
@@ -3116,6 +3404,70 @@
     "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
     "tipo": "data_mes_ano",
     "correspondencia": "agosto de 2026",
+    "frase": "📌 Aplica-se desde 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — e, tal como toda a PSU, aplica-se desde 31 de dezembro de 2026 (artigo 63.º do decreto-lei).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Aplica-se desde 31 de dezembro de 2026, tal como a PSU.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "Aplica-se desde 31 de dezembro de 2026, tal como a PSU.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_mes_ano",
+    "correspondencia": "dezembro de 2026",
+    "frase": "📌 Aplica-se desde 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — e, tal como toda a PSU, aplica-se desde 31 de dezembro de 2026 (artigo 63.º do decreto-lei).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "📌 Aplica-se desde 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — e, tal como toda a PSU, aplica-se desde 31 de dezembro de 2026 (artigo 63.º do decreto-lei).",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "data_numerica",
+    "correspondencia": "31/12/2026",
+    "frase": "📌 PSU em vigor: substitui 13 apoios desde 31/12/2026 (art. 63.º) As regras descritas nesta página já estão fixadas pelo Decreto-Lei n.º 166/2026, de 13 de agosto.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "Aplica-se desde 31 de dezembro de 2026, tal como a PSU.",
+    "ordinal": 1
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
+    "frase": "Aplica-se desde 31 de dezembro de 2026, tal como a PSU.",
+    "ordinal": 2
+  },
+  {
+    "pagina": "psu-trabalho-social.html",
+    "marcador": "\\bdesde\\s+(?:\\d|(?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\\s+de\\s+\\d)",
+    "tipo": "prazo_outono",
+    "correspondencia": "31 de dezembro de 2026",
     "frase": "📌 Aplica-se desde 31/12/2026 A Portaria n.º 394/2026/1 está em vigor desde 28 de agosto de 2026 — o valor já está legalmente fixado — e, tal como toda a PSU, aplica-se desde 31 de dezembro de 2026 (artigo 63.º do decreto-lei).",
     "ordinal": 1
   },
