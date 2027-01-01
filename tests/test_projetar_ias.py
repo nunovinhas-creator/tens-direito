@@ -16,14 +16,14 @@ def test_formato_portugues():
 
 def test_rotulo_prefere_multiplicador_mensal_e_x14_no_abono():
     t = p.tabela_valores(p.IAS_ACTUAL)
-    assert t[Decimal("32227.80")][1] == "60 × IAS"
-    assert t[Decimal("3759.91")][1] == "0,5 × IAS × 14"
+    assert t[Decimal("33323.40")][1] == "60 × IAS"
+    assert t[Decimal("3887.73")][1] == "0,5 × IAS × 14"
 
 
 def test_relatorio_real_projecta_o_tecto_do_subsidio_de_desemprego():
-    texto = p.relatorio(Decimal("555.39"))
+    texto = p.relatorio(Decimal("600.00"))
     linha = next(x for x in texto.splitlines() if x.startswith("| 2,5 × IAS |"))
-    assert "1.342,83 €" in linha and "1.388,48 €" in linha
+    assert "1.388,48 €" in linha and "1.500,00 €" in linha
     assert "subsidio-desemprego.html" in linha
 
 

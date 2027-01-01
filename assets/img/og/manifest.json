@@ -47,7 +47,7 @@
   "assistencia-familia-filhos": {
     "chip": "Família e Crianças",
     "pagina": "assistencia-familia-filhos.html",
-    "titulo": "Baixa por assistência a filhos 2026: dias, subsídio e como pedir"
+    "titulo": "Baixa por assistência a filhos 2027: dias, subsídio e como pedir"
   },
   "atlas": {
     "chip": null,
@@ -62,7 +62,7 @@
   "baixa-medica-subsidio-doenca": {
     "chip": "Trabalho e Rendimento",
     "pagina": "baixa-medica-subsidio-doenca.html",
-    "titulo": "Baixa médica 2026: percentagens, prazos e autodeclaração"
+    "titulo": "Baixa médica 2027: percentagens, prazos e autodeclaração"
   },
   "bolsa-de-estudo-ensino-superior": {
     "chip": "Apoios Escolares",
@@ -102,7 +102,7 @@
   "calendario-pagamentos-psu": {
     "chip": "Prestação Social Única",
     "pagina": "calendario-pagamentos-psu.html",
-    "titulo": "Duração e pagamento da PSU 2026: 12 meses renováveis"
+    "titulo": "Duração e pagamento da PSU 2027: 12 meses renováveis"
   },
   "calendario-pagamentos-seguranca-social": {
     "chip": null,
@@ -152,7 +152,7 @@
   "como-pedir-psu": {
     "chip": "Prestação Social Única",
     "pagina": "como-pedir-psu.html",
-    "titulo": "Como pedir a PSU 2026: requerimento, prazos e documentos"
+    "titulo": "Como pedir a PSU 2027: requerimento, prazos e documentos"
   },
   "como-pedir-reforma": {
     "chip": "Reformas e Pensões",
@@ -167,12 +167,12 @@
   "complemento-dependencia": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "complemento-dependencia.html",
-    "titulo": "Complemento por dependência 2026: quem tem direito e quanto recebe"
+    "titulo": "Complemento por dependência 2027: quem tem direito e quanto recebe"
   },
   "complemento-solidario-idosos": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "complemento-solidario-idosos.html",
-    "titulo": "Complemento Solidário para Idosos (CSI) 2026: valor e como pedir"
+    "titulo": "Complemento Solidário para Idosos (CSI) 2027: valor e como pedir"
   },
   "correcoes": {
     "chip": null,
@@ -187,7 +187,7 @@
   "cuidador-informal": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "cuidador-informal.html",
-    "titulo": "Cuidador Informal 2026: subsídio, quem tem direito e como pedir"
+    "titulo": "Cuidador Informal 2027: subsídio, quem tem direito e como pedir"
   },
   "decimo-quarto-mes-pensoes": {
     "chip": "Reformas e Pensões",
@@ -297,7 +297,7 @@
   "ias-2027": {
     "chip": "Trabalho e Rendimento",
     "pagina": "ias-2027.html",
-    "titulo": "IAS 2027: valor previsto de 555,39 € e o que sobe com ele"
+    "titulo": "IAS 2027: 555,39 €, quanto sobe e que apoios mudam"
   },
   "iban-seguranca-social": {
     "chip": "Como Pedir",
@@ -342,7 +342,7 @@
   "majoracao-subsidio-desemprego": {
     "chip": "Trabalho e Rendimento",
     "pagina": "majoracao-subsidio-desemprego.html",
-    "titulo": "Majoração de 10% do subsídio de desemprego 2026"
+    "titulo": "Majoração de 10% do subsídio de desemprego 2027"
   },
   "manuais-escolares-mega": {
     "chip": "Apoios Escolares",
@@ -407,7 +407,7 @@
   "p-trabalho-rendimento": {
     "chip": "Trabalho e Rendimento",
     "pagina": "p/trabalho-rendimento.html",
-    "titulo": "Apoios de Trabalho e Rendimento em Portugal 2026 — Guia Completo"
+    "titulo": "Apoios de Trabalho e Rendimento em Portugal 2027 — Guia Completo"
   },
   "pagamento-apos-deferimento": {
     "chip": null,
@@ -437,7 +437,7 @@
   "pensao-minima": {
     "chip": "Reformas e Pensões",
     "pagina": "pensao-minima.html",
-    "titulo": "Pensão Mínima 2026: valores por anos de descontos e complemento social"
+    "titulo": "Pensão Mínima 2027: valores por anos de descontos e complemento social"
   },
   "pensao-sobrevivencia-conjuge": {
     "chip": "Reformas e Pensões",
@@ -467,7 +467,7 @@
   "prestacao-social-unica": {
     "chip": "Prestação Social Única",
     "pagina": "prestacao-social-unica.html",
-    "titulo": "Prestação Social Única (PSU) 2026: valores, os 13 apoios e regras"
+    "titulo": "Prestação Social Única (PSU) 2027: valores, os 13 apoios e regras"
   },
   "primeiro-direito": {
     "chip": "Habitação",
@@ -487,27 +487,27 @@
   "psu-lista-13-apoios": {
     "chip": "Prestação Social Única",
     "pagina": "psu-lista-13-apoios.html",
-    "titulo": "As 13 prestações que a PSU substitui: lista completa 2026"
+    "titulo": "As 13 prestações que a PSU substitui: lista completa 2027"
   },
   "psu-quando-entra-em-vigor": {
     "chip": "Prestação Social Única",
     "pagina": "psu-quando-entra-em-vigor.html",
-    "titulo": "PSU 2026: decreto-lei publicado — timeline completa até 31/12/2026"
+    "titulo": "PSU 2027: decreto-lei publicado — timeline completa até 31/12/2026"
   },
   "psu-quem-tem-direito": {
     "chip": "Prestação Social Única",
     "pagina": "psu-quem-tem-direito.html",
-    "titulo": "Quem tem direito à PSU 2026: condições de acesso (DL 166/2026)"
+    "titulo": "Quem tem direito à PSU 2027: condições de acesso (DL 166/2026)"
   },
   "psu-trabalho-social": {
     "chip": "Prestação Social Única",
     "pagina": "psu-trabalho-social.html",
-    "titulo": "Trabalho social na PSU 2026: obrigatório, com excepções"
+    "titulo": "Trabalho social na PSU 2027: obrigatório, com excepções"
   },
   "psu-vs-abono-familia": {
     "chip": "Prestação Social Única",
     "pagina": "psu-vs-abono-familia.html",
-    "titulo": "PSU 2026 e Abono de Família: são apoios diferentes — não se confundem"
+    "titulo": "PSU 2027 e Abono de Família: são apoios diferentes — não se confundem"
   },
   "quando-a-invalidez-vira-velhice": {
     "chip": "Reformas e Pensões",
@@ -572,7 +572,7 @@
   "simulador-csi": {
     "chip": "Idosos, Incapacidade e Cuidadores",
     "pagina": "simulador-csi.html",
-    "titulo": "Simulador do Complemento Solidário para Idosos (CSI) 2026"
+    "titulo": "Simulador do Complemento Solidário para Idosos (CSI) 2027"
   },
   "simulador-imt-jovem": {
     "chip": "Habitação",
@@ -592,17 +592,17 @@
   "simulador-subsidio-desemprego": {
     "chip": "Trabalho e Rendimento",
     "pagina": "simulador-subsidio-desemprego.html",
-    "titulo": "Simulador do Subsídio de Desemprego 2026"
+    "titulo": "Simulador do Subsídio de Desemprego 2027"
   },
   "simulador-subsidio-doenca": {
     "chip": "Trabalho e Rendimento",
     "pagina": "simulador-subsidio-doenca.html",
-    "titulo": "Simulador de Subsídio de Doença 2026"
+    "titulo": "Simulador de Subsídio de Doença 2027"
   },
   "simulador-universal": {
     "chip": "Simuladores e calculadoras",
     "pagina": "simulador-universal.html",
-    "titulo": "Descobre a que apoios tens direito 2026"
+    "titulo": "Descobre a que apoios tens direito 2027"
   },
   "simuladores": {
     "chip": "Simuladores e calculadoras",
@@ -617,7 +617,7 @@
   "subsidio-desemprego": {
     "chip": "Trabalho e Rendimento",
     "pagina": "subsidio-desemprego.html",
-    "titulo": "Subsídio de desemprego 2026: valor, duração e como pedir"
+    "titulo": "Subsídio de desemprego 2027: valor, duração e como pedir"
   },
   "subsidio-natal": {
     "chip": "Trabalho e Rendimento",

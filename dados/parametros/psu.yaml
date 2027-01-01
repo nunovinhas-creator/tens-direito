@@ -95,96 +95,37 @@
 # estas majorações fica para a FASE 2 (lógica no simulador), nunca um
 # número fixo neste YAML.
 #
-# ARTIGO 17.º (apoios à habitação como rendimento) — ESTRUTURA parametrizada
-# nesta sessão (2026-08-16, auditoria + implementação da estrutura), SEM
-# valor de mediana do INE e SEM activar o cálculo no simulador. Distinção
-# central: a FÓRMULA é 100% conhecida (texto legal, artigo 17.º/2 e /3) —
-# só o VALOR de um dos seus insumos (a mediana das rendas por m² do INE) e a
-# confirmação de que esse valor já está legalmente fixado (a portaria do
-# artigo 17.º/5) é que faltam. Por isso, ao contrário da decisão da sessão
-# anterior ("sem entrada própria"), os 3 parâmetros FIXOS na lei entram já
-# com valor; os 3 que dependem do INE/portaria entram como `null`,
-# EXPLICITAMENTE pendentes — mesmo padrão dos `null` de
-# majoracao_parentalidade_mensal/majoracao_desemprego_mensal acima, mas por
-# um motivo diferente: aquelas dependem do beneficiário/agregado (nunca
-# redutíveis a um valor único, mesmo com toda a informação legal disponível);
-# estas dependem de uma fonte externa (INE) ainda não publicada/fixada por
-# portaria — o dia em que essa portaria sair, deixam de ser `null`.
-#
-# NOME DO BLOCO — prefixo `art17_`, nunca um objecto YAML aninhado: o
-# consolidador (`scripts/gerar_parametros_json.py`) exige um esquema plano
-# (cada chave de topo → `{descricao, unidade, valores: [...]}`), sem suporte
-# nativo a agrupamento — mesma limitação já documentada para
-# `dados/parametros/abono.yaml` (sufixo de cenário) e para o próprio grupo
-# `cit_*` deste ficheiro (2 parâmetros, mesmo prefixo). `art17_` agrupa os 6
-# parâmetros abaixo pelo nome, sem exigir mudança ao consolidador.
-#
-# ÂMBITO DO N.º 2 — DELIBERADAMENTE NÃO RESOLVIDO NESTA SESSÃO: o texto do
-# artigo 17.º/1 define "apoios à habitação" de forma ampla ("habitação
-# social e todos os apoios à habitação, com caráter de regularidade...
-# independentemente da natureza jurídica da entidade que os atribui"), mas
-# a fórmula dos 50% do n.º 2 refere-se literalmente só a "apoios imputados à
-# habitação social, incluindo os que decorrem de programas de arrendamento
-# subsidiado" — nunca fica claro se essa fórmula se generaliza a qualquer
-# apoio do n.º 1 (ex.: uma transferência municipal em dinheiro) ou é
-# específica de habitação social/arrendamento subsidiado. Registado aqui
-# para a portaria do n.º 5 (ou uma leitura jurídica mais aprofundada)
-# resolver — o simulador, quando activado, tem de reflectir a resposta a
-# esta pergunta, nunca assumir a leitura mais ampla por comodidade.
-#
-# GATE DE SEGURANÇA (o mais importante) — o campo de habitação no simulador
-# só pode ficar funcional quando `art17_mediana_renda_m2_ine` E
-# `art17_portaria_habitacao` tiverem AMBOS um valor não-null neste ficheiro.
-# Enquanto qualquer um faltar, o campo do formulário fica desactivado com
-# explicação, e `calcularPSU()` nunca soma habitação ao rendimento
-# considerado — trancado por `tests/test_valores_ancora.py::
-# test_art17_habitacao_pendente_ate_portaria` e pela própria função JS
-# `calcularHabitacao()` (dupla garantia: teste-âncora + gate na função pura).
+# ARTIGO 17.º (apoios à habitação como rendimento) — a renda de referência
+# resulta da mediana do INE (art. 17.º/3), mas quem a fixa, já em euros e
+# para cada ano, é a portaria do art. 17.º/5: 366,00€ em 2027 (Portaria n.º
+# 620-D/2026/1, art. 3.º). Guarda-se o valor fixado, nunca a mediana nem a
+# conta. Antes de 1/1/2027 não há valor (`null`): o campo do simulador fica
+# desactivado e calcularHabitacao() devolve 0.
+# ÂMBITO: a portaria diz que a renda de referência serve para os «apoios
+# imputados à habitação social, incluindo os que decorrem de programas de
+# arrendamento subsidiado» — é só isso que o simulador pergunta. Os outros
+# apoios à habitação do art. 17.º/1 (por exemplo, dinheiro de uma câmara)
+# não têm fórmula própria e não são modelados.
 #
 # Consolidado em dados/parametros.json por scripts/gerar_parametros_json.py.
 
-art17_mediana_renda_m2_ine:
-  descricao: "PSU — art. 17.º/3: mediana das rendas por m² de novos contratos de arrendamento para habitação, nos últimos 12 meses, com referência ao 3.º trimestre do ano anterior, publicada pelo INE. PENDENTE — o INE não tem, à data desta sessão, nenhuma publicação com este recorte exacto confirmada como a fonte oficial para este cálculo; nunca inventar um número. `null` até confirmação directa contra o INE. 18/10/2026: data renovada para manter a vigilância activa. A fonte INE NÃO foi reconfirmada nesta data — continua por confirmar se há publicação com o recorte exacto do art. 17.º, n.º 3. 20/12/2026: portaria do art. 17.º, n.º 5, continua por publicar — nenhuma Portaria nova desde a n.º 394/2026/1 nos resultados do sentinela `dre_psu_regulamentacao` (leitura de 19/12/2026) e nenhuma correspondência da regra `psu-regulamentacao` do Observador do DR (sumários completos da 1.ª e 2.ª Série lidos até 19/12/2026). Fonte INE não reconfirmada nesta data."
-  unidade: "EUR/m²"
+art17_renda_referencia_eur:
+  descricao: "PSU — art. 17.º/3 e /5: renda de referência dos apoios imputados à habitação social, incluindo arrendamento subsidiado, fixada em cada ano por portaria"
+  unidade: "EUR/mês"
   valores:
     - vigencia_inicio: "2026-08-13"
       valor: null
-      referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"A renda de referência corresponde a um terço do valor mediano das rendas por metro quadrado de novos contratos de arrendamento para habitação, nos últimos 12 meses, com referência ao terceiro trimestre do ano anterior, publicado pelo Instituto Nacional de Estatística, I. P.\" — valor ainda por confirmar contra a publicação real do INE."
-      fonte_url: "https://dre.pt"
-      verificado_em: "2026-12-20"
-
-art17_mediana_renda_m2_referencia:
-  descricao: "PSU — art. 17.º/3: período civil a que se reporta a mediana acima (ex.: \"3.º trimestre de 2025\") — nunca o mesmo ano da vigência do parâmetro (a lei exige sempre o 3.º trimestre do ano ANTERIOR ao da aplicação). PENDENTE, junto com art17_mediana_renda_m2_ine — os dois só ficam preenchidos em conjunto, nunca um sem o outro. 18/10/2026: data renovada para manter a vigilância activa. A fonte INE NÃO foi reconfirmada nesta data — continua por confirmar se há publicação com o recorte exacto do art. 17.º, n.º 3. 20/12/2026: portaria do art. 17.º, n.º 5, continua por publicar — nenhuma Portaria nova desde a n.º 394/2026/1 nos resultados do sentinela `dre_psu_regulamentacao` (leitura de 19/12/2026) e nenhuma correspondência da regra `psu-regulamentacao` do Observador do DR (sumários completos da 1.ª e 2.ª Série lidos até 19/12/2026). Fonte INE não reconfirmada nesta data."
-  unidade: "texto (trimestre/ano)"
-  valores:
-    - vigencia_inicio: "2026-08-13"
-      valor: null
-      referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"com referência ao terceiro trimestre do ano anterior\"; artigo 17.º/4 — \"Não estando disponível o valor mediano referido no número anterior, é considerado... o valor mediano mais recente publicado pelo Instituto Nacional de Estatística, I. P.\""
-      fonte_url: "https://dre.pt"
-      verificado_em: "2026-12-20"
-
-art17_portaria_habitacao:
-  descricao: "PSU — art. 17.º/5: número e data da portaria dos membros do Governo das áreas das finanças e da solidariedade e segurança social que fixa/actualiza anualmente o valor dos apoios à habitação determinado pelos números anteriores do artigo. PENDENTE — sentinela `dre_psu_regulamentacao` (scripts/scraper_playwright.py) vigia a publicação; `null` até essa portaria ser confirmada. 18/10/2026: portaria de actualização do art. 17.º, n.º 5 (conjunta Finanças + Solidariedade) não encontrada. A Portaria n.º 394/2026/1, de 27 de agosto, é a portaria de execução do art. 59.º (normas de execução da PSU) e não é a prevista no art. 17.º, n.º 5. 20/12/2026: portaria do art. 17.º, n.º 5, continua por publicar — nenhuma Portaria nova desde a n.º 394/2026/1 nos resultados do sentinela `dre_psu_regulamentacao` (leitura de 19/12/2026) e nenhuma correspondência da regra `psu-regulamentacao` do Observador do DR (sumários completos da 1.ª e 2.ª Série lidos até 19/12/2026). Fonte INE não reconfirmada nesta data."
-  unidade: "texto (n.º/data do diploma)"
-  valores:
-    - vigencia_inicio: "2026-08-13"
-      valor: null
-      referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/5 — \"O valor dos apoios à habitação determinado nos números anteriores é atualizado anualmente por portaria dos membros do Governo das áreas das finanças e da solidariedade e segurança social.\""
-      fonte_url: "https://dre.pt"
-      verificado_em: "2026-12-20"
-
-art17_area_referencia_m2:
-  descricao: "PSU — art. 17.º/3: área de referência aplicada ao valor mediano das rendas por m², definida de acordo com os censos mais recentes como área útil média da residência habitual em Portugal. FIXO na lei — não depende do INE nem de portaria, ao contrário dos 3 parâmetros anteriores."
-  unidade: "m²"
-  valores:
-    - vigencia_inicio: "2026-08-13"
-      valor: 112.50
-      referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"...e aplicado à área de referência de 112,50 m2, definida de acordo com os censos mais recentes, como área útil média da residência habitual em Portugal\""
-      fonte_url: "https://dre.pt"
-      verificado_em: "2026-08-16"
+      referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/5 — valor fixado por portaria; sem portaria para 2026"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2026-1156670556"
+      verificado_em: "2026-12-31"
+    - vigencia_inicio: "2027-01-01"
+      valor: 366.00
+      referencia_legal: "Portaria n.º 620-D/2026/1, de 31 de dezembro, art. 3.º"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-d-2026-1208661863"
+      verificado_em: "2026-12-31"
 
 art17_coeficiente_imputacao:
-  descricao: "PSU — art. 17.º/2: coeficiente aplicado à diferença entre a renda de referência e a renda paga pelo beneficiário, para determinar o valor do apoio imputado à habitação social (incluindo programas de arrendamento subsidiado). FIXO na lei. Ver nota sobre o âmbito exacto do n.º 2 no comentário do bloco acima — não resolvido nesta sessão."
+  descricao: "PSU — art. 17.º/2: coeficiente aplicado à diferença entre a renda de referência e a renda paga pelo beneficiário, para determinar o valor do apoio imputado à habitação social (incluindo programas de arrendamento subsidiado). FIXO na lei."
   unidade: "ratio"
   valores:
     - vigencia_inicio: "2026-08-13"
@@ -193,15 +134,23 @@ art17_coeficiente_imputacao:
       fonte_url: "https://dre.pt"
       verificado_em: "2026-08-16"
 
-art17_divisor_renda_referencia:
-  descricao: "PSU — art. 17.º/3: divisor aplicado ao valor mediano das rendas por m² para obter a renda de referência (\"um terço do valor mediano\"). FIXO na lei."
-  unidade: "ratio (divisor)"
+# Valor de referência em EUROS — a portaria anual fixa-o arredondado ao
+# cêntimo (277,70€; 50% de 555,39€ daria 277,695€), por isso é este o valor
+# que os simuladores usam, nunca a multiplicação.
+valor_referencia_eur:
+  descricao: "PSU — Valor de Referência (VRP), em euros por mês"
+  unidade: EUR/mês
   valores:
     - vigencia_inicio: "2026-08-13"
-      valor: 3
-      referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"A renda de referência corresponde a um terço do valor mediano das rendas por metro quadrado...\""
-      fonte_url: "https://dre.pt"
-      verificado_em: "2026-08-16"
+      valor: 268.57
+      referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 7.º — 50% do IAS de 2026 (537,13€), arredondado ao cêntimo"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2026-1156670556"
+      verificado_em: "2026-12-31"
+    - vigencia_inicio: "2027-01-01"
+      valor: 277.70
+      referencia_legal: "Portaria n.º 620-D/2026/1, de 31 de dezembro, art. 2.º"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-d-2026-1208661863"
+      verificado_em: "2026-12-31"
 
 valor_referencia_multiplicador_ias:
   descricao: "PSU — Valor de Referência (VRP), em múltiplos do IAS; base da fórmula PSUbase = VRP × AE"
@@ -488,8 +437,8 @@ veiculo_coeficiente_ano10mais:
 # Artigo (04/10/2026, issue #261): art. 2.º da Portaria n.º 480-A/2025/1,
 # confirmado em fonte primária pelo Nuno.
 
-ias_2026:
-  descricao: "Indexante dos Apoios Sociais (IAS) 2026 — base dos limites da PSU derivados de multiplicadores"
+ias:
+  descricao: "Indexante dos Apoios Sociais (IAS) — base dos limites da PSU derivados de multiplicadores"
   unidade: EUR/mês
   valores:
     - vigencia_inicio: "2026-01-01"
@@ -497,6 +446,11 @@ ias_2026:
       referencia_legal: "Portaria n.º 480-A/2025/1, art. 2.º"
       fonte_url: "https://dre.pt"
       verificado_em: "2026-10-04"
+    - vigencia_inicio: "2027-01-01"
+      valor: 555.39
+      referencia_legal: "Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"
 
 # Valor derivado (60 × IAS 2026), precomputado e versionado à parte — mesmo
 # tratamento do RSI. Os dois limites do art. 8.º/1, alíneas c) e d)
@@ -504,7 +458,7 @@ ias_2026:
 # 60 × IAS; o schema trata-os como um único campo, o mais alto dos dois.
 
 limite_patrimonio_eur:
-  descricao: "Limite de património mobiliário / bens móveis sujeitos a registo da PSU, em euros (60 × IAS 2026)"
+  descricao: "Limite de património mobiliário / bens móveis sujeitos a registo da PSU, em euros (60 × IAS)"
   unidade: EUR
   valores:
     - vigencia_inicio: "2026-08-13"
@@ -512,3 +466,8 @@ limite_patrimonio_eur:
       referencia_legal: "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 8.º/1, alíneas c) e d) — 60 × IAS 2026 (537,13€) = 32.227,80€; valor derivado de limite_patrimonio_mobiliario_multiplicador_ias e limite_bens_moveis_registo_multiplicador_ias, sem fonte adicional própria"
       fonte_url: "https://dre.pt"
       verificado_em: "2026-09-27"
+    - vigencia_inicio: "2027-01-01"
+      valor: 33323.40
+      referencia_legal: "Decreto-Lei n.º 166/2026, artigo 8.º/1, alíneas c) e d) — 60 × IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"

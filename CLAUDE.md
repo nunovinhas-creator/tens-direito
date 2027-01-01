@@ -609,34 +609,34 @@ para esses três casos.
 | `manuais-escolares-mega.html` | Manuais Escolares Gratuitos MEGA | jun. 2026 |
 | `passe-sub23.html` | Passe Sub-23 Gratuito | jun. 2026 |
 | `p/apoios-escolares.html` | Apoios Escolares em Portugal 2026/2027 — Guia Completo | 30 jun. 2026 |
-| `complemento-solidario-idosos.html` | Complemento Solidário para Idosos (CSI) 2026 | 28 jun. 2026 |
-| `prestacao-social-unica.html` | Prestação Social Única (PSU) 2026 | 28 jun. 2026 |
+| `complemento-solidario-idosos.html` | Complemento Solidário para Idosos (CSI) 2027 | 28 jun. 2026 |
+| `prestacao-social-unica.html` | Prestação Social Única (PSU) 2027 | 28 jun. 2026 |
 | `amim.html` | AMIM — Atestado Médico de Incapacidade Multiuso | 1 jul. 2026 |
-| `psu-quando-entra-em-vigor.html` | PSU 2026: o que já foi aprovado e o que ainda falta decidir | 1 jul. 2026 |
+| `psu-quando-entra-em-vigor.html` | PSU 2027: o que já foi aprovado e o que ainda falta decidir | 1 jul. 2026 |
 | `psu-quem-tem-direito.html` | Quem tem direito à PSU — condições de acesso aprovadas | 1 jul. 2026 |
 | `psu-vs-abono-familia.html` | PSU e Abono de Família: são apoios diferentes | 1 jul. 2026 |
 | `psu-lista-13-apoios.html` | As 13 prestações que a PSU vai substituir (lista completa 2026) | 1 jul. 2026 |
 | `rsi.html` | RSI 2026 — Rendimento Social de Inserção | jun. 2026 |
-| `subsidio-desemprego.html` | Subsídio de Desemprego 2026 | jun. 2026 |
+| `subsidio-desemprego.html` | Subsídio de Desemprego 2027 | jun. 2026 |
 | `subsidio-parental.html` | Licença Parental 2027 | jun. 2026 |
-| `cuidador-informal.html` | Estatuto do Cuidador Informal 2026 | jun. 2026 |
+| `cuidador-informal.html` | Estatuto do Cuidador Informal 2027 | jun. 2026 |
 | `comecar-aqui.html` | Começa Aqui — encontra o teu apoio | jun. 2026 |
 | `simulador-abono.html` | Simulador de Abono de Família 2026 | jun. 2026 |
 | `simulador-ase.html` | Simulador de Ação Social Escolar (ASE) 2026/2027 | jun. 2026 |
-| `simulador-csi.html` | Simulador do Complemento Solidário para Idosos (CSI) 2026 | 4 jul. 2026 |
+| `simulador-csi.html` | Simulador do Complemento Solidário para Idosos (CSI) 2027 | 4 jul. 2026 |
 | `simuladores.html` | Simuladores e Calculadoras (hub) | 4 jul. 2026 |
 | `p/familia.html` | Apoios para Família e Crianças em Portugal 2026 — Guia Completo | 2 jul. 2026 |
 | `p/idosos-incapacidade-cuidadores.html` | Apoios para Idosos, Incapacidade e Cuidadores em Portugal 2026 — Guia Completo | 2 jul. 2026 |
-| `p/trabalho-rendimento.html` | Apoios de Trabalho e Rendimento em Portugal 2026 — Guia Completo | 2 jul. 2026 |
+| `p/trabalho-rendimento.html` | Apoios de Trabalho e Rendimento em Portugal 2027 — Guia Completo | 2 jul. 2026 |
 | `psu-trabalho-social.html` | Trabalho social na PSU: aprovado vs. por definir | 3 jul. 2026 |
 | `p/habitacao.html` | Apoios à Habitação em Portugal 2026 — Guia Completo | 3 jul. 2026 |
 | `porta-65.html` | Porta 65 Jovem e Porta 65+ 2026 | 3 jul. 2026 |
 | `apoio-extraordinario-renda.html` | Apoio Extraordinário à Renda 2026: o que aconteceu e alternativas | 3 jul. 2026 |
 | `prova-escolar.html` | Prova Escolar 2026: prazo 31 de julho — quem tem de fazer e como | 3 jul. 2026 |
 | `prestacao-social-para-a-inclusao.html` | Prestação Social para a Inclusão (PSI) 2026 | 4 jul. 2026 |
-| `baixa-medica-subsidio-doenca.html` | Baixa médica e subsídio de doença 2026 | 5 jul. 2026 |
+| `baixa-medica-subsidio-doenca.html` | Baixa médica e subsídio de doença 2027 | 5 jul. 2026 |
 | `bolsa-de-estudo-ensino-superior.html` | Bolsa de Estudo do Ensino Superior 2026/2027 | 6 jul. 2026 |
-| `assistencia-familia-filhos.html` | Faltas e licenças para assistência a filhos e família 2026 | 11 jul. 2026 |
+| `assistencia-familia-filhos.html` | Faltas e licenças para assistência a filhos e família 2027 | 11 jul. 2026 |
 | `documentos.html` | Gerador de Documentos (hub) | 6 jul. 2026 |
 | `documentos/reclamacao-decisao-seguranca-social.html` | Reclamação de decisão da Segurança Social | 6 jul. 2026 |
 | `documentos/carta-acompanhamento-csi.html` | Carta de acompanhamento — pedido de CSI | 6 jul. 2026 |
@@ -690,33 +690,33 @@ para esses três casos.
 | `pensao-unificada.html` | Pensão Unificada: CGA e Segurança Social numa só pensão | 7 set. 2026 |
 | `caixa-geral-aposentacoes.html` | Caixa Geral de Aposentações: quem está abrangido e como funciona | 7 set. 2026 |
 | `simulador-condicoes-reforma.html` | Simulador de Condições de Acesso à Reforma | 7 set. 2026 |
-| `simulador-psu.html` | Simulador da PSU 2026: calcula o teu valor (Decreto-Lei n.º 166/2026) | 3 jul. 2026 |
-| `simulador-universal.html` | Simulador de Apoios Sociais 2026: descobre a que tens direito | 28 set. 2026 |
-| `simulador-subsidio-doenca.html` | Simulador de Subsídio de Doença 2026 | 5 jul. 2026 |
-| `simulador-subsidio-desemprego.html` | Simulador do Subsídio de Desemprego 2026 | 13 jul. 2026 |
+| `simulador-psu.html` | Simulador da PSU 2027: calcula o teu valor (Decreto-Lei n.º 166/2026) | 3 jul. 2026 |
+| `simulador-universal.html` | Simulador de Apoios Sociais 2027: descobre a que tens direito | 28 set. 2026 |
+| `simulador-subsidio-doenca.html` | Simulador de Subsídio de Doença 2027 | 5 jul. 2026 |
+| `simulador-subsidio-desemprego.html` | Simulador do Subsídio de Desemprego 2027 | 13 jul. 2026 |
 | `simulador-rsi.html` | Simulador do RSI 2026 | 13 jul. 2026 |
 | `numero-utente-sns.html` | Número de utente do SNS: como pedir em 2026 | 18 jul. 2026 |
 | `certidao-situacao-tributaria.html` | Certidão de Situação Tributária 2026: a certidão de não dívida às Finanças | 19 jul. 2026 |
 | `marcar-atendimento-seguranca-social.html` | Marcar Atendimento na Segurança Social 2026: SIGA, telefone e presencial | 19 jul. 2026 |
 | `registo-criminal-online.html` | Certificado do Registo Criminal Online 2026: preço, prazo e como pedir | 19 jul. 2026 |
-| `calendario-pagamentos-psu.html` | Duração e pagamento da PSU 2026: 12 meses renováveis (DL 166/2026) | 13 ago. 2026 |
-| `como-pedir-psu.html` | Como pedir a PSU 2026: requerimento, prazos e documentos (DL 166/2026) | 13 ago. 2026 |
+| `calendario-pagamentos-psu.html` | Duração e pagamento da PSU 2027: 12 meses renováveis (DL 166/2026) | 13 ago. 2026 |
+| `como-pedir-psu.html` | Como pedir a PSU 2027: requerimento, prazos e documentos (DL 166/2026) | 13 ago. 2026 |
 | `amim-beneficios-fiscais.html` | Benefícios Fiscais do AMIM 2026: IRS, ISV e IUC | 19 ago. 2026 |
 | `cartao-europeu-estacionamento.html` | Cartão Europeu de Estacionamento 2026: Quem Tem Direito | 19 ago. 2026 |
-| `majoracao-subsidio-desemprego.html` | Majoração de 10% do subsídio de desemprego 2026 | 4 set. 2026 |
+| `majoracao-subsidio-desemprego.html` | Majoração de 10% do subsídio de desemprego 2027 | 4 set. 2026 |
 | `creche-gratuita.html` | Creche gratuita 2026: quem tem direito e o que está incluído | 16 set. 2026 |
 | `tarifa-social-energia.html` | Tarifa Social de Energia 2026: luz e gás, quem tem direito | 5 out. 2026 |
 | `o-que-muda-em-2027.html` | O que muda em 2027: apoios sociais, pensões e salário mínimo | 13 nov. 2026 |
 | `irs-jovem.html` | IRS Jovem 2026: quem tem direito, quanto fica isento e como pedir | 17 nov. 2026 |
 | `abono-pre-natal.html` | Abono pré-natal 2026: quem tem direito, quanto recebe e como pedir | 22 nov. 2026 |
 | `bonificacao-deficiencia-abono.html` | Bonificação por deficiência do abono de família 2026: valores e como pedir | 22 nov. 2026 |
-| `complemento-dependencia.html` | Complemento por dependência 2026: quem tem direito e quanto recebe | 22 nov. 2026 |
+| `complemento-dependencia.html` | Complemento por dependência 2027: quem tem direito e quanto recebe | 22 nov. 2026 |
 | `subsidio-natal.html` | Subsídio de Natal 2026: quando é pago no privado e na função pública | 22 nov. 2026 |
 | `decimo-quarto-mes-pensoes.html` | 14.º mês das pensões 2026: quando é pago e diferença para o subsídio de Natal | 22 nov. 2026 |
 | `aumento-pensoes-2027.html` | Aumento das pensões em 2027: quanto sobe a tua pensão em janeiro | 6 dez. 2026 |
 | `como-pedir-reforma.html` | Como Pedir a Reforma: onde, documentos e quanto demora | 16 dez. 2026 |
-| `pensao-minima.html` | Pensão Mínima 2026: valores por anos de descontos e complemento social | 16 dez. 2026 |
-| `ias-2027.html` | IAS 2027: valor previsto de 555,39 € e o que sobe com ele | 2 dez. 2026 |
+| `pensao-minima.html` | Pensão Mínima 2027: valores por anos de descontos e complemento social | 16 dez. 2026 |
+| `ias-2027.html` | IAS 2027: 555,39 €, quanto sobe e que apoios mudam | 2 dez. 2026 |
 | `salario-minimo-2027.html` | Salário mínimo 2027: 970 € brutos e quanto fica líquido | 2 dez. 2026 |
 | `escaloes-irs-2027.html` | Escalões de IRS 2027 e mínimo de existência: a tabela em vigor | 15 dez. 2026 |
 | `bolsa-de-merito-ensino-superior.html` | Bolsa de mérito no ensino superior 2026: o que mudou e quem a atribui | 6 dez. 2026 |
@@ -971,6 +971,11 @@ Se a fonte não confirmar o facto, o facto não entra no site.
 
 | Diploma | Tema | Nota |
 |---|---|---|
+| Portaria n.º 620-E/2026/1 | IAS 2027 = 555,39 € | 31 dez 2026 |
+| Portaria n.º 620-C/2026/1 | Pensões, pensão mínima e complemento por dependência de 2027 | 31 dez 2026 |
+| Portaria n.º 620-B/2026/1 | CSI 2027 = 8.640 €/ano | 31 dez 2026 |
+| Portaria n.º 620-D/2026/1 | PSU 2027: 277,70 €, renda de referência 366 €, teto 3.332,34 € | 31 dez 2026 |
+| Decreto-Lei n.º 236-B/2026 | Salário mínimo 2027 = 970 € | 31 dez 2026 |
 | Portaria n.º 480-A/2025/1 | IAS 2026 = 537,13 € | 30 dez 2025 |
 | Portaria n.º 60/2026/1 | Abono família — valores 2026 | 5 fev 2026 |
 | Portaria n.º 71/2026/1 | RSI base 2026 = 247,56 € | 13 fev 2026 |
@@ -980,6 +985,9 @@ Se a fonte não confirmar o facto, o facto não entra no site.
 | Despacho n.º 5296/2017 | Alteração ao ASE 8452-A/2015 | link directo DR disponível |
 | Lei n.º 13/2003 | RSI — lei base | 21 mai 2003 |
 | Portaria n.º 7-A/2024 | Passe sub-23 gratuito | 5 jan 2024 |
+
+### Valores de referência (2027)
+Lidos no texto oficial a 31/12/2026: IAS 555,39 €; salário mínimo 970 €; subsídio de desemprego de 555,39 € a 1.388,48 €; CSI 8.640 €/ano; PSU 277,70 €. Abono, PSI e RSI mantêm os valores de 2026 até saírem as portarias próprias. **Bolsa de mérito e ano letivo 2026/2027: IAS de 2026.**
 
 ### Valores de referência (2026)
 - **IAS 2026**: 537,13 € (Portaria n.º 480-A/2025/1, de 30 de dezembro)
@@ -3139,10 +3147,10 @@ Páginas que têm datas que expiram e precisam de revisão manual anual:
 | `subsidio-parental.html` | Janeiro (novo IAS → mínimo diário) + **28 de fevereiro de 2027** (`data-rever-ate`): ver se a Segurança Social já publicou o guia prático com as regras da Lei n.º 71-C/2026, em vigor a 1/1/2027 com o OE 2027 (Lei n.º 71-D/2026) — percentagem das famílias monoparentais com 180/210 dias e subsídio a tempo parcial, que a lei não diz. As regras anteriores ficam na página enquanto houver licenças começadas em 2026 | Issue automática do scraper + alerta `revisao_marcada` de `verificar_datas.py` no dia seguinte a `data-rever-ate` |
 | `tarifa-social-energia.html` | **1/1/2027**: o desconto da luz de 2027 já está publicado (33,8%, Despacho n.º 12419/2026, DR n.º 198/2026, Série II — texto oficial, entrada de 2027 em `energia.yaml`) e a página e o cartão de `p/habitacao.html` já dizem «33,8% em 2026 e em 2027» (`test_tarifa_social_cartao_do_pillar_habitacao_bate_com_o_yaml` exige o ano da entrada vigente e confere cada ano com o YAML). Falta **antes de 1/10/2027** (desconto do gás de 2027/2028 — o de 1/10/2026 a 30/9/2027 é 31,2%); frase da PSU a acompanhar em 2027 (issue #293). **31/3/2027**: prazo do Governo para adaptar a verificação automática às regras do OE 2027 (rendimento até 8.640 €, critério de rendimento no gás) — rever a secção `#regras-2027`. **Janeiro de 2028**: o limite de rendimento passa a subir com o IAS. O cartão de `p/habitacao.html` repete os dois descontos | `test_tarifa_social_descontos_dentro_do_periodo_de_vigencia` (`tests/test_valores_ancora.py`, corre todos os dias no Step 4c) falha quando o período acaba sem entrada nova em `dados/parametros/energia.yaml` — `verificar_datas.py` não apanha "33,8% (2026)" e só trataria uma data de 2027 como antiga em 2028 |
 | `imt-jovem.html`, `simulador-imt-jovem.html`, `p/habitacao.html` | **Janeiro de 2027**: tabelas práticas do IMT de 2027 da AT — conferir as parcelas a abater e os limites dos Açores e da Madeira, calculados por nós a partir da Lei n.º 71-D/2026, art. 110.º (`dados/parametros/habitacao.yaml`, entradas «Calculado»). O simulador muda sozinho de ano: lê `dados/parametros.json` | Verificação manual em info.portaldasfinancas.gov.pt |
-| `pensao-minima.html` | **Janeiro de 2027** — valores mínimos de pensão de 2027 (portaria anual de actualização das pensões, que substitui a Portaria n.º 480-B/2025/1): actualizar a tabela, a resposta rápida, o resumo e a pergunta frequente; grupo A em `scripts/virar_ano.py` | Verificação manual quando sair a portaria das pensões de 2027 |
+| `pensao-minima.html`, `aumento-pensoes-2027.html`, `complemento-dependencia.html` | **Fim de dezembro** — portaria anual das pensões (2027: n.º 620-C/2026/1) | Regra `pensoes-anual` do observador do DR |
 | `amim.html` | Janeiro (novo IAS: afeta IRS 4×/2,5×IAS e valor PSI) | Issue automática do scraper |
-| `o-que-muda-em-2027.html` | **Portarias do IAS e das pensões e decreto-lei do salário mínimo** (por publicar a 31/12/2026; o OE 2027 já entrou a 31/12) — passar os itens confirmados de «Ainda por fixar» para «Já decidido». Medidas do OE ainda sem regras: Chave Sénior, amas, lista do IVA zero, garantia pública no arrendamento. Em 2027, decidir se a página passa a «o que mudou» ou dá lugar a uma página de 2028. É o banner de destaque da homepage (`data/destaque_evento.json`, id `o-que-muda-2027`) e tem uma ligação no topo de guias relacionados (bloco `<!-- VER-2027:INICIO/FIM -->`, estilo `.ver-2027` em `nav.css`): rever os dois quando a página mudar | Observador do DR; `verificar_datas.py` expõe as datas de 2026 a partir de janeiro de 2027 |
-| `irs-jovem.html` | **31 de janeiro de 2027** (`data-rever-ate` no cartão «E em 2027?»): portaria do IAS de 2027 → novo limite de 55 × IAS. O OE 2027 (Lei n.º 71-D/2026) não alterou o artigo 12.º-B do CIRS. O `<title>` leva «2026» de propósito: a página trata os rendimentos de 2026, declarados entre abril e junho de 2027 — grupo C em `scripts/virar_ano.py`, pode mantê-lo até à data de `MANTEM_ANO_ATE` | `revisao_marcada` de `verificar_datas.py`; `tests/test_valores_ancora.py` (`test_irs_jovem_*`, 55 × IAS) |
+| `o-que-muda-em-2027.html` | Falta o que ainda não tem valor: abono, PSI e suplemento das pensões. Medidas do OE ainda sem regras: Chave Sénior, amas, lista do IVA zero, garantia pública no arrendamento. Em 2027, decidir se a página passa a «o que mudou» ou dá lugar a uma de 2028. É o banner de destaque da homepage (`data/destaque_evento.json`, id `o-que-muda-2027`) e tem uma ligação no topo de guias relacionados (bloco `<!-- VER-2027:INICIO/FIM -->`, estilo `.ver-2027` em `nav.css`): rever os dois quando a página mudar | Observador do DR; `verificar_datas.py` |
+| `irs-jovem.html` | **Antes da entrega do IRS de 2027 (abril de 2028)**: passar a página aos rendimentos de 2027 — o limite novo (30.546,45 €, 55 × 555,39 €) já lá está ao lado do de 2026. O `<title>` leva «2026» de propósito: a página trata os rendimentos de 2026, declarados entre abril e junho de 2027 — grupo C em `scripts/virar_ano.py` | `tests/test_valores_ancora.py` (`test_irs_jovem_*`) |
 | `prestacao-social-para-a-inclusao.html` | Janeiro/Fevereiro (nova portaria de actualização da PSI) | Verificação manual/news dre.pt |
 | `prova-escolar.html` | Junho (ano letivo seguinte) | Calendário anual — ver nota abaixo |
 | `bolsa-de-estudo-ensino-superior.html` | Verão (Despacho anual de prazos, ex.: Despacho n.º 7994/2026 para 2026/2027 — a data muda de ano para ano) | Verificação manual/news dges.gov.pt |
@@ -3270,8 +3278,8 @@ está agora confirmado por lei, não só por proposta do Governo;
 despedimento por facto imputável ao trabalhador não impede acesso à PSU
 (sem prejuízo de condições específicas por componente); "apoios à
 habitação com caráter de regularidade" entram nos rendimentos
-considerados (artigo 17.º — ver "Artigo 17.º — estrutura pronta,
-cálculo desactivado" mais abaixo).
+considerados (artigo 17.º — ver "Artigo 17.º — habitação social" mais
+abaixo).
 
 Ficavam os achados #4 e #6 — os dois casos em que o decreto-lei cumpriu
 o mesmo objectivo da Lei n.º 36/2026 por um mecanismo diferente do que
@@ -3607,108 +3615,26 @@ simuladores), fórmula real implementada e testada
 vigência ligado a `data_producao_efeitos` do YAML (nunca uma string
 solta) — mostra "simulação informativa, pagamento só a partir de
 31/12/2026" enquanto essa data não chegar. Artigo 17.º (apoios à
-habitação com carácter de regularidade) explicitamente **não
-implementado** neste Commit 3/5 — campo marcado "não considerado nesta
-versão", nunca inventado um valor sem a Portaria de regulamentação (ver
-sentinela `dre_psu_regulamentacao` acima). **Estrutura (gated)
-implementada numa sessão de auditoria seguinte, ainda no mesmo dia
-(2026-08-16) — ver subsecção "Artigo 17.º — estrutura pronta, cálculo
-desactivado" logo abaixo.**
+habitação): ver a subsecção seguinte.
 
-### Artigo 17.º — estrutura pronta, cálculo desactivado (2026-08-16)
+### Artigo 17.º — habitação social (activo desde 1/1/2027)
 
-Sessão de auditoria seguida de implementação, no mesmo dia da activação
-do cluster PSU (Fase 2, acima) — objectivo: preparar a ESTRUTURA do
-artigo 17.º (apoios à habitação como rendimento) no simulador, **sem**
-o valor da mediana do INE e **sem** activar o cálculo. Princípio de
-segurança (o mesmo padrão já usado para os `null` das majorações da
-Fase 1/2): o campo de habitação só pode ficar funcional quando existir
-em `dados/parametros/psu.yaml` um valor de mediana €/m² **E** uma
-referência à portaria que o legitima. Enquanto qualquer um faltar, o
-campo mostra-se **desactivado** com explicação, e `calcularPSU()`
-**nunca** soma habitação — trancado em duas camadas independentes:
-um teste-âncora (`tests/test_valores_ancora.py::
-test_art17_habitacao_pendente_ate_portaria`) e um gate na própria
-função pura do JS (`calcularHabitacao()`), nunca confiado só ao
-atributo `disabled` do HTML.
+A Portaria n.º 620-D/2026/1, de 31 de dezembro, fixa a renda de referência em
+366 € para 2027. Conta como rendimento metade da diferença entre ela e a renda
+paga (art. 17.º/2), só para habitação social e arrendamento subsidiado; os
+outros apoios à habitação do n.º 1 não têm fórmula e não são modelados.
 
-**Fórmula confirmada contra o texto real do artigo 17.º** (extraído de
-`dados/fontes/Decreto-Lei n.PDF`, n.º 2-3): renda de referência = ⅓ ×
-mediana €/m² de novos contratos (últimos 12 meses, ref. 3.º trimestre
-do ano anterior, INE) × 112,50 m²; imputado = 0,5 × max(0, renda de
-referência − renda paga). O teto de 450×IAS do artigo 14.º/3
-**não** se aplica aqui — é específico dos rendimentos prediais (valor
-patrimonial do imóvel de habitação própria e permanente), uma categoria
-de rendimento inteiramente distinta.
-
-**Âmbito do n.º 2 — deliberadamente por esclarecer**: o n.º 1 define
-"apoios à habitação" de forma ampla ("habitação social e todos os
-apoios à habitação, com caráter de regularidade... independentemente
-da natureza jurídica da entidade que os atribui"), mas a fórmula dos
-50% do n.º 2 refere-se literalmente só a "apoios imputados à habitação
-social, incluindo os que decorrem de programas de arrendamento
-subsidiado" — não fica claro se se generaliza a qualquer apoio do n.º 1
-ou é específica desse subconjunto. Registado em comentário no próprio
-`dados/parametros/psu.yaml`, para a portaria (ou uma leitura jurídica
-mais aprofundada) resolver antes de qualquer activação.
-
-**`dados/parametros/psu.yaml`** ganhou o bloco `art17_*` (prefixo — o
-consolidador não suporta agrupamento nativo, mesmo padrão já usado para
-`abono.yaml`/`cit_*`): `art17_area_referencia_m2` (112,50), `art17_
-coeficiente_imputacao` (0,5) e `art17_divisor_renda_referencia` (3) —
-todos fixos na lei, com valor desde já; `art17_mediana_renda_m2_ine`,
-`art17_mediana_renda_m2_referencia` e `art17_portaria_habitacao` —
-todos `null`, deliberadamente pendentes.
-
-**`simulador-psu.html`**: `carregarParametrosPSU()` constrói
-`PARAMETROS_PSU.art17Habitacao = { pronto, medianaRendaM2,
-medianaReferencia, portaria, areaReferencia, coeficienteImputacao,
-divisorRendaReferencia }` — `pronto` só é `true` quando
-`art17_mediana_renda_m2_ine` **e** `art17_portaria_habitacao` tiverem
-ambos valor não-null. `calcularHabitacao(parametros, recebeApoio,
-rendaPaga)` devolve sempre 0 enquanto `!pronto`, independentemente do
-input — soma directamente ao rendimento considerado em `calcularPSU()`,
-**nunca** passa pela CIT (exclusiva de rendimentos de trabalho, artigo
-28.º). Novo campo no formulário — checkbox "Recebo apoio à habitação
-social ou arrendamento subsidiado (artigo 17.º)" + campo condicional de
-renda paga — nasce sempre com o atributo `disabled` próprio (não herdado
-do `fieldsetPSU` geral: `aplicarEstadoHabitacao()` gere-o à parte, dupla
-garantia com o gate da função pura), com um `aviso-info` persistente
-("Ainda não disponível — aguarda portaria de regulamentação"),
-explicando também que, quando activo, marcar o apoio **aumenta** o
-rendimento considerado e por isso **reduz** o valor da PSU — para não
-parecer um bug quando a portaria sair.
-
-**Testes**: `tests/test_valores_ancora.py` ganhou 2 testes (o canário
-que tranca os 3 `null` em conjunto — confirmado a falhar de propósito
-com um valor injectado isoladamente — e a confirmação dos 3 valores
-fixos). `tests/test_simulador_psu_calculo.py` ganhou 6 golden tests
-(gate fechado nunca soma habitação mesmo com input explícito; fail-safe
-sem a chave `art17Habitacao` no objecto; fórmula correcta com uma
-mediana **fictícia** — só no ficheiro de teste, nunca em produção;
-gate aberto mas checkbox desmarcado não soma; renda paga acima da
-referência nunca fica negativa) mais 2 testes de runtime real
-(`http.server`, página completa, fetch real de `/dados/parametros.json`):
-o checkbox nasce `disabled` e o aviso fica visível; um bypass
-deliberado do `disabled` via DevTools simulado nunca produz um valor de
-habitação > 0 no resultado renderizado — confirma, contra a página real,
-que produção continua sem mostrar nenhum valor de habitação.
-
-**Passos para activar, quando `dre_psu_regulamentacao` disparar para o
-artigo 17.º** (ver sentinela na secção acima): 1) confirmar em dre.pt
-qual dos dois pontos a portaria regulamenta (art. 17.º ou arts.
-32.º/59.º); 2) se for o art. 17.º, esclarecer primeiro o âmbito do n.º 2
-(ver acima); 3) preencher os 3 `null` em `dados/parametros/psu.yaml`
-(mediana + trimestre de referência + portaria, os 3 em conjunto, nunca
-isoladamente) com `referencia_legal`/`fonte_url`/`verificado_em` reais;
-4) regenerar `dados/parametros.json`
-(`python scripts/gerar_parametros_json.py`); 5) `test_art17_habitacao_
-pendente_ate_portaria` passa a ficar vermelho sozinho — reescrever para
-validar o valor real (nunca apenas apagar); 6) confirmar que o
-formulário activa o checkbox e o campo de renda paga em produção. Nunca
-tocar nas páginas de conteúdo do cluster (`psu-quando-entra-em-vigor.html`
-já explica a fórmula sem número) até este ponto — ficam como estão até
-à portaria.
+- `dados/parametros/psu.yaml`: `art17_renda_referencia_eur` (null até
+  31/12/2026) e `art17_coeficiente_imputacao`. Guarda-se o valor da portaria,
+  nunca a mediana do INE nem a conta. O mesmo para `valor_referencia_eur`:
+  metade do IAS dá meio cêntimo, por isso vale o que a portaria fixa (277,70 €).
+- `calcularHabitacao()`, em `simulador-psu.html`, devolve 0 enquanto não houver
+  valor para o ano; o campo nasce desligado.
+- **Todos os anos, com a portaria da PSU**: entradas novas em
+  `valor_referencia_eur`, `limite_patrimonio_eur`, `ias` e
+  `art17_renda_referencia_eur`.
+- Testes: `test_art17_*` e `tests/test_simulador_psu_calculo.py` (a página real
+  com os dados de 31/12/2026 e de 1/1/2027).
 
 ### Plano de acção — CONCLUÍDO (Fase 2, Commits 1-4, 2026-08-16)
 

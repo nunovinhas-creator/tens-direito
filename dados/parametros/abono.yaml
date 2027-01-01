@@ -372,11 +372,11 @@ majoracao_monoparental_fracao:
       fonte_url: "https://dre.pt"
       verificado_em: "2026-07-19"
 
-# ── IAS 2026 — referência (não usado directamente na fórmula do simulador,
+# ── IAS — referência (não usado directamente na fórmula do simulador,
 # que segue sempre o cenário (b), indexado ao IAS 2025) ────────────────────
 
-ias_2026:
-  descricao: "Indexante dos Apoios Sociais (IAS) 2026"
+ias:
+  descricao: "Indexante dos Apoios Sociais (IAS)"
   unidade: EUR/mês
   valores:
     - vigencia_inicio: "2026-01-01"
@@ -384,6 +384,11 @@ ias_2026:
       referencia_legal: "Portaria n.º 480-A/2025/1, de 30 de dezembro"
       fonte_url: "https://dre.pt"
       verificado_em: "2026-07-19"
+    - vigencia_inicio: "2027-01-01"
+      valor: 555.39
+      referencia_legal: "Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"
 
 # ── Condição de recursos — património mobiliário (sessão 27/09/2026, série
 # "simulador universal", PR 4) ──────────────────────────────────────────────
@@ -398,6 +403,11 @@ patrimonio_mobiliario_limite:
       fonte_url: "https://dre.pt"
       fonte_url_complementar: "https://seg-social.pt/documents/10152/14913/8000_condicao_recursos/d0211ab2-4f86-4440-8dc2-6e6530510e7c"
       verificado_em: "2026-09-27"
+    - vigencia_inicio: "2027-01-01"
+      valor: 133293.60
+      referencia_legal: "Artigo 14.º, n.º 1, do Decreto-Lei n.º 70/2010, de 16 de junho — 240 × IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"
 
 # ── Escada etária do abono (sessão 27/09/2026, série "simulador universal",
 # correcção após PR 4/8) ────────────────────────────────────────────────────

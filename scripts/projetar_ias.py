@@ -9,8 +9,8 @@ cêntimo) para um multiplicador ``m`` "redondo" (ver ``MULTIPLICADORES``), e
 mostra o valor equivalente com o IAS novo.
 
 Uso:
-    python scripts/projetar_ias.py --ias-novo 555.39
-    python scripts/projetar_ias.py --ias-novo 555.39 --markdown relatorio.md
+    python scripts/projetar_ias.py --ias-novo <valor>
+    python scripts/projetar_ias.py --ias-novo <valor> --markdown relatorio.md
 
 Limites conhecidos (por isso é uma lista para conferir, nunca para aplicar às
 cegas):
@@ -36,7 +36,7 @@ sys.path.insert(0, str(RAIZ / "scripts"))
 
 from sincronizar_clusters import encontrar_paginas  # noqa: E402
 
-IAS_ACTUAL = Decimal("537.13")
+IAS_ACTUAL = Decimal("555.39")
 
 # Multiplicadores mensais usados em diplomas de prestações e no IRS.
 _BASE = [

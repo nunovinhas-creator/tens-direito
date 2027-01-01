@@ -364,8 +364,8 @@ def test_integracao_csi_real_gera_sem_erro():
 PARAMETROS_PSU_FIXTURE = {
     "prestacoes": {
         "psu": {
-            "ias_2026": {"valor": 500},
-            "valor_referencia_multiplicador_ias": {"valor": 0.5},
+            "ias": {"valor": 500},
+            "valor_referencia_eur": {"valor": 250},
             "ponderacao_titular": {"valor": 1},
             "ponderacao_maior": {"valor": 0.7},
             "ponderacao_menor": {"valor": 0.5},
@@ -394,8 +394,8 @@ def _formula_psu(**alteracoes):
         "campo_outros_rendimentos": "outros",
         "campo_adultos_adicionais": "adultos",
         "campo_menores": "menores",
-        "parametro_ias": "psu.ias_2026",
-        "parametro_valor_referencia_multiplicador": "psu.valor_referencia_multiplicador_ias",
+        "parametro_ias": "psu.ias",
+        "parametro_valor_referencia": "psu.valor_referencia_eur",
         "parametro_ponderacao_titular": "psu.ponderacao_titular",
         "parametro_ponderacao_maior": "psu.ponderacao_maior",
         "parametro_ponderacao_menor": "psu.ponderacao_menor",
@@ -411,7 +411,7 @@ def test_formula_psu_resolve_multiplicadores_contra_o_ias(tmp_path, monkeypatch)
     apoio = {"apoio": "psu", "operador": "all", "condicoes": [_formula_psu()]}
     _preparar(tmp_path, monkeypatch, PERGUNTAS_PSU_FIXTURE, PARAMETROS_PSU_FIXTURE, {"psu": apoio})
     f = gerar_condicoes_json.consolidar()["apoios"]["psu"]["condicoes"][0]
-    assert f["valor_referencia"] == 250  # 0,5 × IAS 500
+    assert f["valor_referencia"] == 250  # valor em euros, fixado por portaria
     assert f["cit_limiar"] == 100  # 0,2 × IAS 500
     assert f["ponderacao_maior"] == 0.7
     assert f["valor_minimo"] == 10

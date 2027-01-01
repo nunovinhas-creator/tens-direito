@@ -125,7 +125,6 @@ EXCECOES_DIPLOMAS_FONTES: dict[str, str] = {
     "Portaria n.º 106/2025/1": _MOTIVO_LEVANTAMENTO,
     "Portaria n.º 11/2024": _MOTIVO_LEVANTAMENTO,
     "Portaria n.º 337/2004": _MOTIVO_LEVANTAMENTO,
-    "Portaria n.º 480-D/2025/1": _MOTIVO_LEVANTAMENTO,
 }
 
 _FONTES_HTML = RAIZ / "fontes.html"

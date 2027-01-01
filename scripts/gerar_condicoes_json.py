@@ -301,7 +301,7 @@ def _validar_e_resolver_formula(condicao: dict, apoio: str, perguntas: dict, par
         ]
         parametros_obrigatorios = [
             "parametro_ias",
-            "parametro_valor_referencia_multiplicador",
+            "parametro_valor_referencia",
             "parametro_ponderacao_titular",
             "parametro_ponderacao_maior",
             "parametro_ponderacao_menor",
@@ -330,7 +330,7 @@ def _validar_e_resolver_formula(condicao: dict, apoio: str, perguntas: dict, par
             "campo_outros_rendimentos": condicao["campo_outros_rendimentos"],
             "campo_adultos_adicionais": condicao["campo_adultos_adicionais"],
             "campo_menores": condicao["campo_menores"],
-            "valor_referencia": resolver("parametro_valor_referencia_multiplicador") * ias,
+            "valor_referencia": resolver("parametro_valor_referencia"),
             "ponderacao_titular": resolver("parametro_ponderacao_titular"),
             "ponderacao_maior": resolver("parametro_ponderacao_maior"),
             "ponderacao_menor": resolver("parametro_ponderacao_menor"),

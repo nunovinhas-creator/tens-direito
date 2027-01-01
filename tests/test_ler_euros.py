@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from dia_dos_testes import HOJE
+
 RAIZ = Path(__file__).parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from test_acessibilidade import (  # noqa: E402
@@ -39,7 +41,7 @@ SIMULADORES = {
     "simulador-csi.html": ({"idadeAnos": "70"}, "pensoesRequerente", 5634.30, "5.634,30"),
     "simulador-subsidio-doenca.html": ({"duracaoDias": "30"}, "salario", 1234.56, "41,15"),
     "simulador-imt-jovem.html": ({"chkIdade": True, "chkNaoDependente": True, "chkSemPropriedade": True},
-                                 "valorCompra", 340000.50, "9.461,50"),
+                                 "valorCompra", 340000.50, {2026: "9.461,50", 2027: "1.859,50"}[HOJE.year]),  # acima do limite de isenção do ano
     "simulador-psu.html": ({"numAdultos": "6"}, "outrosRendimentos", 1034.50, None),
     "simulador-rsi.html": ({"adultos": "6", "dataNascimento": "1980-05-04"}, "outros", 1034.50, "1.034,50"),
     "simulador-subsidio-desemprego.html": ({"dataNascimento": "1974-03-03", "meses": "60"}, "remuneracao", 1234.56, "48,01"),

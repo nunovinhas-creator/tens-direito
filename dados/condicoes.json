@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-31",
-  "verificado_em": "2026-12-22",
+  "gerado_em": "2027-01-01",
+  "verificado_em": "2026-12-31",
   "perguntas": {
     "data_nascimento_requerente": {
       "descricao": "Data de nascimento da pessoa que faz o pedido, quando é também a própria beneficiária do apoio (ex.: CSI, subsídios individuais)",
@@ -863,16 +863,16 @@
           "tipo": "limiar",
           "campo": "patrimonio_mobiliario_agregado",
           "operador_comparacao": "lte",
-          "valor": 128911.2,
+          "valor": 133293.6,
           "unidade_comparacao": null,
           "fonte": {
             "tipo": "parametro",
             "referencia": "abono.patrimonio_mobiliario_limite"
           },
-          "verificado_em": "2026-09-27"
+          "verificado_em": "2026-12-31"
         }
       ],
-      "verificado_em": "2026-12-22",
+      "verificado_em": "2026-12-31",
       "calendario": "prestacoes_familiares"
     },
     "ase": {
@@ -1175,13 +1175,13 @@
               "tipo": "limiar",
               "campo": "data_nascimento_requerente",
               "operador_comparacao": "gte",
-              "valor": 801,
+              "valor": 803,
               "unidade_comparacao": "meses_totais",
               "fonte": {
                 "tipo": "parametro",
                 "referencia": "csi.idade_minima_meses_totais"
               },
-              "verificado_em": "2026-07-19"
+              "verificado_em": "2026-11-13"
             },
             {
               "id": "excepcao_invalidez_sem_reavaliacao",
@@ -1221,7 +1221,7 @@
           "verificado_em": "2026-09-27"
         }
       ],
-      "verificado_em": "2026-09-27",
+      "verificado_em": "2026-11-13",
       "calendario": "csi"
     },
     "desemprego": {
@@ -1431,18 +1431,18 @@
           "campo_outros_rendimentos": "outros_rendimentos_mensais_agregado",
           "campo_adultos_adicionais": "numero_adultos_adicionais_agregado",
           "campo_menores": "numero_menores_agregado",
-          "valor_referencia": 268.565,
+          "valor_referencia": 277.7,
           "ponderacao_titular": 1,
           "ponderacao_maior": 0.7,
           "ponderacao_menor": 0.5,
-          "cit_limiar": 107.426,
+          "cit_limiar": 111.078,
           "cit_taxa": 0.5,
           "valor_minimo": 10.0,
           "fonte": {
             "tipo": "parametro_multiplo",
             "referencias": [
-              "psu.ias_2026",
-              "psu.valor_referencia_multiplicador_ias",
+              "psu.ias",
+              "psu.valor_referencia_eur",
               "psu.ponderacao_titular",
               "psu.ponderacao_maior",
               "psu.ponderacao_menor",
@@ -1451,23 +1451,23 @@
               "psu.valor_minimo_euros"
             ]
           },
-          "verificado_em": "2026-10-04"
+          "verificado_em": "2026-12-31"
         },
         {
           "id": "patrimonio_dentro_do_limite",
           "tipo": "limiar",
           "campo": "patrimonio_mobiliario_pessoal",
           "operador_comparacao": "lte",
-          "valor": 32227.8,
+          "valor": 33323.4,
           "unidade_comparacao": null,
           "fonte": {
             "tipo": "parametro",
             "referencia": "psu.limite_patrimonio_eur"
           },
-          "verificado_em": "2026-09-27"
+          "verificado_em": "2026-12-31"
         }
       ],
-      "verificado_em": "2026-10-04"
+      "verificado_em": "2026-12-31"
     },
     "rsi": {
       "pagina": "rsi.html",

@@ -51,6 +51,8 @@ from pathlib import Path
 
 import pytest
 
+from dia_dos_testes import FIM_DE_2026, INICIO_DE_2027, parametros_em
+
 RAIZ = Path(__file__).parent.parent
 SIMULADOR_HTML = (RAIZ / "simulador-subsidio-doenca.html").read_text(encoding="utf-8")
 ARTIGO_HTML = (RAIZ / "baixa-medica-subsidio-doenca.html").read_text(encoding="utf-8")
@@ -67,12 +69,11 @@ def _extrair_script_inline(texto: str, marcador: str, nome_ficheiro: str) -> str
 CALCULO_JS = _extrair_script_inline(SIMULADOR_HTML, "function calcularSubsidioDoenca", "simulador-subsidio-doenca.html")
 
 
-def _parametros_subsidio_doenca_de_producao() -> dict:
+def _parametros_subsidio_doenca_de_producao(dia=FIM_DE_2026) -> dict:
     """Lê dados/parametros.json (a "nova fonte") e monta o mesmo formato
     que PARAMETROS_SUBSIDIO_DOENCA tinha em runtime — nunca valores
     hardcoded aqui."""
-    todos = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))
-    sd = todos["prestacoes"]["subsidio-doenca"]
+    sd = parametros_em(dia)["subsidio-doenca"]
     return {
         "taxaEscalao1": sd["taxa_escalao_ate_30_dias"],
         "taxaEscalao2": sd["taxa_escalao_31_a_90_dias"],
@@ -414,6 +415,11 @@ def test_parametros_producao_tem_todos_os_valores_confirmados(pagina):
         assert params[chave]["fonte_url"], f"{chave} sem fonte_url"
 
 
+def test_piso_diario_de_2027():
+    """30% de 970 € ÷ 30 = 9,70 €."""
+    assert _parametros_subsidio_doenca_de_producao(INICIO_DE_2027)["pisoDiarioMinimo"]["valor"] == 9.70
+
+
 def test_piso_300_325_nao_existe_por_falta_de_confirmacao(pagina):
     """Tranca a remoção deliberada (2026-07-19): o piso de 300€/325€
     mensais nunca teve confirmação de fonte primária — nunca deve
@@ -463,7 +469,7 @@ def test_coerencia_artigo_simulador_constantes_de_producao():
     # As mesmas constantes têm de aparecer no corpo do artigo publicado
     # — nunca só no simulador. "5,37"/"300"/"325" nunca devem reaparecer
     # (ver test_valores_ancora.py::test_piso_300_325_nunca_reaparece_sem_confirmacao).
-    for valor_esperado in ["55%", "60%", "70%", "75%", "80%", "100%", "9,20", "1095", "365"]:
+    for valor_esperado in ["55%", "60%", "70%", "75%", "80%", "100%", "9,70", "1095", "365"]:
         assert valor_esperado in ARTIGO_HTML, f"'{valor_esperado}' não encontrado no artigo publicado"
 
     for chave in params:

@@ -340,13 +340,10 @@ def test_dentro_do_limiar_aceita_data_recente_e_rejeita_data_antiga():
     assert _idade_em_dias("2026-06-01", hoje) == 86
 
 
-def test_marcadores_de_espera_legal_existem_e_estao_frescos_nas_2_paginas_pendentes():
-    """As 2 páginas com espera legítima confirmada nesta sessão
-    (simulador-psu.html, prestacao-social-para-a-inclusao.html) têm de
-    ter o marcador ESPERA-LEGAL, datado de hoje — prova directa de que a
-    retrofit desta sessão ficou aplicada, não só a lógica do regex."""
+def test_marcadores_de_espera_legal_existem_nas_paginas_pendentes():
+    """Página com espera legítima: tem de ter o marcador ESPERA-LEGAL.
+    simulador-psu.html saiu a 31/12/2026, com a Portaria n.º 620-D/2026/1."""
     for nome, minimo_ocorrencias in (
-        ("simulador-psu.html", 1),
         ("prestacao-social-para-a-inclusao.html", 1),
     ):
         texto = _ler(nome)

@@ -1,5 +1,5 @@
 {
-  "gerado_em": "2026-12-31",
+  "gerado_em": "2027-01-01",
   "prestacoes": {
     "abono": {
       "escalao1_limite_cenario_pedidos_novos_2026": {
@@ -292,25 +292,25 @@
         "fonte_url_complementar": null,
         "verificado_em": "2026-07-19"
       },
-      "ias_2026": {
-        "descricao": "Indexante dos Apoios Sociais (IAS) 2026",
+      "ias": {
+        "descricao": "Indexante dos Apoios Sociais (IAS)",
         "unidade": "EUR/mês",
-        "valor": 537.13,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Portaria n.º 480-A/2025/1, de 30 de dezembro",
-        "fonte_url": "https://dre.pt",
+        "valor": 555.39,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-07-19"
+        "verificado_em": "2026-12-31"
       },
       "patrimonio_mobiliario_limite": {
         "descricao": "Limite de património mobiliário do agregado familiar para acesso ao abono de família (240 × IAS)",
         "unidade": "EUR",
-        "valor": 128911.2,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Artigo 14.º, n.º 1, do Decreto-Lei n.º 70/2010, de 16 de junho (condição de recursos das prestações do subsistema de protecção familiar, onde se integra o abono de família nos termos do art. 3.º do Decreto-Lei n.º 176/2003) — confirmado no Guia Prático 8000 (Condição de Recursos) do ISS, I.P., e já publicado em abono-de-familia.html (240 × IAS 2026 = 128.911,20€)",
-        "fonte_url": "https://dre.pt",
-        "fonte_url_complementar": "https://seg-social.pt/documents/10152/14913/8000_condicao_recursos/d0211ab2-4f86-4440-8dc2-6e6530510e7c",
-        "verificado_em": "2026-09-27"
+        "valor": 133293.6,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Artigo 14.º, n.º 1, do Decreto-Lei n.º 70/2010, de 16 de junho — 240 × IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "idade_limite_sem_requisito_escolar": {
         "descricao": "Idade limite (anos completos) do abono sem requisito escolar",
@@ -461,32 +461,32 @@
       "valor_referencia_individual_anual": {
         "descricao": "Valor de referência do CSI — pessoa isolada",
         "unidade": "EUR/ano",
-        "valor": 8040,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Portaria n.º 480-D/2025/1, de 30 de dezembro, art. 2.º n.º 1 (nos termos do art. 9.º n.º 1 do Decreto-Lei n.º 232/2005, de 29 de dezembro)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/480-d-2025-993056225",
-        "fonte_url_complementar": "https://www.seg-social.pt/ptss/pssd/documento/cmc20buk100owkl2yi68k318c",
-        "verificado_em": "2026-07-19"
+        "valor": 8640,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Portaria n.º 620-B/2026/1, de 31 de dezembro, art. 2.º n.º 1 (nos termos do art. 9.º n.º 1 do Decreto-Lei n.º 232/2005, de 29 de dezembro)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-b-2026-1208661861",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "valor_referencia_casal_anual": {
         "descricao": "Valor de referência do CSI — casal / união de facto",
         "unidade": "EUR/ano",
-        "valor": 14070,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Coeficiente de equivalência 1,75 × valor individual — art. 9.º n.º 2 do Decreto-Lei n.º 232/2005, na redação do Decreto-Lei n.º 35/2024, de 21 de maio; valor individual fixado pela Portaria n.º 480-D/2025/1",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/35-2024-865433933",
-        "fonte_url_complementar": "https://www.seg-social.pt/ptss/pssd/documento/cmc20buk100owkl2yi68k318c",
-        "verificado_em": "2026-07-19"
+        "valor": 15120,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Coeficiente de equivalência 1,75 × valor individual (8.640 €, Portaria n.º 620-B/2026/1) — art. 9.º n.º 2 do Decreto-Lei n.º 232/2005, na redação do Decreto-Lei n.º 35/2024",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-b-2026-1208661861",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "idade_minima_meses_totais": {
         "descricao": "Idade normal de acesso ao CSI, em meses totais (66 anos e 9 meses em 2026 = 801 meses)",
         "unidade": "meses",
-        "valor": 801,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Portaria n.º 358/2024/1, de 30 de dezembro, nos termos do art. 20.º n.º 3 do Decreto-Lei n.º 187/2007, de 10 de maio (idade normal de acesso à pensão de velhice em 2026: 66 anos e 9 meses)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/358-2024-901536090",
-        "fonte_url_complementar": "https://www.seg-social.pt/ptss/pssd/documento/cmc20buk100owkl2yi68k318c",
-        "verificado_em": "2026-07-19"
+        "valor": 803,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Portaria n.º 476/2025/1, de 29 de dezembro, nos termos do art. 20.º n.º 3 do Decreto-Lei n.º 187/2007, de 10 de maio (idade normal de acesso à pensão de velhice em 2027: 66 anos e 11 meses)",
+        "fonte_url": "https://diariodarepublica.pt",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-11-13"
       },
       "anos_residencia_minima": {
         "descricao": "Anos mínimos de residência em território nacional antes da data do pedido de CSI",
@@ -501,24 +501,24 @@
     },
     "desemprego": {
       "ias": {
-        "descricao": "Indexante dos Apoios Sociais (IAS) 2026",
+        "descricao": "Indexante dos Apoios Sociais (IAS)",
         "unidade": "EUR/mês",
-        "valor": 537.13,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Portaria n.º 480-A/2025/1, de 30 de dezembro — IAS 2026",
-        "fonte_url": "https://dre.pt",
+        "valor": 555.39,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-08-24"
+        "verificado_em": "2026-12-31"
       },
       "salario_minimo": {
-        "descricao": "Retribuição Mínima Mensal Garantida (RMMG/salário mínimo) 2026 — limiar para a majoração do mínimo/máximo",
+        "descricao": "Retribuição Mínima Mensal Garantida (RMMG/salário mínimo) — limiar para a majoração do mínimo/máximo",
         "unidade": "EUR/mês",
-        "valor": 920.0,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Decreto-Lei n.º 139/2025, de 29 de dezembro — fixa em 920€ a RMMG, com efeitos a 1 de janeiro de 2026",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2025-992879809",
-        "fonte_url_complementar": "https://www.dgert.gov.pt/retribuicao-minima-mensal-garantida-para-2026",
-        "verificado_em": "2026-08-24"
+        "valor": 970.0,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Decreto-Lei n.º 236-B/2026, de 31 de dezembro, art. 3.º — 970,00€, com efeitos a 1 de janeiro de 2027",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "percentagem_rr": {
         "descricao": "Percentagem da Remuneração de Referência (RR) que fixa o valor diário do subsídio",
@@ -553,32 +553,32 @@
       "minimo": {
         "descricao": "Valor mensal mínimo do subsídio (1× IAS)",
         "unidade": "EUR/mês",
-        "valor": 537.13,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Decreto-Lei n.º 220/2006, artigo 28.º — \"não pode ser... inferior ao valor desse indexante\" (1× IAS)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202",
+        "valor": 555.39,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Decreto-Lei n.º 220/2006, artigo 29.º — 1× IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-08-24"
+        "verificado_em": "2026-12-31"
       },
       "maximo": {
         "descricao": "Valor mensal máximo do subsídio (2,5× IAS)",
         "unidade": "EUR/mês",
-        "valor": 1342.83,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Decreto-Lei n.º 220/2006, artigo 28.º — \"não pode ser superior a duas vezes e meia o valor do IAS\"",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202",
+        "valor": 1388.48,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Decreto-Lei n.º 220/2006, artigo 29.º — 2,5× IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-08-24"
+        "verificado_em": "2026-12-31"
       },
       "minimo_majorado": {
         "descricao": "Valor mensal mínimo majorado (1,15× IAS) quando a remuneração-base era ≥ salário mínimo nacional",
         "unidade": "EUR/mês",
-        "valor": 617.7,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Decreto-Lei n.º 220/2006, na redação do Decreto-Lei n.º 64/2012, de 15 de março — majoração a 1,15× IAS quando a remuneração-base ≥ RMMG; mecanismo e percentagem confirmados por 2 pesquisas independentes, sem número de artigo confirmado com confiança nesta sessão",
-        "fonte_url": "https://dre.pt",
+        "valor": 638.7,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Decreto-Lei n.º 220/2006, artigo 29.º, n.º 5 — 1,15× IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-08-24"
+        "verificado_em": "2026-12-31"
       },
       "majoracao_conjuges_percentagem": {
         "descricao": "Majoração de 10% do montante DIÁRIO do subsídio de desemprego (art. 28.º), aplicada ANTES dos limites de mínimo/máximo do art. 29.º — nunca um tecto novo. Aplica-se quando, no mesmo agregado, ambos os cônjuges/unidos de facto (ou o parente único em agregado monoparental) têm filhos ou equiparados a cargo e são titulares de subsídio de desemprego/por cessação de actividade/por cessação de actividade profissional, ou o cônjuge está em desemprego não subsidiado (inscrito para procura de emprego); 10% para cada um se ambos forem titulares. Depende sempre de requerimento e prova (n.º 7) — nunca automática",
@@ -786,11 +786,11 @@
         "descricao": "Tarifa social da luz — desconto sobre as tarifas transitórias, sem taxas e impostos; aplica-se também no mercado livre. Vale para o ano civil indicado pela vigência",
         "unidade": "%",
         "valor": 33.8,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "ERSE — desconto da tarifa social de eletricidade para 2026 (Decreto-Lei n.º 15/2022)",
-        "fonte_url": "https://www.erse.pt",
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Despacho n.º 12419/2026, de 13 de outubro (Diário da República n.º 198/2026, Série II, de 2026-10-13), ponto único — desconto de 33,8% sobre as tarifas transitórias, sem IVA e demais impostos, a partir de 1 de janeiro de 2027 (Decreto-Lei n.º 15/2022, art. 198.º, n.º 2); texto oficial entregue pelo Nuno a 2026-12-01 (GRAU 1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/despacho/12419-2026-1179418036",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-10-05"
+        "verificado_em": "2026-12-01"
       },
       "tarifa_social_gas_desconto_pct": {
         "descricao": "Tarifa social do gás natural — desconto em vigor de 1 de outubro a 30 de setembro do ano seguinte (ano gás)",
@@ -815,12 +815,12 @@
       "tarifa_social_luz_rendimento_anual_max_eur": {
         "descricao": "Tarifa social da luz — rendimento anual máximo do agregado (critério de rendimento, desde 1/1/2027 vale também para o gás natural, Lei n.º 71-D/2026, art. 360.º); até 2026, valor fixo na lei; desde 2027, atualizado todos os anos com o IAS",
         "unidade": "EUR/ano",
-        "valor": 6272.64,
-        "vigencia_inicio": "2023-01-01",
-        "referencia_legal": "Decreto-Lei n.º 15/2022, art. 196.º, n.º 4, na redação da Lei n.º 24-D/2022 (substituiu os 5.808 €, com efeitos a 1 de janeiro de 2023)",
-        "fonte_url": "https://diariodarepublica.pt",
+        "valor": 8640,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 372.º — nova redação do art. 196.º, n.º 4, do Decreto-Lei n.º 15/2022; texto oficial lido no Diário da República (GRAU 1). O n.º 7 manda atualizar o valor todos os anos, a 1 de janeiro, com o IAS",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-10-05"
+        "verificado_em": "2026-12-31"
       },
       "tarifa_social_luz_acrescimo_por_elemento": {
         "descricao": "Tarifa social da luz — acréscimo ao rendimento máximo por cada elemento do agregado sem rendimentos, incluindo o próprio",
@@ -857,22 +857,22 @@
       "imt_isencao_total_limite_eur": {
         "descricao": "IMT Jovem — valor de aquisição até ao qual há isenção TOTAL de IMT e Imposto do Selo",
         "unidade": "EUR",
-        "valor": 330539,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 73-A/2025, de 30 de dezembro (Orçamento do Estado 2026) — actualização anual (+2%) dos escalões de IMT, nos termos do art. 9.º-A do CIMT (Decreto-Lei n.º 48-A/2024)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024-873616105",
-        "verificado_em": "2026-07-20"
+        "valor": 338141,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 110.º — altera o art. 17.º do CIMT; texto oficial lido no Diário da República (GRAU 1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_isencao_parcial_limite_eur": {
         "descricao": "IMT Jovem — acima deste valor de aquisição deixa de haver qualquer isenção (só paga IMT/IS pela tabela geral)",
         "unidade": "EUR",
-        "valor": 660982,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 73-A/2025, de 30 de dezembro (Orçamento do Estado 2026) — actualização anual (+2%) dos escalões de IMT, nos termos do art. 9.º-A do CIMT (Decreto-Lei n.º 48-A/2024)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024-873616105",
-        "verificado_em": "2026-07-20"
+        "valor": 676185,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 110.º — altera o art. 17.º do CIMT; texto oficial lido no Diário da República (GRAU 1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_taxa_sobre_excedente_pct": {
         "descricao": "IMT Jovem — taxa aplicada apenas à parte do valor de aquisição que excede o limite de isenção total, no escalão de isenção parcial",
@@ -917,22 +917,22 @@
       "imt_ra_isencao_total_limite_eur": {
         "descricao": "IMT Jovem — Regiões Autónomas (Açores e Madeira): valor de aquisição até ao qual há isenção TOTAL de IMT e Imposto do Selo (limites do Continente elevados em 25%)",
         "unidade": "EUR",
-        "valor": 413174,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 21/90, de 4 de agosto (limites dos escalões de IMT elevados em 25% nas Regiões Autónomas) + art. 9.º-A do CIMT (Decreto-Lei n.º 48-A/2024); tabelas práticas 2026 no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024-873616105",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 422676,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado: limite do Continente (Lei n.º 71-D/2026, art. 110.º) elevado em 25% nas Regiões Autónomas (Lei n.º 21/90), arredondado ao euro; tabelas práticas da AT de 2027 por sair a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_ra_isencao_parcial_limite_eur": {
         "descricao": "IMT Jovem — Regiões Autónomas (Açores e Madeira): acima deste valor de aquisição deixa de haver qualquer isenção (limites do Continente elevados em 25%)",
         "unidade": "EUR",
-        "valor": 826228,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 21/90, de 4 de agosto (limites dos escalões de IMT elevados em 25% nas Regiões Autónomas) + art. 9.º-A do CIMT (Decreto-Lei n.º 48-A/2024); tabelas práticas 2026 no Ofício Circulado n.º 40129/2026, de 6 de janeiro — arredondamento ao euro, meio-euro para cima (826.227,50€ → 826.228€), consistente com o 1.º escalão RA publicado (132.933€)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/48-a-2024-873616105",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 845231,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado: limite do Continente (Lei n.º 71-D/2026, art. 110.º) elevado em 25% nas Regiões Autónomas (Lei n.º 21/90), arredondado ao euro; tabelas práticas da AT de 2027 por sair a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_exclusao_terrenos": {
         "descricao": "IMT Jovem — exclusão: a compra de terreno para construção NÃO beneficia da isenção, mesmo com construção da habitação já em curso à data da escritura (só prédios urbanos ou frações destinados a habitação)",
@@ -947,22 +947,22 @@
       "imt_geral_hpp_limite_isento_eur": {
         "descricao": "Tabela geral de IMT (habitação própria e permanente, Continente) — 1.º escalão: até este valor não há IMT",
         "unidade": "EUR",
-        "valor": 106346,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 108792,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 110.º — altera o art. 17.º do CIMT; texto oficial lido no Diário da República (GRAU 1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc2_limite_eur": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — limite superior do 2.º escalão (taxa marginal de 2%)",
         "unidade": "EUR",
-        "valor": 145470,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 148816,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 110.º — altera o art. 17.º do CIMT; texto oficial lido no Diário da República (GRAU 1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc2_taxa_pct": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — taxa marginal do 2.º escalão",
@@ -977,22 +977,22 @@
       "imt_geral_hpp_esc2_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — parcela a abater do 2.º escalão",
         "unidade": "EUR",
-        "valor": 2126.92,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Tabelas práticas da AT — Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 2% × 106.346€)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 2175.84,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc3_limite_eur": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — limite superior do 3.º escalão (taxa marginal de 5%)",
         "unidade": "EUR",
-        "valor": 198347,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 202909,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 110.º — altera o art. 17.º do CIMT; texto oficial lido no Diário da República (GRAU 1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc3_taxa_pct": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — taxa marginal do 3.º escalão",
@@ -1007,12 +1007,12 @@
       "imt_geral_hpp_esc3_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — parcela a abater do 3.º escalão",
         "unidade": "EUR",
-        "valor": 6491.02,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Tabelas práticas da AT — Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 2.126,92€ + 145.470€ × 3%)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 6640.32,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc4_taxa_pct": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — taxa marginal do 4.º escalão (limite superior = imt_isencao_total_limite_eur, por construção legal do art. 9.º-A)",
@@ -1027,12 +1027,12 @@
       "imt_geral_hpp_esc4_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — parcela a abater do 4.º escalão",
         "unidade": "EUR",
-        "valor": 10457.96,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Tabelas práticas da AT — Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 6.491,02€ + 198.347€ × 2%); confirmado também por exemplo publicado (250.000€ × 7% − 10.457,96€)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 10698.5,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc5_taxa_pct": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — taxa marginal do 5.º escalão (limite superior = imt_isencao_parcial_limite_eur, por construção legal do art. 9.º-A; coincide com imt_taxa_sobre_excedente_pct, porque a taxa de 8% da isenção parcial É a taxa marginal deste escalão)",
@@ -1047,22 +1047,22 @@
       "imt_geral_hpp_esc5_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — parcela a abater do 5.º escalão",
         "unidade": "EUR",
-        "valor": 13763.35,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Tabelas práticas da AT — Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 10.457,96€ + 330.539€ × 1%); confirmado também por exemplo publicado (350.000€ × 8% − 13.763,35€)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 14079.91,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc6_limite_eur": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — limite superior do 6.º escalão (taxa única de 6% sobre o valor total, sem parcela a abater)",
         "unidade": "EUR",
-        "valor": 1150853,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-07-20"
+        "valor": 1177323,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro (Orçamento do Estado para 2027), art. 110.º — altera o art. 17.º do CIMT; texto oficial lido no Diário da República (GRAU 1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_esc6_taxa_pct": {
         "descricao": "Tabela geral de IMT (HPP, Continente) — taxa ÚNICA do 6.º escalão (aplica-se ao valor total, sem parcela a abater)",
@@ -1097,82 +1097,82 @@
       "imt_geral_hpp_ra_limite_isento_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — 1.º escalão: até este valor não há IMT",
         "unidade": "EUR",
-        "valor": 132933,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 21/90, de 4 de agosto (limites dos escalões de IMT elevados em 25% nas Regiões Autónomas) + art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026, tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 135990,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado: limite do Continente (Lei n.º 71-D/2026, art. 110.º) elevado em 25% nas Regiões Autónomas (Lei n.º 21/90), arredondado ao euro; tabelas práticas da AT de 2027 por sair a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_ra_esc2_limite_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — limite superior do 2.º escalão (taxa marginal de 2%, reutiliza imt_geral_hpp_esc2_taxa_pct)",
         "unidade": "EUR",
-        "valor": 181838,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 21/90, de 4 de agosto (limites dos escalões de IMT elevados em 25% nas Regiões Autónomas) + art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026, tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 186020,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado: limite do Continente (Lei n.º 71-D/2026, art. 110.º) elevado em 25% nas Regiões Autónomas (Lei n.º 21/90), arredondado ao euro; tabelas práticas da AT de 2027 por sair a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_ra_esc2_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — parcela a abater do 2.º escalão",
         "unidade": "EUR",
-        "valor": 2658.66,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026 — tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 2% × 132.933€)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 2719.8,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_ra_esc3_limite_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — limite superior do 3.º escalão (taxa marginal de 5%, reutiliza imt_geral_hpp_esc3_taxa_pct)",
         "unidade": "EUR",
-        "valor": 247934,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 21/90, de 4 de agosto (limites dos escalões de IMT elevados em 25% nas Regiões Autónomas) + art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026, tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 253636,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado: limite do Continente (Lei n.º 71-D/2026, art. 110.º) elevado em 25% nas Regiões Autónomas (Lei n.º 21/90), arredondado ao euro; tabelas práticas da AT de 2027 por sair a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_ra_esc3_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — parcela a abater do 3.º escalão",
         "unidade": "EUR",
-        "valor": 8113.8,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026 — tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 2.658,66€ + 181.838€ × 3%)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 8300.4,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_ra_esc4_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — parcela a abater do 4.º escalão (limite superior = imt_ra_isencao_total_limite_eur, por construção legal do art. 9.º-A; taxa = imt_geral_hpp_esc4_taxa_pct, 7%)",
         "unidade": "EUR",
-        "valor": 13072.48,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026 — tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 8.113,80€ + 247.934€ × 2%)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 13373.12,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_ra_esc5_abater_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — parcela a abater do 5.º escalão (limite superior = imt_ra_isencao_parcial_limite_eur, por construção legal do art. 9.º-A; taxa = imt_geral_hpp_esc5_taxa_pct, 8%)",
         "unidade": "EUR",
-        "valor": 17204.22,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026 — tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro (parcela = 13.072,48€ + 413.174€ × 1%)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 17599.88,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado a partir dos limites da Lei n.º 71-D/2026, art. 110.º, com a fórmula das tabelas práticas da AT (parcela anterior + limite anterior × diferença de taxas); as tabelas práticas de 2027 ainda não tinham saído a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "imt_geral_hpp_ra_esc6_limite_eur": {
         "descricao": "Tabela geral de IMT (HPP, Regiões Autónomas) — limite superior do 6.º escalão (taxa única de 6% sobre o valor total, sem parcela a abater; taxa = imt_geral_hpp_esc6_taxa_pct)",
         "unidade": "EUR",
-        "valor": 1438566,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Lei n.º 21/90, de 4 de agosto (limites dos escalões de IMT elevados em 25% nas Regiões Autónomas) + art. 17.º, n.º 1, al. a) do CIMT, na redação da Lei n.º 73-A/2025 (OE 2026); folheto da AT \"Os meus direitos e deveres na aquisição de um prédio\", janeiro 2026, tabelas práticas no Ofício Circulado n.º 40129/2026, de 6 de janeiro",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "fonte_url_complementar": "https://info.portaldasfinancas.gov.pt",
-        "verificado_em": "2026-09-08"
+        "valor": 1471654,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Calculado: limite do Continente (Lei n.º 71-D/2026, art. 110.º) elevado em 25% nas Regiões Autónomas (Lei n.º 21/90), arredondado ao euro; tabelas práticas da AT de 2027 por sair a 2026-12-31 — conferir quando saírem",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "garantia_idade_minima_anos": {
         "descricao": "Garantia Pública — idade mínima (inclusive) de cada titular do crédito",
@@ -1197,12 +1197,12 @@
       "garantia_rendimento_max_anual_eur": {
         "descricao": "Garantia Pública — limite de rendimento anual, correspondente ao valor máximo do 8.º escalão de IRS em vigor no ano (actualiza todos os anos com os escalões de IRS)",
         "unidade": "EUR/ano",
-        "valor": 86634,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Decreto-Lei n.º 44/2024, de 10 de julho, art. 3.º — limite = valor máximo do 8.º escalão de IRS, actualizado anualmente pela lei do Orçamento do Estado (Lei n.º 73-A/2025, de 30 de dezembro, para 2026)",
-        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/44-2024-871466267",
-        "fonte_url_complementar": "https://diariodarepublica.pt/dr/detalhe/lei/73-a-2025-993270096",
-        "verificado_em": "2026-07-20"
+        "valor": 89995,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Lei n.º 71-D/2026, de 31 de dezembro, art. 92.º — limite do 8.º escalão do art. 68.º do CIRS em 2027; a garantia abrange rendimentos até ao 8.º escalão (Portaria n.º 236-A/2024/1)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/lei/71-d-2026-1208661855",
+        "fonte_url_complementar": null,
+        "verificado_em": "2026-12-31"
       },
       "garantia_valor_imovel_max_eur": {
         "descricao": "Garantia Pública — valor máximo de aquisição do imóvel elegível",
@@ -1317,9 +1317,9 @@
       "deducao_rendas_irs_limite_eur": {
         "descricao": "Dedução à colecta de IRS das rendas pagas pelo inquilino — limite anual geral",
         "unidade": "EUR/ano",
-        "valor": 900,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Decreto-Lei n.º 97/2026, de 20 de maio — limite aplicável às rendas pagas em 2026 (declaração a entregar em 2027)",
+        "valor": 1000,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Decreto-Lei n.º 97/2026, de 20 de maio — limite aplicável às rendas pagas a partir de 2027",
         "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/97-2026-1124493227",
         "fonte_url_complementar": null,
         "verificado_em": "2026-07-20"
@@ -1438,48 +1438,18 @@
       }
     },
     "psu": {
-      "art17_mediana_renda_m2_ine": {
-        "descricao": "PSU — art. 17.º/3: mediana das rendas por m² de novos contratos de arrendamento para habitação, nos últimos 12 meses, com referência ao 3.º trimestre do ano anterior, publicada pelo INE. PENDENTE — o INE não tem, à data desta sessão, nenhuma publicação com este recorte exacto confirmada como a fonte oficial para este cálculo; nunca inventar um número. `null` até confirmação directa contra o INE. 18/10/2026: data renovada para manter a vigilância activa. A fonte INE NÃO foi reconfirmada nesta data — continua por confirmar se há publicação com o recorte exacto do art. 17.º, n.º 3. 20/12/2026: portaria do art. 17.º, n.º 5, continua por publicar — nenhuma Portaria nova desde a n.º 394/2026/1 nos resultados do sentinela `dre_psu_regulamentacao` (leitura de 19/12/2026) e nenhuma correspondência da regra `psu-regulamentacao` do Observador do DR (sumários completos da 1.ª e 2.ª Série lidos até 19/12/2026). Fonte INE não reconfirmada nesta data.",
-        "unidade": "EUR/m²",
-        "valor": null,
-        "vigencia_inicio": "2026-08-13",
-        "referencia_legal": "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"A renda de referência corresponde a um terço do valor mediano das rendas por metro quadrado de novos contratos de arrendamento para habitação, nos últimos 12 meses, com referência ao terceiro trimestre do ano anterior, publicado pelo Instituto Nacional de Estatística, I. P.\" — valor ainda por confirmar contra a publicação real do INE.",
-        "fonte_url": "https://dre.pt",
+      "art17_renda_referencia_eur": {
+        "descricao": "PSU — art. 17.º/3 e /5: renda de referência dos apoios imputados à habitação social, incluindo arrendamento subsidiado, fixada em cada ano por portaria",
+        "unidade": "EUR/mês",
+        "valor": 366.0,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Portaria n.º 620-D/2026/1, de 31 de dezembro, art. 3.º",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-d-2026-1208661863",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-12-20"
-      },
-      "art17_mediana_renda_m2_referencia": {
-        "descricao": "PSU — art. 17.º/3: período civil a que se reporta a mediana acima (ex.: \"3.º trimestre de 2025\") — nunca o mesmo ano da vigência do parâmetro (a lei exige sempre o 3.º trimestre do ano ANTERIOR ao da aplicação). PENDENTE, junto com art17_mediana_renda_m2_ine — os dois só ficam preenchidos em conjunto, nunca um sem o outro. 18/10/2026: data renovada para manter a vigilância activa. A fonte INE NÃO foi reconfirmada nesta data — continua por confirmar se há publicação com o recorte exacto do art. 17.º, n.º 3. 20/12/2026: portaria do art. 17.º, n.º 5, continua por publicar — nenhuma Portaria nova desde a n.º 394/2026/1 nos resultados do sentinela `dre_psu_regulamentacao` (leitura de 19/12/2026) e nenhuma correspondência da regra `psu-regulamentacao` do Observador do DR (sumários completos da 1.ª e 2.ª Série lidos até 19/12/2026). Fonte INE não reconfirmada nesta data.",
-        "unidade": "texto (trimestre/ano)",
-        "valor": null,
-        "vigencia_inicio": "2026-08-13",
-        "referencia_legal": "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"com referência ao terceiro trimestre do ano anterior\"; artigo 17.º/4 — \"Não estando disponível o valor mediano referido no número anterior, é considerado... o valor mediano mais recente publicado pelo Instituto Nacional de Estatística, I. P.\"",
-        "fonte_url": "https://dre.pt",
-        "fonte_url_complementar": null,
-        "verificado_em": "2026-12-20"
-      },
-      "art17_portaria_habitacao": {
-        "descricao": "PSU — art. 17.º/5: número e data da portaria dos membros do Governo das áreas das finanças e da solidariedade e segurança social que fixa/actualiza anualmente o valor dos apoios à habitação determinado pelos números anteriores do artigo. PENDENTE — sentinela `dre_psu_regulamentacao` (scripts/scraper_playwright.py) vigia a publicação; `null` até essa portaria ser confirmada. 18/10/2026: portaria de actualização do art. 17.º, n.º 5 (conjunta Finanças + Solidariedade) não encontrada. A Portaria n.º 394/2026/1, de 27 de agosto, é a portaria de execução do art. 59.º (normas de execução da PSU) e não é a prevista no art. 17.º, n.º 5. 20/12/2026: portaria do art. 17.º, n.º 5, continua por publicar — nenhuma Portaria nova desde a n.º 394/2026/1 nos resultados do sentinela `dre_psu_regulamentacao` (leitura de 19/12/2026) e nenhuma correspondência da regra `psu-regulamentacao` do Observador do DR (sumários completos da 1.ª e 2.ª Série lidos até 19/12/2026). Fonte INE não reconfirmada nesta data.",
-        "unidade": "texto (n.º/data do diploma)",
-        "valor": null,
-        "vigencia_inicio": "2026-08-13",
-        "referencia_legal": "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/5 — \"O valor dos apoios à habitação determinado nos números anteriores é atualizado anualmente por portaria dos membros do Governo das áreas das finanças e da solidariedade e segurança social.\"",
-        "fonte_url": "https://dre.pt",
-        "fonte_url_complementar": null,
-        "verificado_em": "2026-12-20"
-      },
-      "art17_area_referencia_m2": {
-        "descricao": "PSU — art. 17.º/3: área de referência aplicada ao valor mediano das rendas por m², definida de acordo com os censos mais recentes como área útil média da residência habitual em Portugal. FIXO na lei — não depende do INE nem de portaria, ao contrário dos 3 parâmetros anteriores.",
-        "unidade": "m²",
-        "valor": 112.5,
-        "vigencia_inicio": "2026-08-13",
-        "referencia_legal": "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"...e aplicado à área de referência de 112,50 m2, definida de acordo com os censos mais recentes, como área útil média da residência habitual em Portugal\"",
-        "fonte_url": "https://dre.pt",
-        "fonte_url_complementar": null,
-        "verificado_em": "2026-08-16"
+        "verificado_em": "2026-12-31"
       },
       "art17_coeficiente_imputacao": {
-        "descricao": "PSU — art. 17.º/2: coeficiente aplicado à diferença entre a renda de referência e a renda paga pelo beneficiário, para determinar o valor do apoio imputado à habitação social (incluindo programas de arrendamento subsidiado). FIXO na lei. Ver nota sobre o âmbito exacto do n.º 2 no comentário do bloco acima — não resolvido nesta sessão.",
+        "descricao": "PSU — art. 17.º/2: coeficiente aplicado à diferença entre a renda de referência e a renda paga pelo beneficiário, para determinar o valor do apoio imputado à habitação social (incluindo programas de arrendamento subsidiado). FIXO na lei.",
         "unidade": "ratio",
         "valor": 0.5,
         "vigencia_inicio": "2026-08-13",
@@ -1488,15 +1458,15 @@
         "fonte_url_complementar": null,
         "verificado_em": "2026-08-16"
       },
-      "art17_divisor_renda_referencia": {
-        "descricao": "PSU — art. 17.º/3: divisor aplicado ao valor mediano das rendas por m² para obter a renda de referência (\"um terço do valor mediano\"). FIXO na lei.",
-        "unidade": "ratio (divisor)",
-        "valor": 3,
-        "vigencia_inicio": "2026-08-13",
-        "referencia_legal": "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 17.º/3 — \"A renda de referência corresponde a um terço do valor mediano das rendas por metro quadrado...\"",
-        "fonte_url": "https://dre.pt",
+      "valor_referencia_eur": {
+        "descricao": "PSU — Valor de Referência (VRP), em euros por mês",
+        "unidade": "EUR/mês",
+        "valor": 277.7,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Portaria n.º 620-D/2026/1, de 31 de dezembro, art. 2.º",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-d-2026-1208661863",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-08-16"
+        "verificado_em": "2026-12-31"
       },
       "valor_referencia_multiplicador_ias": {
         "descricao": "PSU — Valor de Referência (VRP), em múltiplos do IAS; base da fórmula PSUbase = VRP × AE",
@@ -1748,25 +1718,25 @@
         "fonte_url_complementar": null,
         "verificado_em": "2026-08-30"
       },
-      "ias_2026": {
-        "descricao": "Indexante dos Apoios Sociais (IAS) 2026 — base dos limites da PSU derivados de multiplicadores",
+      "ias": {
+        "descricao": "Indexante dos Apoios Sociais (IAS) — base dos limites da PSU derivados de multiplicadores",
         "unidade": "EUR/mês",
-        "valor": 537.13,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Portaria n.º 480-A/2025/1, art. 2.º",
-        "fonte_url": "https://dre.pt",
+        "valor": 555.39,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-10-04"
+        "verificado_em": "2026-12-31"
       },
       "limite_patrimonio_eur": {
-        "descricao": "Limite de património mobiliário / bens móveis sujeitos a registo da PSU, em euros (60 × IAS 2026)",
+        "descricao": "Limite de património mobiliário / bens móveis sujeitos a registo da PSU, em euros (60 × IAS)",
         "unidade": "EUR",
-        "valor": 32227.8,
-        "vigencia_inicio": "2026-08-13",
-        "referencia_legal": "Decreto-Lei n.º 166/2026, de 13 de agosto, artigo 8.º/1, alíneas c) e d) — 60 × IAS 2026 (537,13€) = 32.227,80€; valor derivado de limite_patrimonio_mobiliario_multiplicador_ias e limite_bens_moveis_registo_multiplicador_ias, sem fonte adicional própria",
-        "fonte_url": "https://dre.pt",
+        "valor": 33323.4,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Decreto-Lei n.º 166/2026, artigo 8.º/1, alíneas c) e d) — 60 × IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-09-27"
+        "verificado_em": "2026-12-31"
       }
     },
     "rsi": {
@@ -2012,25 +1982,25 @@
         "fonte_url_complementar": null,
         "verificado_em": "2026-07-19"
       },
-      "remuneracao_minima_mensal_garantida_2026": {
+      "remuneracao_minima_mensal_garantida": {
         "descricao": "Remuneração Mínima Mensal Garantida (RMMG/salário mínimo) 2026 — base do piso diário mínimo do subsídio de doença",
         "unidade": "EUR/mês",
-        "valor": 920.0,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "Decreto-Lei n.º 139/2025 — Remuneração Mínima Mensal Garantida para 2026",
-        "fonte_url": "https://dre.pt",
+        "valor": 970.0,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "Decreto-Lei n.º 236-B/2026, de 31 de dezembro, art. 3.º",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-07-19"
+        "verificado_em": "2026-12-31"
       },
       "piso_diario_minimo": {
         "descricao": "Valor mínimo garantido por dia pago — 30% da RMMG 2026 ÷ 30, excepto se a RR diária da pessoa for inferior (recebe a sua RR, nunca um valor superior ao que realmente ganha); o valor pago nunca pode ultrapassar a RR líquida (após descontos SS+IRS), não calculável neste simulador",
         "unidade": "EUR/dia",
-        "valor": 9.2,
-        "vigencia_inicio": "2026-01-01",
-        "referencia_legal": "30% × Remuneração Mínima Mensal Garantida 2026 (920 €) ÷ 30 — confirmado no Guia Prático 5001 do ISS, I.P., v4.55, de 14/07/2026 (CORRIGE um piso anterior calculado sobre o IAS, 5,37 €, que não corresponde ao Guia Prático)",
-        "fonte_url": "https://dre.pt",
+        "valor": 9.7,
+        "vigencia_inicio": "2027-01-01",
+        "referencia_legal": "30% da RMMG de 2027 (970€, Decreto-Lei n.º 236-B/2026, art. 3.º) ÷ 30 dias = 9,70€ — mesma regra do valor de 2026",
+        "fonte_url": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859",
         "fonte_url_complementar": null,
-        "verificado_em": "2026-07-19"
+        "verificado_em": "2026-12-31"
       },
       "prazo_garantia_meses": {
         "descricao": "Prazo de garantia — meses civis com registo de remunerações, seguidos ou interpolados",

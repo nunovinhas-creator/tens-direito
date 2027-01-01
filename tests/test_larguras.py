@@ -115,3 +115,19 @@ def test_texto_inteiro_e_tabelas_ao_alcance_do_teclado(servidor, page, pagina): 
     page.evaluate("() => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)))")
     fora = page.evaluate(TABELAS_JS)
     assert not fora, f"{pagina}: tabela que desliza sem se lá chegar pelo teclado (ou o contrário): {fora}"
+
+
+def test_mes_seguinte_do_calendario_cabe_no_ecra(servidor, browser):  # noqa: F811
+    """O topo do mês seguinte está num <template> até à meia-noite do dia 1.
+    Em janeiro de 2027, «sem data — confirma na Segurança Social» numa coluna
+    que não partia linhas fazia a página inteira deslizar no telemóvel."""
+    html = (RAIZ / "calendario-pagamentos-seguranca-social.html").read_text(encoding="utf-8")
+    for mes in re.findall(r'<template id="cal-vista-(\d{4}-\d{2})"', html):
+        pagina = browser.new_page(viewport={"width": 320, "height": 800})
+        try:
+            pagina.clock.install(time=f"{mes}-01T09:00:00Z")
+            pagina.goto(f"{servidor}/calendario-pagamentos-seguranca-social.html")
+            pagina.wait_for_selector(f'#cal-corrente[data-mes="{mes}"]', state="attached")
+            assert pagina.evaluate(EXCESSO_JS) <= 0, mes
+        finally:
+            pagina.close()

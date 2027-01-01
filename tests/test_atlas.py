@@ -475,6 +475,10 @@ def _com_uma_lei_por_publicar():
     return json.dumps(d)
 
 
+def _publicadas_ate(dia):
+    return {k: e for k, e in EVENTOS.items() if e["data"] <= dia}
+
+
 def test_periodo_conta_as_publicadas_e_separa_as_que_faltam_publicar(abrir):
     p, erros = abrir(ecra=COMPUTADOR, dados=_com_uma_lei_por_publicar())
     assert _estado(p) == "12 alterações nos últimos 12 meses · 1 por publicar."
@@ -482,7 +486,8 @@ def test_periodo_conta_as_publicadas_e_separa_as_que_faltam_publicar(abrir):
     p.click('[data-janela="30"]')
     assert _estado(p) == "1 alteração nos últimos 30 dias · 1 por publicar."
     p.click('[data-janela="0"]')
-    assert p.locator("#atlas-lista [data-ev]").count() == len(EVENTOS)
+    # a lei por publicar do ensaio ocupa o lugar de «parental-2027», publicada a 30 de dezembro
+    assert p.locator("#atlas-lista [data-ev]").count() == len(_publicadas_ate("2026-12-30"))
     assert p.locator("#atlas-lista .por-publicar").all_inner_texts() == [
         "21 dez\n2026\nLicença parental: lei promulgada, por publicar\nPor publicar: ainda não está em vigor"]
     assert not erros
@@ -528,20 +533,22 @@ def test_so_o_que_foi_publicado_larga_luz(abrir):
 
 
 def test_a_psu_entra_sozinha_no_dia_em_que_comeca(abrir):
-    """Sem mexer em nada: na véspera não está lá; à meia-noite de Lisboa, é a primeira da lista e acende o mapa."""
+    """Sem mexer em nada: na véspera não está lá; à meia-noite de Lisboa, aparece e acende o mapa."""
     p, _ = abrir(quando="2026-12-30T23:59:00Z", ecra=COMPUTADOR)
     assert p.locator('#atlas-lista [data-ev$="-comeca"]').count() == 0
     p, erros = abrir(quando="2026-12-31T00:01:00Z", ecra=COMPUTADOR)
     _abre_mudancas(p)
     comecam = [e["comeca"] for e in EVENTOS.values() if e.get("comeca")]
     assert p.locator('#atlas-lista [data-ev$="-comeca"] span b').all_inner_texts() == comecam
-    assert p.locator("#atlas-lista [data-ev]").first.get_attribute("data-ev") == "dl166-comeca"
-    assert _estado(p) == "11 alterações nos últimos 12 meses."
+    # no mesmo dia saíram também os valores de 2027
+    primeiras = p.locator("#atlas-lista [data-ev]").evaluate_all("l => l.map(b => b.dataset.ev)")[:3]
+    assert set(primeiras) == {"dl166-comeca", "ias-2027", "pensoes-2027"}
+    assert _estado(p) == "13 alterações nos últimos 12 meses."
     p.click('#atlas-lista [data-ev="dl166-comeca"]')
     assert _dia(p) == "31 de dezembro de 2026" and p.evaluate(LUZ) > 0
     assert "Publicação em Diário da República: 13/08/2026. Produz efeitos a 31/12/2026." in p.locator("#atlas-dia").inner_text()
     p.evaluate("AtlasDireitos.abre('psu')")
-    assert p.locator("#atlas-ficha [data-ev] span b").all_inner_texts() == ["Começa a Prestação Social Única", "Publicada a Prestação Social Única"]
+    assert p.locator("#atlas-ficha [data-ev] span b").all_inner_texts()[1:] == ["Começa a Prestação Social Única", "Publicada a Prestação Social Única"]  # o 1.º é o IAS de 2027
     assert not erros
 
 
@@ -839,7 +846,7 @@ def test_lista_diz_tudo_o_que_o_mapa_mostra(abrir, largura):
     lista = p.locator("#atlas-texto")
     p.evaluate("document.querySelectorAll('#atlas-texto details').forEach(d => { d.open = true })")
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth"), "a página não pode deslizar para o lado"
-    assert set(p.evaluate("[...document.querySelectorAll('#atlas-texto details')].map(d => d.id)")) == {f"lista-{n}" for n in NOS} | {f"lista-ev-{e}" for e in EVENTOS}
+    assert set(p.evaluate("[...document.querySelectorAll('#atlas-texto details')].map(d => d.id)")) == {f"lista-{n}" for n in NOS} | {f"lista-ev-{e}" for e in _publicadas_ate("2026-12-30")}
     ditas = p.evaluate("[...document.querySelectorAll('#atlas-texto [data-lig]')].map(l => l.dataset.lig)")
     assert sorted(ditas) == sorted([a for a in ARESTAS if (ARESTAS[a]["ate"] or "9") >= "2026-12-23"] * 2)
     texto = re.sub(r"\s+", " ", lista.inner_text())
@@ -847,7 +854,7 @@ def test_lista_diz_tudo_o_que_o_mapa_mostra(abrir, largura):
         assert n["desc"] in texto and n["nome"] in texto, n["id"]
         for x in n.get("lei", []):
             assert f"{LEIS[x['id']]['nome']}, artigo" in texto, n["id"]
-    for ev in EVENTOS.values():
+    for ev in _publicadas_ate("2026-12-30").values():
         assert ev["titulo"] in texto and ev["resumo"] in texto, ev["id"]
     assert "Estares nesta situação não chega para teres direito" in texto and "A lei pode pedir mais" in texto
     baixos = p.evaluate("[...document.querySelectorAll('#atlas-texto summary, #atlas-texto nav a, #atlas-texto button')].filter(e => e.getBoundingClientRect().height < 40).length")
@@ -1155,7 +1162,7 @@ def test_escondida_ou_fora_do_ecra_nao_desenha(abrir):
 def test_sem_canvas_fica_o_texto(abrir):
     p, erros = abrir(quando="2026-12-30T12:00:00Z", antes="HTMLCanvasElement.prototype.getContext = () => null")
     assert p.locator("#atlas-lista").is_visible() and p.locator("#lista-psu").is_visible() and p.locator("[data-mapa]").count() == 0
-    assert p.locator("#atlas-texto details").count() == len(NOS) + len(EVENTOS)
+    assert p.locator("#atlas-texto details").count() == len(NOS) + len(_publicadas_ate("2026-12-30"))
     assert p.locator(".atlas-cmd").is_hidden() and p.locator("#atlas-visita").is_hidden() and p.locator("#atlas-dica").is_hidden()
     p.click('[data-chip="s-doenca"]')
     assert _titulo(p) == "Estou doente e não posso trabalhar" and not erros

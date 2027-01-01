@@ -65,7 +65,7 @@
 # desde 1 de janeiro de 2022 pelo art. 6.º).
 
 ias:
-  descricao: "Indexante dos Apoios Sociais (IAS) 2026"
+  descricao: "Indexante dos Apoios Sociais (IAS)"
   unidade: EUR/mês
   valores:
     - vigencia_inicio: "2026-01-01"
@@ -73,9 +73,14 @@ ias:
       referencia_legal: "Portaria n.º 480-A/2025/1, de 30 de dezembro — IAS 2026"
       fonte_url: "https://dre.pt"
       verificado_em: "2026-08-24"
+    - vigencia_inicio: "2027-01-01"
+      valor: 555.39
+      referencia_legal: "Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"
 
 salario_minimo:
-  descricao: "Retribuição Mínima Mensal Garantida (RMMG/salário mínimo) 2026 — limiar para a majoração do mínimo/máximo"
+  descricao: "Retribuição Mínima Mensal Garantida (RMMG/salário mínimo) — limiar para a majoração do mínimo/máximo"
   unidade: EUR/mês
   valores:
     - vigencia_inicio: "2026-01-01"
@@ -84,6 +89,11 @@ salario_minimo:
       fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/139-2025-992879809"
       fonte_url_complementar: "https://www.dgert.gov.pt/retribuicao-minima-mensal-garantida-para-2026"
       verificado_em: "2026-08-24"
+    - vigencia_inicio: "2027-01-01"
+      valor: 970.00
+      referencia_legal: "Decreto-Lei n.º 236-B/2026, de 31 de dezembro, art. 3.º — 970,00€, com efeitos a 1 de janeiro de 2027"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-1208661859"
+      verificado_em: "2026-12-31"
 
 percentagem_rr:
   descricao: "Percentagem da Remuneração de Referência (RR) que fixa o valor diário do subsídio"
@@ -130,6 +140,11 @@ minimo:
       referencia_legal: "Decreto-Lei n.º 220/2006, artigo 28.º — \"não pode ser... inferior ao valor desse indexante\" (1× IAS)"
       fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202"
       verificado_em: "2026-08-24"
+    - vigencia_inicio: "2027-01-01"
+      valor: 555.39
+      referencia_legal: "Decreto-Lei n.º 220/2006, artigo 29.º — 1× IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"
 
 maximo:
   descricao: "Valor mensal máximo do subsídio (2,5× IAS)"
@@ -140,6 +155,11 @@ maximo:
       referencia_legal: "Decreto-Lei n.º 220/2006, artigo 28.º — \"não pode ser superior a duas vezes e meia o valor do IAS\""
       fonte_url: "https://diariodarepublica.pt/dr/detalhe/decreto-lei/220-2006-546202"
       verificado_em: "2026-08-24"
+    - vigencia_inicio: "2027-01-01"
+      valor: 1388.48
+      referencia_legal: "Decreto-Lei n.º 220/2006, artigo 29.º — 2,5× IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"
 
 minimo_majorado:
   descricao: "Valor mensal mínimo majorado (1,15× IAS) quando a remuneração-base era ≥ salário mínimo nacional"
@@ -150,6 +170,11 @@ minimo_majorado:
       referencia_legal: "Decreto-Lei n.º 220/2006, na redação do Decreto-Lei n.º 64/2012, de 15 de março — majoração a 1,15× IAS quando a remuneração-base ≥ RMMG; mecanismo e percentagem confirmados por 2 pesquisas independentes, sem número de artigo confirmado com confiança nesta sessão"
       fonte_url: "https://dre.pt"
       verificado_em: "2026-08-24"
+    - vigencia_inicio: "2027-01-01"
+      valor: 638.70
+      referencia_legal: "Decreto-Lei n.º 220/2006, artigo 29.º, n.º 5 — 1,15× IAS de 2027 (Portaria n.º 620-E/2026/1, de 31 de dezembro, art. 2.º)"
+      fonte_url: "https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-1208661864"
+      verificado_em: "2026-12-31"
 
 majoracao_conjuges_percentagem:
   descricao: "Majoração de 10% do montante DIÁRIO do subsídio de desemprego (art. 28.º), aplicada ANTES dos limites de mínimo/máximo do art. 29.º — nunca um tecto novo. Aplica-se quando, no mesmo agregado, ambos os cônjuges/unidos de facto (ou o parente único em agregado monoparental) têm filhos ou equiparados a cargo e são titulares de subsídio de desemprego/por cessação de actividade/por cessação de actividade profissional, ou o cônjuge está em desemprego não subsidiado (inscrito para procura de emprego); 10% para cada um se ambos forem titulares. Depende sempre de requerimento e prova (n.º 7) — nunca automática"

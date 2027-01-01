@@ -37,7 +37,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "Simulador da PSU 2026",
+    "name": "Simulador da PSU 2027",
     "url": "https://tensdireito.com/simulador-psu.html",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "Web",
@@ -66,7 +66,7 @@
         "name": "Como se calcula o valor da PSU?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PSUglobal = (PSUbase + CIT) − rendimentos do agregado, com um teto de 6× o IAS (3.222,78 € em 2026) e um mínimo de 10 €. PSUbase = Valor de Referência (50% do IAS = 268,57 €) × adultos equivalentes (1 pelo titular, 0,7 por cada maior, 0,5 por cada menor). A CIT faz com que os primeiros 20% do IAS de rendimentos de trabalho contem na íntegra a favor do beneficiário, e que só 50% da parte que excede esse limiar conte contra a prestação."
+          "text": "PSUglobal = (PSUbase + CIT) − rendimentos do agregado, com um teto de 6× o IAS (3.332,34 € em 2027) e um mínimo de 10 €. PSUbase = Valor de Referência (50% do IAS = 277,70 €) × adultos equivalentes (1 pelo titular, 0,7 por cada maior, 0,5 por cada menor). A CIT faz com que os primeiros 20% do IAS de rendimentos de trabalho contem na íntegra a favor do beneficiário, e que só 50% da parte que excede esse limiar conte contra a prestação."
         }
       },
       {
@@ -74,7 +74,7 @@
         "name": "O simulador considera apoios à habitação como rendimento?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ainda não. O formulário já tem o campo (\"Recebo apoio à habitação social ou arrendamento subsidiado\"), mas fica desactivado — o artigo 17.º do decreto-lei conta esses apoios como rendimento do agregado, mas o cálculo depende de uma estatística do INE (mediana das rendas por m²) fixada por portaria (artigo 17.º/5), que ainda não foi publicada. Este site nunca inventa esse valor. Se recebes um apoio deste tipo, o teu valor real pode ser diferente do simulado até essa portaria sair e o campo activar."
+          "text": "Sim, para quem vive em habitação social ou tem arrendamento subsidiado. Conta como rendimento metade da diferença entre a renda de referência, que é de 366 € por mês em 2027, e a renda que pagas. Exemplo: com uma renda de 100 €, contam 133 € por mês. Outros apoios à habitação pagos com regularidade também podem contar, mas o simulador não os calcula. Fonte: Decreto-Lei n.º 166/2026, artigo 17.º, e Portaria n.º 620-D/2026/1, artigo 3.º."
         }
       },
       {
@@ -104,7 +104,7 @@
     "itemListElement": [
       {"@type": "ListItem", "position": 1, "name": "Tens Direito", "item": "https://tensdireito.com/"},
       {"@type": "ListItem", "position": 2, "name": "Simuladores", "item": "https://tensdireito.com/simuladores.html"},
-      {"@type": "ListItem", "position": 3, "name": "Simulador da PSU 2026", "item": "https://tensdireito.com/simulador-psu.html"}
+      {"@type": "ListItem", "position": 3, "name": "Simulador da PSU 2027", "item": "https://tensdireito.com/simulador-psu.html"}
     ]
   }
   </script>
@@ -120,7 +120,7 @@
     "author": {"@type": "Organization", "@id": "https://tensdireito.com/sobre.html#nvlabs", "name": "NV Labs", "url": "https://tensdireito.com/sobre.html#nvlabs"},
     "publisher": {"@id": "https://tensdireito.com/sobre.html#nvlabs"},
     "datePublished": "2026-07-03",
-    "dateModified": "2026-08-13"
+    "dateModified": "2026-12-31"
   }
   </script>
 
@@ -314,7 +314,7 @@
 
   <main id="main-content">
     <div class="info-box">
-      💡 <strong>Valores 2026</strong> — Valor de Referência 268,57€ (0,5×IAS), teto 3.222,78€ (6×IAS), mínimo 10€, IAS 537,13€ · <strong>Verificado a 13/08/2026</strong> pela redação do <a href="/sobre.html#metodo">Tens Direito</a><!-- REPORTAR-ERRO:INICIO --> · <a class="reportar-erro" href="/sobre.html#contacto">Reportar um erro nesta página</a><!-- REPORTAR-ERRO:FIM --> · <a href="/prestacao-social-unica.html">ver guia completo da PSU</a>
+      💡 <strong>Valores 2027</strong> — Valor de Referência 277,70 € (0,5×IAS), teto 3.332,34 € (6×IAS), mínimo 10 €, IAS 555,39 € · <strong>Verificado a 31/12/2026</strong> pela redação do <a href="/sobre.html#metodo">Tens Direito</a><!-- REPORTAR-ERRO:INICIO --> · <a class="reportar-erro" href="/sobre.html#contacto">Reportar um erro nesta página</a><!-- REPORTAR-ERRO:FIM --> · <a href="/prestacao-social-unica.html">ver guia completo da PSU</a>
     </div>
 
     <div id="avisoParametrosErroPSU" class="erro-parametros" role="alert">
@@ -376,11 +376,10 @@
               <label for="rendaPagaHabitacao">Renda que pagas mensalmente (€)</label>
               <input type="text" id="rendaPagaHabitacao" inputmode="decimal" autocomplete="off" value="0" disabled>
             </div>
-            <div class="aviso-info" id="avisoHabitacaoIndisponivel">
-              <!-- ESPERA-LEGAL: verificado_em="2026-11-02" -->
-              <strong>ℹ️ Ainda não disponível — aguarda portaria de regulamentação.</strong>
-              O artigo 17.º do decreto-lei conta apoios à habitação com caráter de regularidade (habitação social, arrendamento subsidiado) como rendimento do agregado — mas o valor depende de uma estatística do INE (mediana das rendas por m²) fixada por portaria (artigo 17.º/5), que ainda não foi publicada. Este site nunca inventa esse valor: enquanto a portaria não sair, este campo fica desactivado e o simulador nunca soma habitação ao cálculo. Assim que a portaria for publicada, o campo activa-se automaticamente.
-              <strong>Nota importante:</strong> quando este campo se activar, marcar que recebes este apoio vai <strong>aumentar</strong> o rendimento considerado e por isso <strong>reduzir</strong> o valor da PSU — não é um erro do simulador, é a fórmula legal (artigo 17.º/2): o apoio à habitação conta como rendimento do agregado, tal como uma pensão ou outra prestação social.
+            <small>Conta como rendimento metade da diferença entre a renda de referência (366 € em 2027) e a renda que pagas. Por isso, <strong>a PSU fica mais baixa</strong>: é a regra da lei, não um erro do simulador.</small>
+            <div class="aviso-info" id="avisoHabitacaoIndisponivel" style="display:none">
+              <strong>ℹ️ Campo disponível a partir de 1 de janeiro de 2027.</strong>
+              É nesse dia que começa a valer a renda de referência fixada pela Portaria n.º 620-D/2026/1.
             </div>
           </div>
           <button type="submit" id="botaoCalcularPSU" class="btn btn-primary" disabled>⏳ A carregar valores oficiais…</button>
@@ -414,14 +413,14 @@
       <details>
         <summary>Como se calcula o valor da PSU?</summary>
         <div class="faq-resposta">
-          PSUglobal = (PSUbase + CIT) − rendimentos do agregado, com um teto de 6× o IAS (3.222,78 € em 2026) e um mínimo de 10 €. PSUbase = Valor de Referência (50% do IAS = 268,57 €) × adultos equivalentes (1 pelo titular, 0,7 por cada maior, 0,5 por cada menor). A CIT faz com que os primeiros 20% do IAS de rendimentos de trabalho contem na íntegra a favor do beneficiário, e que só 50% da parte que excede esse limiar conte contra a prestação.
+          PSUglobal = (PSUbase + CIT) − rendimentos do agregado, com um teto de 6× o IAS (3.332,34 € em 2027) e um mínimo de 10 €. PSUbase = Valor de Referência (50% do IAS = 277,70 €) × adultos equivalentes (1 pelo titular, 0,7 por cada maior, 0,5 por cada menor). A CIT faz com que os primeiros 20% do IAS de rendimentos de trabalho contem na íntegra a favor do beneficiário, e que só 50% da parte que excede esse limiar conte contra a prestação.
         </div>
       </details>
 
       <details>
         <summary>O simulador considera apoios à habitação como rendimento?</summary>
         <div class="faq-resposta">
-          Ainda não. O formulário já tem o campo ("Recebo apoio à habitação social ou arrendamento subsidiado"), mas fica desactivado — o artigo 17.º do decreto-lei conta esses apoios como rendimento do agregado, mas o cálculo depende de uma estatística do INE (mediana das rendas por m²) fixada por portaria (artigo 17.º/5), que ainda não foi publicada. Este site nunca inventa esse valor. Se recebes um apoio deste tipo, o teu valor real pode ser diferente do simulado até essa portaria sair e o campo activar.
+          Sim, para quem vive em habitação social ou tem arrendamento subsidiado. Conta como rendimento metade da diferença entre a renda de referência, que é de 366 € por mês em 2027, e a renda que pagas. Exemplo: com uma renda de 100 €, contam 133 € por mês. Outros apoios à habitação pagos com regularidade também podem contar, mas o simulador não os calcula. Fonte: Decreto-Lei n.º 166/2026, artigo 17.º, e Portaria n.º 620-D/2026/1, artigo 3.º.
         </div>
       </details>
 
@@ -463,12 +462,6 @@
 
   <script src="/assets/js/ler-euros.js"></script>
   <script>
-    // ── IAS 2026 — constante partilhada, mesmo padrão de simulador-rsi.html/
-    // simulador-subsidio-desemprego.html: não vive em dados/parametros.json
-    // como prestação própria, por isso cada simulador que precisa dele para
-    // converter multiplicadores × IAS guarda a sua própria cópia citada.
-    const IAS_2026 = { valor: 537.13, fonte: 'Portaria n.º 480-A/2025/1, de 30 de dezembro — IAS 2026', verificado_em: '2026-07-13' };
-
     // ── PARAMETROS_PSU — carregado em runtime de /dados/parametros.json,
     // consolidado por scripts/gerar_parametros_json.py a partir de
     // dados/parametros/psu.yaml (padrão OpenFisca, mesmo dos outros
@@ -492,9 +485,12 @@
         const psu = todos.prestacoes && todos.prestacoes.psu;
         if (!psu) throw new Error('prestações.psu em falta em dados/parametros.json');
 
-        const ias = IAS_2026.valor;
+        const ias = psu.ias.valor;
         PARAMETROS_PSU = {
-          valorReferencia: psu.valor_referencia_multiplicador_ias.valor * ias,
+          ias,
+          // Em euros, como a portaria anual o fixa (277,70 € em 2027), e não
+          // 0,5 × IAS, que daria 277,695 €.
+          valorReferencia: psu.valor_referencia_eur.valor,
           teto: psu.teto_maximo_multiplicador_ias.valor * ias,
           valorMinimo: psu.valor_minimo_euros.valor,
           ponderacaoTitular: psu.ponderacao_titular.valor,
@@ -503,21 +499,14 @@
           citLimiar: psu.cit_limiar_multiplicador_ias.valor * ias,
           citTaxaAcimaLimiar: psu.cit_taxa_acima_limiar.valor,
           dataProducaoEfeitos: psu.data_producao_efeitos.valor,
-          // ── Artigo 17.º (apoios à habitação) — GATE DE SEGURANÇA ──────
-          // `pronto` só é true quando os DOIS insumos externos (mediana
-          // do INE + portaria que os fixa, artigo 17.º/5) estiverem
-          // ambos preenchidos em dados/parametros/psu.yaml — nunca
-          // decidido pelo formulário/UI. Enquanto `pronto` for false,
-          // calcularHabitacao() devolve sempre 0, independentemente do
-          // input (ver comentário junto à função, mais abaixo).
+          // ── Artigo 17.º (apoios à habitação) ──────────────────────────
+          // A renda de referência é fixada em cada ano por portaria (366 €
+          // em 2027). Sem valor em vigor, `pronto` é false, o campo fica
+          // desactivado e calcularHabitacao() devolve sempre 0.
           art17Habitacao: {
-            pronto: psu.art17_mediana_renda_m2_ine.valor !== null && psu.art17_portaria_habitacao.valor !== null,
-            medianaRendaM2: psu.art17_mediana_renda_m2_ine.valor,
-            medianaReferencia: psu.art17_mediana_renda_m2_referencia.valor,
-            portaria: psu.art17_portaria_habitacao.valor,
-            areaReferencia: psu.art17_area_referencia_m2.valor,
+            pronto: psu.art17_renda_referencia_eur.valor !== null,
+            rendaReferencia: psu.art17_renda_referencia_eur.valor,
             coeficienteImputacao: psu.art17_coeficiente_imputacao.valor,
-            divisorRendaReferencia: psu.art17_divisor_renda_referencia.valor,
           },
         };
         ESTADO_SIMULADOR = 'ATIVO';
@@ -649,38 +638,26 @@
         : beneficiario === 'menor' ? parametros.ponderacaoMenor
         : parametros.ponderacaoTitular;
       const valorAtribuido = ponderacao * parametros.valorReferencia;
-      return Math.max(0, 0.80 * IAS_2026.valor - valorAtribuido);
+      return Math.max(0, 0.80 * parametros.ias - valorAtribuido);
     }
 
     // Majoração por desemprego (artigo 27.º): 80% do IAS menos o PSUglobal
     // já calculado sem esta majoração; sem lugar se PSUglobal ≥ 80% do IAS.
-    function calcularMajoracaoDesemprego(psuGlobalSemMajoracao) {
-      const limiar = 0.80 * IAS_2026.valor;
+    function calcularMajoracaoDesemprego(parametros, psuGlobalSemMajoracao) {
+      const limiar = 0.80 * parametros.ias;
       if (psuGlobalSemMajoracao >= limiar) return 0;
       return Math.max(0, limiar - psuGlobalSemMajoracao);
     }
 
-    // Artigo 17.º — apoios à habitação como rendimento. GATE DE SEGURANÇA:
-    // só calcula um valor diferente de 0 quando `parametros.art17Habitacao`
-    // existir E `.pronto === true` (i.e., quando dados/parametros/psu.yaml
-    // tiver mediana do INE E portaria de regulamentação preenchidos — ver
-    // psu.yaml e tests/test_valores_ancora.py::
-    // test_art17_habitacao_pendente_ate_portaria). Enquanto pendente,
-    // devolve SEMPRE 0, independentemente de `recebeApoio`/`rendaPaga` —
-    // esta função é a última linha de defesa, mesmo que o formulário
-    // alguma vez fosse contornado (ex. via DevTools).
-    //
-    // Fórmula (artigo 17.º/2-3, texto real): renda de referência = (mediana
-    // do INE ÷ 3) × área de referência (112,50 m²); imputado = coeficiente
-    // (0,5) × max(0, renda de referência − renda paga). Nunca passa pela
-    // CIT (artigo 28.º) — a CIT é exclusiva de rendimentos de TRABALHO,
-    // nunca de apoios à habitação; soma-se directamente ao rendimento
-    // considerado, tal como outrosRendimentos.
+    // Artigo 17.º — apoios à habitação como rendimento. Só soma quando há
+    // renda de referência em vigor (`pronto`), mesmo que alguém active o
+    // campo à força. Imputado = 0,5 × max(0, renda de referência − renda
+    // paga). Nunca passa pela CIT (artigo 28.º), exclusiva de rendimentos de
+    // trabalho: soma-se directamente ao rendimento considerado.
     function calcularHabitacao(parametros, recebeApoio, rendaPaga) {
       const art17 = parametros.art17Habitacao;
       if (!art17 || !art17.pronto || !recebeApoio) return 0;
-      const rendaReferencia = (art17.medianaRendaM2 / art17.divisorRendaReferencia) * art17.areaReferencia;
-      return art17.coeficienteImputacao * Math.max(0, rendaReferencia - (rendaPaga || 0));
+      return art17.coeficienteImputacao * Math.max(0, art17.rendaReferencia - (rendaPaga || 0));
     }
 
     function calcularPSU(parametros, input) {
@@ -695,7 +672,7 @@
       if (input.majoracao === 'parentalidade') {
         majoracao = calcularMajoracaoParentalidade(parametros, input.beneficiarioMajoracao);
       } else if (input.majoracao === 'desemprego') {
-        majoracao = calcularMajoracaoDesemprego(psuGlobalSemMajoracao);
+        majoracao = calcularMajoracaoDesemprego(parametros, psuGlobalSemMajoracao);
       }
 
       let valor = Math.min(psuGlobalSemMajoracao + majoracao, parametros.teto);
@@ -768,8 +745,8 @@
 
     function renderTabelaParametros(psu, ias) {
       const linhas = [
-        ['IAS 2026', ias, 'eur', IAS_2026.fonte],
-        ['Valor de Referência (0,5×IAS)', psu.valor_referencia_multiplicador_ias.valor * ias, 'eur', psu.valor_referencia_multiplicador_ias.referencia_legal],
+        ['Indexante dos Apoios Sociais (IAS)', ias, 'eur', psu.ias.referencia_legal],
+        ['Valor de Referência (0,5×IAS)', psu.valor_referencia_eur.valor, 'eur', psu.valor_referencia_eur.referencia_legal],
         ['Teto máximo (6×IAS)', psu.teto_maximo_multiplicador_ias.valor * ias, 'eur', psu.teto_maximo_multiplicador_ias.referencia_legal],
         ['Valor mínimo', psu.valor_minimo_euros.valor, 'eur', psu.valor_minimo_euros.referencia_legal],
         ['Ponderação — titular', psu.ponderacao_titular.valor, 'ratio', psu.ponderacao_titular.referencia_legal],
@@ -777,6 +754,7 @@
         ['Ponderação — menor (&lt;18)', psu.ponderacao_menor.valor, 'ratio', psu.ponderacao_menor.referencia_legal],
         ['CIT — limiar (0,20×IAS)', psu.cit_limiar_multiplicador_ias.valor * ias, 'eur', psu.cit_limiar_multiplicador_ias.referencia_legal],
         ['CIT — taxa acima do limiar', psu.cit_taxa_acima_limiar.valor * 100 + '%', 'texto', psu.cit_taxa_acima_limiar.referencia_legal],
+        ...(psu.art17_renda_referencia_eur.valor === null ? [] : [['Renda de referência (apoios à habitação)', psu.art17_renda_referencia_eur.valor, 'eur', psu.art17_renda_referencia_eur.referencia_legal]]),
         ['Limite património mobiliário (60×IAS)', psu.limite_patrimonio_mobiliario_multiplicador_ias.valor * ias, 'eur', psu.limite_patrimonio_mobiliario_multiplicador_ias.referencia_legal],
         ['Limite bens móveis registados (60×IAS)', psu.limite_bens_moveis_registo_multiplicador_ias.valor * ias, 'eur', psu.limite_bens_moveis_registo_multiplicador_ias.referencia_legal],
       ];

@@ -5,7 +5,7 @@
 # prestacao-social-unica.html e parâmetros de dados/parametros/psu.yaml.
 #
 # Rendimento: NÃO se usa o "PSUbase" da página como limiar simples. A página
-# apresenta o limite como PSUbase (268,57€ × adultos equivalentes), mas o
+# apresenta o limite como PSUbase (277,70€ em 2027 × adultos equivalentes), mas o
 # cálculo real do simulador é PSUglobal = (PSUbase + CIT) − rendimentos, com
 # mínimo de 10€ — a Componente de Incentivo ao Trabalho (CIT) faz com que um
 # agregado com rendimentos de trabalho acima do PSUbase ainda possa receber.
@@ -15,7 +15,7 @@
 #
 # Simplificações conscientes, fora do âmbito deste PR:
 # - Majorações por parentalidade e desemprego (arts. 26.º e 27.º) e apoios à
-#   habitação (art. 17.º, ainda pendente de portaria) não são modelados: o
+#   habitação (art. 17.º) não são modelados: o
 #   estado "inelegivel" refere-se à prestação base + CIT. O simulador
 #   dedicado trata as majorações.
 # - Património: os dois limites do art. 8.º/1, alíneas c) e d), valem ambos
@@ -84,8 +84,8 @@ condicoes:
     campo_outros_rendimentos: outros_rendimentos_mensais_agregado
     campo_adultos_adicionais: numero_adultos_adicionais_agregado
     campo_menores: numero_menores_agregado
-    parametro_ias: psu.ias_2026
-    parametro_valor_referencia_multiplicador: psu.valor_referencia_multiplicador_ias
+    parametro_ias: psu.ias
+    parametro_valor_referencia: psu.valor_referencia_eur
     parametro_ponderacao_titular: psu.ponderacao_titular
     parametro_ponderacao_maior: psu.ponderacao_maior
     parametro_ponderacao_menor: psu.ponderacao_menor

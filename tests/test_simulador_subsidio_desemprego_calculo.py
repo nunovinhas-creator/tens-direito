@@ -46,6 +46,8 @@ from pathlib import Path
 
 import pytest
 
+from dia_dos_testes import FIM_DE_2026, INICIO_DE_2027, parametros_em
+
 RAIZ = Path(__file__).parent.parent
 SIMULADOR_HTML = (RAIZ / "simulador-subsidio-desemprego.html").read_text(encoding="utf-8")
 ARTIGO_HTML = (RAIZ / "subsidio-desemprego.html").read_text(encoding="utf-8")
@@ -157,13 +159,12 @@ PARAMS_DEFAULT = {
 }
 
 
-def _parametros_desemprego_de_producao() -> dict:
+def _parametros_desemprego_de_producao(dia=FIM_DE_2026) -> dict:
     """Lê dados/parametros.json (a "nova fonte") e monta o mesmo formato
     que PARAMETROS_SUBSIDIO_DESEMPREGO tem em runtime (ver
     carregarParametrosSubsidioDesemprego() em
     simulador-subsidio-desemprego.html) — nunca valores hardcoded aqui."""
-    todos = json.loads(PARAMETROS_JSON.read_text(encoding="utf-8"))
-    d = todos["prestacoes"]["desemprego"]
+    d = parametros_em(dia)["desemprego"]
     return {
         "ias": d["ias"],
         "salarioMinimo": d["salario_minimo"],
@@ -877,7 +878,7 @@ def test_coerencia_artigo_simulador_constantes_de_producao(pagina):
     assert params["acrescimo40a49"]["valor"] == 45
     assert params["acrescimo50Mais"]["valor"] == 60
 
-    for valor_esperado in ["537,13", "617,70", "349,13", "1.342,83"]:
+    for valor_esperado in ["555,39", "638,70", "361,00", "1.388,48"]:
         assert valor_esperado in ARTIGO_HTML, f"'{valor_esperado}' não encontrado em subsidio-desemprego.html"
 
     # "máximo majorado" (1.477,11€) ausente da redação actual do art.
@@ -890,6 +891,11 @@ def test_coerencia_artigo_simulador_constantes_de_producao(pagina):
         assert params[chave]["verificado_em"], f"{chave} sem verificado_em"
         assert params[chave]["referencia_legal"], f"{chave} sem referencia_legal"
         assert params[chave]["fonte_url"], f"{chave} sem fonte_url"
+
+
+def test_limites_de_2027_sao_os_do_artigo():
+    params = _parametros_desemprego_de_producao(INICIO_DE_2027)
+    assert [params[k]["valor"] for k in ("ias", "minimo", "minimoMajorado", "maximo", "salarioMinimo")] == [555.39, 555.39, 638.70, 1388.48, 970.00]
 
 
 def test_nenhum_valor_legal_escrito_diretamente_na_logica_de_calculo():
