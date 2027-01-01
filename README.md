@@ -6,7 +6,7 @@ O registo em português de Portugal (PT-PT), datado e referenciado à fonte prim
 
 ---
 
-© 2026 NV Labs. Todos os direitos reservados.
+© 2027 NV Labs. Todos os direitos reservados.
 
 Este repositório é disponibilizado exclusivamente para consulta e demonstração. O código-fonte, os conteúdos, a estrutura, o design e a documentação não estão licenciados para reutilização, reprodução, modificação ou distribuição, total ou parcial, sem autorização prévia e expressa do autor.
 

@@ -109,3 +109,47 @@ def test_cluster_da_entrada_bate_certo_com_clusters_json(entrada):
 def test_paginas_fora_de_clusters_nao_tem_cluster_atribuido(entrada):
     assert entrada["cluster"] is None
     assert entrada["clusterNome"] is None
+
+
+# Viragem para 2027: os títulos do abono diziam 2026 e a descrição do CSI
+# mostrava o valor de 2026, com as páginas já certas e a suite verde.
+RE_ANO = re.compile(r"\b20\d{2}(?:/20\d{2})?\b")
+RE_EUROS = re.compile(r"(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d+(?:,\d{2})?)\s*€")
+
+
+def _euros(texto):
+    valores = RE_EUROS.findall(texto.replace("\xa0", " "))
+    return {float(v.replace(".", "").replace(",", ".")) for v in valores}
+
+
+def _pagina(entrada):
+    return (RAIZ / entrada["url"].lstrip("/")).read_text(encoding="utf-8")
+
+
+def _anos_a_mais(titulo_indice, titulo_pagina):
+    return set(RE_ANO.findall(titulo_indice)) - set(RE_ANO.findall(titulo_pagina))
+
+
+@pytest.mark.parametrize("entrada", INDICE, ids=lambda e: e["url"])
+def test_ano_do_titulo_e_o_do_title_da_pagina(entrada):
+    title = re.search(r"<title>(.*?)</title>", _pagina(entrada), re.S).group(1)
+    assert not _anos_a_mais(entrada["titulo"], title), (
+        f"scripts/pesquisa.js diz «{entrada['titulo']}»; o <title> é «{title}»"
+    )
+
+
+@pytest.mark.parametrize("entrada", INDICE, ids=lambda e: e["url"])
+def test_valores_em_euros_sao_os_da_description_da_pagina(entrada):
+    html = _pagina(entrada)
+    title = re.search(r"<title>(.*?)</title>", html, re.S).group(1)
+    desc = re.search(r'<meta name="description" content="(.*?)"', html, re.S)
+    oficiais = _euros(title + " " + (desc.group(1) if desc else ""))
+    a_mais = _euros(entrada["titulo"] + " " + entrada["descricao"]) - oficiais
+    assert not a_mais, f"{entrada['url']}: {a_mais} não está no <title>/description da página"
+
+
+def test_os_canarios_apanham_os_erros_da_viragem_para_2027():
+    assert _anos_a_mais("Abono de família 2026", "Abono de Família 2027: valores") == {"2026"}
+    assert _anos_a_mais("Bolsa de mérito 2026", "Bolsa de mérito 2026/2027") == {"2026"}
+    assert _euros("abaixo de 8.040€/ano, até 670€/mês") == {8040, 670}
+    assert _euros("16,20 € e 1.342,83 €") == {16.2, 1342.83}
