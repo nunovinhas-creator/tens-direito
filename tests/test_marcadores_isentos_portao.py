@@ -144,21 +144,18 @@ def test_psu_vs_abono_familia_sem_alerta_em_2027(mes):
     assert alerta is None or alerta["tipo"] == "carimbo_antigo"
 
 
-@pytest.mark.parametrize("pagina,contexto", [
-    ("como-pedir-psu.html", "a conversão é automática a partir de 31/12/2026"),
-    ("calendario-pagamentos-psu.html", "Pagamento a partir de 31/12/2026"),
-    ("prestacao-social-unica.html", "mantém-se a prestação actual para todos os 13 apoios"),
-    ("psu-lista-13-apoios.html", "com regime transitório garantido até lá"),
-    ("psu-quando-entra-em-vigor.html", "é só a partir dessa data que a PSU passa a ser paga de facto"),
-    ("simulador-rsi.html", "enquanto isso não acontecer"),
+@pytest.mark.parametrize("pagina", [
+    "como-pedir-psu.html", "calendario-pagamentos-psu.html", "prestacao-social-unica.html",
+    "psu-lista-13-apoios.html", "psu-quando-entra-em-vigor.html", "psu-trabalho-social.html",
+    "rsi.html", "simulador-rsi.html", "subsidio-desemprego.html", "subsidio-parental.html",
 ])
-def test_frases_prospectivas_continuam_expostas_em_2027(pagina, contexto):
-    """Issue #293: estas frases só são verdade antes de 31/12/2026 — têm de
-    alertar em 2027 para serem reescritas."""
-    conteudo = _ler(pagina)
-    ocorrencias = list(_ocorrencias(conteudo, contexto))
-    assert ocorrencias, f"contexto não encontrado em {pagina}: {contexto!r}"
-    assert any(not _suprimida_em(conteudo, p, m, 2027, 1) for p, m in ocorrencias)
+def test_frases_de_antes_de_31_12_2026_nao_voltam(pagina):
+    """Issue #293: reescritas a 1/1/2027. Só eram verdade antes da data. Que uma
+    frase destas dá alerta está em test_formulacoes_prospectivas_nunca_sao_isentas."""
+    texto = re.sub(r"<[^>]+>", "", _ler(pagina))
+    for frase in ("só produz efeitos", "só é paga a partir de", "ainda podes pedir RSI", "até lá, quem já recebe",
+                  "vai ser absorvido", "Só se pode pedir até 30 de dezembro", "enquanto isso não acontecer"):
+        assert frase not in texto, frase
 
 
 # ── Auditoria ───────────────────────────────────────────────────────────────

@@ -3591,6 +3591,7 @@ Capítulo III + novo cartão para a Lei n.º 65/2023).
 
 ### Páginas com aviso PSU activo
 
+(Histórico: os avisos destas páginas foram reescritos a 1/1/2027.)
 Avisos de transição activos até **31 de dezembro de 2026** (produção de
 efeitos, artigo 63.º do DL 166/2026) — reescritos na Fase 2 (Commit 4/5,
 2026-08-16) com o facto real (conversão oficiosa, artigo 57.º), a
@@ -3603,6 +3604,13 @@ substituir o texto pré-decreto ("aprovada... aguarda decreto-lei"):
 | `subsidio-parental.html` | Só apoios NÃO contributivos absorvidos | Idem; contributivo mantém-se |
 
 ### Cluster PSU — activado (Fase 2, 2026-08-16)
+
+**Textos depois da data (1/1/2027, issue #293)**: RSI, subsídio social de
+desemprego e subsídios sociais de parentalidade já não se podem pedir; as
+páginas dizem o que a lei fixa (arts. 57.º, 61.º e 63.º) e mandam confirmar na
+Segurança Social Direta. Nunca dizer que a passagem ou o pagamento já
+aconteceram sem confirmação oficial. Falta: nova `rsi.html`, comparador
+RSI/PSU e juntar `psu-quando-entra-em-vigor.html` à página principal.
 
 **As duas páginas antes "em espera" já estão publicadas** (Commit 2/5):
 `como-pedir-psu.html` e `calendario-pagamentos-psu.html`.

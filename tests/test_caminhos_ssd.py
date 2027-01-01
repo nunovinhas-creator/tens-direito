@@ -35,8 +35,7 @@ CAMINHOS_PERMITIDOS = (
     "Família → Deficiência e incapacidade → Prestação Social para a Inclusão → Consultar e pedir",
     # Entregar a Declaração de Situação Familiar.
     "Família → Agregado e Relações Familiares → Declarações de Situação Familiar",
-    # Pedir o RSI e o CSI no e-Clic.
-    "Evento de vida: Apoio social → Assunto: Rendimento Social de Inserção → Motivo: Apresentar um pedido",
+    # Pedir o CSI no e-Clic (o RSI deixou de aceitar pedidos a 31/12/2026).
     "Evento de vida: Apoio social → Assunto: Complemento Solidário para Idosos → Motivo: Apresentar um pedido",
     # Consultar o NISS.
     "Perfil → Dados pessoais",
