@@ -23,14 +23,13 @@
 # - Carência de 1 ano para quem cessou o contrato por iniciativa própria
 #   (art. 8.º/1, alínea e) — regra temporal, não modelada (mesma opção do RSI).
 #
-# Dívidas de fonte a confirmar:
-# - Idade mínima de 18 anos: valor_literal com fonte_pagina (a idade não
-#   está parametrizada em dados/parametros/psu.yaml; artigo não citado).
-# - Estrangeiros com mínimo de 1 ano de residência legal: a página descreve-o
-#   como "alteração aprovada no processo legislativo" — não é claro que já
-#   esteja em vigor. Modelado como a página o publica (todo o não nacional
-#   precisa de 1 ano, incluindo cidadãos UE e refugiados, ao contrário do RSI);
-#   confirmar estado e âmbito antes de tornar a página pública.
+# - Rendimentos iguais ou acima da PSUbase: os artigos 3.º e 8.º/1/b não
+#   descrevem o limite da mesma forma; o estado mantém-se e a página avisa
+#   (aviso psu_limite_rendimentos em assets/js/calc-apoios.js).
+#
+# Residência (art. 9.º, lido a 01/01/2027): só os nacionais de países sem
+# livre circulação precisam de 1 ano com título válido; UE e refugiados não.
+# Idade: art. 4.º, n.º 1 (18 anos; a exceção dos órfãos não é modelada).
 
 apoio: psu
 pagina: prestacao-social-unica.html
@@ -54,7 +53,7 @@ condicoes:
     operador_comparacao: eq
     valor_literal: sim
 
-  - id: nacional_ou_estrangeiro_com_1_ano
+  - id: residencia_legal
     operador: any
     condicoes:
       - id: nacional_pt
@@ -62,14 +61,24 @@ condicoes:
         campo: estatuto_residencia
         operador_comparacao: eq
         valor_literal: nacional_pt
-      - id: estrangeiro_com_1_ano
+      - id: cidadao_ue
+        tipo: categorica
+        campo: estatuto_residencia
+        operador_comparacao: eq
+        valor_literal: cidadao_ue_com_registo
+      - id: refugiado
+        tipo: categorica
+        campo: estatuto_residencia
+        operador_comparacao: eq
+        valor_literal: refugiado
+      - id: pais_terceiro_com_1_ano
         operador: all
         condicoes:
-          - id: nao_nacional
+          - id: titulo_valido
             tipo: categorica
             campo: estatuto_residencia
-            operador_comparacao: neq
-            valor_literal: nacional_pt
+            operador_comparacao: eq
+            valor_literal: titulo_residencia_valido
           - id: pelo_menos_1_ano
             tipo: limiar
             campo: anos_residencia_pt

@@ -1378,7 +1378,7 @@
           }
         },
         {
-          "id": "nacional_ou_estrangeiro_com_1_ano",
+          "id": "residencia_legal",
           "operador": "any",
           "condicoes": [
             {
@@ -1393,15 +1393,37 @@
               }
             },
             {
-              "id": "estrangeiro_com_1_ano",
+              "id": "cidadao_ue",
+              "tipo": "categorica",
+              "campo": "estatuto_residencia",
+              "operador_comparacao": "eq",
+              "valor": "cidadao_ue_com_registo",
+              "unidade_comparacao": null,
+              "fonte": {
+                "tipo": "literal_enum"
+              }
+            },
+            {
+              "id": "refugiado",
+              "tipo": "categorica",
+              "campo": "estatuto_residencia",
+              "operador_comparacao": "eq",
+              "valor": "refugiado",
+              "unidade_comparacao": null,
+              "fonte": {
+                "tipo": "literal_enum"
+              }
+            },
+            {
+              "id": "pais_terceiro_com_1_ano",
               "operador": "all",
               "condicoes": [
                 {
-                  "id": "nao_nacional",
+                  "id": "titulo_valido",
                   "tipo": "categorica",
                   "campo": "estatuto_residencia",
-                  "operador_comparacao": "neq",
-                  "valor": "nacional_pt",
+                  "operador_comparacao": "eq",
+                  "valor": "titulo_residencia_valido",
                   "unidade_comparacao": null,
                   "fonte": {
                     "tipo": "literal_enum"

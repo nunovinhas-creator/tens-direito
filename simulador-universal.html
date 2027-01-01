@@ -977,6 +977,16 @@
         p.className = 'apoio-motivo';
         p.textContent = motivo(apoioId, resultado);
         li.append(h, p);
+        if ((resultado.avisos || []).includes('psu_limite_rendimentos')) {
+          const aviso = document.createElement('p');
+          aviso.className = 'apoio-motivo';
+          const forte = document.createElement('strong');
+          forte.textContent = '⚠️ Podes não ter direito. ';
+          aviso.append(forte, 'Os teus rendimentos não ficam abaixo do montante base da PSU do teu agregado. '
+            + 'A lei e o guia da Segurança Social não descrevem este limite da mesma forma. '
+            + 'Confirma na Segurança Social.');
+          li.append(aviso);
+        }
         if (resultado.estado === 'elegivel' && apoio.calendario) {
           const hoje = hojeLisboaISO();
           const proxima = datasDePagamento(CALENDARIO, apoio.calendario, hoje)[0];

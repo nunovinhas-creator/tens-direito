@@ -173,7 +173,12 @@ function avaliarFormula(condicao, respostas) {
     const cit = Math.min(trabalho, condicao.cit_limiar)
       + condicao.cit_taxa * Math.max(0, trabalho - condicao.cit_limiar);
     const psuGlobal = Math.max(0, psuBase + cit - (trabalho + outros));
-    return { estado: psuGlobal >= condicao.valor_minimo ? 'elegivel' : 'inelegivel' };
+    if (psuGlobal < condicao.valor_minimo) return { estado: 'inelegivel' };
+    // Rendimentos iguais ou acima da PSUbase: a lei não é clara sobre o limite
+    // (artigos 3.º e 8.º/1/b) — a página avisa, sem mudar o estado.
+    return trabalho + outros >= psuBase
+      ? { estado: 'elegivel', avisos: ['psu_limite_rendimentos'] }
+      : { estado: 'elegivel' };
   }
   throw new Error(`fórmula desconhecida: ${condicao.formula}`);
 }
@@ -198,7 +203,8 @@ function avaliarCondicao(condicao, respostas, hojeISO) {
     if (resultados.some(r => r.estado === 'indeterminado')) {
       return indeterminado(resultados.filter(r => r.estado === 'indeterminado'));
     }
-    return { estado: 'elegivel' };
+    const avisos = resultados.flatMap(r => r.avisos || []);
+    return avisos.length ? { estado: 'elegivel', avisos } : { estado: 'elegivel' };
   }
 
   if (condicao.tipo === 'formula') {

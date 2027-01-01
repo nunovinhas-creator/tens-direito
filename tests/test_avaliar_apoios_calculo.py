@@ -1004,6 +1004,21 @@ def test_psu_real_estrangeiro_com_1_ano_elegivel(pagina):
     assert r["psu"]["estado"] == "elegivel"
 
 
+@pytest.mark.parametrize("estatuto", ["cidadao_ue_com_registo", "refugiado"])
+def test_psu_real_ue_e_refugiados_sem_prazo_de_residencia(pagina, estatuto):
+    respostas = {**RESPOSTAS_PSU_BASE, "estatuto_residencia": estatuto, "anos_residencia_pt": 0}
+    r = _avaliar(pagina, _condicoes_reais(), respostas)
+    assert r["psu"]["estado"] == "elegivel"
+
+
+def test_psu_real_avisa_quando_os_rendimentos_passam_a_psubase(pagina):
+    respostas = {**RESPOSTAS_PSU_BASE, "numero_adultos_adicionais_agregado": 0, "numero_menores_agregado": 0,
+                 "rendimento_trabalho_mensal_agregado": 300, "outros_rendimentos_mensais_agregado": 0}
+    r = _avaliar(pagina, _condicoes_reais(), respostas)
+    assert r["psu"]["estado"] == "elegivel"
+    assert r["psu"]["avisos"] == ["psu_limite_rendimentos"]
+
+
 def test_psu_real_inelegivel_por_patrimonio(pagina):
     condicoes = _condicoes_reais()
     respostas = {**RESPOSTAS_PSU_BASE, "patrimonio_mobiliario_pessoal": 40000}
