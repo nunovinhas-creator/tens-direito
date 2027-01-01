@@ -917,12 +917,12 @@ def test_guardrail_artigo_aplica_se_a_todos_os_apoios():
 
 def test_excecao_de_parametro_que_ja_cita_artigo_e_orfa():
     parametros = _json_real("parametros.json")
-    parametros["prestacoes"]["abono"]["escalao4_limite_cenario_pedidos_novos_2026"]["referencia_legal"] = (
+    parametros["prestacoes"]["abono"]["escalao4_limite_cenario_pedidos_novos"]["referencia_legal"] = (
         "Decreto-Lei n.º 176/2003, artigo 14.º"
     )
-    excecoes = {"abono.escalao4_limite_cenario_pedidos_novos_2026": "por confirmar em fonte primária"}
+    excecoes = {"abono.escalao4_limite_cenario_pedidos_novos": "por confirmar em fonte primária"}
     assert _excecoes_orfas(_json_real("condicoes.json"), parametros, excecoes) == [
-        "abono.escalao4_limite_cenario_pedidos_novos_2026: órfã — a referencia_legal já cita o artigo"
+        "abono.escalao4_limite_cenario_pedidos_novos: órfã — a referencia_legal já cita o artigo"
     ]
 
 

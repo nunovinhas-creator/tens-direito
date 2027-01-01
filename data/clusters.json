@@ -48,7 +48,7 @@
       "pillar": "/p/familia.html",
       "atlas": "s-filho",
       "paginas": [
-        {"slug": "abono-de-familia.html", "titulo": "Abono de família", "tipo": "artigo", "destaque": true, "emoji": "👶", "desc": "Prestação mensal para crianças e jovens. Escalões e valores 2026.", "simulador": "simulador-abono.html"},
+        {"slug": "abono-de-familia.html", "titulo": "Abono de família", "tipo": "artigo", "destaque": true, "emoji": "👶", "desc": "Prestação mensal para crianças e jovens. Escalões e valores 2027.", "simulador": "simulador-abono.html"},
         {"slug": "garantia-para-a-infancia.html", "titulo": "Garantia para a Infância", "tipo": "artigo", "destaque": false},
         {"slug": "subsidio-parental.html", "titulo": "Licença parental", "tipo": "artigo", "destaque": false, "atlas": "subsidio-parental"},
         {"slug": "assistencia-familia-filhos.html", "titulo": "Faltas e licenças para assistência a filhos e família", "tipo": "artigo", "destaque": false, "atlas": "assistencia-filhos"},

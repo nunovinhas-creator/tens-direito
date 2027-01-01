@@ -8441,3 +8441,5 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 ---
 
 *Última revisão automática: 2026-12-31*
+
+*Última revisão: 2027-01-01 — Abono de família de 2027. A Portaria n.º 620-F/2026/1 (1.ª Série, suplemento de 31/12/2026) saiu depois da aprovação dos textos do PR #515; lida por inteiro em diariodarepublica.pt. Valores novos nas páginas do abono, do abono pré-natal, da bonificação por deficiência, da Garantia para a Infância (131,01 €/mês), do cuidador informal (terceira pessoa 131,95 €), da PSU e abono e em `o-que-muda-em-2027.html`. Em `dados/parametros/abono.yaml`, os limites por cenário perderam o ano no nome (`_cenario_manutencao`, `_pedidos_novos`, `_reavaliacao`) e têm entrada de 2027: contam os rendimentos de dois anos antes, do ano anterior e do próprio ano, com o IAS desse ano. Corrigida a tabela de `psu-vs-abono-familia.html` (107,88 € e um limite mensal por pessoa que não existem na portaria), registada em `correcoes.html`. Páginas do abono passam ao grupo B de `scripts/virar_ano.py`.*

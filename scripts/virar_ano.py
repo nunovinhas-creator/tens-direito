@@ -86,7 +86,7 @@ ANO_A_VIRAR = 2026
 # Até quando cada grupo pode manter ANO_A_VIRAR no title/description. Passada
 # a data, tests/test_virar_ano.py falha (na suite, nunca no pipeline diário).
 MANTEM_ANO_ATE = {
-    "A": date(2027, 3, 31),  # as portarias do abono e da PSI de 2026 saíram em fevereiro
+    "A": date(2027, 3, 31),  # a portaria da PSI de 2026 saiu em fevereiro
     "C": date(2027, 9, 30),  # fim do ano lectivo e da entrega do IRS
     "M": date(2027, 3, 31),  # Fase 2 da PSU
 }
@@ -98,13 +98,13 @@ MANTEM_ANO_ATE = {
 # ---------------------------------------------------------------------------
 GRUPOS: dict[str, tuple[str, str]] = {
     # A — valores de 2027 dependem de diploma ainda por publicar
-    "abono-de-familia.html": ("A", "valores do abono (Portaria anual + IAS)"),
-    "abono-pre-natal.html": ("A", "valores do abono pré-natal (Portaria anual)"),
-    "bonificacao-deficiencia-abono.html": ("A", "valores da bonificação (Portaria anual)"),
+    "abono-de-familia.html": ("B", "valores de 2027 publicados (Portaria n.º 620-F/2026/1)"),
+    "abono-pre-natal.html": ("B", "valores de 2027 publicados (Portaria n.º 620-F/2026/1)"),
+    "bonificacao-deficiencia-abono.html": ("B", "valores de 2027 publicados (Portaria n.º 620-F/2026/1)"),
     "complemento-dependencia.html": ("B", "valores de 2027 publicados (Portaria n.º 620-C/2026/1, art. 22.º)"),
     "complemento-solidario-idosos.html": ("B", "valor de 2027 publicado (Portaria n.º 620-B/2026/1)"),
     "cuidador-informal.html": ("B", "IAS de 2027 publicado (Portaria n.º 620-E/2026/1)"),
-    "garantia-para-a-infancia.html": ("A", "valor mensal ligado ao abono/IAS"),
+    "garantia-para-a-infancia.html": ("B", "valores de 2027 publicados (Portaria n.º 620-F/2026/1)"),
     "prestacao-social-para-a-inclusao.html": ("A", "Portaria de actualização da PSI"),
     "subsidio-desemprego.html": ("B", "IAS de 2027 publicado (Portaria n.º 620-E/2026/1)"),
     "subsidio-parental.html": ("C", "título em 2027; a descrição fala também das licenças iniciadas em 2026"),
@@ -116,7 +116,7 @@ GRUPOS: dict[str, tuple[str, str]] = {
     "simulador-imt-jovem.html": ("B", "limiares de 2027 já publicados (Lei n.º 71-D/2026, art. 110.º)"),
     "garantia-publica-credito-habitacao.html": ("B", "prorrogada até 31/12/2027 (Portaria n.º 564/2026/1); 8.º escalão de IRS de 2027 já publicado (Lei n.º 71-D/2026, art. 92.º)"),
     "tarifa-social-energia.html": ("B", "desconto da luz de 2027 já publicado (Despacho n.º 12419/2026, 33,8%, igual ao de 2026)"),
-    "simulador-abono.html": ("A", "parâmetros do abono 2027"),
+    "simulador-abono.html": ("B", "valores de 2027 publicados (Portaria n.º 620-F/2026/1)"),
     "simulador-csi.html": ("B", "valor de 2027 publicado (Portaria n.º 620-B/2026/1)"),
     "simulador-subsidio-desemprego.html": ("B", "IAS de 2027 publicado (Portaria n.º 620-E/2026/1)"),
     "simulador-subsidio-doenca.html": ("B", "salário mínimo de 2027 publicado (Decreto-Lei n.º 236-B/2026)"),

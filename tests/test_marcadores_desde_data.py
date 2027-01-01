@@ -139,7 +139,6 @@ def test_inicio_de_lei_a_1_de_janeiro_esta_em_datas_permanentes(pagina, data):
 
 @pytest.mark.parametrize("pagina", [
     "prestacao-social-para-a-inclusao.html",
-    "garantia-para-a-infancia.html",
     "assistencia-familia-filhos.html",
 ])
 def test_valores_anuais_desde_1_de_janeiro_ficam_expostos_em_2027(pagina):

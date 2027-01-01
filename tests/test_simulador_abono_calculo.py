@@ -29,7 +29,7 @@ aplicar sempre o cenário (b) pedidos novos para os limites de escalão.
 Confirmado em fonte primária (Portaria n.º 223/2022, art. 2.º — mesma
 redacção do art. 14.º n.º 2 do DL n.º 176/2003) que o limite da Garantia
 segue a mesma mecânica de 3 cenários dos escalões — `limiteGarantia`
-passa a usar `garantia_infancia_limite_rr_anual_cenario_pedidos_novos_2026`
+passa a usar `garantia_infancia_limite_rr_anual_cenario_pedidos_novos`
 (2.560,25€ = 0,35 × IAS 2025 × 14), o mesmo cenário (b). Os testes
 abaixo foram actualizados para esta mecânica; ver
 dados/parametros/abono.yaml para os 3 valores e o comentário sobre o
@@ -40,7 +40,7 @@ Os valores usados aqui SÃO os valores de produção (Portaria n.º
 60/2026/1) — já fact-checked e publicados em abono-de-familia.html, por
 isso os casos de teste são calculados à mão a partir da mesma
 tabela/exemplos já publicados nesse artigo (ex.: o caso 2 replica
-literalmente o exemplo "190,98 × 1,5 = 286,47 €/mês" do próprio
+literalmente o exemplo "196,50 × 1,5 = 294,75 €/mês" do próprio
 artigo).
 
 Se o Chromium do Playwright não estiver disponível no ambiente onde os
@@ -80,19 +80,19 @@ def _parametros_abono_de_producao() -> dict:
     ab = todos["prestacoes"]["abono"]
     return {
         "garantiaInfancia": ab["garantia_infancia_valor_mensal"]["valor"],
-        "limiteGarantia": ab["garantia_infancia_limite_rr_anual_cenario_pedidos_novos_2026"]["valor"],
+        "limiteGarantia": ab["garantia_infancia_limite_rr_anual_cenario_pedidos_novos"]["valor"],
         "majoracaoMonoparentalFracao": ab["majoracao_monoparental_fracao"]["valor"],
         "escaloes": [
-            {"id": 1, "limite": ab["escalao1_limite_cenario_pedidos_novos_2026"]["valor"],
+            {"id": 1, "limite": ab["escalao1_limite_cenario_pedidos_novos"]["valor"],
              "valores": {"a36": ab["escalao1_valor_ate_36_meses"]["valor"], "a72": ab["escalao1_valor_37_a_72_meses"]["valor"], "mais72": ab["escalao1_valor_mais_72_meses"]["valor"]},
              "cor": "escalo-1", "nome": "1.º escalão"},
-            {"id": 2, "limite": ab["escalao2_limite_cenario_pedidos_novos_2026"]["valor"],
+            {"id": 2, "limite": ab["escalao2_limite_cenario_pedidos_novos"]["valor"],
              "valores": {"a36": ab["escalao2_valor_ate_36_meses"]["valor"], "a72": ab["escalao2_valor_37_a_72_meses"]["valor"], "mais72": ab["escalao2_valor_mais_72_meses"]["valor"]},
              "cor": "escalo-2", "nome": "2.º escalão"},
-            {"id": 3, "limite": ab["escalao3_limite_cenario_pedidos_novos_2026"]["valor"],
+            {"id": 3, "limite": ab["escalao3_limite_cenario_pedidos_novos"]["valor"],
              "valores": {"a36": ab["escalao3_valor_ate_36_meses"]["valor"], "a72": ab["escalao3_valor_37_a_72_meses"]["valor"], "mais72": ab["escalao3_valor_mais_72_meses"]["valor"]},
              "cor": "escalo-3", "nome": "3.º escalão"},
-            {"id": 4, "limite": ab["escalao4_limite_cenario_pedidos_novos_2026"]["valor"],
+            {"id": 4, "limite": ab["escalao4_limite_cenario_pedidos_novos"]["valor"],
              "valores": {"a36": ab["escalao4_valor_ate_36_meses"]["valor"], "a72": ab["escalao4_valor_37_a_72_meses"]["valor"], "mais72": ab["escalao4_valor_mais_72_meses"]["valor"]},
              "cor": "escalo-4", "nome": "4.º escalão"},
             {"id": 5, "limite": float("inf"), "valores": {"a36": 0, "a72": 0, "mais72": 0}, "cor": "escalo-5", "nome": "Sem direito"},
@@ -153,7 +153,7 @@ def test_bebe_1_escalao_recebe_valor_base(pagina):
         "rendimentoAnual": 3000, "numCriancas": 1, "idadesMeses": [24], "monoparental": False,
     })
     assert r["escalao"] == 1
-    assert r["valorTotal"] == 190.98
+    assert r["valorTotal"] == 196.50
     assert r["garantiaAplicada"] is False
 
 
@@ -162,23 +162,23 @@ def test_majoracao_monoparental_replica_exemplo_publicado(pagina):
     r = _calcular(pagina, {
         "rendimentoAnual": 3000, "numCriancas": 1, "idadesMeses": [24], "monoparental": True,
     })
-    assert r["majoracao"] == 95.49
-    assert round(r["valorTotal"], 2) == 286.47
+    assert r["majoracao"] == 98.25
+    assert round(r["valorTotal"], 2) == 294.75
 
 
 # ── Garantia para a Infância — piso mínimo no 1.º escalão ───────────────────
 def test_garantia_infancia_aplicada_quando_valor_base_e_baixo(pagina):
-    # 3 crianças com > 72 meses no 1.º escalão: valor base = 75,13 × 3 = 225,39;
-    # mínimo da garantia = 127,33 × 3 = 381,99 > valor base -> garantia aplica-se.
-    # RR = 2000/(3+1) = 500€ — abaixo dos 3 limites por cenário (2.495,37€ a
-    # 2.631,94€), por isso este caso não distingue entre eles (ver os testes
+    # 3 crianças com > 72 meses no 1.º escalão: valor base = 77,30 × 3 = 231,90;
+    # mínimo da garantia = 131,01 × 3 = 393,03 > valor base -> garantia aplica-se.
+    # RR = 2000/(3+1) = 500€ — abaixo dos 3 limites por cenário (2.560,25€ a
+    # 2.721,41€), por isso este caso não distingue entre eles (ver os testes
     # de fronteira mais abaixo para casos que só passam com o cenário certo).
     r = _calcular(pagina, {
         "rendimentoAnual": 2000, "numCriancas": 3, "idadesMeses": [100, 100, 100], "monoparental": False,
     })
     assert r["escalao"] == 1
     assert r["garantiaAplicada"] is True
-    assert round(r["valorTotal"], 2) == 381.99
+    assert round(r["valorTotal"], 2) == 393.03
 
 
 def test_garantia_infancia_nao_aplicada_quando_valor_base_ja_e_maior(pagina):
@@ -190,17 +190,18 @@ def test_garantia_infancia_nao_aplicada_quando_valor_base_ja_e_maior(pagina):
 
 # ── A Garantia é por criança (2026-12-22) ───────────────────────────────────
 # Decreto Regulamentar n.º 3/2022, arts. 2.º e 6.º, n.º 1, e Guia Prático 4004
-# do ISS, I.P., v1.9, pág. 7: dois filhos de 4 e 7 anos recebem 52,20 € cada um.
+# do ISS, I.P., v1.9, pág. 7: dois filhos de 4 e 7 anos recebiam 52,20 € cada um
+# em 2026 (53,71 € em 2027).
 # Até aqui comparava-se a soma do agregado com 127,33 € × filhos: com um bebé e
 # um irmão mais velho, a Garantia do mais velho desaparecia (266,11 € em vez de
 # 318,31 €).
 @pytest.mark.parametrize("idades, total, garantia", [
-    ([48, 84], 254.66, True),        # o exemplo do guia oficial
-    ([24, 100], 318.31, True),       # 190,98 + 127,33
-    ([24, 50, 100], 445.64, True),   # 190,98 + 127,33 + 127,33
-    ([24, 30], 381.96, False),       # dois bebés: o abono já passa os 127,33 €
-    ([215], 127.33, True),           # um mês antes dos 18 anos
-    ([216], 75.13, False),           # aos 18 anos a Garantia acaba (art. 9.º)
+    ([48, 84], 262.02, True),        # o exemplo do guia oficial
+    ([24, 100], 327.51, True),       # 196,50 + 131,01
+    ([24, 50, 100], 458.52, True),   # 196,50 + 131,01 + 131,01
+    ([24, 30], 393.00, False),       # dois bebés: o abono já passa os 131,01 €
+    ([215], 131.01, True),           # um mês antes dos 18 anos
+    ([216], 77.30, False),           # aos 18 anos a Garantia acaba (art. 9.º)
 ])
 def test_garantia_calculada_por_crianca(pagina, idades, total, garantia):
     r = _calcular(pagina, {
@@ -217,40 +218,40 @@ def test_garantia_calculada_por_crianca(pagina, idades, total, garantia):
 # de 64,88€/ano de RR (2.495,37€ a 2.560,25€) que antes ficava de fora
 # da Garantia passa a ter direito.
 def test_rr_na_banda_entre_cenario_a_e_b_passa_a_ter_garantia(pagina):
-    # RR = 5060/(1+1) = 2.530€ — ACIMA do limite do cenário (a) manutenção
-    # (2.495,37€), mas ABAIXO do limite do cenário (b) pedidos novos
-    # (2.560,25€), que o simulador usa desde esta correcção. Se este teste
+    # RR = 5200/(1+1) = 2.600€ — ACIMA do limite do cenário (a) manutenção
+    # (2.560,25€), mas ABAIXO do limite do cenário (b) pedidos novos
+    # (2.631,94€), que o simulador usa desde esta correcção. Se este teste
     # falhar com garantiaAplicada=False, a incoerência (simulador a aplicar
     # o cenário (a) só para a Garantia) voltou.
-    r = _calcular(pagina, {
-        "rendimentoAnual": 5060, "numCriancas": 1, "idadesMeses": [100], "monoparental": False,
-    })
-    assert r["escalao"] == 1
-    assert r["rr"] == 2530.0
-    assert r["garantiaAplicada"] is True
-    assert round(r["valorTotal"], 2) == 127.33  # mínimo garantido, não o valor base (75,13€)
-
-
-def test_rr_acima_do_cenario_b_nunca_usa_o_limite_do_cenario_c(pagina):
-    # RR = 5200/(1+1) = 2.600€ — ACIMA do limite do cenário (b) pedidos
-    # novos (2.560,25€, o que o simulador usa), mas ABAIXO do limite do
-    # cenário (c) reavaliações (2.631,94€). Confirma que o simulador nunca
-    # mistura o cenário (c) — mais generoso — com o cenário (b) que declara
-    # aplicar; a Garantia NÃO se aplica aqui.
     r = _calcular(pagina, {
         "rendimentoAnual": 5200, "numCriancas": 1, "idadesMeses": [100], "monoparental": False,
     })
     assert r["escalao"] == 1
     assert r["rr"] == 2600.0
+    assert r["garantiaAplicada"] is True
+    assert round(r["valorTotal"], 2) == 131.01  # mínimo garantido, não o valor base (77,30€)
+
+
+def test_rr_acima_do_cenario_b_nunca_usa_o_limite_do_cenario_c(pagina):
+    # RR = 5300/(1+1) = 2.650€ — ACIMA do limite do cenário (b) pedidos
+    # novos (2.631,94€, o que o simulador usa), mas ABAIXO do limite do
+    # cenário (c) reavaliações (2.721,41€). Confirma que o simulador nunca
+    # mistura o cenário (c) — mais generoso — com o cenário (b) que declara
+    # aplicar; a Garantia NÃO se aplica aqui.
+    r = _calcular(pagina, {
+        "rendimentoAnual": 5300, "numCriancas": 1, "idadesMeses": [100], "monoparental": False,
+    })
+    assert r["escalao"] == 1
+    assert r["rr"] == 2650.0
     assert r["garantiaAplicada"] is False
-    assert round(r["valorTotal"], 2) == 75.13  # valor base do 1.º escalão, >72 meses — sem garantia
+    assert round(r["valorTotal"], 2) == 77.30  # valor base do 1.º escalão, >72 meses — sem garantia
 
 
 # ── Fronteira exacta do 1.º escalão ──────────────────────────────────────────
 def test_rr_exactamente_no_limite_do_1_escalao(pagina):
-    # RR = 3657.50 / (1+1) = ... rendimento = 7315.00 -> RR = 3657.50 (== limite)
+    # rendimento = 7519.82 -> RR = 7519.82 / (1+1) = 3759.91 (== limite)
     r = _calcular(pagina, {
-        "rendimentoAnual": 7315.00, "numCriancas": 1, "idadesMeses": [24], "monoparental": False,
+        "rendimentoAnual": 7519.82, "numCriancas": 1, "idadesMeses": [24], "monoparental": False,
     })
     assert r["escalao"] == 1
 
@@ -270,7 +271,7 @@ def test_terceiro_escalao_duas_criancas_idades_diferentes(pagina):
         "rendimentoAnual": 30000, "numCriancas": 2, "idadesMeses": [24, 80], "monoparental": False,
     })
     assert r["escalao"] == 3
-    assert round(r["valorTotal"], 2) == 186.42
+    assert round(r["valorTotal"], 2) == 191.81
 
 
 # ── Acima do limite máximo — 5.º escalão, sem direito ───────────────────────
@@ -299,11 +300,11 @@ def test_parametros_producao_tem_todos_os_valores_confirmados():
     ab = todos["prestacoes"]["abono"]
     # O simulador usa sempre o cenário (b) pedidos novos — este é o valor
     # que `limiteGarantia` (_parametros_abono_de_producao(), acima) lê.
-    assert ab["garantia_infancia_limite_rr_anual_cenario_pedidos_novos_2026"]["valor"] == 2560.25
+    assert ab["garantia_infancia_limite_rr_anual_cenario_pedidos_novos"]["valor"] == 2631.94
     # Os 3 valores por cenário continuam publicados (dados abertos), mesmo
     # que o simulador só use um — nenhum deve desaparecer nem divergir.
-    assert ab["garantia_infancia_limite_rr_anual_cenario_manutencao_2025"]["valor"] == 2495.37
-    assert ab["garantia_infancia_limite_rr_anual_cenario_reavaliacao_2026"]["valor"] == 2631.94
+    assert ab["garantia_infancia_limite_rr_anual_cenario_manutencao"]["valor"] == 2560.25
+    assert ab["garantia_infancia_limite_rr_anual_cenario_reavaliacao"]["valor"] == 2721.41
     for chave, dados in ab.items():
         assert dados["verificado_em"], f"{chave} sem verificado_em"
         assert dados["referencia_legal"], f"{chave} sem referencia_legal"
@@ -325,9 +326,9 @@ def test_coerencia_artigo_simulador_garantia_infancia():
     artigo = (RAIZ / "abono-de-familia.html").read_text(encoding="utf-8")
     simulador_sem_scripts = re.sub(r"<script\b[^>]*>[\s\S]*?</script>", "", SIMULADOR_HTML, flags=re.IGNORECASE)
 
-    assert "2.560,25" in artigo
-    assert "2.560,25" in simulador_sem_scripts
-    for valor_de_outro_cenario in ("2.495,37", "2.631,94"):
+    assert "2.631,94" in artigo
+    assert "2.631,94" in simulador_sem_scripts
+    for valor_de_outro_cenario in ("2.560,25", "2.721,41"):
         assert valor_de_outro_cenario not in simulador_sem_scripts, (
             f"{valor_de_outro_cenario!r} apareceu fora de <script> no simulador — "
             "só o valor do cenário (b), 2.560,25€, deve ser visível/JSON-LD"
@@ -335,10 +336,10 @@ def test_coerencia_artigo_simulador_garantia_infancia():
 
 
 # ── Majoração das famílias numerosas no guia do abono ───────────────────────
-# Portaria n.º 60/2026/1, art. 3.º, alínea a), lida no Diário da República. O
+# Portaria n.º 620-F/2026/1, art. 3.º, alínea a), lida no Diário da República. O
 # guia prático 4001 do ISS tem uma gralha no 4.º escalão («9,28 €»), que esteve
-# na página de julho a dezembro de 2026. Em 2027, actualizar com a portaria nova.
-MAJORACAO_DOIS_TITULARES = {1: 64.96, 2: 57.64, 3: 54.35, 4: 39.28}
+# na página de julho a dezembro de 2026. Actualizar com a portaria de cada ano.
+MAJORACAO_DOIS_TITULARES = {1: 66.84, 2: 59.31, 3: 55.92, 4: 40.42}
 
 
 def test_guia_do_abono_tem_as_majoracoes_da_portaria():
@@ -393,7 +394,7 @@ def test_runtime_fetch_com_sucesso_activa_o_botao_e_calcula(pagina_real):
     page.click("#btnCalcularAbono")
     page.wait_for_selector("#resultado.show", timeout=5000)
     texto = page.inner_text("#resultado")
-    assert "190,98\u00a0€/mês" in texto  # mesmo exemplo do golden test
+    assert "196,50\u00a0€/mês" in texto  # mesmo exemplo do golden test
 
 
 def test_guia_da_garantia_e_simulador_fazem_a_mesma_conta(pagina_real):

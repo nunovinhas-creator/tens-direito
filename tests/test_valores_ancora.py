@@ -374,8 +374,8 @@ def test_simulador_subsidio_doenca_meta_description_percentagens_batem_com_o_js(
 def test_abono_meta_description_bate_com_tabela_do_artigo():
     html = _ler("abono-de-familia.html")
     desc = _meta_description("abono-de-familia.html")
-    assert _valores_eur(desc) == [190.98], desc
-    assert "<td><strong>190,98 €</strong></td>" in html, "valor da tabela do 1.º escalão não encontrado no corpo"
+    assert _valores_eur(desc) == [_param_abono("escalao1_valor_ate_36_meses")], desc
+    assert "<td><strong>196,50 €</strong></td>" in html, "valor da tabela do 1.º escalão não encontrado no corpo"
 
 
 def test_abono_title_bate_com_tabela_do_artigo_e_com_o_yaml():
@@ -458,7 +458,7 @@ def test_garantia_infancia_limiar_cita_a_portaria_e_os_3_cenarios():
     (regressão para o estado anterior à confirmação)."""
     html = _ler("garantia-para-a-infancia.html")
     assert "Portaria n.º 223/2022" in html
-    for valor in ("2.495,37", "2.560,25", "2.631,94"):
+    for valor in ("2.560,25", "2.631,94", "2.721,41"):
         assert f"{valor} €/ano" in html, f"{valor} €/ano ausente do corpo — a variação por cenário desapareceu?"
 
 
@@ -477,9 +477,9 @@ def test_garantia_infancia_yaml_tem_os_3_parametros_por_cenario():
     """Os 3 valores por cenário vêm de dados/parametros.json (nunca
     hardcoded na página nem nos testes) — mesmo padrão de
     test_garantia_infancia_title_valor_mensal_bate_com_o_yaml acima."""
-    assert _param_abono("garantia_infancia_limite_rr_anual_cenario_manutencao_2025") == 2495.37
-    assert _param_abono("garantia_infancia_limite_rr_anual_cenario_pedidos_novos_2026") == 2560.25
-    assert _param_abono("garantia_infancia_limite_rr_anual_cenario_reavaliacao_2026") == 2631.94
+    assert _param_abono("garantia_infancia_limite_rr_anual_cenario_manutencao") == 2560.25
+    assert _param_abono("garantia_infancia_limite_rr_anual_cenario_pedidos_novos") == 2631.94
+    assert _param_abono("garantia_infancia_limite_rr_anual_cenario_reavaliacao") == 2721.41
 
 
 def test_garantia_infancia_psu_por_leitura_directa_nunca_por_inferencia():

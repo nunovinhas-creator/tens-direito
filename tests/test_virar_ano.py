@@ -121,12 +121,12 @@ def test_o_ensaio_corre_os_mesmos_testes_que_o_pipeline():
 
 
 @pytest.mark.parametrize("pagina, ano, pode", [
-    ("abono-de-familia.html", 2026, True),      # A
+    ("prestacao-social-para-a-inclusao.html", 2026, True),  # A
     ("irs-jovem.html", 2026, True),             # C
     ("rsi.html", 2026, True),                   # M
     ("creche-gratuita.html", 2026, False),      # B: já devia ter virado
     ("pagina-nova.html", 2026, False),          # sem grupo
-    ("abono-de-familia.html", 2025, False),     # outro ano
+    ("prestacao-social-para-a-inclusao.html", 2025, False),  # outro ano
 ])
 def test_pode_manter_ano(pagina, ano, pode):
     assert va.pode_manter_ano(pagina, ano) is pode
