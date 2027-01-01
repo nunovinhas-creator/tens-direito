@@ -1,0 +1,16 @@
+[
+ {
+  "data": "2027-01-01",
+  "serie_I": {
+   "actos": 0,
+   "diarios": [],
+   "lista": []
+  },
+  "serie_II": {
+   "actos": 0,
+   "diarios": [],
+   "sha256_ids": ""
+  },
+  "correspondencias": []
+ }
+]

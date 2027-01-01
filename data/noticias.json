@@ -10,6 +10,33 @@
       "cluster_id": null
     },
     {
+      "data_iso": "2026-12-31",
+      "titulo": "Do subsídio de desemprego ao complemento para idosos. O que muda nas prestações sociais em janeiro?",
+      "fonte_nome": "ECO",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQYkRsbXBRUU5FdFI2VXVpX0t3bkhuMzNRSXVEWjMwTXgwWXVsQkdva1pHNVRMUU4zYzJ5MER4Sld1aG5EbjJhMDFhRk9nbDF2LTd4NU1fOHJYY3FMUDJLcTdQWDVLTFRYZGk4U0RjeUlyUGNwcW1Uek91SksyRjlRT1RMRm9hbGxHUnRZLVhGbUhpek5aX3B0LTB5ME1wT2JPSXV6NWNlLVh5MmxER1p3d0xvZFczM1o3eTlwLUpXSld5ZkdIbWs0Wg?oc=5",
+      "resumo": "Do subsídio de desemprego ao complemento para idosos. O que muda nas prestações sociais em janeiro? ECO",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-12-31",
+      "titulo": "Datas de Pagamento das Prestações Sociais – Janeiro de 2027",
+      "fonte_nome": "Economia e Finanças",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQWFGdFNwRFhvb25PdU8wSlpPcC1lZEl3d0N4ckUtVzBYdUhzd0ktc0c3YWphNm9wTU5QT0ZTdHFjZ1lXUzRrdVptQml2VVRxZXVLNGs4TlA4XzdLMWJWckYtQzUxYTMtU29FUEdBb1lKSi1zQUNLQ3pYTS12S1kzUV91NGgwU1dtWGZGajBvQ3dwbVp6VUo0?oc=5",
+      "resumo": "Datas de Pagamento das Prestações Sociais – Janeiro de 2027 Economia e Finanças",
+      "categoria": "fiscal",
+      "cluster_id": null
+    },
+    {
+      "data_iso": "2026-12-31",
+      "titulo": "Como será a Prestação Social Única, o novo apoio que reúne 13 prestações sociais em Portugal",
+      "fonte_nome": "Diário de Notícias",
+      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWVQ3c0pVeHNLbzhueGtSUzNuWTBTTmtxOFlReHh5MF94X2J4WGZjNG5Qd29Md2ZqWUdocU1lQl9IdW5WTGRyTTZ3WXhvcEpfOHBHQ0xRQ0lHTFd6ODF6VEZ5a1B3LVVySlZMbjVsOWVfZWxvMGgtMXFJSmE5d3hsdDJFcTBkUDBMZ2JOcDEzMWhTSVB4eFBDNFJLSnVjRnpzWlVTWVRhaGU2UFJFSHNOag?oc=5",
+      "resumo": "Como será a Prestação Social Única, o novo apoio que reúne 13 prestações sociais em Portugal Diário de Notícias",
+      "categoria": "apoios",
+      "cluster_id": "prestacao-social-unica"
+    },
+    {
       "data_iso": "2026-12-29",
       "titulo": "Salário mínimo e pensões sobem em 2027, mas o suficiente para pagar as despesas?",
       "fonte_nome": "SIC Notícias",

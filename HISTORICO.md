@@ -8451,3 +8451,7 @@ Revisão com a skill `python-resilience`; corrigidos os erros que passavam em si
 ---
 
 *Última revisão: 2027-01-01 — acertos da passagem para 2027. `scripts/pesquisa.js` ainda mostrava valores de 2026 (CSI, cuidador informal) e títulos com 2026 (abono, pré-natal, Garantia para a Infância, simulador do abono); `tests/test_pesquisa_indice.py` passa a comparar anos e valores em € com o `<title>`/description de cada página. Selo da homepage, rodapés (© 2027), «que a PSU substitui», prazo da Prova Escolar já terminado, suplemento de dezembro no passado e idade do CSI só com a de 2027. Textos aprovados pelo Nuno. Carimbos «Verificado a» não avançaram: nenhuma fonte foi relida. Por fazer: títulos ainda com 2026 no atestado multiusos, Cartão de Cidadão, registo criminal, subsídio de Natal e 14.º mês, à espera de confirmar o conteúdo.*
+
+---
+
+*Última revisão automática: 2027-01-01*

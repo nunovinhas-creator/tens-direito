@@ -2,13 +2,6 @@
   "_nota": "Fila do canal de WhatsApp — PREENCHIDA À MÃO por uma sessão editorial, sempre no MESMO COMMIT em que corrige uma página por causa de uma alteração legal confirmada (nunca por refactor/reorganização/limpeza). NUNCA escrita pelo pipeline automático — scripts/preparar_canal.py só CONSOME, removendo a entrada mais antiga entregue e preservando esta nota. Cada entrada em 'entradas': {\"titulo\": string, \"resumo\": texto pronto a copiar para o WhatsApp em PT-PT simples, \"paginas\": [\"slug.html\", ...] tocadas pela correcção}. Ver CLAUDE.md → 'CANAL DE WHATSAPP — GATILHO EDITORIAL DE PUBLICAÇÃO' → 'Mecanismo' para o detalhe completo — e a checklist das Issues dos 5 sentinelas dirigidos em pipeline-diario.yml, que aponta para aqui.",
   "entradas": [
     {
-      "titulo": "Valores oficiais de 2027",
-      "resumo": "📌 Já são oficiais os valores de 2027. O salário mínimo passa para 970 € brutos por mês, no continente. As pensões até 1.110,78 € sobem 3,4%; as mais altas sobem menos. O mínimo do subsídio de desemprego passa para 555,39 €. O valor de referência do Complemento Solidário para Idosos passa para 720 € por mês. O aumento das pensões é automático: não é preciso pedir nada.",
-      "paginas": [
-        "o-que-muda-em-2027.html"
-      ]
-    },
-    {
       "titulo": "Abono de família em 2027",
       "resumo": "👶 O abono de família subiu 2,89% a 1 de janeiro. Até aos 3 anos, no 1.º escalão, passa de 190,98 € para 196,50 € por mês. Depois dos 3 anos, no 1.º e no 2.º escalões, passa de 75,13 € para 77,30 €. Sobem também o abono pré-natal e a bonificação por deficiência. Não é preciso pedir o aumento.",
       "paginas": [

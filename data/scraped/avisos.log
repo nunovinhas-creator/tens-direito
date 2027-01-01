@@ -81,3 +81,6 @@
 2026-11-02T13:57:55.948386+00:00 AVISO slug=dge_ase motivo=conteúdo suspeito: apenas 0 caracteres (mínimo 100)
 2026-12-15T00:39:50.132323+00:00 AVISO slug=dre_habitacao_garantia_portaria motivo=dre_habitacao_garantia_portaria_detectada:- Portaria n.º 564/2026/1 - Diário da República n.º 240/2026, Série I de 2026-12-14
 2026-12-16T02:11:17.211435+00:00 AVISO slug=dre_habitacao_garantia_portaria motivo=dre_habitacao_garantia_portaria_detectada:- Portaria n.º 564/2026/1 - Diário da República n.º 240/2026, Série I de 2026-12-14
+2027-01-01 2027-01-01T15:02:47.405890+00:00 AVISO slug=dre_ias motivo=dre_ias_portaria_detectada:- Portaria n.º 620-E/2026/1 - Diário da República n.º 252/2026, Suplemento, Série I de 2026-12-31
+2027-01-01 2027-01-01T15:02:57.469441+00:00 AVISO slug=dre_psu_regulamentacao motivo=dre_psu_regulamentacao_portaria_detectada:- Portaria n.º 620-D/2026/1 - Diário da República n.º 252/2026, Suplemento, Série I de 2026-12-31
+- Portaria n.º 620-C/2026/1 - Diário da República n.º 252/2026, Suplemento, Série I de 2026-12-31

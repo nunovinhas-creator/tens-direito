@@ -14,33 +14,33 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **31 de dezembro de 2026**.
+Actualizado automaticamente a partir do repositório em **01 de janeiro de 2027**.
 
 ### Páginas publicadas
 
 | Ficheiro | Título |
 |---|---|
-| [`abono-de-familia.html`](abono-de-familia.html) | Abono de Família 2026: até 190,98 €, escalões e aumento em 2027 |
-| [`abono-pre-natal.html`](abono-pre-natal.html) | Abono pré-natal 2026: quem tem direito, quanto recebe e como pedir |
+| [`abono-de-familia.html`](abono-de-familia.html) | Abono de Família 2027: até 196,50 €, escalões e valores |
+| [`abono-pre-natal.html`](abono-pre-natal.html) | Abono pré-natal 2027: quem tem direito, quanto recebe e como pedir |
 | [`acao-social-escolar.html`](acao-social-escolar.html) | Ação Social Escolar 2026/2027: quem tem direito e como pedir |
 | [`acessibilidade.html`](acessibilidade.html) | Acessibilidade — Tens Direito |
 | [`alterar-morada.html`](alterar-morada.html) | Alterar morada no Cartão de Cidadão: online, grátis e prazos |
 | [`amim-beneficios-fiscais.html`](amim-beneficios-fiscais.html) | Atestado multiusos 2026: benefícios no IRS, IUC e ISV |
 | [`amim.html`](amim.html) | Atestado multiusos (AMIM) 2026: novas regras e como pedir |
 | [`apoio-extraordinario-renda.html`](apoio-extraordinario-renda.html) | Apoio Extraordinário à Renda 2027: o que aconteceu e alternativas |
-| [`assistencia-familia-filhos.html`](assistencia-familia-filhos.html) | Baixa por assistência a filhos 2026: dias, subsídio e como pedir |
+| [`assistencia-familia-filhos.html`](assistencia-familia-filhos.html) | Baixa por assistência a filhos 2027: dias, subsídio e como pedir |
 | [`atlas.html`](atlas.html) | Atlas dos direitos: mapa dos apoios sociais em Portugal |
 | [`aumento-pensoes-2027.html`](aumento-pensoes-2027.html) | Aumento das pensões em 2027: quanto sobe a tua pensão em janeiro |
-| [`baixa-medica-subsidio-doenca.html`](baixa-medica-subsidio-doenca.html) | Baixa médica 2026: percentagens, prazos e autodeclaração |
+| [`baixa-medica-subsidio-doenca.html`](baixa-medica-subsidio-doenca.html) | Baixa médica 2027: percentagens, prazos e autodeclaração |
 | [`bolsa-de-estudo-ensino-superior.html`](bolsa-de-estudo-ensino-superior.html) | Bolsa de Estudo do Ensino Superior 2026/2027: quem tem direito |
 | [`bolsa-de-merito-ensino-superior.html`](bolsa-de-merito-ensino-superior.html) | Bolsa de mérito no ensino superior 2026: o que mudou e quem a atribui |
 | [`bolsa-de-merito.html`](bolsa-de-merito.html) | Bolsa de mérito 2026/2027: 1.342,83 €, requisitos e prazo |
 | [`bolsas-secundario-ao-superior.html`](bolsas-secundario-ao-superior.html) | Secundário ao superior 2026/2027: bolsas de mérito, estudo e incentivo |
-| [`bonificacao-deficiencia-abono.html`](bonificacao-deficiencia-abono.html) | Bonificação por deficiência do abono 2026: valores e como pedir |
+| [`bonificacao-deficiencia-abono.html`](bonificacao-deficiencia-abono.html) | Bonificação por deficiência do abono 2027: valores e como pedir |
 | [`caixa-geral-aposentacoes.html`](caixa-geral-aposentacoes.html) | Caixa Geral de Aposentações: quem está abrangido e como funciona |
 | [`calendario-escolar-apoios.html`](calendario-escolar-apoios.html) | Calendário de Apoios Escolares 2026/2027: todos os prazos |
-| [`calendario-pagamentos-psu.html`](calendario-pagamentos-psu.html) | Duração e pagamento da PSU 2026: 12 meses renováveis (DL 166/2026) |
-| [`calendario-pagamentos-seguranca-social.html`](calendario-pagamentos-seguranca-social.html) | Pagamentos da Segurança Social em dezembro de 2026: datas |
+| [`calendario-pagamentos-psu.html`](calendario-pagamentos-psu.html) | Duração e pagamento da PSU 2027: 12 meses renováveis (DL 166/2026) |
+| [`calendario-pagamentos-seguranca-social.html`](calendario-pagamentos-seguranca-social.html) | Pagamentos da Segurança Social em janeiro de 2027: datas |
 | [`carreiras-contributivas-estrangeiro.html`](carreiras-contributivas-estrangeiro.html) | Carreira Contributiva no Estrangeiro: totalização de períodos na UE |
 | [`carreiras-muito-longas.html`](carreiras-muito-longas.html) | Carreiras Muito Longas: reforma aos 60 anos sem cortes |
 | [`cartao-europeu-estacionamento.html`](cartao-europeu-estacionamento.html) | Cartão Europeu de Estacionamento 2027: Quem Tem Direito | Tens Direito |
@@ -49,33 +49,33 @@ Actualizado automaticamente a partir do repositório em **31 de dezembro de 2026
 | [`comecar-aqui.html`](comecar-aqui.html) | Começa aqui — Tens Direito |
 | [`como-e-calculada.html`](como-e-calculada.html) | Como é Calculada a Pensão: as três peças da fórmula |
 | [`como-pedir-niss.html`](como-pedir-niss.html) | Pedir NISS online em 2027: formulário, documentos e levantamento |
-| [`como-pedir-psu.html`](como-pedir-psu.html) | Como pedir a PSU 2026: requerimento, prazos e documentos (DL 166/2026) |
+| [`como-pedir-psu.html`](como-pedir-psu.html) | Como pedir a PSU 2027: requerimento, prazos e documentos (DL 166/2026) |
 | [`como-pedir-reforma.html`](como-pedir-reforma.html) | Como Pedir a Reforma: onde, documentos e quanto demora |
 | [`complemento-alojamento-estudantes-deslocados.html`](complemento-alojamento-estudantes-deslocados.html) | Complemento de alojamento para estudantes deslocados 2026/2027 |
-| [`complemento-dependencia.html`](complemento-dependencia.html) | Complemento por dependência 2026: quem tem direito e quanto recebe |
-| [`complemento-solidario-idosos.html`](complemento-solidario-idosos.html) | Complemento Solidário para Idosos (CSI) 2026: valor e como pedir |
+| [`complemento-dependencia.html`](complemento-dependencia.html) | Complemento por dependência 2027: quem tem direito e quanto recebe |
+| [`complemento-solidario-idosos.html`](complemento-solidario-idosos.html) | Complemento Solidário para Idosos (CSI) 2027: valor e como pedir |
 | [`correcoes.html`](correcoes.html) | Correções — Tens Direito |
 | [`creche-gratuita.html`](creche-gratuita.html) | Creche gratuita 2027: quem tem direito e o que está incluído |
-| [`cuidador-informal.html`](cuidador-informal.html) | Cuidador Informal 2026: subsídio, quem tem direito e como pedir |
+| [`cuidador-informal.html`](cuidador-informal.html) | Cuidador Informal 2027: subsídio, quem tem direito e como pedir |
 | [`decimo-quarto-mes-pensoes.html`](decimo-quarto-mes-pensoes.html) | 14.º mês das pensões 2026: quando é pago e diferença do Natal |
 | [`declaracao-situacao-contributiva.html`](declaracao-situacao-contributiva.html) | Declaração de situação contributiva da Segurança Social 2027 |
 | [`deducao-rendas-irs.html`](deducao-rendas-irs.html) | Dedução de rendas no IRS: 900 € em 2026, 1.000 € em 2027 |
 | [`documentos.html`](documentos.html) | Gerador de Documentos — minutas grátis para a Segurança Social |
 | [`duracao-da-pensao-de-sobrevivencia.html`](duracao-da-pensao-de-sobrevivencia.html) | Duração da Pensão de Sobrevivência: quanto tempo dura |
-| [`escaloes-irs-2027.html`](escaloes-irs-2027.html) | Escalões de IRS 2027 e mínimo de existência: a tabela aprovada |
+| [`escaloes-irs-2027.html`](escaloes-irs-2027.html) | Escalões de IRS 2027 e mínimo de existência: a tabela em vigor |
 | [`fontes.html`](fontes.html) | Fontes Oficiais — Tens Direito |
-| [`garantia-para-a-infancia.html`](garantia-para-a-infancia.html) | Garantia para a Infância 2026: 127,33€/mês, sem pedido |
-| [`garantia-publica-credito-habitacao.html`](garantia-publica-credito-habitacao.html) | Garantia Pública 2026: crédito habitação jovem até 100% |
-| [`ias-2027.html`](ias-2027.html) | IAS 2027: valor previsto de 555,39 € e o que sobe com ele |
+| [`garantia-para-a-infancia.html`](garantia-para-a-infancia.html) | Garantia para a Infância 2027: 131,01€/mês, sem pedido |
+| [`garantia-publica-credito-habitacao.html`](garantia-publica-credito-habitacao.html) | Garantia Pública 2027: crédito habitação jovem até 100% |
+| [`ias-2027.html`](ias-2027.html) | IAS 2027: 555,39 €, quanto sobe e que apoios mudam |
 | [`iban-seguranca-social.html`](iban-seguranca-social.html) | Como alterar o IBAN na Segurança Social |
 | [`idade-normal.html`](idade-normal.html) | Idade da reforma: 66 anos e 11 meses em 2027, 67 em 2028 |
 | [`idade-pessoal.html`](idade-pessoal.html) | Idade Pessoal de Reforma: carreira longa reduz a idade |
-| [`imt-jovem.html`](imt-jovem.html) | IMT Jovem 2026: isenção até 330.539 € na 1.ª casa |
+| [`imt-jovem.html`](imt-jovem.html) | IMT Jovem 2027: isenção até 338.141 € na 1.ª casa |
 | [`index.html`](index.html) | Tens Direito — Apoios Sociais e Direitos em Portugal |
 | [`invalidez-relativa-ou-absoluta.html`](invalidez-relativa-ou-absoluta.html) | Invalidez Relativa ou Absoluta: a diferença e o que muda |
 | [`irs-jovem.html`](irs-jovem.html) | IRS Jovem 2026: quem tem direito, quanto fica isento e como pedir |
 | [`mais-cedo-ou-mais-tarde.html`](mais-cedo-ou-mais-tarde.html) | Reformar Mais Cedo ou Mais Tarde: o corte e a bonificação |
-| [`majoracao-subsidio-desemprego.html`](majoracao-subsidio-desemprego.html) | Majoração de 10% do subsídio de desemprego 2026 |
+| [`majoracao-subsidio-desemprego.html`](majoracao-subsidio-desemprego.html) | Majoração de 10% do subsídio de desemprego 2027 |
 | [`manuais-escolares-mega.html`](manuais-escolares-mega.html) | Manuais escolares MEGA 2026/2027: como levantar os vales |
 | [`marcar-atendimento-seguranca-social.html`](marcar-atendimento-seguranca-social.html) | Marcar atendimento na Segurança Social 2027: SIGA, telefone, balcão |
 | [`noticias-2026.html`](noticias-2026.html) | Notícias de 2026 — Tens Direito |
@@ -88,21 +88,21 @@ Actualizado automaticamente a partir do repositório em **31 de dezembro de 2026
 | [`passe-sub23.html`](passe-sub23.html) | Passe sub-23 gratuito 2027: dos 4 aos 23 (ou 25) anos |
 | [`pensao-de-sobrevivencia.html`](pensao-de-sobrevivencia.html) | Pensão de Sobrevivência: quem tem direito e como se calcula |
 | [`pensao-e-trabalho.html`](pensao-e-trabalho.html) | Pensão e Trabalho: o que podes (e não podes) acumular |
-| [`pensao-minima.html`](pensao-minima.html) | Pensão Mínima 2026: valores por anos de descontos e complemento social |
+| [`pensao-minima.html`](pensao-minima.html) | Pensão Mínima 2027: valores por anos de descontos e complemento social |
 | [`pensao-sobrevivencia-conjuge.html`](pensao-sobrevivencia-conjuge.html) | Pensão de Sobrevivência do Cônjuge: condições e o limite do ex-cônjuge |
 | [`pensao-sobrevivencia-uniao-de-facto.html`](pensao-sobrevivencia-uniao-de-facto.html) | União de Facto e Pensão de Sobrevivência: como comprovar |
 | [`pensao-unificada.html`](pensao-unificada.html) | Pensão Unificada: CGA e Segurança Social numa só pensão |
 | [`porta-65.html`](porta-65.html) | Porta 65 Jovem 2027: sem prazo, candidaturas todo o ano |
 | [`prestacao-social-para-a-inclusao.html`](prestacao-social-para-a-inclusao.html) | Prestação Social para a Inclusão (PSI) 2026: valor e aumento de 2027 |
-| [`prestacao-social-unica.html`](prestacao-social-unica.html) | Prestação Social Única (PSU) 2026: valores, os 13 apoios e regras |
+| [`prestacao-social-unica.html`](prestacao-social-unica.html) | Prestação Social Única (PSU) 2027: valores, os 13 apoios e regras |
 | [`primeiro-direito.html`](primeiro-direito.html) | 1.º Direito 2027: apoio a quem vive em habitação indigna |
 | [`privacidade.html`](privacidade.html) | Política de Privacidade — Tens Direito |
 | [`prova-escolar.html`](prova-escolar.html) | Prova Escolar: é em julho — quem tem de fazer e como regularizar |
-| [`psu-lista-13-apoios.html`](psu-lista-13-apoios.html) | As 13 prestações que a PSU substitui: lista completa 2026 |
-| [`psu-quando-entra-em-vigor.html`](psu-quando-entra-em-vigor.html) | PSU 2026: decreto-lei publicado — timeline completa até 31/12/2026 |
-| [`psu-quem-tem-direito.html`](psu-quem-tem-direito.html) | Quem tem direito à PSU 2026: condições de acesso (DL 166/2026) |
-| [`psu-trabalho-social.html`](psu-trabalho-social.html) | Trabalho social na PSU 2026: obrigatório, com excepções (DL 166/2026) |
-| [`psu-vs-abono-familia.html`](psu-vs-abono-familia.html) | PSU 2026 e Abono de Família: são apoios diferentes — não se confundem |
+| [`psu-lista-13-apoios.html`](psu-lista-13-apoios.html) | As 13 prestações que a PSU substitui: lista completa 2027 |
+| [`psu-quando-entra-em-vigor.html`](psu-quando-entra-em-vigor.html) | PSU 2027: quando entrou em vigor e todas as datas da lei |
+| [`psu-quem-tem-direito.html`](psu-quem-tem-direito.html) | Quem tem direito à PSU 2027: condições de acesso (DL 166/2026) |
+| [`psu-trabalho-social.html`](psu-trabalho-social.html) | Trabalho social na PSU 2027: obrigatório, com excepções (DL 166/2026) |
+| [`psu-vs-abono-familia.html`](psu-vs-abono-familia.html) | PSU 2027 e Abono de Família: são apoios diferentes — não se confundem |
 | [`quando-a-invalidez-vira-velhice.html`](quando-a-invalidez-vira-velhice.html) | Quando a Invalidez Vira Velhice: a conversão automática |
 | [`que-anos-contam.html`](que-anos-contam.html) | Que Anos Contam para a Pensão: densidade e melhores 40 anos |
 | [`quem-tem-direito-por-parentesco.html`](quem-tem-direito-por-parentesco.html) | Quem Tem Direito por Parentesco: descendentes e ascendentes |
@@ -112,21 +112,21 @@ Actualizado automaticamente a partir do repositório em **31 de dezembro de 2026
 | [`rsi.html`](rsi.html) | RSI em 2027: vai aumentar? Valor e passagem para a PSU |
 | [`salario-minimo-2027.html`](salario-minimo-2027.html) | Salário mínimo 2027: 970 € brutos e quanto fica líquido |
 | [`senha-seguranca-social-direta.html`](senha-seguranca-social-direta.html) | Segurança Social Direta: entrar com senha, pedir ou recuperar |
-| [`simulador-abono.html`](simulador-abono.html) | Simulador de Abono de Família 2026 |
+| [`simulador-abono.html`](simulador-abono.html) | Simulador de Abono de Família 2027 |
 | [`simulador-ase.html`](simulador-ase.html) | Simulador de Ação Social Escolar (ASE) 2026/2027 |
 | [`simulador-condicoes-reforma.html`](simulador-condicoes-reforma.html) | Simulador de Condições de Acesso à Reforma |
-| [`simulador-csi.html`](simulador-csi.html) | Simulador do Complemento Solidário para Idosos (CSI) 2026 |
-| [`simulador-imt-jovem.html`](simulador-imt-jovem.html) | Simulador de IMT Jovem 2026 — quanto poupas na primeira casa |
+| [`simulador-csi.html`](simulador-csi.html) | Simulador do Complemento Solidário para Idosos (CSI) 2027 |
+| [`simulador-imt-jovem.html`](simulador-imt-jovem.html) | Simulador de IMT Jovem 2027 — quanto poupas na primeira casa |
 | [`simulador-psu.html`](simulador-psu.html) | Simulador da Prestação Social Única (PSU): quanto vais receber |
 | [`simulador-rsi.html`](simulador-rsi.html) | Simulador do RSI 2026 |
-| [`simulador-subsidio-desemprego.html`](simulador-subsidio-desemprego.html) | Simulador do Subsídio de Desemprego 2026 |
-| [`simulador-subsidio-doenca.html`](simulador-subsidio-doenca.html) | Simulador de Subsídio de Doença 2026 |
-| [`simulador-universal.html`](simulador-universal.html) | Simulador de Apoios Sociais 2026: descobre a que tens direito |
+| [`simulador-subsidio-desemprego.html`](simulador-subsidio-desemprego.html) | Simulador do Subsídio de Desemprego 2027 |
+| [`simulador-subsidio-doenca.html`](simulador-subsidio-doenca.html) | Simulador de Subsídio de Doença 2027 |
+| [`simulador-universal.html`](simulador-universal.html) | Simulador de Apoios Sociais 2027: descobre a que tens direito |
 | [`simuladores.html`](simuladores.html) | Simuladores e Calculadoras — Tens Direito |
 | [`sobre.html`](sobre.html) | Sobre — Tens Direito |
-| [`subsidio-desemprego.html`](subsidio-desemprego.html) | Subsídio de desemprego 2026: valor, duração e como pedir |
+| [`subsidio-desemprego.html`](subsidio-desemprego.html) | Subsídio de desemprego 2027: valor, duração e como pedir |
 | [`subsidio-natal.html`](subsidio-natal.html) | Quando é pago o subsídio de Natal 2026: reformados e trabalhadores |
-| [`subsidio-parental.html`](subsidio-parental.html) | Licença parental 2026: dias, valores e como pedir o subsídio parental |
+| [`subsidio-parental.html`](subsidio-parental.html) | Licença parental 2027: dias, valores e como pedir o subsídio parental |
 | [`subsidio-por-morte.html`](subsidio-por-morte.html) | Subsídio por Morte: quem recebe, quanto e como pedir |
 | [`tarifa-social-energia.html`](tarifa-social-energia.html) | Tarifa Social de Energia 2027: luz e gás, quem tem direito |
 | [`verificador-apoios.html`](verificador-apoios.html) | Esta ferramenta mudou-se — Tens Direito |
@@ -505,6 +505,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 31 de dezembro de 2026 às 14:11 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 01 de janeiro de 2027 às 15:03 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->
