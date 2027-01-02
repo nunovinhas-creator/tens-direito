@@ -14,7 +14,7 @@ Este repositório é disponibilizado exclusivamente para consulta e demonstraç�
 
 ## ESTADO ATUAL
 
-Actualizado automaticamente a partir do repositório em **01 de janeiro de 2027**.
+Actualizado automaticamente a partir do repositório em **02 de janeiro de 2027**.
 
 ### Páginas publicadas
 
@@ -505,6 +505,6 @@ Google "O Ano em Pesquisa 2025" (PT); estudo Santander de literacia financeira (
 
 ---
 
-*Atualizado em 01 de janeiro de 2027 às 15:03 · gerado automaticamente por `pipeline-diario.yml`*
+*Atualizado em 02 de janeiro de 2027 às 13:34 · gerado automaticamente por `pipeline-diario.yml`*
 
 <!-- END:RODAPE -->

@@ -1,6 +1,24 @@
 {
   "itens": [
     {
+      "data_iso": "2027-01-02",
+      "titulo": "O que muda em Portugal em 2027: novo salário mínimo, IRS baixa e há novas regras para famílias, habitação e empresas",
+      "fonte_nome": "24 Notícias",
+      "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQNGpCTUZ2U19nVWNzUVBBVU81SWJMQjNKWnJhRC1uQm9PUWxfQTB6Nzk5aENVc002cjNpTGRBbVhfdVdRZDRxN3dTV2dSbHFXSXFtRU11Vm1ZZzJOTUwzYjZKMWo2MEgzOHdXa1NjaWhNWGtGeHhtUWpIdmsxTHhycFNPZmQzZ1lZNHQxRlpzY25sTEZZaFpOMGpoakV6Ukw2akplVEIwRldtSzg1SHF5SG5zcll2YWozaWRNY3duYUxXNmVLemhZY1o0eU9JVWN3WlNtaWE0NXNnUkp4X1dVODJEN3dCM1lvb2psNGp3?oc=5",
+      "resumo": "O que muda em Portugal em 2027: novo salário mínimo, IRS baixa e há novas regras para famílias, habitação e empresas 24 Notícias",
+      "categoria": "emprego",
+      "cluster_id": "trabalho-rendimento"
+    },
+    {
+      "data_iso": "2026-12-31",
+      "titulo": "Segurança Social: pensões chegam a 8 de janeiro, mas há apoios que só são pagos a 28. Veja todas as datas",
+      "fonte_nome": "Contas Poupança",
+      "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOS1RmemRIYlh1ZFBIb1ktSzNNN0g5eG54OUpWTVZ2a29TMFRCbVRnY2NuVzVjTjlwRUVLUmJzVHZBMEhzN3h0bG9fTHBMM1I5S2VoSGhocmVxRUJxNC1HTzhtajNQOWVjVERPSnpXVTV5WXp0T2hXY3NuUFhCX3ZiajAwSDh6MUFZWF94WVIySmdvLWlGcTZ6b0lWNFlZQTJmRzVtRHFGYzBtRkFyRjdUZXhUTzJCM2wwelNZUVlsOWxQVDJ1RWRMVFJkNktqWF9uWVNxd2JHY2VTRnlScjBoNnVwakxkMmJBclk1ZXB1X2F1SjZUUUo4Ylhn?oc=5",
+      "resumo": "Segurança Social: pensões chegam a 8 de janeiro, mas há apoios que só são pagos a 28. Veja todas as datas Contas Poupança",
+      "categoria": "apoios",
+      "cluster_id": null
+    },
+    {
       "data_iso": "2026-12-31",
       "titulo": "Pagamentos Segurança Social janeiro 2027: pensões e subsídios",
       "fonte_nome": "CA Notícias",

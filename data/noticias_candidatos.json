@@ -1,336 +1,5 @@
 [
   {
-    "data": "2026-12-18",
-    "saude_feeds": {
-      "abono_familia": "OK",
-      "subsidio_desemprego": "MORTO",
-      "rsi": "OK",
-      "psu_pensoes": "OK",
-      "acao_social_escolar": "OK",
-      "cuidador_informal": "OK",
-      "porta65_arrendamento": "OK",
-      "irs_fiscalidade": "OK",
-      "ias_valor_referencia": "OK",
-      "calendario_pagamentos_seg_social": "OK",
-      "habitacao_arrendamento": "OK",
-      "salario_minimo": "OK",
-      "csi_idosos": "OK"
-    },
-    "candidatos_por_feed": {
-      "abono_familia": 15,
-      "rsi": 15,
-      "psu_pensoes": 15,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 15,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 15,
-      "csi_idosos": 15
-    },
-    "fora_da_janela_por_feed": {
-      "rsi": 12,
-      "psu_pensoes": 11,
-      "acao_social_escolar": 15,
-      "cuidador_informal": 15,
-      "porta65_arrendamento": 15,
-      "irs_fiscalidade": 15,
-      "ias_valor_referencia": 14,
-      "calendario_pagamentos_seg_social": 15,
-      "habitacao_arrendamento": 15,
-      "salario_minimo": 7,
-      "csi_idosos": 12
-    },
-    "candidatos": [
-      {
-        "titulo": "Prestação Social Única (disponível em 2027) - Segurança Social",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-12-16",
-        "score": 3,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-16"
-      },
-      {
-        "titulo": "Apoios da Segurança Social aumentam em 2027: Este é o valor que os portugueses recebem todos os meses - Magazine.HD",
-        "feed_nome": "ias_valor_referencia",
-        "data_iso": "2026-12-16",
-        "score": 3,
-        "decisao": "vencedor",
-        "motivo": "score=3, categoria=apoios"
-      },
-      {
-        "titulo": "Conselho de Ministros: abono de família com suplemento extraordinário de 100% até ao final do ano - XXV Governo Constitucional",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "\"Prestação única\". Montenegro anuncia suplemento extraordinário ao abono de família - RTP",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Governo anuncia abono de família extraordinário: \"Uma prestação única\" que será paga até final do ano - SIC Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Abono de família pago a dobrar em dezembro: 700 mil famílias vão receber este apoio extra - CNN Portugal",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Governo duplica abono de família em dezembro e sobe salário mínimo em 2027 - 24 Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Beja lidera no Continente a proporção de beneficiários do RSI: apoio social chega, no máximo, a um quinto dos portugueses em risco de pobreza extrema - Rádio Pax",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-14",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Prestação Social Única está em risco de atraso? Autarcas pedem adiamento e vão reunir-se hoje com a ministra - Executive Digest",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-12-17",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Datas de Pagamento das Prestações Sociais – 2ª Quinzena de Dezembro de 2026 - Economia e Finanças",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-12-15",
-        "score": 2,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-15"
-      },
-      {
-        "titulo": "Prestação Social Única pode chegar a 277,70 euros em 2027, mas o valor depende dos rendimentos - NCultura",
-        "feed_nome": "psu_pensoes",
-        "data_iso": "2026-12-12",
-        "score": 2,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Revista de imprensa. O abono de família a dobrar, as Pousadas de Portugal e a TAP - Diário de Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-17",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Tabela do abono de família 2026: escalões e valores - Montepio Associação Mutualista",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Posição sobre a atribuição do suplemento extraordinário do abono de família - CGTP-IN",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Primeiro-ministro anuncia suplemento extraordinário do abono de família - Expresso",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Montenegro anuncia suplemento extraordinário de 100% do valor do abono de família para todos os beneficiários - Diário de Notícias",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Abono de família a dobrar. Seguro dá luz verde ao pagamento extra - Notícias ao Minuto",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-17",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Montenegro anuncia bónus no abono de família: é pago a dobrar em Dezembro | Governo - Público",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Suplemento extraordinário ao abono de família: quem tem direito? - DECO PROteste",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-17",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Governo vai pagar um mês extra de abono de família em dezembro: veja quanto vai receber - Contas Poupança",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Abono de família. Governo reforça que \"os mais vulneráveis\" são prioridade - RTP",
-        "feed_nome": "abono_familia",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Rendimento Social de Inserção: Tempo médio de apoio quadruplica desde 2004 - Human Resources Portugal",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-14",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Governo aprova aumento do salário mínimo nacional para 970 euros em 2027 - CNN Portugal",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-15",
-        "score": 1,
-        "decisao": "rejeitado_duplicado",
-        "motivo": "duplicado de 2026-12-16"
-      },
-      {
-        "titulo": "Governo dá ‘luz verde’ a aumentos da Função Pública e do salário mínimo para 970 euros - ECO",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "vencedor",
-        "motivo": "score=1, categoria=emprego"
-      },
-      {
-        "titulo": "Conselho de Ministros: abono de família com suplemento extraordinário de 100% até ao final do ano - XXV Governo Constitucional",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Salário mínimo nacional sobe para 970 euros em janeiro de 2027: Governo confirma aumento de 50 euros - SAPO",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-18",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Salário mínimo nacional aumenta para 970 euros em 2027 - A Verdade",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-17",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Governo aprova aumento do salário mínimo nacional para 970 euros em 2027 - Notícias de Coimbra",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-16",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Salário mínimo aumenta em 2027 e este é o valor que vai receber na conta - 4gnews",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-13",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Aumento do salário mínimo: O valor que entra realmente na conta dos portugueses após os descontos - Magazine.HD",
-        "feed_nome": "salario_minimo",
-        "data_iso": "2026-12-14",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'emprego' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Valor do Complemento Solidário para Idosos fixado em 423,69 euros mensais - RTP",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-18",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Bónus no abono de família: 700 mil famílias vão receber pelo menos entre 45 a 450 euros a mais este mês - CNN Portugal",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-15",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Complemento Solidário para Idosos sobe para 720 euros em 2027: quanto vai receber - NCultura",
-        "feed_nome": "csi_idosos",
-        "data_iso": "2026-12-13",
-        "score": 1,
-        "decisao": "nao_escolhido",
-        "motivo": "categoria 'apoios' já tem vencedor hoje"
-      },
-      {
-        "titulo": "Distrito de Beja lidera beneficiários do Rendimento Social de Inserção - Jornal A Planície",
-        "feed_nome": "rsi",
-        "data_iso": "2026-12-16",
-        "score": 0,
-        "decisao": "rejeitado_score",
-        "motivo": "score <= 0"
-      }
-    ],
-    "vencedores": [
-      {
-        "titulo": "Apoios da Segurança Social aumentam em 2027: Este é o valor que os portugueses recebem todos os meses - Magazine.HD",
-        "feed_nome": "ias_valor_referencia",
-        "score": 3
-      },
-      {
-        "titulo": "Governo dá ‘luz verde’ a aumentos da Função Pública e do salário mínimo para 970 euros - ECO",
-        "feed_nome": "salario_minimo",
-        "score": 1
-      }
-    ]
-  },
-  {
     "data": "2026-12-19",
     "saude_feeds": {
       "abono_familia": "OK",
@@ -3993,6 +3662,332 @@
         "titulo": "Datas de Pagamento das Prestações Sociais – Janeiro de 2027 - Economia e Finanças",
         "feed_nome": "psu_pensoes",
         "score": 2
+      }
+    ]
+  },
+  {
+    "data": "2027-01-02",
+    "saude_feeds": {
+      "abono_familia": "OK",
+      "subsidio_desemprego": "OK",
+      "rsi": "OK",
+      "psu_pensoes": "OK",
+      "acao_social_escolar": "OK",
+      "cuidador_informal": "OK",
+      "porta65_arrendamento": "OK",
+      "irs_fiscalidade": "OK",
+      "ias_valor_referencia": "OK",
+      "calendario_pagamentos_seg_social": "OK",
+      "habitacao_arrendamento": "OK",
+      "salario_minimo": "OK",
+      "csi_idosos": "OK"
+    },
+    "candidatos_por_feed": {
+      "abono_familia": 15,
+      "subsidio_desemprego": 15,
+      "rsi": 15,
+      "psu_pensoes": 15,
+      "acao_social_escolar": 15,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 15,
+      "calendario_pagamentos_seg_social": 15,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 15,
+      "csi_idosos": 15
+    },
+    "fora_da_janela_por_feed": {
+      "abono_familia": 8,
+      "subsidio_desemprego": 14,
+      "rsi": 15,
+      "psu_pensoes": 4,
+      "acao_social_escolar": 14,
+      "cuidador_informal": 15,
+      "porta65_arrendamento": 15,
+      "irs_fiscalidade": 15,
+      "ias_valor_referencia": 13,
+      "calendario_pagamentos_seg_social": 12,
+      "habitacao_arrendamento": 15,
+      "salario_minimo": 10,
+      "csi_idosos": 12
+    },
+    "candidatos": [
+      {
+        "titulo": "Como será a Prestação Social Única, o novo apoio que reúne 13 prestações sociais em Portugal - Diário de Notícias",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-31",
+        "score": 4,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-31"
+      },
+      {
+        "titulo": "Segurança Social: pensões chegam a 8 de janeiro, mas há apoios que só são pagos a 28. Veja todas as datas - Contas Poupança",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-31",
+        "score": 4,
+        "decisao": "vencedor",
+        "motivo": "score=4, categoria=apoios"
+      },
+      {
+        "titulo": "Recebe RSI ou pensão social? O que muda com a nova Prestação Social Única - Ekonomista",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-29",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única entra em vigor a 31 de dezembro e reúne 13 apoios sociais - O Atual",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-27",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Como será a Prestação Social Única, o novo apoio que reúne 13 prestações sociais em Portugal - Diário de Notícias",
+        "feed_nome": "ias_valor_referencia",
+        "data_iso": "2026-12-31",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Pagamentos Segurança Social janeiro 2027: pensões e subsídios - CA Notícias",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-12-31",
+        "score": 4,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "O que muda em Portugal em 2027: novo salário mínimo, IRS baixa e há novas regras para famílias, habitação e empresas - 24 Notícias",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2027-01-02",
+        "score": 3,
+        "decisao": "vencedor",
+        "motivo": "score=3, categoria=emprego"
+      },
+      {
+        "titulo": "Segurança Social prepara pagamento do bónus no abono de família aos portugueses nestas condições - Magazine.HD",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-31",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Novo ano, novos valores: tudo o que muda nos apoios sociais em Portugal - SIC Notícias",
+        "feed_nome": "subsidio_desemprego",
+        "data_iso": "2027-01-01",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única começa a ser paga em janeiro sem alterações do parlamento - RTP",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-30",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Novo ano, novos valores: tudo o que muda nos apoios sociais em Portugal - SIC Notícias",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2027-01-01",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única: pagamentos começam esta sexta-feira - ZAP Notícias",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2027-01-01",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Datas de Pagamento das Prestações Sociais – Janeiro de 2027 - Economia e Finanças",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-31",
+        "score": 2,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-31"
+      },
+      {
+        "titulo": "Prestação Social Única começa a ser paga em janeiro sem alterações do Parlamento - O Vilaverdense",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2027-01-01",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única: quem recebe e o que muda - Executive Digest",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-31",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Prestação Social Única: quem tem direito, quanto recebe e como pedir - CA Notícias",
+        "feed_nome": "psu_pensoes",
+        "data_iso": "2026-12-29",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Novo ano, novos valores: tudo o que muda nos apoios sociais em Portugal - SIC Notícias",
+        "feed_nome": "ias_valor_referencia",
+        "data_iso": "2027-01-01",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Datas de Pagamento das Prestações Sociais – Janeiro de 2027 - Economia e Finanças",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2026-12-31",
+        "score": 2,
+        "decisao": "rejeitado_duplicado",
+        "motivo": "duplicado de 2026-12-31"
+      },
+      {
+        "titulo": "Salários, pensões e IRS: o que muda no rendimento dos portugueses em 2027 - Diário de Notícias",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-31",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'emprego' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Salário mínimo e pensões sobem em 2027, mas o suficiente para pagar as despesas? - SIC Notícias",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2026-12-29",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'emprego' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Pensões aumentam em janeiro e Complemento Solidário para Idosos sobe para 720 euros em 2027 - Alentejo TV",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-30",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Pensões aumentam em janeiro e Complemento Solidário para Idosos sobe para 720 euros em 2027 - LUSA",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-30",
+        "score": 2,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "\"Bónus\" do abono de família será pago esta quarta-feira - Jornal de Negócios",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Suplemento extraordinário do abono de família pago esta quarta-feira - RTP",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Bónus no abono de família. Quem tem direito, quanto vai receber e quando? - ECO",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Suplemento extraordinário do abono de família é pago esta quarta-feira - Correio da Manhã",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "\"Bónus\" do abono de família será pago quarta-feira - Record",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-29",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Mais de 700 mil famílias recebem abono - RTP",
+        "feed_nome": "abono_familia",
+        "data_iso": "2026-12-30",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Janeiro traz pagamentos da Segurança Social para os portugueses que reúnem estes requisitos - Magazine.HD",
+        "feed_nome": "calendario_pagamentos_seg_social",
+        "data_iso": "2027-01-01",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Salário mínimo nacional, idade da reforma ou pagamento do IUC: estas são as leis que mudam em 2027 - CNN Portugal",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2027-01-01",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'emprego' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Salário mínimo em Portugal sobe para 970 euros em 2027: saiba quanto vai receber - LUSA",
+        "feed_nome": "salario_minimo",
+        "data_iso": "2027-01-02",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'emprego' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Complemento solidário para idosos: vai subir para 720 euros - Leak.pt",
+        "feed_nome": "csi_idosos",
+        "data_iso": "2026-12-31",
+        "score": 1,
+        "decisao": "nao_escolhido",
+        "motivo": "categoria 'apoios' já tem vencedor hoje"
+      },
+      {
+        "titulo": "Um em cada três alunos tem dificuldades económicas. Estes projetos tentam inverter a tendência - 24 Notícias",
+        "feed_nome": "acao_social_escolar",
+        "data_iso": "2026-12-27",
+        "score": 0,
+        "decisao": "rejeitado_score",
+        "motivo": "score <= 0"
+      }
+    ],
+    "vencedores": [
+      {
+        "titulo": "Segurança Social: pensões chegam a 8 de janeiro, mas há apoios que só são pagos a 28. Veja todas as datas - Contas Poupança",
+        "feed_nome": "psu_pensoes",
+        "score": 4
+      },
+      {
+        "titulo": "O que muda em Portugal em 2027: novo salário mínimo, IRS baixa e há novas regras para famílias, habitação e empresas - 24 Notícias",
+        "feed_nome": "salario_minimo",
+        "score": 3
       }
     ]
   }
